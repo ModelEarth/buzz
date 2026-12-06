@@ -182,6 +182,13 @@ function WorldLayer({ d, s, live, dark }: { d: Deps; s: State; live: Live; dark:
   );
 }
 
+/** A profile picture in an agent circle; if it doesn't load, the circle shows its emoji instead of a broken image. */
+function FaceImg({ src, fallback }: { src: string; fallback: string }) {
+  const [bad, setBad] = React.useState(false);
+  React.useEffect(() => setBad(false), [src]);
+  return bad ? <>{fallback}</> : <img src={src} alt="" onError={() => setBad(true)} />;
+}
+
 function Drift({ season }: { season: Season }) {
   const items = React.useMemo(() => Array.from({ length: 22 }, (_, i) => ({
     i, left: Math.random() * 100, dur: 9 + Math.random() * 12, delay: -Math.random() * 20, dx: (Math.random() - 0.3) * 200, size: 18 + Math.random() * 22, rot: (Math.random() - 0.5) * 720,
@@ -267,7 +274,7 @@ export function createApp(d: Deps) {
     }, [tabsMore]);
     const seasonBox = React.useRef<HTMLDivElement>(null);
     // The greeting sits at the lower left, just above the idea buttons. When the agents column reaches down to them,
-    // both move right, clear of it. Measured after each render and on resize; the narrow layout keeps its own places.
+    // both move right, clear of it. The agents column's face size is set here too. Measured after each render and on resize; the narrow layout keeps its own places.
     const rootBox = React.useRef<HTMLDivElement>(null);
     React.useLayoutEffect(() => {
       const root = rootBox.current;
@@ -279,9 +286,17 @@ export function createApp(d: Deps) {
         if (!sug || window.innerWidth <= 820) {
           root.style.removeProperty("--ws-lower-shift");
           root.style.removeProperty("--ws-hello-bottom");
+          root.style.removeProperty("--ws-face");
           return;
         }
         const box = root.getBoundingClientRect();
+        // The agents column runs down to the bottom edge; its faces get as large as fits (56 to 88px) so every circle shows.
+        const faces = agents?.querySelectorAll<HTMLElement>(".ws-agent-face");
+        if (agents && faces?.length) {
+          const other = agents.scrollHeight - faces[0].offsetHeight * faces.length;
+          const face = Math.max(56, Math.min(88, Math.floor((box.height - 92 - 16 - other) / faces.length)));
+          if (root.style.getPropertyValue("--ws-face") !== `${face}px`) root.style.setProperty("--ws-face", `${face}px`);
+        }
         const top = sug.getBoundingClientRect().top;
         root.style.setProperty("--ws-hello-bottom", `${Math.round(box.bottom - top + 10)}px`);
         const reach = hello && hello.getClientRects().length ? top - 10 - hello.offsetHeight : top;
@@ -629,7 +644,7 @@ export function createApp(d: Deps) {
           <nav className="ws-agents ws-glass" aria-label="Who you're talking to">
             {live.me && (
               <div className="ws-agent ws-me" title="You" aria-label={`You, ${live.me.name}`}>
-                <span className="ws-agent-face">{live.me.picture ? <img src={live.me.picture} alt="" /> : "🙂"}</span>
+                <span className="ws-agent-face">{live.me.picture ? <FaceImg src={live.me.picture} fallback="🙂" /> : "🙂"}</span>
                 <span className="ws-agent-name">{live.me.name.split(/\s+/)[0]}</span>
               </div>
             )}
@@ -645,7 +660,7 @@ export function createApp(d: Deps) {
             ))}
             {live.buzzAgents.map((a) => (
               <button key={a.key} type="button" className="ws-agent" aria-pressed={s.settings.target === `buzz:${a.key}`} onClick={() => setTarget(`buzz:${a.key}`)} title="Buzz agent" aria-label={`${a.name}, Buzz agent`} style={{ ["--a" as string]: "#d9a514" }}>
-                <span className="ws-agent-face">{a.picture ? <img src={a.picture} alt="" /> : "🐝"}</span>
+                <span className="ws-agent-face">{a.picture ? <FaceImg src={a.picture} fallback="🐝" /> : "🐝"}</span>
                 <span className="ws-agent-name">{a.name}</span>
                 {live.thinking.includes(`buzz:${a.key}`) && <span className="ws-think"><i /><i /><i /></span>}
               </button>

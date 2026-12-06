@@ -333,16 +333,18 @@ export const styles = `
 .ws-mic-face { padding-bottom: 40px; }
 .ws-mic-time { position: absolute; left: 0; right: 0; bottom: 30px; display: grid; justify-items: center; gap: 1px; font-size: 20px; font-weight: 800; line-height: 1.1; color: #1d1d24; font-variant-numeric: tabular-nums; pointer-events: none; }
 .ws-mic-time span { font-size: 12px; font-weight: 700; opacity: .8; }
+.ws-root[data-mode="dark"] .ws-mic-time { color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.45); }
 .ws-mic .ws-mic-level { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; pointer-events: none; }
 .ws-mic .ws-mic-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .ws-mic-arc text { font-size: 7.6px; font-weight: 800; letter-spacing: .04em; fill: var(--ws-ink); paint-order: stroke; stroke: var(--ws-halo); stroke-width: .9px; stroke-linejoin: round; }
 .ws-mic small { display: none; position: absolute; bottom: -48px; font-size: 24px; font-weight: 800; color: var(--ws-ink); white-space: nowrap; letter-spacing: .02em; text-shadow: 0 1px 2px var(--ws-halo); }
 .ws-talk { min-width: 0; padding: 10px; display: grid; gap: 10px; }
-.ws-agents { position: absolute; z-index: 4; top: 92px; left: 16px; width: 104px; max-height: calc(100% - 92px - var(--ws-dock-h) - 30px); display: flex; flex-direction: column; align-items: center; gap: 10px;
+/* Wide: down to the bottom edge if it needs to, with faces sized to fit (--ws-face, from app.tsx); the greeting and ideas move right of it. */
+.ws-agents { position: absolute; z-index: 4; top: 92px; left: 16px; width: 104px; max-height: calc(100% - 92px - 16px); display: flex; flex-direction: column; align-items: center; gap: 10px;
   padding: 6px 0 12px; border-radius: 50px; overflow-y: auto; scrollbar-width: none; }
 .ws-agent { position: relative; display: grid; justify-items: center; gap: 5px; width: 96px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 700; font-size: .78em; color: var(--ws-ink); flex: none; }
 .ws-agent-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 5px; }
-.ws-agents .ws-agent-face { width: 88px; height: 88px; font-size: 62px; box-shadow: 0 0 0 3px var(--ws-fill-hi); transition: box-shadow .25s, transform .25s cubic-bezier(.3,1.5,.4,1); }
+.ws-agents .ws-agent-face { width: var(--ws-face, 88px); height: var(--ws-face, 88px); font-size: calc(var(--ws-face, 88px) * .7); box-shadow: 0 0 0 3px var(--ws-fill-hi); transition: box-shadow .25s, transform .25s cubic-bezier(.3,1.5,.4,1); }
 .ws-me { cursor: default; }
 .ws-me .ws-agent-face { --a: var(--ws-accent-2); }
 .ws-agent.ws-me:hover .ws-agent-face { transform: none; }
@@ -466,7 +468,7 @@ export const styles = `
   .ws-tabs .ws-tab-extra { display: none; }
   .ws-tab-narrow, .ws-tabs-more { display: block; }
   .ws-tab-narrow { display: inline-flex; }
-  .ws-agents { width: 70px; gap: 6px; padding: 8px 0 10px; border-radius: 35px; }
+  .ws-agents { width: 70px; gap: 6px; padding: 8px 0 10px; border-radius: 35px; max-height: calc(100% - 92px - var(--ws-dock-h) - 30px); }
   .ws-agent { width: 58px; gap: 3px; font-size: .62em; }
   .ws-agent-name { margin-bottom: 3px; }
   .ws-agents .ws-agent-face { width: 53px; height: 53px; font-size: 37px; }

@@ -21,6 +21,20 @@ export function linkBuzz(ctx: Context, store: Store, tools: Tools): BuzzLink {
   const channels = new Map<string, string>(); // pubkey -> direct channel
   const watching = new Set<string>();
 
+  let refreshAgents: (() => void) | null = null;
+  // Buzz shows remote pictures only through the session's authenticated media path, never the raw URL (the raw URL
+  // doesn't load in a plugin). Inline image data is used as is. Without the path, no picture: the face shows its emoji.
+  const avatar = (raw: unknown): string | undefined => {
+    if (typeof raw !== "string" || !raw) return undefined;
+    if (raw.startsWith("data:image/")) return raw.startsWith("data:image/svg") ? undefined : raw;
+    try {
+      const media = relay?.snapshot?.()?.session?.media;
+      return typeof media === "function" ? (media(raw, "small") as string | undefined) || undefined : undefined;
+    } catch {
+      return undefined;
+    }
+  };
+
   const inject = (ctx as unknown as { inject?: (deps: string[], fn: (c: Loose) => void | (() => void)) => void }).inject?.bind(ctx);
   if (!inject) return { send: async () => "Buzz agents aren't available here." };
 
@@ -49,14 +63,16 @@ export function linkBuzz(ctx: Context, store: Store, tools: Tools): BuzzLink {
         const list: AgentLite[] = [...(snap?.running ?? []), ...(snap?.agents ?? [])]
           .filter((a: Loose, i: number, all: Loose[]) => all.findIndex((b) => b.key === a.key) === i)
           .slice(0, 8)
-          .map((a: Loose) => ({ key: a.key, pubkey: a.pubkey, name: a.name, picture: a.picture }));
+          .map((a: Loose) => ({ key: a.key, pubkey: a.pubkey, name: a.name, picture: avatar(a.picture) }));
         store.setLive(() => ({ buzzAgents: list }));
       };
+      refreshAgents = refresh;
       refresh();
       const off = c.agents.subscribe?.(refresh);
       return () => {
         off?.();
         agents = null;
+        refreshAgents = null;
         store.setLive(() => ({ buzzAgents: [], buzzTools: false }));
       };
     });
@@ -81,12 +97,13 @@ export function linkBuzz(ctx: Context, store: Store, tools: Tools): BuzzLink {
           offProfiles = profiles.subscribe?.(readMe);
         }
         const p = profiles.snapshot?.().get(viewer);
-        const me = { name: p && !p.nameIsFallback ? String(p.name) : "You", picture: p?.picture as string | undefined };
+        const me = { name: p && !p.nameIsFallback ? String(p.name) : "You", picture: avatar(p?.picture) };
         const was = store.live().me;
         if (was?.name !== me.name || was?.picture !== me.picture) store.setLive(() => ({ me }));
       };
       let offProfiles: (() => void) | undefined;
       readMe();
+      refreshAgents?.(); // agents listed before the relay arrived get their pictures now
       const off = c.relay.subscribe?.(readMe);
       return () => {
         off?.();
