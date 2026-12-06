@@ -30,6 +30,10 @@ export const styles = `
 .ws-asset-pop a.ws-chip { text-decoration: none; color: var(--ws-ink); }
 /* Get Involved sits in the middle of the screen, top to bottom (auto margins, since the ws-in animation owns transform). */
 .ws-asset-pop.ws-involved { top: 0; bottom: 0; margin: auto; height: fit-content; }
+/* Drag it from anywhere but its buttons and links. */
+.ws-asset-pop.ws-involved { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ws-asset-pop.ws-involved[data-dragging="true"] { cursor: grabbing; }
+.ws-asset-pop.ws-involved :is(a, button) { cursor: pointer; }
 .ws-move-what { display: flex; align-items: center; gap: 10px; margin-right: 6px; min-width: 0; }
 .ws-move-what > span:first-child { font-size: 28px; line-height: 1; }
 .ws-move-what b { display: block; font-size: 1em; color: var(--ws-ink); }
@@ -57,7 +61,8 @@ export const styles = `
 .ws-hello .ws-hello-corner-x { position: absolute; top: 5px; right: 5px; width: 30px; height: 30px; margin: 0; }
 /* The greeting's close X is a bare X, with no circle around it. */
 .ws-root[data-mode] .ws-hello .ws-hello-corner-x { border: 0; background: none; box-shadow: none; opacity: .75; }
-.ws-root[data-mode] .ws-hello .ws-hello-corner-x:hover { opacity: 1; }
+/* On hover a soft circle appears behind it, as on the Get Involved panel's X. */
+.ws-root[data-mode] .ws-hello .ws-hello-corner-x:hover, .ws-root[data-mode] .ws-hello .ws-hello-corner-x:focus-visible { opacity: 1; background: var(--ws-fill-hi); }
 .ws-hello-icon { flex: none; border: 0; padding: 0; cursor: pointer; width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; font-size: 28px; background: linear-gradient(135deg, var(--ws-accent), var(--ws-accent-2)); box-shadow: 0 6px 18px -6px var(--ws-accent); }
 .ws-hello-seasons { display: flex; gap: 10px; }
 .ws-hello-season { width: 48px; height: 48px; border-radius: 16px; border: 0; padding: 0; display: grid; place-items: center; font-size: 28px; background: var(--ws-fill-hi); cursor: pointer; animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }
@@ -401,6 +406,7 @@ export const styles = `
 .ws-suggest { flex-wrap: nowrap; align-items: flex-end; }
 .ws-suggest .ws-suggest-help { position: relative; z-index: 1; align-self: flex-end; }
 .ws-suggest .ws-suggest-help svg { position: absolute; inset: 0; margin: auto; }
+.ws-root[data-mode="light"] .ws-suggest .ws-suggest-help svg { color: #8a8a90; }
 .ws-suggest-items { flex: 1 1 auto; min-width: 0; clip-path: inset(-40px -40px -40px 0); }
 .ws-suggest-track { display: flex; flex-wrap: wrap; align-content: flex-end; gap: 8px; transform-origin: left center; transition: transform .45s cubic-bezier(.5,0,.2,1), opacity .3s ease, visibility 0s 0s; }
 .ws-suggest-items[data-hidden="true"] .ws-suggest-track { transform: translateX(calc(-100% - 8px)) scale(.6); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .45s cubic-bezier(.5,0,.2,1), opacity .3s ease .15s, visibility 0s .45s; }

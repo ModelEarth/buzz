@@ -1175,11 +1175,11 @@ function N(e, t) {
 		score: Math.max(0, ...e.words.map((e) => n.includes(e) ? e.length : 0), n.includes(e.id) ? 99 : 0)
 	})).filter((e) => e.score > 0).sort((e, t) => t.score - e.score)[0]?.d ?? c.find((e) => e.seasons?.[0] === t) ?? c[0];
 }
-function ee(e) {
+function P(e) {
 	let t = e.toLowerCase();
 	return d(t) ?? u.find((e) => e.words.some((e) => t.includes(e)) || t.includes(e.name.toLowerCase()));
 }
-function P(e) {
+function F(e) {
 	let t = e.toLowerCase();
 	if (p(t)) return t;
 	let n = f.flatMap((e) => e.words.filter((e) => t.includes(e)).map((t) => ({
@@ -1188,7 +1188,7 @@ function P(e) {
 	})));
 	return n.sort((e, t) => t.len - e.len), n[0]?.k.id;
 }
-function te(e, t) {
+function ee(e, t) {
 	let n = (t, n, r) => {
 		e.get().active.includes(t) || (e.update((e) => ({ active: [...e.active, t] })), r && e.link(n === "me" ? "you" : n, t, r));
 	}, o = (t, n, r = !0) => e.update((e) => ({ notes: [...e.notes, {
@@ -1397,7 +1397,7 @@ function te(e, t) {
 				required: ["kind"]
 			},
 			run(r, i) {
-				let a = P(k(r.kind));
+				let a = F(k(r.kind));
 				if (!a) return `I can add ${f.map((e) => e.name.toLowerCase()).join(", ")}.`;
 				let o = Math.max(1, Math.min(6, Math.round(A(r.count, 1))));
 				n("world", i, "Building");
@@ -1516,7 +1516,7 @@ function te(e, t) {
 				required: ["product"]
 			},
 			run(e, t) {
-				let r = ee(k(e.product));
+				let r = P(k(e.product));
 				if (!r) return `I can order ${u.map((e) => e.name.toLowerCase()).join(", ")}.`;
 				let i = Math.max(1, Math.min(6, Math.round(A(e.quantity, 1))));
 				return n("shop", t, "Product order"), S({
@@ -1625,7 +1625,7 @@ function te(e, t) {
 					...e.cups,
 					log: i >= 0 ? [...e.cups.log, ...Array.from({ length: i }, () => Date.now())] : e.cups.log.slice(0, Math.max(0, e.cups.log.length + i))
 				} })), e.link("counter", "vizz", i >= 0 ? `+${i}` : `${i}`);
-				let a = ne(e.get().cups.log), o = e.get().cups.goal;
+				let a = te(e.get().cups.log), o = e.get().cups.goal;
 				return a >= o ? `That's ${a} cups today. You reached your goal! 🎉` : `That's ${a} of ${o} cups today.`;
 			}
 		},
@@ -1684,12 +1684,12 @@ function te(e, t) {
 				properties: {}
 			},
 			run() {
-				return JSON.stringify(re(e));
+				return JSON.stringify(ne(e));
 			}
 		}
-	], te = new Map(E.map((e) => [e.name, e]));
-	async function ie(t, n, r) {
-		let i = t.startsWith("worldseasons_") ? t : `worldseasons_${t}`, a = te.get(i), o = !0, s;
+	], ee = new Map(E.map((e) => [e.name, e]));
+	async function re(t, n, r) {
+		let i = t.startsWith("worldseasons_") ? t : `worldseasons_${t}`, a = ee.get(i), o = !0, s;
 		if (!a) o = !1, s = `There's no tool named ${t}.`;
 		else if (r !== "me" && r !== "caregiver" && e.get().allowed[i] === !1) o = !1, s = `${a.title} is turned off for agents in Enable Agents.`;
 		else try {
@@ -1709,17 +1709,17 @@ function te(e, t) {
 	}
 	return {
 		defs: E,
-		run: ie,
+		run: re,
 		decide: C,
 		snapshot: T,
 		addObject: _
 	};
 }
-function ne(e) {
+function te(e) {
 	let t = /* @__PURE__ */ new Date();
 	return t.setHours(0, 0, 0, 0), e.filter((e) => e >= t.getTime()).length;
 }
-function re(e) {
+function ne(e) {
 	let t = e.get();
 	return {
 		season: t.season,
@@ -1727,7 +1727,7 @@ function re(e) {
 		goals: t.goals,
 		world: Object.entries(t.world.reduce((e, t) => (e[t.kind] = (e[t.kind] ?? 0) + 1, e), {})).map(([e, t]) => `${t} ${e}`),
 		orders: t.orders.slice(-5).map((e) => `${e.title}: ${e.status}`),
-		cupsToday: ne(t.cups.log),
+		cupsToday: te(t.cups.log),
 		cupGoal: t.cups.goal,
 		caregiver: `${t.care.name} (${t.care.relation})`,
 		lastCaregiverMessages: t.care.thread.slice(-3).map((e) => `${e.from}: ${e.text}`),
@@ -1735,19 +1735,19 @@ function re(e) {
 	};
 }
 // src/brain.ts
-var ie = "http://localhost:3703/api/voice-chat";
-async function ae(e) {
+var re = "http://localhost:3703/api/voice-chat";
+async function ie(e) {
 	try {
 		return (await e({
-			url: `${ie}/health`,
+			url: `${re}/health`,
 			timeoutMs: 2500
 		})).status === 200;
 	} catch {
 		return !1;
 	}
 }
-var oe = o.map((e) => e.name).join("|");
-function se(e, t, n) {
+var ae = o.map((e) => e.name).join("|");
+function oe(e, t, n) {
 	let r = s(t);
 	return [
 		"[WorldSeasons kiosk] You are a crew of helpers on a full-screen kiosk used by an older adult, who builds a 3D garden,",
@@ -1757,10 +1757,10 @@ function se(e, t, n) {
 		`Begin each speaker's line with their name and a colon, like "${o[2].name}: ...". Use 1-3 short, warm sentences each,`,
 		"plain words a person hears aloud, no markdown or lists. When the person asks for something a page action does, use it:",
 		`${n.defs.map((e) => e.name).join(", ")}. Never claim something happened without its action.`,
-		`The kiosk now: ${JSON.stringify(re(e))}`
+		`The kiosk now: ${JSON.stringify(ne(e))}`
 	].join("\n");
 }
-function F(e) {
+function se(e) {
 	let t = "", n = "";
 	for (let r of e.split("\n")) if (r.trim()) try {
 		let e = JSON.parse(r);
@@ -1781,7 +1781,7 @@ function F(e) {
 	};
 }
 function I(e, t) {
-	let n = [], r = RegExp(`(?:^|\\n)\\s*\\**(${oe})\\**\\s*:\\s*`, "gi"), i = e.split(r);
+	let n = [], r = RegExp(`(?:^|\\n)\\s*\\**(${ae})\\**\\s*:\\s*`, "gi"), i = e.split(r);
 	if (i.length < 3) return e ? [{
 		agent: t,
 		text: e
@@ -1805,9 +1805,9 @@ async function ce(e, t, n, r, i) {
 		content: e.from === "me" ? e.text : `${s(e.from)?.name ?? e.from}: ${e.text}`
 	})), {
 		role: "user",
-		content: `${se(t, i, n)}\n\nThe person says: ${r}`
+		content: `${oe(t, i, n)}\n\nThe person says: ${r}`
 	}], o = await e({
-		url: ie,
+		url: re,
 		method: "POST",
 		headers: { "content-type": "application/json" },
 		body: JSON.stringify({
@@ -1823,7 +1823,7 @@ async function ce(e, t, n, r, i) {
 		timeoutMs: 12e4
 	});
 	if (o.status !== 200) throw Error(`The bridge answered ${o.status}`);
-	let { actions: c, spoken: l } = F(o.body), u = s(i)?.id ?? L(t, r);
+	let { actions: c, spoken: l } = se(o.body), u = s(i)?.id ?? L(t, r);
 	for (let e of c) await n.run(e.name, e.input, u);
 	let d = I(l, u);
 	return !d.length && c.length ? [{
@@ -1872,7 +1872,7 @@ async function de(e, t, n, i) {
 	}), p = !0)), /\b(picture|photo|snapshot)\b/.test(o) && (await d("juniper", "take_picture", { share: /\b(send|share|show)\b/.test(o) }), p = !0);
 	let m = /\b(spring|summer|fall|autumn|winter)\b/.exec(o)?.[1];
 	m && (/\b(make|switch|change|set|turn|it's|let's|go to|show)\b/.test(o) || o.trim().split(/\s+/).length <= 3) && (await d("juniper", "set_season", { season: m }), p = !0);
-	let g = /\b(order|get me|want|would like|i'd like|have a|bring|make me|could i|can i|craving|thirsty)\b/.test(o), _ = ee(o);
+	let g = /\b(order|get me|want|would like|i'd like|have a|bring|make me|could i|can i|craving|thirsty)\b/.test(o), _ = P(o);
 	_ && /\b(order|buy|need|get|running low|out of|more)\b/.test(o) ? (await d("bea", "order_product", {
 		product: _.id,
 		quantity: ue(o.replace(/\b(a|an)\b/g, ""))
@@ -1884,7 +1884,7 @@ async function de(e, t, n, i) {
 		sweetness: /\b(no sugar|unsweet|not sweet)\b/.test(o) ? 0 : /\b(not too sweet|lightly sweet|a little sweet)\b/.test(o) ? 1 : /\b(extra sweet|very sweet)\b/.test(o) ? 3 : 2,
 		decaf: /\bdecaf\b/.test(o)
 	}), i === "all" && s.active.includes("world") && u("juniper", "I'll make room on the patio table for it."), p = !0) : /\b(drank|finished|had|drink|drunk)\b.*\b(water|glass|cup|bottle)\b/.test(o) && !g && (await d("sage", "log_cup", { count: ue(o) }), p = !0);
-	let v = P(o);
+	let v = F(o);
 	v && /\b(add|plant|build|put|place|make|grow|give me|want|more|another)\b/.test(o) && !/\b(picture|photo)\b/.test(o) && (await d("juniper", "add_to_world", {
 		kind: v,
 		count: ue(o)
@@ -1962,23 +1962,23 @@ function me(e) {
 var he = (e) => {
 	let t = new Date(e);
 	return `${t.toLocaleTimeString([], { hour12: !1 })}.${String(t.getMilliseconds()).padStart(3, "0")}`;
-}, H = () => globalThis.SpeechRecognition ?? globalThis.webkitSpeechRecognition, ge = !1, _e = (e) => !!H() && !ge || e;
+}, ge = () => globalThis.SpeechRecognition ?? globalThis.webkitSpeechRecognition, H = !1, _e = (e) => !!ge() && !H || e;
 function ve(e) {
-	return H() && !ge ? "recognition" : e ? "record" : "dictation";
+	return ge() && !H ? "recognition" : e ? "record" : "dictation";
 }
 function ye() {
 	let e = globalThis;
 	return {
 		name: e.SpeechRecognition ? "SpeechRecognition" : e.webkitSpeechRecognition ? "webkitSpeechRecognition" : null,
-		refused: ge
+		refused: H
 	};
 }
 function be(e, t) {
 	e.onstart = () => V.log(t, "recognition started"), e.onaudiostart = () => V.log(t, "audio capture started", "good"), e.onsoundstart = () => V.log(t, "sound heard"), e.onspeechstart = () => V.log(t, "speech heard", "good"), e.onspeechend = () => V.log(t, "speech ended"), e.onnomatch = () => V.log(t, "no match for what was said", "warn");
 }
 function xe(e) {
-	let t = !1, n = null, r = H();
-	if (r && !ge) {
+	let t = !1, n = null, r = ge();
+	if (r && !H) {
 		V.log("voice", `listening with ${ye().name} (${navigator.language || "en-US"})`);
 		let i = new r();
 		be(i, "voice"), i.lang = navigator.language || "en-US", i.interimResults = !0, i.continuous = !1;
@@ -2001,7 +2001,7 @@ function xe(e) {
 			}
 		};
 		i.onerror = (e) => {
-			V.log("voice", `recognition error: ${e.error}${e.message ? ` (${e.message})` : ""}`, e.error === "no-speech" || e.error === "aborted" ? "warn" : "error"), e.error === "service-not-allowed" || e.error === "not-allowed" ? ge = c = !0 : e.error !== "no-speech" && e.error !== "aborted" && (s = `Speech input stopped (${e.error}).`), l.push(setTimeout(() => u(`error ${e.error}`), 300));
+			V.log("voice", `recognition error: ${e.error}${e.message ? ` (${e.message})` : ""}`, e.error === "no-speech" || e.error === "aborted" ? "warn" : "error"), e.error === "service-not-allowed" || e.error === "not-allowed" ? H = c = !0 : e.error !== "no-speech" && e.error !== "aborted" && (s = `Speech input stopped (${e.error}).`), l.push(setTimeout(() => u(`error ${e.error}`), 300));
 		}, i.onend = () => u("ended");
 		let d = !1, f = i.onstart;
 		i.onstart = () => {
@@ -2014,10 +2014,10 @@ function xe(e) {
 		try {
 			i.start();
 		} catch (e) {
-			V.log("voice", `recognition couldn't start: ${me(e)}`, "error"), ge = c = !0, u("couldn't start");
+			V.log("voice", `recognition couldn't start: ${me(e)}`, "error"), H = c = !0, u("couldn't start");
 		}
 		return l.push(setTimeout(() => {
-			d || o || (V.log("voice", "recognition didn't start within 4 seconds", "error"), ge = c = !0, u("no start"));
+			d || o || (V.log("voice", "recognition didn't start within 4 seconds", "error"), H = c = !0, u("no start"));
 		}, 4e3)), l.push(setTimeout(() => u("time limit"), 3e4)), { stop: () => {
 			if (!t) {
 				t = !0;
@@ -2036,7 +2036,7 @@ function xe(e) {
 		if (i?.close(), !c) return V.log("voice", "recording ended without hearing speech", "warn"), e.onEnd();
 		e.onInterim("…");
 		try {
-			let t = Ce(o, n, 16e3), r = await fetch(`${ie}/transcribe?lang=${encodeURIComponent(navigator.language || "en-US")}`, {
+			let t = Ce(o, n, 16e3), r = await fetch(`${re}/transcribe?lang=${encodeURIComponent(navigator.language || "en-US")}`, {
 				method: "POST",
 				body: t,
 				headers: { "content-type": "audio/wav" }
@@ -2091,7 +2091,7 @@ function Ce(e, t, n) {
 	}
 	return new Blob([o], { type: "audio/wav" });
 }
-var we = () => !!H() || !!navigator.mediaDevices?.getUserMedia, Te = () => typeof speechSynthesis < "u";
+var we = () => !!ge() || !!navigator.mediaDevices?.getUserMedia, Te = () => typeof speechSynthesis < "u";
 function Ee(e) {
 	let t = [], n = !1, r = () => {
 		let i = t.shift();
@@ -2151,7 +2151,7 @@ async function De(e, t = 4) {
 	return V.log("test", `microphone loudest level ${c}%`, c > 8 ? "good" : "warn"), c > 8 ? `Working: loudest level ${c}%` : `Open, but quiet: loudest level ${c}% (try speaking)`;
 }
 function Oe() {
-	let e = H();
+	let e = ge();
 	return e ? new Promise((t) => {
 		let n = new e();
 		n.lang = navigator.language || "en-US", n.interimResults = !0, n.continuous = !1, be(n, "test");
@@ -2210,8 +2210,8 @@ async function Me(e) {
 		value: n,
 		tone: r
 	});
-	n("Version", "WorldSeasons 1.179"), n("Page", `${location.protocol}//${location.host}${isSecureContext ? " (secure)" : " (not secure: no microphone)"}`, isSecureContext ? void 0 : "bad"), n("Browser", navigator.userAgent);
-	let r = e.net ? await ae(e.net).catch(() => !1) : !1;
+	n("Version", "WorldSeasons 1.183"), n("Page", `${location.protocol}//${location.host}${isSecureContext ? " (secure)" : " (not secure: no microphone)"}`, isSecureContext ? void 0 : "bad"), n("Browser", navigator.userAgent);
+	let r = e.net ? await ie(e.net).catch(() => !1) : !1;
 	n("Claude bridge", r ? "Answering (localhost:3703)" : "Not reachable from here", r ? "good" : "warn");
 	let i = ye();
 	n("Speech recognition", i.name ? i.refused ? `${i.name}, but this app refused it` : `${i.name} available` : "None in this app", i.name && !i.refused ? "good" : "warn");
@@ -2472,7 +2472,7 @@ function Re({ world: t }) {
 	}));
 }
 function ze({ s: t }) {
-	let n = ne(t.cups.log), r = t.orders.filter((e) => e.status === "delivered" || e.status === "ordered").reduce((e, t) => e + t.price * t.qty, 0), [i, a] = e.useState("charts");
+	let n = te(t.cups.log), r = t.orders.filter((e) => e.status === "delivered" || e.status === "ordered").reduce((e, t) => e + t.price * t.qty, 0), [i, a] = e.useState("charts");
 	return /* @__PURE__ */ e.createElement(e.Fragment, null, /* @__PURE__ */ e.createElement("div", { className: "ws-stats" }, /* @__PURE__ */ e.createElement("div", { className: "ws-stat" }, /* @__PURE__ */ e.createElement("b", null, n, "/", t.cups.goal), /* @__PURE__ */ e.createElement("small", null, "cups today")), /* @__PURE__ */ e.createElement("div", { className: "ws-stat" }, /* @__PURE__ */ e.createElement("b", null, t.world.filter((e) => e.kind !== "cup").length), /* @__PURE__ */ e.createElement("small", null, "things built")), /* @__PURE__ */ e.createElement("div", { className: "ws-stat" }, /* @__PURE__ */ e.createElement("b", null, "$", r.toFixed(0)), /* @__PURE__ */ e.createElement("small", null, "ordered"))), /* @__PURE__ */ e.createElement("div", {
 		className: "ws-row",
 		style: { margin: "10px 0 0" },
@@ -3191,7 +3191,7 @@ function rt({ s: t, d: n }) {
 	})));
 }
 function it({ s: t, d: n }) {
-	let r = ne(t.cups.log), i = t.orders.filter((e) => e.kind === "drink" && e.status === "delivered").at(-1);
+	let r = te(t.cups.log), i = t.orders.filter((e) => e.kind === "drink" && e.status === "delivered").at(-1);
 	return /* @__PURE__ */ e.createElement("div", { className: "ws-split" }, /* @__PURE__ */ e.createElement("div", { className: "ws-cupviz" }, /* @__PURE__ */ e.createElement(Ge, {
 		color: i?.color ?? "#6cc3e0",
 		fill: r / t.cups.goal,
@@ -3269,7 +3269,7 @@ function ot({ s: t }) {
 	}, /* @__PURE__ */ e.createElement("kbd", null, n.key), /* @__PURE__ */ e.createElement("b", null, n.label), t.keys[n.key] ? /* @__PURE__ */ e.createElement("small", { className: "ws-muted" }, t.keys[n.key], "×") : null))));
 }
 function st(e) {
-	let t = (t) => e.world.filter((e) => t.includes(e.kind)).length, n = (/* @__PURE__ */ new Date()).setHours(0, 0, 0, 0), r = ne(e.cups.log), i = e.care.thread.filter((e) => e.at >= n);
+	let t = (t) => e.world.filter((e) => t.includes(e.kind)).length, n = (/* @__PURE__ */ new Date()).setHours(0, 0, 0, 0), r = te(e.cups.log), i = e.care.thread.filter((e) => e.at >= n);
 	return [
 		{
 			id: "garden",
@@ -5493,8 +5493,8 @@ var Br = /*@__PURE__*/ new Tr(), Vr = /*@__PURE__*/ new G(), Hr = /*@__PURE__*/ 
 		return this.multiplyMatrices(e, this);
 	}
 	multiplyMatrices(e, t) {
-		let n = e.elements, r = t.elements, i = this.elements, a = n[0], o = n[4], s = n[8], c = n[12], l = n[1], u = n[5], d = n[9], f = n[13], p = n[2], m = n[6], h = n[10], g = n[14], _ = n[3], v = n[7], y = n[11], b = n[15], x = r[0], S = r[4], C = r[8], w = r[12], T = r[1], E = r[5], D = r[9], O = r[13], k = r[2], A = r[6], j = r[10], M = r[14], N = r[3], ee = r[7], P = r[11], te = r[15];
-		return i[0] = a * x + o * T + s * k + c * N, i[4] = a * S + o * E + s * A + c * ee, i[8] = a * C + o * D + s * j + c * P, i[12] = a * w + o * O + s * M + c * te, i[1] = l * x + u * T + d * k + f * N, i[5] = l * S + u * E + d * A + f * ee, i[9] = l * C + u * D + d * j + f * P, i[13] = l * w + u * O + d * M + f * te, i[2] = p * x + m * T + h * k + g * N, i[6] = p * S + m * E + h * A + g * ee, i[10] = p * C + m * D + h * j + g * P, i[14] = p * w + m * O + h * M + g * te, i[3] = _ * x + v * T + y * k + b * N, i[7] = _ * S + v * E + y * A + b * ee, i[11] = _ * C + v * D + y * j + b * P, i[15] = _ * w + v * O + y * M + b * te, this;
+		let n = e.elements, r = t.elements, i = this.elements, a = n[0], o = n[4], s = n[8], c = n[12], l = n[1], u = n[5], d = n[9], f = n[13], p = n[2], m = n[6], h = n[10], g = n[14], _ = n[3], v = n[7], y = n[11], b = n[15], x = r[0], S = r[4], C = r[8], w = r[12], T = r[1], E = r[5], D = r[9], O = r[13], k = r[2], A = r[6], j = r[10], M = r[14], N = r[3], P = r[7], F = r[11], ee = r[15];
+		return i[0] = a * x + o * T + s * k + c * N, i[4] = a * S + o * E + s * A + c * P, i[8] = a * C + o * D + s * j + c * F, i[12] = a * w + o * O + s * M + c * ee, i[1] = l * x + u * T + d * k + f * N, i[5] = l * S + u * E + d * A + f * P, i[9] = l * C + u * D + d * j + f * F, i[13] = l * w + u * O + d * M + f * ee, i[2] = p * x + m * T + h * k + g * N, i[6] = p * S + m * E + h * A + g * P, i[10] = p * C + m * D + h * j + g * F, i[14] = p * w + m * O + h * M + g * ee, i[3] = _ * x + v * T + y * k + b * N, i[7] = _ * S + v * E + y * A + b * P, i[11] = _ * C + v * D + y * j + b * F, i[15] = _ * w + v * O + y * M + b * ee, this;
 	}
 	multiplyScalar(e) {
 		let t = this.elements;
@@ -8858,22 +8858,22 @@ var Os = class e extends ca {
 			}
 			let j = [];
 			for (let e = 0, t = D.length, n = t - 1, r = e + 1; e < t; e++, n++, r++) n === t && (n = 0), r === t && (r = 0), j[e] = A(D[e], D[n], D[r]);
-			let M = [], N, ee = j.concat();
+			let M = [], N, P = j.concat();
 			for (let e = 0, t = E; e < t; e++) {
 				let t = w[e];
 				N = [];
 				for (let e = 0, n = t.length, r = n - 1, i = e + 1; e < n; e++, r++, i++) r === n && (r = 0), i === n && (i = 0), N[e] = A(t[e], t[r], t[i]);
-				M.push(N), ee = ee.concat(N);
+				M.push(N), P = P.concat(N);
 			}
-			let P;
-			if (p === 0) P = Ts.triangulateShape(D, w);
+			let F;
+			if (p === 0) F = Ts.triangulateShape(D, w);
 			else {
 				let e = [], t = [];
 				for (let n = 0; n < p; n++) {
 					let r = n / p, i = u * Math.cos(r * Math.PI / 2), a = d * Math.sin(r * Math.PI / 2) + f;
 					for (let t = 0, n = D.length; t < n; t++) {
 						let n = O(D[t], j[t], a);
-						oe(n.x, n.y, -i), r === 0 && e.push(n);
+						ae(n.x, n.y, -i), r === 0 && e.push(n);
 					}
 					for (let e = 0, n = E; e < n; e++) {
 						let n = w[e];
@@ -8881,92 +8881,92 @@ var Os = class e extends ca {
 						let o = [];
 						for (let e = 0, t = n.length; e < t; e++) {
 							let t = O(n[e], N[e], a);
-							oe(t.x, t.y, -i), r === 0 && o.push(t);
+							ae(t.x, t.y, -i), r === 0 && o.push(t);
 						}
 						r === 0 && t.push(o);
 					}
 				}
-				P = Ts.triangulateShape(e, t);
+				F = Ts.triangulateShape(e, t);
 			}
-			let te = P.length, ne = d + f;
+			let ee = F.length, te = d + f;
 			for (let e = 0; e < k; e++) {
-				let t = l ? O(C[e], ee[e], ne) : C[e];
-				_ ? (b.copy(v.normals[0]).multiplyScalar(t.x), y.copy(v.binormals[0]).multiplyScalar(t.y), x.copy(g[0]).add(b).add(y), oe(x.x, x.y, x.z)) : oe(t.x, t.y, 0);
+				let t = l ? O(C[e], P[e], te) : C[e];
+				_ ? (b.copy(v.normals[0]).multiplyScalar(t.x), y.copy(v.binormals[0]).multiplyScalar(t.y), x.copy(g[0]).add(b).add(y), ae(x.x, x.y, x.z)) : ae(t.x, t.y, 0);
 			}
 			for (let e = 1; e <= s; e++) for (let t = 0; t < k; t++) {
-				let n = l ? O(C[t], ee[t], ne) : C[t];
-				_ ? (b.copy(v.normals[e]).multiplyScalar(n.x), y.copy(v.binormals[e]).multiplyScalar(n.y), x.copy(g[e]).add(b).add(y), oe(x.x, x.y, x.z)) : oe(n.x, n.y, c / s * e);
+				let n = l ? O(C[t], P[t], te) : C[t];
+				_ ? (b.copy(v.normals[e]).multiplyScalar(n.x), y.copy(v.binormals[e]).multiplyScalar(n.y), x.copy(g[e]).add(b).add(y), ae(x.x, x.y, x.z)) : ae(n.x, n.y, c / s * e);
 			}
 			for (let e = p - 1; e >= 0; e--) {
 				let t = e / p, n = u * Math.cos(t * Math.PI / 2), r = d * Math.sin(t * Math.PI / 2) + f;
 				for (let e = 0, t = D.length; e < t; e++) {
 					let t = O(D[e], j[e], r);
-					oe(t.x, t.y, c + n);
+					ae(t.x, t.y, c + n);
 				}
 				for (let e = 0, t = w.length; e < t; e++) {
 					let t = w[e];
 					N = M[e];
 					for (let e = 0, i = t.length; e < i; e++) {
 						let i = O(t[e], N[e], r);
-						_ ? oe(i.x, i.y + g[s - 1].y, g[s - 1].x + n) : oe(i.x, i.y, c + n);
+						_ ? ae(i.x, i.y + g[s - 1].y, g[s - 1].x + n) : ae(i.x, i.y, c + n);
 					}
 				}
 			}
-			re(), ie();
-			function re() {
+			ne(), re();
+			function ne() {
 				let e = r.length / 3;
 				if (l) {
 					let e = 0, t = k * e;
-					for (let e = 0; e < te; e++) {
-						let n = P[e];
-						se(n[2] + t, n[1] + t, n[0] + t);
+					for (let e = 0; e < ee; e++) {
+						let n = F[e];
+						oe(n[2] + t, n[1] + t, n[0] + t);
 					}
 					e = s + p * 2, t = k * e;
-					for (let e = 0; e < te; e++) {
-						let n = P[e];
-						se(n[0] + t, n[1] + t, n[2] + t);
+					for (let e = 0; e < ee; e++) {
+						let n = F[e];
+						oe(n[0] + t, n[1] + t, n[2] + t);
 					}
 				} else {
-					for (let e = 0; e < te; e++) {
-						let t = P[e];
-						se(t[2], t[1], t[0]);
+					for (let e = 0; e < ee; e++) {
+						let t = F[e];
+						oe(t[2], t[1], t[0]);
 					}
-					for (let e = 0; e < te; e++) {
-						let t = P[e];
-						se(t[0] + k * s, t[1] + k * s, t[2] + k * s);
+					for (let e = 0; e < ee; e++) {
+						let t = F[e];
+						oe(t[0] + k * s, t[1] + k * s, t[2] + k * s);
 					}
 				}
 				n.addGroup(e, r.length / 3 - e, 0);
 			}
-			function ie() {
+			function re() {
 				let e = r.length / 3, t = 0;
-				ae(D, t), t += D.length;
+				ie(D, t), t += D.length;
 				for (let e = 0, n = w.length; e < n; e++) {
 					let n = w[e];
-					ae(n, t), t += n.length;
+					ie(n, t), t += n.length;
 				}
 				n.addGroup(e, r.length / 3 - e, 1);
 			}
-			function ae(e, t) {
+			function ie(e, t) {
 				let n = e.length;
 				for (; --n >= 0;) {
 					let r = n, i = n - 1;
 					i < 0 && (i = e.length - 1);
 					for (let e = 0, n = s + p * 2; e < n; e++) {
 						let n = k * e, a = k * (e + 1);
-						F(t + r + n, t + i + n, t + i + a, t + r + a);
+						se(t + r + n, t + i + n, t + i + a, t + r + a);
 					}
 				}
 			}
-			function oe(e, t, n) {
+			function ae(e, t, n) {
 				a.push(e), a.push(t), a.push(n);
 			}
-			function se(e, t, i) {
+			function oe(e, t, i) {
 				I(e), I(t), I(i);
 				let a = r.length / 3, o = h.generateTopUV(n, r, a - 3, a - 2, a - 1);
 				ce(o[0]), ce(o[1]), ce(o[2]);
 			}
-			function F(e, t, i, a) {
+			function se(e, t, i, a) {
 				I(e), I(t), I(a), I(t), I(i), I(a);
 				let o = r.length / 3, s = h.generateSideWallUV(n, r, o - 6, o - 3, o - 2, o - 1);
 				ce(s[0]), ce(s[1]), ce(s[3]), ce(s[1]), ce(s[2]), ce(s[3]);
@@ -12727,7 +12727,7 @@ function sd(e, t, n, r, i, a, o) {
 			let e = Ic[C];
 			D = e.vertexShader, O = e.fragmentShader;
 		} else D = a.vertexShader, O = a.fragmentShader, c.update(a), k = c.getVertexShaderID(a), A = c.getFragmentShaderID(a);
-		let j = e.getRenderTarget(), M = e.state.buffers.depth.getReversed(), N = _.isInstancedMesh === !0, ee = _.isBatchedMesh === !0, P = !!a.map, te = !!a.matcap, ne = !!x, re = !!a.aoMap, ie = !!a.lightMap, ae = !!a.bumpMap, oe = !!a.normalMap, se = !!a.displacementMap, F = !!a.emissiveMap, I = !!a.metalnessMap, ce = !!a.roughnessMap, le = a.anisotropy > 0, ue = a.clearcoat > 0, L = a.dispersion > 0, de = a.iridescence > 0, R = a.sheen > 0, fe = a.transmission > 0, z = le && !!a.anisotropyMap, pe = ue && !!a.clearcoatMap, B = ue && !!a.clearcoatNormalMap, V = ue && !!a.clearcoatRoughnessMap, me = de && !!a.iridescenceMap, he = de && !!a.iridescenceThicknessMap, H = R && !!a.sheenColorMap, ge = R && !!a.sheenRoughnessMap, _e = !!a.specularMap, ve = !!a.specularColorMap, ye = !!a.specularIntensityMap, be = fe && !!a.transmissionMap, xe = fe && !!a.thicknessMap, Se = !!a.gradientMap, Ce = !!a.alphaMap, we = a.alphaTest > 0, Te = !!a.alphaHash, Ee = !!a.extensions, De = 0;
+		let j = e.getRenderTarget(), M = e.state.buffers.depth.getReversed(), N = _.isInstancedMesh === !0, P = _.isBatchedMesh === !0, F = !!a.map, ee = !!a.matcap, te = !!x, ne = !!a.aoMap, re = !!a.lightMap, ie = !!a.bumpMap, ae = !!a.normalMap, oe = !!a.displacementMap, se = !!a.emissiveMap, I = !!a.metalnessMap, ce = !!a.roughnessMap, le = a.anisotropy > 0, ue = a.clearcoat > 0, L = a.dispersion > 0, de = a.iridescence > 0, R = a.sheen > 0, fe = a.transmission > 0, z = le && !!a.anisotropyMap, pe = ue && !!a.clearcoatMap, B = ue && !!a.clearcoatNormalMap, V = ue && !!a.clearcoatRoughnessMap, me = de && !!a.iridescenceMap, he = de && !!a.iridescenceThicknessMap, ge = R && !!a.sheenColorMap, H = R && !!a.sheenRoughnessMap, _e = !!a.specularMap, ve = !!a.specularColorMap, ye = !!a.specularIntensityMap, be = fe && !!a.transmissionMap, xe = fe && !!a.thicknessMap, Se = !!a.gradientMap, Ce = !!a.alphaMap, we = a.alphaTest > 0, Te = !!a.alphaHash, Ee = !!a.extensions, De = 0;
 		a.toneMapped && (j === null || j.isXRRenderTarget === !0) && (De = e.toneMapping);
 		let Oe = {
 			shaderID: C,
@@ -12741,27 +12741,27 @@ function sd(e, t, n, r, i, a, o) {
 			isRawShaderMaterial: a.isRawShaderMaterial === !0,
 			glslVersion: a.glslVersion,
 			precision: p,
-			batching: ee,
-			batchingColor: ee && _._colorsTexture !== null,
+			batching: P,
+			batchingColor: P && _._colorsTexture !== null,
 			instancing: N,
 			instancingColor: N && _.instanceColor !== null,
 			instancingMorph: N && _.morphTexture !== null,
 			supportsVertexTextures: f,
 			outputColorSpace: j === null ? e.outputColorSpace : j.isXRRenderTarget === !0 ? j.texture.colorSpace : In,
 			alphaToCoverage: !!a.alphaToCoverage,
-			map: P,
-			matcap: te,
-			envMap: ne,
-			envMapMode: ne && x.mapping,
+			map: F,
+			matcap: ee,
+			envMap: te,
+			envMapMode: te && x.mapping,
 			envMapCubeUVHeight: S,
-			aoMap: re,
-			lightMap: ie,
-			bumpMap: ae,
-			normalMap: oe,
-			displacementMap: f && se,
-			emissiveMap: F,
-			normalMapObjectSpace: oe && a.normalMapType === 1,
-			normalMapTangentSpace: oe && a.normalMapType === 0,
+			aoMap: ne,
+			lightMap: re,
+			bumpMap: ie,
+			normalMap: ae,
+			displacementMap: f && oe,
+			emissiveMap: se,
+			normalMapObjectSpace: ae && a.normalMapType === 1,
+			normalMapTangentSpace: ae && a.normalMapType === 0,
 			metalnessMap: I,
 			roughnessMap: ce,
 			anisotropy: le,
@@ -12775,8 +12775,8 @@ function sd(e, t, n, r, i, a, o) {
 			iridescenceMap: me,
 			iridescenceThicknessMap: he,
 			sheen: R,
-			sheenColorMap: H,
-			sheenRoughnessMap: ge,
+			sheenColorMap: ge,
+			sheenRoughnessMap: H,
 			specularMap: _e,
 			specularColorMap: ve,
 			specularIntensityMap: ye,
@@ -12789,13 +12789,13 @@ function sd(e, t, n, r, i, a, o) {
 			alphaTest: we,
 			alphaHash: Te,
 			combine: a.combine,
-			mapUv: P && h(a.map.channel),
-			aoMapUv: re && h(a.aoMap.channel),
-			lightMapUv: ie && h(a.lightMap.channel),
-			bumpMapUv: ae && h(a.bumpMap.channel),
-			normalMapUv: oe && h(a.normalMap.channel),
-			displacementMapUv: se && h(a.displacementMap.channel),
-			emissiveMapUv: F && h(a.emissiveMap.channel),
+			mapUv: F && h(a.map.channel),
+			aoMapUv: ne && h(a.aoMap.channel),
+			lightMapUv: re && h(a.lightMap.channel),
+			bumpMapUv: ie && h(a.bumpMap.channel),
+			normalMapUv: ae && h(a.normalMap.channel),
+			displacementMapUv: oe && h(a.displacementMap.channel),
+			emissiveMapUv: se && h(a.emissiveMap.channel),
 			metalnessMapUv: I && h(a.metalnessMap.channel),
 			roughnessMapUv: ce && h(a.roughnessMap.channel),
 			anisotropyMapUv: z && h(a.anisotropyMap.channel),
@@ -12804,18 +12804,18 @@ function sd(e, t, n, r, i, a, o) {
 			clearcoatRoughnessMapUv: V && h(a.clearcoatRoughnessMap.channel),
 			iridescenceMapUv: me && h(a.iridescenceMap.channel),
 			iridescenceThicknessMapUv: he && h(a.iridescenceThicknessMap.channel),
-			sheenColorMapUv: H && h(a.sheenColorMap.channel),
-			sheenRoughnessMapUv: ge && h(a.sheenRoughnessMap.channel),
+			sheenColorMapUv: ge && h(a.sheenColorMap.channel),
+			sheenRoughnessMapUv: H && h(a.sheenRoughnessMap.channel),
 			specularMapUv: _e && h(a.specularMap.channel),
 			specularColorMapUv: ve && h(a.specularColorMap.channel),
 			specularIntensityMapUv: ye && h(a.specularIntensityMap.channel),
 			transmissionMapUv: be && h(a.transmissionMap.channel),
 			thicknessMapUv: xe && h(a.thicknessMap.channel),
 			alphaMapUv: Ce && h(a.alphaMap.channel),
-			vertexTangents: !!y.attributes.tangent && (oe || le),
+			vertexTangents: !!y.attributes.tangent && (ae || le),
 			vertexColors: a.vertexColors,
 			vertexAlphas: a.vertexColors === !0 && !!y.attributes.color && y.attributes.color.itemSize === 4,
-			pointsUvs: _.isPoints === !0 && !!y.attributes.uv && (P || Ce),
+			pointsUvs: _.isPoints === !0 && !!y.attributes.uv && (F || Ce),
 			fog: !!v,
 			useFog: a.fog === !0,
 			fogExp2: !!v && v.isFogExp2,
@@ -12846,8 +12846,8 @@ function sd(e, t, n, r, i, a, o) {
 			shadowMapEnabled: e.shadowMap.enabled && u.length > 0,
 			shadowMapType: e.shadowMap.type,
 			toneMapping: De,
-			decodeVideoTexture: P && a.map.isVideoTexture === !0 && q.getTransfer(a.map.colorSpace) === "srgb",
-			decodeVideoTextureEmissive: F && a.emissiveMap.isVideoTexture === !0 && q.getTransfer(a.emissiveMap.colorSpace) === "srgb",
+			decodeVideoTexture: F && a.map.isVideoTexture === !0 && q.getTransfer(a.map.colorSpace) === "srgb",
+			decodeVideoTextureEmissive: se && a.emissiveMap.isVideoTexture === !0 && q.getTransfer(a.emissiveMap.colorSpace) === "srgb",
 			premultipliedAlpha: a.premultipliedAlpha,
 			doubleSided: a.side === 2,
 			flipSided: a.side === 1,
@@ -12855,7 +12855,7 @@ function sd(e, t, n, r, i, a, o) {
 			depthPacking: a.depthPacking || 0,
 			index0AttributeName: a.index0AttributeName,
 			extensionClipCullDistance: Ee && a.extensions.clipCullDistance === !0 && r.has("WEBGL_clip_cull_distance"),
-			extensionMultiDraw: (Ee && a.extensions.multiDraw === !0 || ee) && r.has("WEBGL_multi_draw"),
+			extensionMultiDraw: (Ee && a.extensions.multiDraw === !0 || P) && r.has("WEBGL_multi_draw"),
 			rendererExtensionParallelShaderCompile: r.has("KHR_parallel_shader_compile"),
 			customProgramCacheKey: a.customProgramCacheKey()
 		};
@@ -13415,7 +13415,7 @@ function wd(e, t) {
 				return r;
 			},
 			setTest: function(t) {
-				t ? F(e.DEPTH_TEST) : I(e.DEPTH_TEST);
+				t ? se(e.DEPTH_TEST) : I(e.DEPTH_TEST);
 			},
 			setMask: function(t) {
 				i !== t && !n && (e.depthMask(t), i = t);
@@ -13467,7 +13467,7 @@ function wd(e, t) {
 		let t = !1, n = null, r = null, i = null, a = null, o = null, s = null, c = null, l = null;
 		return {
 			setTest: function(n) {
-				t || (n ? F(e.STENCIL_TEST) : I(e.STENCIL_TEST));
+				t || (n ? se(e.STENCIL_TEST) : I(e.STENCIL_TEST));
 			},
 			setMask: function(r) {
 				n !== r && !t && (e.stencilMask(r), n = r);
@@ -13489,18 +13489,18 @@ function wd(e, t) {
 			}
 		};
 	}
-	let a = new n(), o = new r(), s = new i(), c = /* @__PURE__ */ new WeakMap(), l = /* @__PURE__ */ new WeakMap(), u = {}, d = {}, f = /* @__PURE__ */ new WeakMap(), p = [], m = null, h = !1, g = null, _ = null, v = null, y = null, b = null, x = null, S = null, C = new J(0, 0, 0), w = 0, T = !1, E = null, D = null, O = null, k = null, A = null, j = e.getParameter(e.MAX_COMBINED_TEXTURE_IMAGE_UNITS), M = !1, N = 0, ee = e.getParameter(e.VERSION);
-	ee.indexOf("WebGL") === -1 ? ee.indexOf("OpenGL ES") !== -1 && (N = parseFloat(/^OpenGL ES (\d)/.exec(ee)[1]), M = N >= 2) : (N = parseFloat(/^WebGL (\d)/.exec(ee)[1]), M = N >= 1);
-	let P = null, te = {}, ne = e.getParameter(e.SCISSOR_BOX), re = e.getParameter(e.VIEWPORT), ie = new br().fromArray(ne), ae = new br().fromArray(re);
-	function oe(t, n, r, i) {
+	let a = new n(), o = new r(), s = new i(), c = /* @__PURE__ */ new WeakMap(), l = /* @__PURE__ */ new WeakMap(), u = {}, d = {}, f = /* @__PURE__ */ new WeakMap(), p = [], m = null, h = !1, g = null, _ = null, v = null, y = null, b = null, x = null, S = null, C = new J(0, 0, 0), w = 0, T = !1, E = null, D = null, O = null, k = null, A = null, j = e.getParameter(e.MAX_COMBINED_TEXTURE_IMAGE_UNITS), M = !1, N = 0, P = e.getParameter(e.VERSION);
+	P.indexOf("WebGL") === -1 ? P.indexOf("OpenGL ES") !== -1 && (N = parseFloat(/^OpenGL ES (\d)/.exec(P)[1]), M = N >= 2) : (N = parseFloat(/^WebGL (\d)/.exec(P)[1]), M = N >= 1);
+	let F = null, ee = {}, te = e.getParameter(e.SCISSOR_BOX), ne = e.getParameter(e.VIEWPORT), re = new br().fromArray(te), ie = new br().fromArray(ne);
+	function ae(t, n, r, i) {
 		let a = /* @__PURE__ */ new Uint8Array(4), o = e.createTexture();
 		e.bindTexture(t, o), e.texParameteri(t, e.TEXTURE_MIN_FILTER, e.NEAREST), e.texParameteri(t, e.TEXTURE_MAG_FILTER, e.NEAREST);
 		for (let o = 0; o < r; o++) t === e.TEXTURE_3D || t === e.TEXTURE_2D_ARRAY ? e.texImage3D(n, 0, e.RGBA, 1, 1, i, 0, e.RGBA, e.UNSIGNED_BYTE, a) : e.texImage2D(n + o, 0, e.RGBA, 1, 1, 0, e.RGBA, e.UNSIGNED_BYTE, a);
 		return o;
 	}
-	let se = {};
-	se[e.TEXTURE_2D] = oe(e.TEXTURE_2D, e.TEXTURE_2D, 1), se[e.TEXTURE_CUBE_MAP] = oe(e.TEXTURE_CUBE_MAP, e.TEXTURE_CUBE_MAP_POSITIVE_X, 6), se[e.TEXTURE_2D_ARRAY] = oe(e.TEXTURE_2D_ARRAY, e.TEXTURE_2D_ARRAY, 1, 1), se[e.TEXTURE_3D] = oe(e.TEXTURE_3D, e.TEXTURE_3D, 1, 1), a.setClear(0, 0, 0, 1), o.setClear(1), s.setClear(0), F(e.DEPTH_TEST), o.setFunc(3), z(!1), pe(1), F(e.CULL_FACE), R(0);
-	function F(t) {
+	let oe = {};
+	oe[e.TEXTURE_2D] = ae(e.TEXTURE_2D, e.TEXTURE_2D, 1), oe[e.TEXTURE_CUBE_MAP] = ae(e.TEXTURE_CUBE_MAP, e.TEXTURE_CUBE_MAP_POSITIVE_X, 6), oe[e.TEXTURE_2D_ARRAY] = ae(e.TEXTURE_2D_ARRAY, e.TEXTURE_2D_ARRAY, 1, 1), oe[e.TEXTURE_3D] = ae(e.TEXTURE_3D, e.TEXTURE_3D, 1, 1), a.setClear(0, 0, 0, 1), o.setClear(1), s.setClear(0), se(e.DEPTH_TEST), o.setFunc(3), z(!1), pe(1), se(e.CULL_FACE), R(0);
+	function se(t) {
 		u[t] !== !0 && (e.enable(t), u[t] = !0);
 	}
 	function I(t) {
@@ -13549,7 +13549,7 @@ function wd(e, t) {
 	};
 	function R(t, n, r, i, a, o, s, c, l, u) {
 		if (t === 0) h === !0 && (I(e.BLEND), h = !1);
-		else if (h === !1 && (F(e.BLEND), h = !0), t !== 5) {
+		else if (h === !1 && (se(e.BLEND), h = !0), t !== 5) {
 			if (t !== g || u !== T) {
 				if ((_ !== 100 || b !== 100) && (e.blendEquation(e.FUNC_ADD), _ = 100, b = 100), u) switch (t) {
 					case 1:
@@ -13586,40 +13586,40 @@ function wd(e, t) {
 		} else a ||= n, o ||= r, s ||= i, (n !== _ || a !== b) && (e.blendEquationSeparate(L[n], L[a]), _ = n, b = a), (r !== v || i !== y || o !== x || s !== S) && (e.blendFuncSeparate(de[r], de[i], de[o], de[s]), v = r, y = i, x = o, S = s), (c.equals(C) === !1 || l !== w) && (e.blendColor(c.r, c.g, c.b, l), C.copy(c), w = l), g = t, T = !1;
 	}
 	function fe(t, n) {
-		t.side === 2 ? I(e.CULL_FACE) : F(e.CULL_FACE);
+		t.side === 2 ? I(e.CULL_FACE) : se(e.CULL_FACE);
 		let r = t.side === 1;
 		n && (r = !r), z(r), t.blending === 1 && t.transparent === !1 ? R(0) : R(t.blending, t.blendEquation, t.blendSrc, t.blendDst, t.blendEquationAlpha, t.blendSrcAlpha, t.blendDstAlpha, t.blendColor, t.blendAlpha, t.premultipliedAlpha), o.setFunc(t.depthFunc), o.setTest(t.depthTest), o.setMask(t.depthWrite), a.setMask(t.colorWrite);
 		let i = t.stencilWrite;
-		s.setTest(i), i && (s.setMask(t.stencilWriteMask), s.setFunc(t.stencilFunc, t.stencilRef, t.stencilFuncMask), s.setOp(t.stencilFail, t.stencilZFail, t.stencilZPass)), V(t.polygonOffset, t.polygonOffsetFactor, t.polygonOffsetUnits), t.alphaToCoverage === !0 ? F(e.SAMPLE_ALPHA_TO_COVERAGE) : I(e.SAMPLE_ALPHA_TO_COVERAGE);
+		s.setTest(i), i && (s.setMask(t.stencilWriteMask), s.setFunc(t.stencilFunc, t.stencilRef, t.stencilFuncMask), s.setOp(t.stencilFail, t.stencilZFail, t.stencilZPass)), V(t.polygonOffset, t.polygonOffsetFactor, t.polygonOffsetUnits), t.alphaToCoverage === !0 ? se(e.SAMPLE_ALPHA_TO_COVERAGE) : I(e.SAMPLE_ALPHA_TO_COVERAGE);
 	}
 	function z(t) {
 		E !== t && (t ? e.frontFace(e.CW) : e.frontFace(e.CCW), E = t);
 	}
 	function pe(t) {
-		t === 0 ? I(e.CULL_FACE) : (F(e.CULL_FACE), t !== D && (t === 1 ? e.cullFace(e.BACK) : t === 2 ? e.cullFace(e.FRONT) : e.cullFace(e.FRONT_AND_BACK))), D = t;
+		t === 0 ? I(e.CULL_FACE) : (se(e.CULL_FACE), t !== D && (t === 1 ? e.cullFace(e.BACK) : t === 2 ? e.cullFace(e.FRONT) : e.cullFace(e.FRONT_AND_BACK))), D = t;
 	}
 	function B(t) {
 		t !== O && (M && e.lineWidth(t), O = t);
 	}
 	function V(t, n, r) {
-		t ? (F(e.POLYGON_OFFSET_FILL), (k !== n || A !== r) && (e.polygonOffset(n, r), k = n, A = r)) : I(e.POLYGON_OFFSET_FILL);
+		t ? (se(e.POLYGON_OFFSET_FILL), (k !== n || A !== r) && (e.polygonOffset(n, r), k = n, A = r)) : I(e.POLYGON_OFFSET_FILL);
 	}
 	function me(t) {
-		t ? F(e.SCISSOR_TEST) : I(e.SCISSOR_TEST);
+		t ? se(e.SCISSOR_TEST) : I(e.SCISSOR_TEST);
 	}
 	function he(t) {
-		t === void 0 && (t = e.TEXTURE0 + j - 1), P !== t && (e.activeTexture(t), P = t);
+		t === void 0 && (t = e.TEXTURE0 + j - 1), F !== t && (e.activeTexture(t), F = t);
 	}
-	function H(t, n, r) {
-		r === void 0 && (r = P === null ? e.TEXTURE0 + j - 1 : P);
-		let i = te[r];
+	function ge(t, n, r) {
+		r === void 0 && (r = F === null ? e.TEXTURE0 + j - 1 : F);
+		let i = ee[r];
 		i === void 0 && (i = {
 			type: void 0,
 			texture: void 0
-		}, te[r] = i), (i.type !== t || i.texture !== n) && (P !== r && (e.activeTexture(r), P = r), e.bindTexture(t, n || se[t]), i.type = t, i.texture = n);
+		}, ee[r] = i), (i.type !== t || i.texture !== n) && (F !== r && (e.activeTexture(r), F = r), e.bindTexture(t, n || oe[t]), i.type = t, i.texture = n);
 	}
-	function ge() {
-		let t = te[P];
+	function H() {
+		let t = ee[F];
 		t !== void 0 && t.type !== void 0 && (e.bindTexture(t.type, null), t.type = void 0, t.texture = void 0);
 	}
 	function _e() {
@@ -13693,10 +13693,10 @@ function wd(e, t) {
 		}
 	}
 	function De(t) {
-		ie.equals(t) === !1 && (e.scissor(t.x, t.y, t.z, t.w), ie.copy(t));
+		re.equals(t) === !1 && (e.scissor(t.x, t.y, t.z, t.w), re.copy(t));
 	}
 	function Oe(t) {
-		ae.equals(t) === !1 && (e.viewport(t.x, t.y, t.z, t.w), ae.copy(t));
+		ie.equals(t) === !1 && (e.viewport(t.x, t.y, t.z, t.w), ie.copy(t));
 	}
 	function ke(t, n) {
 		let r = l.get(n);
@@ -13709,7 +13709,7 @@ function wd(e, t) {
 		c.get(n) !== r && (e.uniformBlockBinding(n, r, t.__bindingPointIndex), c.set(n, r));
 	}
 	function je() {
-		e.disable(e.BLEND), e.disable(e.CULL_FACE), e.disable(e.DEPTH_TEST), e.disable(e.POLYGON_OFFSET_FILL), e.disable(e.SCISSOR_TEST), e.disable(e.STENCIL_TEST), e.disable(e.SAMPLE_ALPHA_TO_COVERAGE), e.blendEquation(e.FUNC_ADD), e.blendFunc(e.ONE, e.ZERO), e.blendFuncSeparate(e.ONE, e.ZERO, e.ONE, e.ZERO), e.blendColor(0, 0, 0, 0), e.colorMask(!0, !0, !0, !0), e.clearColor(0, 0, 0, 0), e.depthMask(!0), e.depthFunc(e.LESS), o.setReversed(!1), e.clearDepth(1), e.stencilMask(4294967295), e.stencilFunc(e.ALWAYS, 0, 4294967295), e.stencilOp(e.KEEP, e.KEEP, e.KEEP), e.clearStencil(0), e.cullFace(e.BACK), e.frontFace(e.CCW), e.polygonOffset(0, 0), e.activeTexture(e.TEXTURE0), e.bindFramebuffer(e.FRAMEBUFFER, null), e.bindFramebuffer(e.DRAW_FRAMEBUFFER, null), e.bindFramebuffer(e.READ_FRAMEBUFFER, null), e.useProgram(null), e.lineWidth(1), e.scissor(0, 0, e.canvas.width, e.canvas.height), e.viewport(0, 0, e.canvas.width, e.canvas.height), u = {}, P = null, te = {}, d = {}, f = /* @__PURE__ */ new WeakMap(), p = [], m = null, h = !1, g = null, _ = null, v = null, y = null, b = null, x = null, S = null, C = new J(0, 0, 0), w = 0, T = !1, E = null, D = null, O = null, k = null, A = null, ie.set(0, 0, e.canvas.width, e.canvas.height), ae.set(0, 0, e.canvas.width, e.canvas.height), a.reset(), o.reset(), s.reset();
+		e.disable(e.BLEND), e.disable(e.CULL_FACE), e.disable(e.DEPTH_TEST), e.disable(e.POLYGON_OFFSET_FILL), e.disable(e.SCISSOR_TEST), e.disable(e.STENCIL_TEST), e.disable(e.SAMPLE_ALPHA_TO_COVERAGE), e.blendEquation(e.FUNC_ADD), e.blendFunc(e.ONE, e.ZERO), e.blendFuncSeparate(e.ONE, e.ZERO, e.ONE, e.ZERO), e.blendColor(0, 0, 0, 0), e.colorMask(!0, !0, !0, !0), e.clearColor(0, 0, 0, 0), e.depthMask(!0), e.depthFunc(e.LESS), o.setReversed(!1), e.clearDepth(1), e.stencilMask(4294967295), e.stencilFunc(e.ALWAYS, 0, 4294967295), e.stencilOp(e.KEEP, e.KEEP, e.KEEP), e.clearStencil(0), e.cullFace(e.BACK), e.frontFace(e.CCW), e.polygonOffset(0, 0), e.activeTexture(e.TEXTURE0), e.bindFramebuffer(e.FRAMEBUFFER, null), e.bindFramebuffer(e.DRAW_FRAMEBUFFER, null), e.bindFramebuffer(e.READ_FRAMEBUFFER, null), e.useProgram(null), e.lineWidth(1), e.scissor(0, 0, e.canvas.width, e.canvas.height), e.viewport(0, 0, e.canvas.width, e.canvas.height), u = {}, F = null, ee = {}, d = {}, f = /* @__PURE__ */ new WeakMap(), p = [], m = null, h = !1, g = null, _ = null, v = null, y = null, b = null, x = null, S = null, C = new J(0, 0, 0), w = 0, T = !1, E = null, D = null, O = null, k = null, A = null, re.set(0, 0, e.canvas.width, e.canvas.height), ie.set(0, 0, e.canvas.width, e.canvas.height), a.reset(), o.reset(), s.reset();
 	}
 	return {
 		buffers: {
@@ -13717,7 +13717,7 @@ function wd(e, t) {
 			depth: o,
 			stencil: s
 		},
-		enable: F,
+		enable: se,
 		disable: I,
 		bindFramebuffer: ce,
 		drawBuffers: le,
@@ -13730,8 +13730,8 @@ function wd(e, t) {
 		setPolygonOffset: V,
 		setScissorTest: me,
 		activeTexture: he,
-		bindTexture: H,
-		unbindTexture: ge,
+		bindTexture: ge,
+		unbindTexture: H,
 		compressedTexImage2D: _e,
 		compressedTexImage3D: ve,
 		texImage2D: Te,
@@ -13758,7 +13758,7 @@ function Td(e, t, n, r, i, a, o) {
 		return p ? new OffscreenCanvas(e, t) : nr("canvas");
 	}
 	function h(e, t, n) {
-		let r = 1, i = H(e);
+		let r = 1, i = ge(e);
 		if ((i.width > n || i.height > n) && (r = n / Math.max(i.width, i.height)), r < 1) {
 			if (typeof HTMLImageElement < "u" && e instanceof HTMLImageElement || typeof HTMLCanvasElement < "u" && e instanceof HTMLCanvasElement || typeof ImageBitmap < "u" && e instanceof ImageBitmap || typeof VideoFrame < "u" && e instanceof VideoFrame) {
 				let n = Math.floor(r * i.width), a = Math.floor(r * i.height);
@@ -13861,7 +13861,7 @@ function Td(e, t, n, r, i, a, o) {
 			if (e === null) console.warn("THREE.WebGLRenderer: Texture marked for update but no image data found.");
 			else if (e.complete === !1) console.warn("THREE.WebGLRenderer: Texture marked for update but image is incomplete");
 			else {
-				se(a, t, i);
+				oe(a, t, i);
 				return;
 			}
 		} else t.isExternalTexture && (a.__webglTexture = t.sourceTexture ? t.sourceTexture : null);
@@ -13869,28 +13869,28 @@ function Td(e, t, n, r, i, a, o) {
 	}
 	function M(t, i) {
 		let a = r.get(t);
-		t.isRenderTargetTexture === !1 && t.version > 0 && a.__version !== t.version ? se(a, t, i) : n.bindTexture(e.TEXTURE_2D_ARRAY, a.__webglTexture, e.TEXTURE0 + i);
+		t.isRenderTargetTexture === !1 && t.version > 0 && a.__version !== t.version ? oe(a, t, i) : n.bindTexture(e.TEXTURE_2D_ARRAY, a.__webglTexture, e.TEXTURE0 + i);
 	}
 	function N(t, i) {
 		let a = r.get(t);
-		t.isRenderTargetTexture === !1 && t.version > 0 && a.__version !== t.version ? se(a, t, i) : n.bindTexture(e.TEXTURE_3D, a.__webglTexture, e.TEXTURE0 + i);
+		t.isRenderTargetTexture === !1 && t.version > 0 && a.__version !== t.version ? oe(a, t, i) : n.bindTexture(e.TEXTURE_3D, a.__webglTexture, e.TEXTURE0 + i);
 	}
-	function ee(t, i) {
+	function P(t, i) {
 		let a = r.get(t);
-		t.version > 0 && a.__version !== t.version ? F(a, t, i) : n.bindTexture(e.TEXTURE_CUBE_MAP, a.__webglTexture, e.TEXTURE0 + i);
+		t.version > 0 && a.__version !== t.version ? se(a, t, i) : n.bindTexture(e.TEXTURE_CUBE_MAP, a.__webglTexture, e.TEXTURE0 + i);
 	}
-	let P = {
+	let F = {
 		[gt]: e.REPEAT,
 		[_t]: e.CLAMP_TO_EDGE,
 		[vt]: e.MIRRORED_REPEAT
-	}, te = {
+	}, ee = {
 		[yt]: e.NEAREST,
 		[bt]: e.NEAREST_MIPMAP_NEAREST,
 		[xt]: e.NEAREST_MIPMAP_LINEAR,
 		[St]: e.LINEAR,
 		[Ct]: e.LINEAR_MIPMAP_NEAREST,
 		[wt]: e.LINEAR_MIPMAP_LINEAR
-	}, ne = {
+	}, te = {
 		512: e.NEVER,
 		519: e.ALWAYS,
 		513: e.LESS,
@@ -13900,8 +13900,8 @@ function Td(e, t, n, r, i, a, o) {
 		516: e.GREATER,
 		517: e.NOTEQUAL
 	};
-	function re(n, a) {
-		if (a.type === 1015 && t.has("OES_texture_float_linear") === !1 && (a.magFilter === 1006 || a.magFilter === 1007 || a.magFilter === 1005 || a.magFilter === 1008 || a.minFilter === 1006 || a.minFilter === 1007 || a.minFilter === 1005 || a.minFilter === 1008) && console.warn("THREE.WebGLRenderer: Unable to use linear filtering with floating point textures. OES_texture_float_linear not supported on this device."), e.texParameteri(n, e.TEXTURE_WRAP_S, P[a.wrapS]), e.texParameteri(n, e.TEXTURE_WRAP_T, P[a.wrapT]), (n === e.TEXTURE_3D || n === e.TEXTURE_2D_ARRAY) && e.texParameteri(n, e.TEXTURE_WRAP_R, P[a.wrapR]), e.texParameteri(n, e.TEXTURE_MAG_FILTER, te[a.magFilter]), e.texParameteri(n, e.TEXTURE_MIN_FILTER, te[a.minFilter]), a.compareFunction && (e.texParameteri(n, e.TEXTURE_COMPARE_MODE, e.COMPARE_REF_TO_TEXTURE), e.texParameteri(n, e.TEXTURE_COMPARE_FUNC, ne[a.compareFunction])), t.has("EXT_texture_filter_anisotropic") === !0) {
+	function ne(n, a) {
+		if (a.type === 1015 && t.has("OES_texture_float_linear") === !1 && (a.magFilter === 1006 || a.magFilter === 1007 || a.magFilter === 1005 || a.magFilter === 1008 || a.minFilter === 1006 || a.minFilter === 1007 || a.minFilter === 1005 || a.minFilter === 1008) && console.warn("THREE.WebGLRenderer: Unable to use linear filtering with floating point textures. OES_texture_float_linear not supported on this device."), e.texParameteri(n, e.TEXTURE_WRAP_S, F[a.wrapS]), e.texParameteri(n, e.TEXTURE_WRAP_T, F[a.wrapT]), (n === e.TEXTURE_3D || n === e.TEXTURE_2D_ARRAY) && e.texParameteri(n, e.TEXTURE_WRAP_R, F[a.wrapR]), e.texParameteri(n, e.TEXTURE_MAG_FILTER, ee[a.magFilter]), e.texParameteri(n, e.TEXTURE_MIN_FILTER, ee[a.minFilter]), a.compareFunction && (e.texParameteri(n, e.TEXTURE_COMPARE_MODE, e.COMPARE_REF_TO_TEXTURE), e.texParameteri(n, e.TEXTURE_COMPARE_FUNC, te[a.compareFunction])), t.has("EXT_texture_filter_anisotropic") === !0) {
 			if (a.magFilter === 1003 || a.minFilter !== 1005 && a.minFilter !== 1008 || a.type === 1015 && t.has("OES_texture_float_linear") === !1) return;
 			if (a.anisotropy > 1 || r.get(a).__currentAnisotropy) {
 				let o = t.get("EXT_texture_filter_anisotropic");
@@ -13909,7 +13909,7 @@ function Td(e, t, n, r, i, a, o) {
 			}
 		}
 	}
-	function ie(t, n) {
+	function re(t, n) {
 		let r = !1;
 		t.__webglInit === void 0 && (t.__webglInit = !0, n.addEventListener("dispose", S));
 		let i = n.source, a = f.get(i);
@@ -13925,18 +13925,18 @@ function Td(e, t, n, r, i, a, o) {
 		}
 		return r;
 	}
-	function ae(e, t, n) {
+	function ie(e, t, n) {
 		return Math.floor(Math.floor(e / n) / t);
 	}
-	function oe(t, r, i, a) {
+	function ae(t, r, i, a) {
 		let o = t.updateRanges;
 		if (o.length === 0) n.texSubImage2D(e.TEXTURE_2D, 0, 0, 0, r.width, r.height, i, a, r.data);
 		else {
 			o.sort((e, t) => e.start - t.start);
 			let s = 0;
 			for (let e = 1; e < o.length; e++) {
-				let t = o[s], n = o[e], i = t.start + t.count, a = ae(n.start, r.width, 4), c = ae(t.start, r.width, 4);
-				n.start <= i + 1 && a === c && ae(n.start + n.count - 1, r.width, 4) === a ? t.count = Math.max(t.count, n.start + n.count - t.start) : (++s, o[s] = n);
+				let t = o[s], n = o[e], i = t.start + t.count, a = ie(n.start, r.width, 4), c = ie(t.start, r.width, 4);
+				n.start <= i + 1 && a === c && ie(n.start + n.count - 1, r.width, 4) === a ? t.count = Math.max(t.count, n.start + n.count - t.start) : (++s, o[s] = n);
 			}
 			o.length = s + 1;
 			let c = e.getParameter(e.UNPACK_ROW_LENGTH), l = e.getParameter(e.UNPACK_SKIP_PIXELS), u = e.getParameter(e.UNPACK_SKIP_ROWS);
@@ -13948,10 +13948,10 @@ function Td(e, t, n, r, i, a, o) {
 			t.clearUpdateRanges(), e.pixelStorei(e.UNPACK_ROW_LENGTH, c), e.pixelStorei(e.UNPACK_SKIP_PIXELS, l), e.pixelStorei(e.UNPACK_SKIP_ROWS, u);
 		}
 	}
-	function se(t, o, s) {
+	function oe(t, o, s) {
 		let c = e.TEXTURE_2D;
 		(o.isDataArrayTexture || o.isCompressedArrayTexture) && (c = e.TEXTURE_2D_ARRAY), o.isData3DTexture && (c = e.TEXTURE_3D);
-		let l = ie(t, o), u = o.source;
+		let l = re(t, o), u = o.source;
 		n.bindTexture(c, t.__webglTexture, e.TEXTURE0 + s);
 		let d = r.get(u);
 		if (u.version !== d.__version || l === !0) {
@@ -13961,7 +13961,7 @@ function Td(e, t, n, r, i, a, o) {
 			let p = h(o.image, !1, i.maxTextureSize);
 			p = he(o, p);
 			let m = a.convert(o.format, o.colorSpace), v = a.convert(o.type), S = y(o.internalFormat, m, v, o.colorSpace, o.isVideoTexture);
-			re(c, o);
+			ne(c, o);
 			let C, w = o.mipmaps, T = o.isVideoTexture !== !0, E = d.__version === void 0 || l === !0, D = u.dataReady, O = x(o, p);
 			if (o.isDepthTexture) S = b(o.format === Ht, o.type), E && (T ? n.texStorage2D(e.TEXTURE_2D, 1, S, p.width, p.height) : n.texImage2D(e.TEXTURE_2D, 0, S, p.width, p.height, 0, m, v, null));
 			else if (o.isDataTexture) {
@@ -13969,7 +13969,7 @@ function Td(e, t, n, r, i, a, o) {
 					T && E && n.texStorage2D(e.TEXTURE_2D, O, S, w[0].width, w[0].height);
 					for (let t = 0, r = w.length; t < r; t++) C = w[t], T ? D && n.texSubImage2D(e.TEXTURE_2D, t, 0, 0, C.width, C.height, m, v, C.data) : n.texImage2D(e.TEXTURE_2D, t, S, C.width, C.height, 0, m, v, C.data);
 					o.generateMipmaps = !1;
-				} else T ? (E && n.texStorage2D(e.TEXTURE_2D, O, S, p.width, p.height), D && oe(o, p, m, v)) : n.texImage2D(e.TEXTURE_2D, 0, S, p.width, p.height, 0, m, v, p.data);
+				} else T ? (E && n.texStorage2D(e.TEXTURE_2D, O, S, p.width, p.height), D && ae(o, p, m, v)) : n.texImage2D(e.TEXTURE_2D, 0, S, p.width, p.height, 0, m, v, p.data);
 			} else if (o.isCompressedTexture) {
 				if (o.isCompressedArrayTexture) {
 					T && E && n.texStorage3D(e.TEXTURE_2D_ARRAY, O, S, w[0].width, w[0].height, p.depth);
@@ -14017,14 +14017,14 @@ function Td(e, t, n, r, i, a, o) {
 				}
 			} else if (w.length > 0) {
 				if (T && E) {
-					let t = H(w[0]);
+					let t = ge(w[0]);
 					n.texStorage2D(e.TEXTURE_2D, O, S, t.width, t.height);
 				}
 				for (let t = 0, r = w.length; t < r; t++) C = w[t], T ? D && n.texSubImage2D(e.TEXTURE_2D, t, 0, 0, m, v, C) : n.texImage2D(e.TEXTURE_2D, t, S, m, v, C);
 				o.generateMipmaps = !1;
 			} else if (T) {
 				if (E) {
-					let t = H(p);
+					let t = ge(p);
 					n.texStorage2D(e.TEXTURE_2D, O, S, t.width, t.height);
 				}
 				D && n.texSubImage2D(e.TEXTURE_2D, 0, 0, 0, m, v, p);
@@ -14033,9 +14033,9 @@ function Td(e, t, n, r, i, a, o) {
 		}
 		t.__version = o.version;
 	}
-	function F(t, o, s) {
+	function se(t, o, s) {
 		if (o.image.length !== 6) return;
-		let c = ie(t, o), l = o.source;
+		let c = re(t, o), l = o.source;
 		n.bindTexture(e.TEXTURE_CUBE_MAP, t.__webglTexture, e.TEXTURE0 + s);
 		let u = r.get(l);
 		if (l.version !== u.__version || c === !0) {
@@ -14045,7 +14045,7 @@ function Td(e, t, n, r, i, a, o) {
 			let f = o.isCompressedTexture || o.image[0].isCompressedTexture, p = o.image[0] && o.image[0].isDataTexture, m = [];
 			for (let e = 0; e < 6; e++) !f && !p ? m[e] = h(o.image[e], !0, i.maxCubemapSize) : m[e] = p ? o.image[e].image : o.image[e], m[e] = he(o, m[e]);
 			let v = m[0], b = a.convert(o.format, o.colorSpace), S = a.convert(o.type), C = y(o.internalFormat, b, S, o.colorSpace), w = o.isVideoTexture !== !0, T = u.__version === void 0 || c === !0, E = l.dataReady, D = x(o, v);
-			re(e.TEXTURE_CUBE_MAP, o);
+			ne(e.TEXTURE_CUBE_MAP, o);
 			let O;
 			if (f) {
 				w && T && n.texStorage2D(e.TEXTURE_CUBE_MAP, D, C, v.width, v.height);
@@ -14059,7 +14059,7 @@ function Td(e, t, n, r, i, a, o) {
 			} else {
 				if (O = o.mipmaps, w && T) {
 					O.length > 0 && D++;
-					let t = H(m[0]);
+					let t = ge(m[0]);
 					n.texStorage2D(e.TEXTURE_CUBE_MAP, D, C, t.width, t.height);
 				}
 				for (let t = 0; t < 6; t++) if (p) {
@@ -14179,19 +14179,19 @@ function Td(e, t, n, r, i, a, o) {
 			}
 		}
 		if (u) {
-			n.bindTexture(e.TEXTURE_CUBE_MAP, c.__webglTexture), re(e.TEXTURE_CUBE_MAP, i);
+			n.bindTexture(e.TEXTURE_CUBE_MAP, c.__webglTexture), ne(e.TEXTURE_CUBE_MAP, i);
 			for (let n = 0; n < 6; n++) if (i.mipmaps && i.mipmaps.length > 0) for (let r = 0; r < i.mipmaps.length; r++) I(s.__webglFramebuffer[n][r], t, i, e.COLOR_ATTACHMENT0, e.TEXTURE_CUBE_MAP_POSITIVE_X + n, r);
 			else I(s.__webglFramebuffer[n], t, i, e.COLOR_ATTACHMENT0, e.TEXTURE_CUBE_MAP_POSITIVE_X + n, 0);
 			g(i) && _(e.TEXTURE_CUBE_MAP), n.unbindTexture();
 		} else if (d) {
 			for (let i = 0, a = l.length; i < a; i++) {
 				let a = l[i], o = r.get(a), c = e.TEXTURE_2D;
-				(t.isWebGL3DRenderTarget || t.isWebGLArrayRenderTarget) && (c = t.isWebGL3DRenderTarget ? e.TEXTURE_3D : e.TEXTURE_2D_ARRAY), n.bindTexture(c, o.__webglTexture), re(c, a), I(s.__webglFramebuffer, t, a, e.COLOR_ATTACHMENT0 + i, c, 0), g(a) && _(c);
+				(t.isWebGL3DRenderTarget || t.isWebGLArrayRenderTarget) && (c = t.isWebGL3DRenderTarget ? e.TEXTURE_3D : e.TEXTURE_2D_ARRAY), n.bindTexture(c, o.__webglTexture), ne(c, a), I(s.__webglFramebuffer, t, a, e.COLOR_ATTACHMENT0 + i, c, 0), g(a) && _(c);
 			}
 			n.unbindTexture();
 		} else {
 			let r = e.TEXTURE_2D;
-			if ((t.isWebGL3DRenderTarget || t.isWebGLArrayRenderTarget) && (r = t.isWebGL3DRenderTarget ? e.TEXTURE_3D : e.TEXTURE_2D_ARRAY), n.bindTexture(r, c.__webglTexture), re(r, i), i.mipmaps && i.mipmaps.length > 0) for (let n = 0; n < i.mipmaps.length; n++) I(s.__webglFramebuffer[n], t, i, e.COLOR_ATTACHMENT0, r, n);
+			if ((t.isWebGL3DRenderTarget || t.isWebGLArrayRenderTarget) && (r = t.isWebGL3DRenderTarget ? e.TEXTURE_3D : e.TEXTURE_2D_ARRAY), n.bindTexture(r, c.__webglTexture), ne(r, i), i.mipmaps && i.mipmaps.length > 0) for (let n = 0; n < i.mipmaps.length; n++) I(s.__webglFramebuffer[n], t, i, e.COLOR_ATTACHMENT0, r, n);
 			else I(s.__webglFramebuffer, t, i, e.COLOR_ATTACHMENT0, r, 0);
 			g(i) && _(r), n.unbindTexture();
 		}
@@ -14251,10 +14251,10 @@ function Td(e, t, n, r, i, a, o) {
 		let n = e.colorSpace, r = e.format, i = e.type;
 		return e.isCompressedTexture === !0 || e.isVideoTexture === !0 || n !== "srgb-linear" && n !== "" && (q.getTransfer(n) === "srgb" ? (r !== 1023 || i !== 1009) && console.warn("THREE.WebGLTextures: sRGB encoded textures have to use RGBAFormat and UnsignedByteType.") : console.error("THREE.WebGLTextures: Unsupported texture color space:", n)), t;
 	}
-	function H(e) {
+	function ge(e) {
 		return typeof HTMLImageElement < "u" && e instanceof HTMLImageElement ? (l.width = e.naturalWidth || e.width, l.height = e.naturalHeight || e.height) : typeof VideoFrame < "u" && e instanceof VideoFrame ? (l.width = e.displayWidth, l.height = e.displayHeight) : (l.width = e.width, l.height = e.height), l;
 	}
-	this.allocateTextureUnit = k, this.resetTextureUnits = O, this.setTexture2D = j, this.setTexture2DArray = M, this.setTexture3D = N, this.setTextureCube = ee, this.rebindTextures = L, this.setupRenderTarget = de, this.updateRenderTargetMipmap = R, this.updateMultisampleRenderTarget = pe, this.setupDepthRenderbuffer = ue, this.setupFrameBufferTexture = I, this.useMultisampledRTT = V;
+	this.allocateTextureUnit = k, this.resetTextureUnits = O, this.setTexture2D = j, this.setTexture2DArray = M, this.setTexture3D = N, this.setTextureCube = P, this.rebindTextures = L, this.setupRenderTarget = de, this.updateRenderTargetMipmap = R, this.updateMultisampleRenderTarget = pe, this.setupDepthRenderbuffer = ue, this.setupFrameBufferTexture = I, this.useMultisampledRTT = V;
 }
 function Ed(e, t) {
 	function n(n, r = "") {
@@ -14413,7 +14413,7 @@ var Dd = "\nvoid main() {\n\n	gl_Position = vec4( position, 1.0 );\n\n}", Od = "
 			}
 			O = null, k = null, h.reset();
 			for (let e in g) delete g[e];
-			e.setRenderTarget(v), f = null, d = null, u = null, r = null, y = null, ae.stop(), n.isPresenting = !1, e.setPixelRatio(C), e.setSize(S.width, S.height, !1), n.dispatchEvent({ type: "sessionend" });
+			e.setRenderTarget(v), f = null, d = null, u = null, r = null, y = null, ie.stop(), n.isPresenting = !1, e.setPixelRatio(C), e.setSize(S.width, S.height, !1), n.dispatchEvent({ type: "sessionend" });
 		}
 		this.setFramebufferScaleFactor = function(e) {
 			i = e, n.isPresenting === !0 && console.warn("THREE.WebXRManager: Cannot change framebuffer scale while presenting.");
@@ -14468,7 +14468,7 @@ var Dd = "\nvoid main() {\n\n	gl_Position = vec4( position, 1.0 );\n\n}", Od = "
 						resolveStencilBuffer: f.ignoreDepthValues === !1
 					});
 				}
-				y.isXRRenderTarget = !0, this.setFoveation(s), c = null, a = await r.requestReferenceSpace(o), ae.setContext(r), ae.start(), n.isPresenting = !0, n.dispatchEvent({ type: "sessionstart" });
+				y.isXRRenderTarget = !0, this.setFoveation(s), c = null, a = await r.requestReferenceSpace(o), ie.setContext(r), ie.start(), n.isPresenting = !0, n.dispatchEvent({ type: "sessionstart" });
 			}
 		}, this.getEnvironmentBlendMode = function() {
 			if (r !== null) return r.environmentBlendMode;
@@ -14496,17 +14496,17 @@ var Dd = "\nvoid main() {\n\n	gl_Position = vec4( position, 1.0 );\n\n}", Od = "
 				i && i.connect(n);
 			}
 		}
-		let N = new G(), ee = new G();
-		function P(e, t, n) {
-			N.setFromMatrixPosition(t.matrixWorld), ee.setFromMatrixPosition(n.matrixWorld);
-			let r = N.distanceTo(ee), i = t.projectionMatrix.elements, a = n.projectionMatrix.elements, o = i[14] / (i[10] - 1), s = i[14] / (i[10] + 1), c = (i[9] + 1) / i[5], l = (i[9] - 1) / i[5], u = (i[8] - 1) / i[0], d = (a[8] + 1) / a[0], f = o * u, p = o * d, m = r / (-u + d), h = m * -u;
+		let N = new G(), P = new G();
+		function F(e, t, n) {
+			N.setFromMatrixPosition(t.matrixWorld), P.setFromMatrixPosition(n.matrixWorld);
+			let r = N.distanceTo(P), i = t.projectionMatrix.elements, a = n.projectionMatrix.elements, o = i[14] / (i[10] - 1), s = i[14] / (i[10] + 1), c = (i[9] + 1) / i[5], l = (i[9] - 1) / i[5], u = (i[8] - 1) / i[0], d = (a[8] + 1) / a[0], f = o * u, p = o * d, m = r / (-u + d), h = m * -u;
 			if (t.matrixWorld.decompose(e.position, e.quaternion, e.scale), e.translateX(h), e.translateZ(m), e.matrixWorld.compose(e.position, e.quaternion, e.scale), e.matrixWorldInverse.copy(e.matrixWorld).invert(), i[10] === -1) e.projectionMatrix.copy(t.projectionMatrix), e.projectionMatrixInverse.copy(t.projectionMatrixInverse);
 			else {
 				let t = o + m, n = s + m, i = f - h, a = p + (r - h), u = c * s / n * t, d = l * s / n * t;
 				e.projectionMatrix.makePerspective(i, a, u, d, t, n), e.projectionMatrixInverse.copy(e.projectionMatrix).invert();
 			}
 		}
-		function te(e, t) {
+		function ee(e, t) {
 			t === null ? e.matrixWorld.copy(e.matrix) : e.matrixWorld.multiplyMatrices(t.matrixWorld, e.matrix), e.matrixWorldInverse.copy(e.matrixWorld).invert();
 		}
 		this.updateCamera = function(e) {
@@ -14517,11 +14517,11 @@ var Dd = "\nvoid main() {\n\n	gl_Position = vec4( position, 1.0 );\n\n}", Od = "
 				depthFar: D.far
 			}), O = D.near, k = D.far), D.layers.mask = e.layers.mask | 6, w.layers.mask = D.layers.mask & 3, T.layers.mask = D.layers.mask & 5;
 			let i = e.parent, a = D.cameras;
-			te(D, i);
-			for (let e = 0; e < a.length; e++) te(a[e], i);
-			a.length === 2 ? P(D, w, T) : D.projectionMatrix.copy(w.projectionMatrix), ne(e, D, i);
+			ee(D, i);
+			for (let e = 0; e < a.length; e++) ee(a[e], i);
+			a.length === 2 ? F(D, w, T) : D.projectionMatrix.copy(w.projectionMatrix), te(e, D, i);
 		};
-		function ne(e, t, n) {
+		function te(e, t, n) {
 			n === null ? e.matrix.copy(t.matrixWorld) : (e.matrix.copy(n.matrixWorld), e.matrix.invert(), e.matrix.multiply(t.matrixWorld)), e.matrix.decompose(e.position, e.quaternion, e.scale), e.updateMatrixWorld(!0), e.projectionMatrix.copy(t.projectionMatrix), e.projectionMatrixInverse.copy(t.projectionMatrixInverse), e.isPerspectiveCamera && (e.fov = Gn * 2 * Math.atan(1 / e.projectionMatrix.elements[5]), e.zoom = 1);
 		}
 		this.getCamera = function() {
@@ -14537,8 +14537,8 @@ var Dd = "\nvoid main() {\n\n	gl_Position = vec4( position, 1.0 );\n\n}", Od = "
 		}, this.getCameraTexture = function(e) {
 			return g[e];
 		};
-		let re = null;
-		function ie(t, i) {
+		let ne = null;
+		function re(t, i) {
 			if (l = i.getViewerPose(c || a), p = i, l !== null) {
 				let t = l.views;
 				f !== null && (e.setRenderTargetFramebuffer(y, f.framebuffer), e.setRenderTarget(y));
@@ -14577,14 +14577,14 @@ var Dd = "\nvoid main() {\n\n	gl_Position = vec4( position, 1.0 );\n\n}", Od = "
 				let t = x[e], n = b[e];
 				t !== null && n !== void 0 && n.update(t, i, c || a);
 			}
-			re && re(t, i), i.detectedPlanes && n.dispatchEvent({
+			ne && ne(t, i), i.detectedPlanes && n.dispatchEvent({
 				type: "planesdetected",
 				data: i
 			}), p = null;
 		}
-		let ae = new Pc();
-		ae.setAnimationLoop(ie), this.setAnimationLoop = function(e) {
-			re = e;
+		let ie = new Pc();
+		ie.setAnimationLoop(re), this.setAnimationLoop = function(e) {
+			ne = e;
 		}, this.dispose = function() {};
 	}
 }, jd = /*@__PURE__*/ new ci(), Md = /*@__PURE__*/ new Qr();
@@ -14747,7 +14747,7 @@ var Fd = class {
 		}, this.autoClear = !0, this.autoClearColor = !0, this.autoClearDepth = !0, this.autoClearStencil = !0, this.sortObjects = !0, this.clippingPlanes = [], this.localClippingEnabled = !1, this.toneMapping = 0, this.toneMappingExposure = 1, this.transmissionResolutionScale = 1;
 		let y = this, b = !1;
 		this._outputColorSpace = Fn;
-		let x = 0, S = 0, C = null, w = -1, T = null, E = new br(), D = new br(), O = null, k = new J(0), A = 0, j = t.width, M = t.height, N = 1, ee = null, P = null, te = new br(0, 0, j, M), ne = new br(0, 0, j, M), re = !1, ie = new $a(), ae = !1, oe = !1, se = new Qr(), F = new G(), I = new br(), ce = {
+		let x = 0, S = 0, C = null, w = -1, T = null, E = new br(), D = new br(), O = null, k = new J(0), A = 0, j = t.width, M = t.height, N = 1, P = null, F = null, ee = new br(0, 0, j, M), te = new br(0, 0, j, M), ne = !1, re = new $a(), ie = !1, ae = !1, oe = new Qr(), se = new G(), I = new br(), ce = {
 			background: null,
 			fog: null,
 			environment: null,
@@ -14779,9 +14779,9 @@ var Fd = class {
 		} catch (e) {
 			throw console.error("THREE.WebGLRenderer: " + e.message), e;
 		}
-		let R, fe, z, pe, B, V, me, he, H, ge, _e, ve, ye, be, xe, Se, Ce, we, Te, Ee, De, Oe, ke, Ae;
+		let R, fe, z, pe, B, V, me, he, ge, H, _e, ve, ye, be, xe, Se, Ce, we, Te, Ee, De, Oe, ke, Ae;
 		function je() {
-			R = new ml(L), R.init(), Oe = new Ed(L, R), fe = new Uc(L, R, e, Oe), z = new wd(L, R), fe.reversedDepthBuffer && d && z.buffers.depth.setReversed(!0), pe = new _l(L), B = new cd(), V = new Td(L, R, z, B, fe, Oe, pe), me = new Gc(y), he = new pl(y), H = new Fc(L), ke = new Vc(L, H), ge = new hl(L, H, pe, ke), _e = new yl(L, ge, H, pe), Te = new vl(L, fe, V), Se = new Wc(B), ve = new sd(y, me, he, R, fe, ke, Se), ye = new Nd(y, B), be = new fd(), xe = new yd(R), we = new Bc(y, me, he, z, _e, f, s), Ce = new Sd(y, _e, fe), Ae = new Pd(L, pe, fe, z), Ee = new Hc(L, R, pe), De = new gl(L, R, pe), pe.programs = ve.programs, y.capabilities = fe, y.extensions = R, y.properties = B, y.renderLists = be, y.shadowMap = Ce, y.state = z, y.info = pe;
+			R = new ml(L), R.init(), Oe = new Ed(L, R), fe = new Uc(L, R, e, Oe), z = new wd(L, R), fe.reversedDepthBuffer && d && z.buffers.depth.setReversed(!0), pe = new _l(L), B = new cd(), V = new Td(L, R, z, B, fe, Oe, pe), me = new Gc(y), he = new pl(y), ge = new Fc(L), ke = new Vc(L, ge), H = new hl(L, ge, pe, ke), _e = new yl(L, H, ge, pe), Te = new vl(L, fe, V), Se = new Wc(B), ve = new sd(y, me, he, R, fe, ke, Se), ye = new Nd(y, B), be = new fd(), xe = new yd(R), we = new Bc(y, me, he, z, _e, f, s), Ce = new Sd(y, _e, fe), Ae = new Pd(L, pe, fe, z), Ee = new Hc(L, R, pe), De = new gl(L, R, pe), pe.programs = ve.programs, y.capabilities = fe, y.extensions = R, y.properties = B, y.renderLists = be, y.shadowMap = Ce, y.state = z, y.info = pe;
 		}
 		je();
 		let Me = new Ad(y, L);
@@ -14810,21 +14810,21 @@ var Fd = class {
 		}, this.getCurrentViewport = function(e) {
 			return e.copy(E);
 		}, this.getViewport = function(e) {
-			return e.copy(te);
+			return e.copy(ee);
 		}, this.setViewport = function(e, t, n, r) {
-			e.isVector4 ? te.set(e.x, e.y, e.z, e.w) : te.set(e, t, n, r), z.viewport(E.copy(te).multiplyScalar(N).round());
+			e.isVector4 ? ee.set(e.x, e.y, e.z, e.w) : ee.set(e, t, n, r), z.viewport(E.copy(ee).multiplyScalar(N).round());
 		}, this.getScissor = function(e) {
-			return e.copy(ne);
+			return e.copy(te);
 		}, this.setScissor = function(e, t, n, r) {
-			e.isVector4 ? ne.set(e.x, e.y, e.z, e.w) : ne.set(e, t, n, r), z.scissor(D.copy(ne).multiplyScalar(N).round());
+			e.isVector4 ? te.set(e.x, e.y, e.z, e.w) : te.set(e, t, n, r), z.scissor(D.copy(te).multiplyScalar(N).round());
 		}, this.getScissorTest = function() {
-			return re;
+			return ne;
 		}, this.setScissorTest = function(e) {
-			z.setScissorTest(re = e);
+			z.setScissorTest(ne = e);
 		}, this.setOpaqueSort = function(e) {
-			ee = e;
-		}, this.setTransparentSort = function(e) {
 			P = e;
+		}, this.setTransparentSort = function(e) {
+			F = e;
 		}, this.getClearColor = function(e) {
 			return e.copy(we.getClearColor());
 		}, this.setClearColor = function() {
@@ -14886,7 +14886,7 @@ var Fd = class {
 			z.setMaterial(r, o);
 			let c = n.index, l = 1;
 			if (r.wireframe === !0) {
-				if (c = ge.getWireframeAttribute(n), c === void 0) return;
+				if (c = H.getWireframeAttribute(n), c === void 0) return;
 				l = 2;
 			}
 			let u = n.drawRange, d = n.attributes.position, f = u.start * l, p = (u.start + u.count) * l;
@@ -14895,7 +14895,7 @@ var Fd = class {
 			if (m < 0 || m === Infinity) return;
 			ke.setup(i, r, s, n, c);
 			let h, g = Ee;
-			if (c !== null && (h = H.get(c), g = De, g.setIndex(h)), i.isMesh) r.wireframe === !0 ? (z.setLineWidth(r.wireframeLinewidth * ue()), g.setMode(L.LINES)) : g.setMode(L.TRIANGLES);
+			if (c !== null && (h = ge.get(c), g = De, g.setIndex(h)), i.isMesh) r.wireframe === !0 ? (z.setLineWidth(r.wireframeLinewidth * ue()), g.setMode(L.LINES)) : g.setMode(L.TRIANGLES);
 			else if (i.isLine) {
 				let e = r.linewidth;
 				e === void 0 && (e = 1), z.setLineWidth(e * ue()), i.isLineSegments ? g.setMode(L.LINES) : i.isLineLoop ? g.setMode(L.LINE_LOOP) : g.setMode(L.LINE_STRIP);
@@ -14904,7 +14904,7 @@ var Fd = class {
 				if (i._multiDrawInstances !== null) ar("THREE.WebGLRenderer: renderMultiDrawInstances has been deprecated and will be removed in r184. Append to renderMultiDraw arguments and use indirection."), g.renderMultiDrawInstances(i._multiDrawStarts, i._multiDrawCounts, i._multiDrawCount, i._multiDrawInstances);
 				else if (R.get("WEBGL_multi_draw")) g.renderMultiDraw(i._multiDrawStarts, i._multiDrawCounts, i._multiDrawCount);
 				else {
-					let e = i._multiDrawStarts, t = i._multiDrawCounts, n = i._multiDrawCount, a = c ? H.get(c).bytesPerElement : 1, o = B.get(r).currentProgram.getUniforms();
+					let e = i._multiDrawStarts, t = i._multiDrawCounts, n = i._multiDrawCount, a = c ? ge.get(c).bytesPerElement : 1, o = B.get(r).currentProgram.getUniforms();
 					for (let r = 0; r < n; r++) o.setValue(L, "_gl_DrawID", r), g.render(e[r] / a, t[r]);
 				}
 			} else if (i.isInstancedMesh) g.renderInstances(f, m, i.count);
@@ -14964,13 +14964,13 @@ var Fd = class {
 				return;
 			}
 			if (b === !0) return;
-			if (e.matrixWorldAutoUpdate === !0 && e.updateMatrixWorld(), t.parent === null && t.matrixWorldAutoUpdate === !0 && t.updateMatrixWorld(), Me.enabled === !0 && Me.isPresenting === !0 && (Me.cameraAutoUpdate === !0 && Me.updateCamera(t), t = Me.getCamera()), e.isScene === !0 && e.onBeforeRender(y, e, t, C), g = xe.get(e, v.length), g.init(t), v.push(g), se.multiplyMatrices(t.projectionMatrix, t.matrixWorldInverse), ie.setFromProjectionMatrix(se, Vn, t.reversedDepth), oe = this.localClippingEnabled, ae = Se.init(this.clippingPlanes, oe), h = be.get(e, _.length), h.init(), _.push(h), Me.enabled === !0 && Me.isPresenting === !0) {
+			if (e.matrixWorldAutoUpdate === !0 && e.updateMatrixWorld(), t.parent === null && t.matrixWorldAutoUpdate === !0 && t.updateMatrixWorld(), Me.enabled === !0 && Me.isPresenting === !0 && (Me.cameraAutoUpdate === !0 && Me.updateCamera(t), t = Me.getCamera()), e.isScene === !0 && e.onBeforeRender(y, e, t, C), g = xe.get(e, v.length), g.init(t), v.push(g), oe.multiplyMatrices(t.projectionMatrix, t.matrixWorldInverse), re.setFromProjectionMatrix(oe, Vn, t.reversedDepth), ae = this.localClippingEnabled, ie = Se.init(this.clippingPlanes, ae), h = be.get(e, _.length), h.init(), _.push(h), Me.enabled === !0 && Me.isPresenting === !0) {
 				let e = y.xr.getDepthSensingMesh();
 				e !== null && Ge(e, t, -Infinity, y.sortObjects);
 			}
-			Ge(e, t, 0, y.sortObjects), h.finish(), y.sortObjects === !0 && h.sort(ee, P), le = Me.enabled === !1 || Me.isPresenting === !1 || Me.hasDepthSensing() === !1, le && we.addToRenderList(h, e), this.info.render.frame++, ae === !0 && Se.beginShadows();
+			Ge(e, t, 0, y.sortObjects), h.finish(), y.sortObjects === !0 && h.sort(P, F), le = Me.enabled === !1 || Me.isPresenting === !1 || Me.hasDepthSensing() === !1, le && we.addToRenderList(h, e), this.info.render.frame++, ie === !0 && Se.beginShadows();
 			let n = g.state.shadowsArray;
-			Ce.render(n, e, t), ae === !0 && Se.endShadows(), this.info.autoReset === !0 && this.info.reset();
+			Ce.render(n, e, t), ie === !0 && Se.endShadows(), this.info.autoReset === !0 && this.info.reset();
 			let r = h.opaque, i = h.transmissive;
 			if (g.setupLights(), t.isArrayCamera) {
 				let n = t.cameras;
@@ -14984,7 +14984,7 @@ var Fd = class {
 					Ke(h, e, r, r.viewport);
 				}
 			} else i.length > 0 && qe(r, i, e, t), le && we.render(e), Ke(h, e, t);
-			C !== null && S === 0 && (V.updateMultisampleRenderTarget(C), V.updateRenderTargetMipmap(C)), e.isScene === !0 && e.onAfterRender(y, e, t), ke.resetDefaultState(), w = -1, T = null, v.pop(), v.length > 0 ? (g = v[v.length - 1], ae === !0 && Se.setGlobalState(y.clippingPlanes, g.state.camera)) : g = null, _.pop(), h = _.length > 0 ? _[_.length - 1] : null;
+			C !== null && S === 0 && (V.updateMultisampleRenderTarget(C), V.updateRenderTargetMipmap(C)), e.isScene === !0 && e.onAfterRender(y, e, t), ke.resetDefaultState(), w = -1, T = null, v.pop(), v.length > 0 ? (g = v[v.length - 1], ie === !0 && Se.setGlobalState(y.clippingPlanes, g.state.camera)) : g = null, _.pop(), h = _.length > 0 ? _[_.length - 1] : null;
 		};
 		function Ge(e, t, n, r) {
 			if (e.visible === !1) return;
@@ -14993,14 +14993,14 @@ var Fd = class {
 				else if (e.isLOD) e.autoUpdate === !0 && e.update(t);
 				else if (e.isLight) g.pushLight(e), e.castShadow && g.pushShadow(e);
 				else if (e.isSprite) {
-					if (!e.frustumCulled || ie.intersectsSprite(e)) {
-						r && I.setFromMatrixPosition(e.matrixWorld).applyMatrix4(se);
+					if (!e.frustumCulled || re.intersectsSprite(e)) {
+						r && I.setFromMatrixPosition(e.matrixWorld).applyMatrix4(oe);
 						let t = _e.update(e), i = e.material;
 						i.visible && h.push(e, t, i, n, I.z, null);
 					}
-				} else if ((e.isMesh || e.isLine || e.isPoints) && (!e.frustumCulled || ie.intersectsObject(e))) {
+				} else if ((e.isMesh || e.isLine || e.isPoints) && (!e.frustumCulled || re.intersectsObject(e))) {
 					let t = _e.update(e), i = e.material;
-					if (r && (e.boundingSphere === void 0 ? (t.boundingSphere === null && t.computeBoundingSphere(), I.copy(t.boundingSphere.center)) : (e.boundingSphere === null && e.computeBoundingSphere(), I.copy(e.boundingSphere.center)), I.applyMatrix4(e.matrixWorld).applyMatrix4(se)), Array.isArray(i)) {
+					if (r && (e.boundingSphere === void 0 ? (t.boundingSphere === null && t.computeBoundingSphere(), I.copy(t.boundingSphere.center)) : (e.boundingSphere === null && e.computeBoundingSphere(), I.copy(e.boundingSphere.center)), I.applyMatrix4(e.matrixWorld).applyMatrix4(oe)), Array.isArray(i)) {
 						let r = t.groups;
 						for (let a = 0, o = r.length; a < o; a++) {
 							let o = r[a], s = i[o.materialIndex];
@@ -15014,7 +15014,7 @@ var Fd = class {
 		}
 		function Ke(e, t, n, r) {
 			let i = e.opaque, a = e.transmissive, o = e.transparent;
-			g.setupLightsView(n), ae === !0 && Se.setGlobalState(y.clippingPlanes, n), r && z.viewport(E.copy(r)), i.length > 0 && Je(i, t, n), a.length > 0 && Je(a, t, n), o.length > 0 && Je(o, t, n), z.buffers.depth.setTest(!0), z.buffers.depth.setMask(!0), z.buffers.color.setMask(!0), z.setPolygonOffset(!1);
+			g.setupLightsView(n), ie === !0 && Se.setGlobalState(y.clippingPlanes, n), r && z.viewport(E.copy(r)), i.length > 0 && Je(i, t, n), a.length > 0 && Je(a, t, n), o.length > 0 && Je(o, t, n), z.buffers.depth.setTest(!0), z.buffers.depth.setMask(!0), z.buffers.color.setMask(!0), z.setPolygonOffset(!1);
 		}
 		function qe(e, t, n, r) {
 			if ((n.isScene === !0 ? n.overrideMaterial : null) !== null) return;
@@ -15035,7 +15035,7 @@ var Fd = class {
 			let u = y.toneMapping;
 			y.toneMapping = 0;
 			let d = r.viewport;
-			if (r.viewport !== void 0 && (r.viewport = void 0), g.setupLightsView(r), ae === !0 && Se.setGlobalState(y.clippingPlanes, r), Je(e, n, r), V.updateMultisampleRenderTarget(a), V.updateRenderTargetMipmap(a), R.has("WEBGL_multisampled_render_to_texture") === !1) {
+			if (r.viewport !== void 0 && (r.viewport = void 0), g.setupLightsView(r), ie === !0 && Se.setGlobalState(y.clippingPlanes, r), Je(e, n, r), V.updateMultisampleRenderTarget(a), V.updateRenderTargetMipmap(a), R.has("WEBGL_multisampled_render_to_texture") === !1) {
 				let e = !1;
 				for (let i = 0, a = t.length; i < a; i++) {
 					let a = t[i], o = a.object, s = a.geometry, c = a.material, l = a.group;
@@ -15085,7 +15085,7 @@ var Fd = class {
 			let a = t.fog, o = r.isMeshStandardMaterial ? t.environment : null, s = C === null ? y.outputColorSpace : C.isXRRenderTarget === !0 ? C.texture.colorSpace : In, c = (r.isMeshStandardMaterial ? he : me).get(r.envMap || o), l = r.vertexColors === !0 && !!n.attributes.color && n.attributes.color.itemSize === 4, u = !!n.attributes.tangent && (!!r.normalMap || r.anisotropy > 0), d = !!n.morphAttributes.position, f = !!n.morphAttributes.normal, p = !!n.morphAttributes.color, m = 0;
 			r.toneMapped && (C === null || C.isXRRenderTarget === !0) && (m = y.toneMapping);
 			let h = n.morphAttributes.position || n.morphAttributes.normal || n.morphAttributes.color, _ = h === void 0 ? 0 : h.length, v = B.get(r), b = g.state.lights;
-			if (ae === !0 && (oe === !0 || e !== T)) {
+			if (ie === !0 && (ae === !0 || e !== T)) {
 				let t = e === T && r.id === w;
 				Se.setState(r, e, t);
 			}
@@ -15097,7 +15097,7 @@ var Fd = class {
 			if (z.useProgram(S.program) && (E = !0, D = !0, O = !0), r.id !== w && (w = r.id, D = !0), E || T !== e) {
 				z.buffers.depth.getReversed() && e.reversedDepth !== !0 && (e._reversedDepth = !0, e.updateProjectionMatrix()), k.setValue(L, "projectionMatrix", e.projectionMatrix), k.setValue(L, "viewMatrix", e.matrixWorldInverse);
 				let t = k.map.cameraPosition;
-				t !== void 0 && t.setValue(L, F.setFromMatrixPosition(e.matrixWorld)), fe.logarithmicDepthBuffer && k.setValue(L, "logDepthBufFC", 2 / (Math.log(e.far + 1) / Math.LN2)), (r.isMeshPhongMaterial || r.isMeshToonMaterial || r.isMeshLambertMaterial || r.isMeshBasicMaterial || r.isMeshStandardMaterial || r.isShaderMaterial) && k.setValue(L, "isOrthographic", e.isOrthographicCamera === !0), T !== e && (T = e, D = !0, O = !0);
+				t !== void 0 && t.setValue(L, se.setFromMatrixPosition(e.matrixWorld)), fe.logarithmicDepthBuffer && k.setValue(L, "logDepthBufFC", 2 / (Math.log(e.far + 1) / Math.LN2)), (r.isMeshPhongMaterial || r.isMeshToonMaterial || r.isMeshLambertMaterial || r.isMeshBasicMaterial || r.isMeshStandardMaterial || r.isShaderMaterial) && k.setValue(L, "isOrthographic", e.isOrthographicCamera === !0), T !== e && (T = e, D = !0, O = !0);
 			}
 			if (i.isSkinnedMesh) {
 				k.setOptional(L, i, "bindMatrix"), k.setOptional(L, i, "bindMatrixInverse");
@@ -15154,7 +15154,7 @@ var Fd = class {
 				(c.isData3DTexture || c.isDataArrayTexture || c.isCompressedArrayTexture) && (o = !0);
 				let l = B.get(e).__webglFramebuffer;
 				e.isWebGLCubeRenderTarget ? (i = Array.isArray(l[t]) ? l[t][n] : l[t], a = !0) : i = e.samples > 0 && V.useMultisampledRTT(e) === !1 ? B.get(e).__webglMultisampledFramebuffer : Array.isArray(l) ? l[n] : l, E.copy(e.viewport), D.copy(e.scissor), O = e.scissorTest;
-			} else E.copy(te).multiplyScalar(N).floor(), D.copy(ne).multiplyScalar(N).floor(), O = re;
+			} else E.copy(ee).multiplyScalar(N).floor(), D.copy(te).multiplyScalar(N).floor(), O = ne;
 			if (n !== 0 && (i = nt), z.bindFramebuffer(L.FRAMEBUFFER, i) && r && z.drawBuffers(e, i), z.viewport(E), z.scissor(D), z.setScissorTest(O), a) {
 				let r = B.get(e.texture);
 				L.framebufferTexture2D(L.FRAMEBUFFER, L.COLOR_ATTACHMENT0, L.TEXTURE_CUBE_MAP_POSITIVE_X + t, r.__webglTexture, n);
@@ -15706,17 +15706,17 @@ var Vd = class {
 		let N = $(16645367, { flatShading: !1 });
 		for (let e = 0; e < 3; e++) o(new Y(new X(.06, .045, .16, 14), N), 1.0499999999999998 + e * .15, 1.3900000000000001, 1.53);
 		o(new Y(new X(.06, .045, .42, 14), N), 1.4700000000000002, 1.52, 1.4);
-		let ee = (e, t, n) => Bd(t, n, (r) => {
+		let P = (e, t, n) => Bd(t, n, (r) => {
 			r.fillStyle = l, r.fillRect(0, 0, t, n), r.fillStyle = "#e9fbff", r.textAlign = "center", r.textBaseline = "middle";
 			let i = (e, t, n) => {
 				r.beginPath(), r.moveTo(e, t - n * 1.6), r.quadraticCurveTo(e + n * 1.1, t - n * .2, e + n, t + n * .2), r.arc(e, t + n * .2, n, 0, Math.PI), r.quadraticCurveTo(e - n * 1.1, t - n * .2, e, t - n * 1.6), r.fill();
 			};
 			e === "front" ? (i(t / 2, n * .18, n * .07), r.font = `900 ${n * .2}px Helvetica, Arial, sans-serif`, r.fillText("WATER", t / 2, n * .43), r.fillText("FROM AIR", t / 2, n * .63), r.font = `italic 700 ${n * .12}px Georgia, serif`, r.fillText("by DorDare", t / 2, n * .84)) : (i(t * .08, n * .5, n * .12), r.textAlign = "left", r.font = `900 ${n * .34}px Helvetica, Arial, sans-serif`, r.fillText("WATER FROM AIR", t * .15, n * .38), r.font = `italic 700 ${n * .2}px Georgia, serif`, r.fillText("DorDare · Lemonade · Cola · Water", t * .15, n * .74));
 		});
-		o(c(1.55, 1.15, ee("front", 400, 300)), -1.9, 1.75, 1.162);
-		let P = o(c(4.8, 1.1, ee("back", 1200, 275)), 0, 1.65, -1.162);
-		P.rotation.y = Math.PI;
-		let te = Bd(256, 384, (e, t, n) => {
+		o(c(1.55, 1.15, P("front", 400, 300)), -1.9, 1.75, 1.162);
+		let F = o(c(4.8, 1.1, P("back", 1200, 275)), 0, 1.65, -1.162);
+		F.rotation.y = Math.PI;
+		let ee = Bd(256, 384, (e, t, n) => {
 			e.fillStyle = "#cfd6db", e.fillRect(0, 0, t, n), e.fillStyle = "#7f8a92";
 			for (let r = 24; r < n * .62; r += 22) e.fillRect(20, r, t - 40, 9);
 			e.fillStyle = "#2a9fd6", e.beginPath(), e.arc(t / 2, n * .8, 38, 0, Math.PI * 2), e.fill(), e.fillStyle = "#ffffff", e.font = "700 34px Helvetica, Arial, sans-serif", e.textAlign = "center", e.textBaseline = "middle", e.fillText("H₂O", t / 2, n * .8);
@@ -15727,16 +15727,16 @@ var Vd = class {
 			$(12568524),
 			$(12568524),
 			new Ls({
-				map: te,
+				map: ee,
 				roughness: .5
 			}),
 			$(12568524)
 		]), 2.2, 1.5, 1.27), o(new Y(new X(.05, .05, .9, 10), j), 2.42, .6, 1.3299999999999998);
-		let ne = Bd(256, 512, (e, t, n) => {
+		let te = Bd(256, 512, (e, t, n) => {
 			e.fillStyle = l, e.fillRect(0, 0, t, n), e.strokeStyle = "rgba(255,255,255,.35)", e.lineWidth = 8, e.strokeRect(14, 14, t - 28, n - 28), e.fillStyle = "#bfe9f2", e.fillRect(48, 50, t - 96, 110), e.fillStyle = "#ffffff", e.textAlign = "center", e.textBaseline = "middle", e.font = "900 66px Helvetica, Arial, sans-serif", e.fillText("I dare", t / 2, n * .5), e.fillText("you.", t / 2, n * .63), e.fillStyle = "#f2c94c", e.beginPath(), e.arc(t - 46, n * .56, 12, 0, Math.PI * 2), e.fill();
 		});
 		for (let e of [1, -1]) {
-			let t = o(c(.95, 1.9, ne), e * 2.812, 1.5, 0);
+			let t = o(c(.95, 1.9, te), e * 2.812, 1.5, 0);
 			t.rotation.y = e * Math.PI / 2, o(s(.36, .22, 1, $(9080982)), e * 3, .36, 0), o(s(.36, .22, 1, $(9080982)), e * 3.32, .13, 0);
 		}
 		return t;
@@ -16362,28 +16362,59 @@ function Jd(t) {
 		return e.addEventListener("change", t), () => e.removeEventListener("change", t);
 	}, []), t === "dark" || t === "auto" && n;
 }
-function Yd({ d: t, s: n, live: r, dark: i }) {
-	let a = e.useRef(null), o = e.useRef(null), [s, c] = e.useState(null), [l, u] = e.useState(null), d = l ? p(l.kind)?.about : void 0, [f, m] = e.useState(null);
+function Yd() {
+	let [t, n] = e.useState(null);
+	return {
+		style: t ? {
+			left: t.x,
+			top: t.y,
+			right: "auto",
+			bottom: "auto",
+			margin: 0
+		} : void 0,
+		onPointerDown: (e) => {
+			if (e.button !== 0 || e.target.closest("button, a, input, textarea, select, label")) return;
+			let t = e.currentTarget, r = t.offsetParent;
+			if (!r) return;
+			let i = t.getBoundingClientRect(), a = r.getBoundingClientRect(), o = e.clientX - i.left, s = e.clientY - i.top;
+			t.setPointerCapture(e.pointerId), t.dataset.dragging = "true";
+			let c = (e) => n({
+				x: Math.round(Math.min(Math.max(e.clientX - o - a.left, 0), a.width - i.width)),
+				y: Math.round(Math.min(Math.max(e.clientY - s - a.top, 0), a.height - i.height))
+			}), l = () => {
+				delete t.dataset.dragging, t.removeEventListener("pointermove", c), t.removeEventListener("pointerup", l), t.removeEventListener("pointercancel", l);
+			};
+			t.addEventListener("pointermove", c), t.addEventListener("pointerup", l), t.addEventListener("pointercancel", l), e.preventDefault();
+		},
+		reset: () => n(null)
+	};
+}
+function Xd({ d: t, s: n, live: r, dark: i, panelPing: a }) {
+	let o = e.useRef(null), s = e.useRef(null), [c, l] = e.useState(null), [u, d] = e.useState(null), f = u ? p(u.kind)?.about : void 0;
 	e.useEffect(() => {
-		m(l && d ? d.picture ?? o.current?.closeUp(l.id) ?? null : null);
-	}, [l?.id]), e.useEffect(() => {
-		if (!l) return;
+		a && d(null);
+	}, [a]);
+	let [m, g] = e.useState(null);
+	e.useEffect(() => {
+		g(u && f ? f.picture ?? s.current?.closeUp(u.id) ?? null : null);
+	}, [u?.id]), e.useEffect(() => {
+		if (!u) return;
 		let e = (e) => {
-			e.key === "Escape" && u(null);
+			e.key === "Escape" && d(null);
 		};
 		return window.addEventListener("keydown", e), () => window.removeEventListener("keydown", e);
-	}, [l]), e.useEffect(() => {
-		l && !n.world.some((e) => e.id === l.id) && u(null);
+	}, [u]), e.useEffect(() => {
+		u && !n.world.some((e) => e.id === u.id) && d(null);
 	}, [n.world]), e.useEffect(() => {
-		if (!s) return;
+		if (!c) return;
 		let e = (e) => {
-			e.key === "Escape" && o.current?.select(null);
+			e.key === "Escape" && s.current?.select(null);
 		};
 		return window.addEventListener("keydown", e), () => window.removeEventListener("keydown", e);
-	}, [s]), e.useEffect(() => {
+	}, [c]), e.useEffect(() => {
 		let e;
 		try {
-			e = new Vd(a.current, (e, n) => {
+			e = new Vd(o.current, (e, n) => {
 				let r = t.store.live().placing;
 				r && (t.tools.addObject(r, "me", {
 					x: e,
@@ -16394,36 +16425,36 @@ function Yd({ d: t, s: n, live: r, dark: i }) {
 			t.store.toast("🧊", "This screen can't show the 3D world, so the garden stays in 2D.", "warn");
 			return;
 		}
-		return o.current = e, e.onSelect = (e) => {
-			c(e), e && u(null);
-		}, e.onInfo = u, e.onMove = (e, n) => t.store.update((t) => ({ world: t.world.map((t) => t.id === e ? {
+		return s.current = e, e.onSelect = (e) => {
+			l(e), e && d(null);
+		}, e.onInfo = d, e.onMove = (e, n) => t.store.update((t) => ({ world: t.world.map((t) => t.id === e ? {
 			...t,
 			...n
 		} : t) })), t.scene.current = {
 			snapshot: () => e.snapshot(),
 			focus: (t, n) => e.focus(t, n)
 		}, e.setSeason(h[t.store.get().season], !0, i), e.sync(t.store.get().world), e.tour = t.store.get().settings.tour, () => {
-			e.dispose(), o.current = null, t.scene.current = null, t.store.setLive(() => ({ placing: null }));
+			e.dispose(), s.current = null, t.scene.current = null, t.store.setLive(() => ({ placing: null }));
 		};
 	}, []), e.useEffect(() => {
-		o.current?.setSeason(h[n.season], !1, i);
+		s.current?.setSeason(h[n.season], !1, i);
 	}, [n.season, i]), e.useEffect(() => {
-		o.current?.sync(n.world);
+		s.current?.sync(n.world);
 	}, [n.world]), e.useEffect(() => {
-		o.current?.setPlacing(r.placing);
+		s.current?.setPlacing(r.placing);
 	}, [r.placing]), e.useEffect(() => {
-		o.current && (o.current.tour = n.settings.tour);
+		s.current && (s.current.tour = n.settings.tour);
 	}, [n.settings.tour]);
-	let g = s ? p(s.kind) : void 0, _ = (e) => o.current?.rotateSelected(e), [v, y] = e.useState(!1);
-	return e.useEffect(() => y(!1), [s?.id]), e.useEffect(() => {
-		if (!v) return;
-		let e = setTimeout(() => y(!1), 4e3);
+	let _ = c ? p(c.kind) : void 0, v = (e) => s.current?.rotateSelected(e), [y, b] = e.useState(!1);
+	return e.useEffect(() => b(!1), [c?.id]), e.useEffect(() => {
+		if (!y) return;
+		let e = setTimeout(() => b(!1), 4e3);
 		return () => clearTimeout(e);
-	}, [v]), /* @__PURE__ */ e.createElement(e.Fragment, null, /* @__PURE__ */ e.createElement("div", {
+	}, [y]), /* @__PURE__ */ e.createElement(e.Fragment, null, /* @__PURE__ */ e.createElement("div", {
 		className: "ws-world",
-		ref: a
-	}), l && d && !s && (() => {
-		let t = p(l.kind);
+		ref: o
+	}), u && f && !c && (() => {
+		let t = p(u.kind);
 		return /* @__PURE__ */ e.createElement("div", {
 			className: "ws-asset-pop ws-glass",
 			role: "dialog",
@@ -16431,7 +16462,7 @@ function Yd({ d: t, s: n, live: r, dark: i }) {
 		}, /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-x ws-card-x",
-			onClick: () => u(null),
+			onClick: () => d(null),
 			"aria-label": "Close",
 			title: "Close"
 		}, /* @__PURE__ */ e.createElement("svg", {
@@ -16441,33 +16472,33 @@ function Yd({ d: t, s: n, live: r, dark: i }) {
 			strokeWidth: "1.5",
 			strokeLinecap: "round",
 			"aria-hidden": "true"
-		}, /* @__PURE__ */ e.createElement("path", { d: "M5.5 5.5l13 13M18.5 5.5l-13 13" }))), /* @__PURE__ */ e.createElement("div", { className: "ws-asset-pop-head" }, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, t.icon), /* @__PURE__ */ e.createElement("div", null, /* @__PURE__ */ e.createElement("b", null, t.name), /* @__PURE__ */ e.createElement("small", null, d.heading))), d.text.map((t) => /* @__PURE__ */ e.createElement("p", { key: t }, t)), f && /* @__PURE__ */ e.createElement("img", {
+		}, /* @__PURE__ */ e.createElement("path", { d: "M5.5 5.5l13 13M18.5 5.5l-13 13" }))), /* @__PURE__ */ e.createElement("div", { className: "ws-asset-pop-head" }, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, t.icon), /* @__PURE__ */ e.createElement("div", null, /* @__PURE__ */ e.createElement("b", null, t.name), /* @__PURE__ */ e.createElement("small", null, f.heading))), f.text.map((t) => /* @__PURE__ */ e.createElement("p", { key: t }, t)), m && /* @__PURE__ */ e.createElement("img", {
 			className: "ws-asset-pop-shot",
-			src: f,
+			src: m,
 			alt: `A close-up of the ${t.name.toLowerCase()} in your garden`
 		}), /* @__PURE__ */ e.createElement("div", {
 			className: "ws-row",
 			style: { marginTop: 12 }
-		}, d.link && /* @__PURE__ */ e.createElement("a", {
+		}, f.link && /* @__PURE__ */ e.createElement("a", {
 			className: "ws-chip",
-			href: d.link.url,
+			href: f.link.url,
 			target: "_blank",
 			rel: "noopener noreferrer"
-		}, d.link.label, " ↗"), /* @__PURE__ */ e.createElement("button", {
+		}, f.link.label, " ↗"), /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-chip",
 			onClick: () => {
-				o.current?.select(l.id), u(null);
+				s.current?.select(u.id), d(null);
 			}
 		}, "✋ Move or turn it")));
-	})(), s && /* @__PURE__ */ e.createElement("div", {
+	})(), c && /* @__PURE__ */ e.createElement("div", {
 		className: "ws-move-bar ws-glass",
 		role: "toolbar",
-		"aria-label": `Move the ${g?.name.toLowerCase() ?? "item"}`
-	}, /* @__PURE__ */ e.createElement("span", { className: "ws-move-what" }, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, g?.icon), /* @__PURE__ */ e.createElement("span", null, /* @__PURE__ */ e.createElement("b", null, g?.name), /* @__PURE__ */ e.createElement("small", null, "Drag it to move it. Turn it here."))), /* @__PURE__ */ e.createElement("button", {
+		"aria-label": `Move the ${_?.name.toLowerCase() ?? "item"}`
+	}, /* @__PURE__ */ e.createElement("span", { className: "ws-move-what" }, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, _?.icon), /* @__PURE__ */ e.createElement("span", null, /* @__PURE__ */ e.createElement("b", null, _?.name), /* @__PURE__ */ e.createElement("small", null, "Drag it to move it. Turn it here."))), /* @__PURE__ */ e.createElement("button", {
 		type: "button",
 		className: "ws-move-turn",
-		onClick: () => _(Math.PI / 12),
+		onClick: () => v(Math.PI / 12),
 		"aria-label": "Turn left",
 		title: "Turn left"
 	}, /* @__PURE__ */ e.createElement("svg", {
@@ -16483,7 +16514,7 @@ function Yd({ d: t, s: n, live: r, dark: i }) {
 	}, /* @__PURE__ */ e.createElement("path", { d: "M4 4v5h5" }), /* @__PURE__ */ e.createElement("path", { d: "M4.6 9A8 8 0 1 1 6 17.3" }))), /* @__PURE__ */ e.createElement("button", {
 		type: "button",
 		className: "ws-move-turn",
-		onClick: () => _(-Math.PI / 12),
+		onClick: () => v(-Math.PI / 12),
 		"aria-label": "Turn right",
 		title: "Turn right"
 	}, /* @__PURE__ */ e.createElement("svg", {
@@ -16500,22 +16531,22 @@ function Yd({ d: t, s: n, live: r, dark: i }) {
 		type: "button",
 		className: "ws-btn ws-move-delete",
 		"data-size": "sm",
-		"data-variant": v ? "danger" : void 0,
+		"data-variant": y ? "danger" : void 0,
 		onClick: () => {
-			if (!s) return;
-			if (!v) return y(!0);
-			let e = s.id;
-			o.current?.select(null), t.store.update((t) => ({ world: t.world.filter((t) => t.id !== e) })), t.store.toast(g?.icon ?? "🗑️", `Removed the ${g?.name.toLowerCase() ?? "item"} from your garden.`, "info");
+			if (!c) return;
+			if (!y) return b(!0);
+			let e = c.id;
+			s.current?.select(null), t.store.update((t) => ({ world: t.world.filter((t) => t.id !== e) })), t.store.toast(_?.icon ?? "🗑️", `Removed the ${_?.name.toLowerCase() ?? "item"} from your garden.`, "info");
 		},
-		"aria-label": v ? `Tap again to delete the ${g?.name.toLowerCase() ?? "item"}` : `Delete the ${g?.name.toLowerCase() ?? "item"}`
-	}, v ? "Delete it?" : "🗑️ Delete"), /* @__PURE__ */ e.createElement("button", {
+		"aria-label": y ? `Tap again to delete the ${_?.name.toLowerCase() ?? "item"}` : `Delete the ${_?.name.toLowerCase() ?? "item"}`
+	}, y ? "Delete it?" : "🗑️ Delete"), /* @__PURE__ */ e.createElement("button", {
 		type: "button",
 		className: "ws-btn",
 		"data-size": "sm",
-		onClick: () => o.current?.select(null)
+		onClick: () => s.current?.select(null)
 	}, "Done")));
 }
-function Xd({ src: t, fallback: n }) {
+function Zd({ src: t, fallback: n }) {
 	let [r, i] = e.useState(!1);
 	return e.useEffect(() => i(!1), [t]), r ? /* @__PURE__ */ e.createElement(e.Fragment, null, n) : /* @__PURE__ */ e.createElement("img", {
 		src: t,
@@ -16523,7 +16554,7 @@ function Xd({ src: t, fallback: n }) {
 		onError: () => i(!0)
 	});
 }
-function Zd({ season: t }) {
+function Qd({ season: t }) {
 	let n = e.useMemo(() => Array.from({ length: 22 }, (e, t) => ({
 		i: t,
 		left: Math.random() * 100,
@@ -16548,7 +16579,7 @@ function Zd({ season: t }) {
 		}
 	}, Hd[t][n.i % Hd[t].length])));
 }
-function Qd({ id: t, size: n }) {
+function $d({ id: t, size: n }) {
 	let r = s(t);
 	return /* @__PURE__ */ e.createElement("span", {
 		className: "ws-agent-face",
@@ -16560,16 +16591,16 @@ function Qd({ id: t, size: n }) {
 		"aria-hidden": "true"
 	}, r?.icon ?? (t === "me" ? "🙂" : "🐝"));
 }
-function $d({ m: t, old: n }) {
+function ef({ m: t, old: n }) {
 	let r = t.from === "me", i = s(t.from), a = r ? "You" : i ? `${i.name} · ${i.role}` : t.from.startsWith("buzz:") ? `${t.from.slice(5)} · Buzz agent` : t.from;
 	return /* @__PURE__ */ e.createElement("div", {
 		className: "ws-bubble",
 		"data-me": r,
 		"data-old": n,
 		style: { "--a": i?.color ?? "#b8860b" }
-	}, /* @__PURE__ */ e.createElement("p", null, !r && /* @__PURE__ */ e.createElement(Qd, { id: t.from }), /* @__PURE__ */ e.createElement("span", null, /* @__PURE__ */ e.createElement("b", null, a), t.text)));
+	}, /* @__PURE__ */ e.createElement("p", null, !r && /* @__PURE__ */ e.createElement($d, { id: t.from }), /* @__PURE__ */ e.createElement("span", null, /* @__PURE__ */ e.createElement("b", null, a), t.text)));
 }
-function ef(t) {
+function tf(t) {
 	return function() {
 		let { s: n, live: c } = Ud(t), l = e.useRef(null), [u, d] = e.useState(!1), [f, p] = e.useState(!1), [_, v] = e.useState(!1), [y, b] = e.useState(!1), x = () => {
 			S.current && C.current ? p(!1) : (v(!0), p(!0));
@@ -16583,11 +16614,15 @@ function ef(t) {
 			};
 			return document.addEventListener("keydown", e), () => document.removeEventListener("keydown", e);
 		}, [k]);
-		let j = e.useRef(null);
+		let j = Yd();
+		e.useEffect(() => {
+			k || j.reset();
+		}, [k]);
+		let M = e.useRef(null);
 		e.useEffect(() => {
 			if (!D) return;
 			let e = (e) => {
-				j.current?.contains(e.target) || O(!1);
+				M.current?.contains(e.target) || O(!1);
 			}, t = (e) => {
 				e.key === "Escape" && O(!1);
 			};
@@ -16595,19 +16630,19 @@ function ef(t) {
 				document.removeEventListener("pointerdown", e), document.removeEventListener("keydown", t);
 			};
 		}, [D]);
-		let [M, N] = e.useState(!1), ee = e.useRef(null);
+		let [N, P] = e.useState(!1), F = e.useRef(null);
 		e.useEffect(() => {
-			if (!M) return;
+			if (!N) return;
 			let e = (e) => {
-				ee.current?.contains(e.target) || N(!1);
+				F.current?.contains(e.target) || P(!1);
 			}, t = (e) => {
-				e.key === "Escape" && N(!1);
+				e.key === "Escape" && P(!1);
 			};
 			return document.addEventListener("pointerdown", e), document.addEventListener("keydown", t), () => {
 				document.removeEventListener("pointerdown", e), document.removeEventListener("keydown", t);
 			};
-		}, [M]);
-		let P = e.useRef(null), te = e.useRef(null);
+		}, [N]);
+		let ee = e.useRef(null), te = e.useRef(null);
 		e.useLayoutEffect(() => {
 			let e = te.current;
 			if (!e) return;
@@ -16644,7 +16679,7 @@ function ef(t) {
 		}), e.useEffect(() => {
 			if (!T) return;
 			let e = (e) => {
-				P.current?.contains(e.target) || E(!1);
+				ee.current?.contains(e.target) || E(!1);
 			}, t = (e) => {
 				e.key === "Escape" && E(!1);
 			};
@@ -16664,19 +16699,19 @@ function ef(t) {
 				document.removeEventListener("pointerdown", e), document.removeEventListener("keydown", t);
 			};
 		}, [f]);
-		let [re, ie] = e.useState(() => /* @__PURE__ */ new Date()), [oe, se] = e.useState(""), [F, I] = e.useState(!1), ce = e.useRef(null), le = e.useRef(null);
+		let [re, ae] = e.useState(() => /* @__PURE__ */ new Date()), [oe, se] = e.useState(""), [I, ce] = e.useState(!1), le = e.useRef(null), ue = e.useRef(null);
 		e.useEffect(() => {
-			let e = ce.current;
-			e && F && (e.scrollTop = e.scrollHeight);
-		}, [F, n.chat.length]), e.useLayoutEffect(() => {
-			let e = ce.current;
+			let e = le.current;
+			e && I && (e.scrollTop = e.scrollHeight);
+		}, [I, n.chat.length]), e.useLayoutEffect(() => {
+			let e = le.current;
 			if (!e) return;
 			let n = () => {
 				let n = [...e.children], r = e.getBoundingClientRect();
-				n.forEach((e) => e.dataset.cut = String(!F && e.getBoundingClientRect().top < r.top - 1));
-				let i = le.current, a = i?.offsetParent;
+				n.forEach((e) => e.dataset.cut = String(!I && e.getBoundingClientRect().top < r.top - 1));
+				let i = ue.current, a = i?.offsetParent;
 				if (!i || !a) return;
-				let o = n.find((e) => e.dataset.cut !== "true"), s = t.store.get().settings.chatHidden || !F && !o ? "bottom" : "top", c = s === "bottom" ? r.bottom - i.offsetHeight : (F ? r.top : o.getBoundingClientRect().top) - i.offsetHeight - 8;
+				let o = n.find((e) => e.dataset.cut !== "true"), s = t.store.get().settings.chatHidden || !I && !o ? "bottom" : "top", c = s === "bottom" ? r.bottom - i.offsetHeight : (I ? r.top : o.getBoundingClientRect().top) - i.offsetHeight - 8;
 				i.style.top = `${Math.round(c - a.getBoundingClientRect().top)}px`, i.dataset.at = s;
 				let l = a.querySelector(".ws-dock"), u = (l ? l.getBoundingClientRect().top : r.bottom) - (c + i.offsetHeight);
 				i.dataset.menu = s === "bottom" || u < 220 ? "up" : "down";
@@ -16685,23 +16720,23 @@ function ef(t) {
 			let r = new ResizeObserver(n);
 			return r.observe(e), () => r.disconnect();
 		});
-		let [ue, L] = e.useState("lists"), de = (e) => {
+		let [L, de] = e.useState("lists"), R = (e) => {
 			if (e === "shortcuts") return x();
-			L(e), t.store.get().settings.panel || t.store.update((e) => ({ settings: {
+			de(e), t.store.get().settings.panel || t.store.update((e) => ({ settings: {
 				...e.settings,
 				panel: !0
 			} }));
 		};
 		e.useEffect(() => {
-			c.focus && de(c.focus);
+			c.focus && R(c.focus);
 		}, [c.focus]);
-		let [R, z] = e.useState(null), [pe, B] = e.useState(null), me = e.useRef(null), he = e.useRef(null), [H, ge] = e.useState(!1), ye = e.useRef(!1), be = (e) => {
-			ye.current = e, ge(e);
-		}, Se = e.useRef(!1), Ce = e.useMemo(() => Ee((e) => t.store.setLive(() => ({ speaking: e }))), []), Te = h[n.season], De = Jd(n.settings.mode);
+		let [z, pe] = e.useState(null), [B, me] = e.useState(null), he = e.useRef(null), ge = e.useRef(null), [H, ye] = e.useState(!1), be = e.useRef(!1), Se = (e) => {
+			be.current = e, ye(e);
+		}, Ce = e.useRef(!1), Te = e.useMemo(() => Ee((e) => t.store.setLive(() => ({ speaking: e }))), []), De = h[n.season], Oe = Jd(n.settings.mode);
 		e.useEffect(() => {
-			let e = setInterval(() => ie(/* @__PURE__ */ new Date()), 15e3), n = !1, r = async () => {
+			let e = setInterval(() => ae(/* @__PURE__ */ new Date()), 15e3), n = !1, r = async () => {
 				if (!t.net || n) return;
-				let e = await ae(t.net);
+				let e = await ie(t.net);
 				n || t.store.setLive(() => ({ bridge: e ? "online" : "offline" }));
 			};
 			r(), t.store.get().settings.panel && t.store.update((e) => ({ settings: {
@@ -16717,19 +16752,19 @@ function ef(t) {
 				text: `${g()}! It's ${h[e.season].name.toLowerCase()} in your garden. Tap the microphone or type, and the crew will help.`,
 				at: Date.now()
 			}] })), () => {
-				n = !0, clearInterval(e), clearInterval(i), Ce.stop(), me.current?.stop();
+				n = !0, clearInterval(e), clearInterval(i), Te.stop(), he.current?.stop();
 			};
 		}, []);
-		let Oe = (e) => t.store.update((t) => ({ chat: [...t.chat.slice(-80), {
+		let ke = (e) => t.store.update((t) => ({ chat: [...t.chat.slice(-80), {
 			...e,
 			id: w("m"),
 			at: Date.now()
-		}] })), ke = async (e, n) => {
+		}] })), Ae = async (e, n) => {
 			let r = e.trim();
 			if (!r) return;
-			V.log("talk", `sending by ${n} to ${t.store.get().settings.target}: "${r.slice(0, 80)}"`), se(""), Se.current = n === "voice";
+			V.log("talk", `sending by ${n} to ${t.store.get().settings.target}: "${r.slice(0, 80)}"`), se(""), Ce.current = n === "voice";
 			let i = t.store.get().settings.target, a = i === "me" ? "all" : i;
-			if (Oe({
+			if (ke({
 				from: "me",
 				text: r,
 				to: a,
@@ -16739,7 +16774,7 @@ function ef(t) {
 				let e = await t.buzz?.send(a.slice(5), r) ?? "Buzz agents aren't on this device.";
 				t.store.setLive(() => ({ thinking: [] }));
 				let n = t.store.live().buzzAgents.find((e) => e.key === a.slice(5))?.name ?? "Buzz agent";
-				Oe({
+				ke({
 					from: `buzz:${n}`,
 					text: e,
 					buzz: !0
@@ -16750,74 +16785,74 @@ function ef(t) {
 			let { replies: s } = await fe(t.net, t.store, t.tools, r, a);
 			t.store.setLive(() => ({ thinking: [] }));
 			let c = t.store.get();
-			for (let [e, t] of s.entries()) setTimeout(() => Oe({
+			for (let [e, t] of s.entries()) setTimeout(() => ke({
 				from: t.agent,
 				text: t.text
-			}), e * 420), c.settings.speak && Ce.say(t.agent, t.text, c.settings.rate);
-			!c.settings.speak && Se.current && c.settings.handsFree && setTimeout(Ne, 900);
-		}, Ae = () => {
-			V.log("talk", "dictation: message box ready for the system's dictation"), Ce.stop(), se(""), be(!0), requestAnimationFrame(() => he.current?.focus());
+			}), e * 420), c.settings.speak && Te.say(t.agent, t.text, c.settings.rate);
+			!c.settings.speak && Ce.current && c.settings.handsFree && setTimeout(Pe, 900);
 		}, Me = () => {
-			V.log("talk", "dictation: stopped"), be(!1), he.current?.blur();
+			V.log("talk", "dictation: message box ready for the system's dictation"), Te.stop(), se(""), Se(!0), requestAnimationFrame(() => ge.current?.focus());
+		}, Ne = () => {
+			V.log("talk", "dictation: stopped"), Se(!1), ge.current?.blur();
 		};
 		e.useEffect(() => {
 			if (!H || !oe.trim()) return;
 			V.log("talk", `dictation: text in the box (${oe.trim().length} characters); sends after a pause`);
 			let e = setTimeout(() => {
-				Me(), ke(oe, "voice");
+				Ne(), Ae(oe, "voice");
 			}, 2400);
 			return () => clearTimeout(e);
 		}, [H, oe]);
-		let Ne = () => {
+		let Pe = () => {
 			let e = t.store.live().bridge;
-			if (V.log("talk", `talk: ${ye.current ? "stop dictation" : me.current ? "stop listening" : `start, using ${ve(e === "online")} (bridge ${e})`}`), ye.current) return Me();
-			if (me.current) me.current.stop();
+			if (V.log("talk", `talk: ${be.current ? "stop dictation" : he.current ? "stop listening" : `start, using ${ve(e === "online")} (bridge ${e})`}`), be.current) return Ne();
+			if (he.current) he.current.stop();
 			else {
-				if (!_e(e === "online")) return Ae();
-				Ce.stop(), t.store.setLive(() => ({
+				if (!_e(e === "online")) return Me();
+				Te.stop(), t.store.setLive(() => ({
 					listening: !0,
 					interim: ""
-				})), me.current = xe({
+				})), he.current = xe({
 					onInterim: (e) => t.store.setLive(() => ({ interim: e })),
 					onFinal: (e) => {
-						t.store.setLive(() => ({ interim: "" })), ke(e, "voice");
+						t.store.setLive(() => ({ interim: "" })), Ae(e, "voice");
 					},
 					onLevel: (e) => t.store.setLive(() => ({ level: e })),
 					onEnd: (e, n) => {
-						if (V.log("talk", `listening ended${e ? `: ${e}` : ""}${n ? " (refused; trying the next way)" : ""}`, e ? "error" : "info"), me.current = null, t.store.setLive(() => ({
+						if (V.log("talk", `listening ended${e ? `: ${e}` : ""}${n ? " (refused; trying the next way)" : ""}`, e ? "error" : "info"), he.current = null, t.store.setLive(() => ({
 							listening: !1,
 							level: 0,
 							interim: ""
-						})), n) return Ne();
+						})), n) return Pe();
 						e && t.store.toast("🎙️", e, "warn");
 					}
 				});
 			}
 		};
 		e.useEffect(() => {
-			if (c.speaking === null && Se.current && n.settings.handsFree && !me.current && !Ce.busy) {
+			if (c.speaking === null && Ce.current && n.settings.handsFree && !he.current && !Te.busy) {
 				let e = setTimeout(() => {
-					!me.current && !Ce.busy && Ne();
+					!he.current && !Te.busy && Pe();
 				}, 600);
 				return () => clearTimeout(e);
 			}
 		}, [c.speaking]);
-		let Pe = (e) => {
+		let Fe = (e) => {
 			if (e === "shortcuts") return x();
 			let n = !t.store.get().active.includes(e);
-			t.store.update((t) => ({ active: n ? [...t.active, e] : t.active.filter((t) => t !== e) })), n && (t.store.setLive(() => ({ focus: e })), de(e));
-		}, Fe = (e) => void t.tools.run("select_goal", {
+			t.store.update((t) => ({ active: n ? [...t.active, e] : t.active.filter((t) => t !== e) })), n && (t.store.setLive(() => ({ focus: e })), R(e));
+		}, Ie = (e) => void t.tools.run("select_goal", {
 			goal: e,
 			on: !t.store.get().goals.includes(e)
-		}, "me"), Ie = (e, n) => {
+		}, "me"), Le = (e, n) => {
 			if (e === t.store.get().season) return;
 			let r = l.current?.getBoundingClientRect();
-			z({
+			pe({
 				key: w("w"),
 				x: n && r ? n.clientX - r.left : (r?.width ?? 0) / 2,
 				y: n && r ? n.clientY - r.top : 120
 			}), t.tools.run("set_season", { season: e }, "me");
-		}, Le = () => {
+		}, Re = () => {
 			let e = l.current;
 			u ? (document.fullscreenElement && document.exitFullscreen().catch(() => {}), d(!1)) : (d(!0), e?.requestFullscreen?.().catch(() => {}));
 		};
@@ -16834,72 +16869,79 @@ function ef(t) {
 					t.store.update((t) => ({ keys: {
 						...t.keys,
 						[e]: (t.keys[e] ?? 0) + 1
-					} })), B(e), setTimeout(() => B(null), 450);
+					} })), me(e), setTimeout(() => me(null), 450);
 				}, o = r.find((e) => e.key === i);
-				if (o) Pe(o.id), a(i);
-				else if (i === "M") Ne(), a(i);
+				if (o) Fe(o.id), a(i);
+				else if (i === "M") Pe(), a(i);
 				else if (i === "S") {
 					let e = m.indexOf(t.store.get().season);
-					Ie(m[(e + 1) % 4]), a(i);
+					Le(m[(e + 1) % 4]), a(i);
 				} else i === "L" ? (t.store.update((e) => ({ settings: {
 					...e.settings,
 					panel: !e.settings.panel
-				} })), a(i)) : i === "F" ? (Le(), a(i)) : i === "N" ? (t.store.update((e) => ({ settings: {
+				} })), a(i)) : i === "F" ? (Re(), a(i)) : i === "N" ? (t.store.update((e) => ({ settings: {
 					...e.settings,
 					mode: qd(e.settings.mode) ? "light" : "dark"
-				} })), a(i)) : i === "Escape" && (t.store.setLive(() => ({ placing: null })), I(!1), ye.current && Me());
+				} })), a(i)) : i === "Escape" && (t.store.setLive(() => ({ placing: null })), ce(!1), be.current && Ne());
 			};
 			return window.addEventListener("keydown", e), () => window.removeEventListener("keydown", e);
 		});
-		let Re = ue !== "shortcuts" && (ue === "lists" || n.active.includes(ue)) ? ue : "lists", ze = (e) => {
-			e === Re && n.settings.panel ? t.store.update((e) => ({ settings: {
+		let ze = L !== "shortcuts" && (L === "lists" || n.active.includes(L)) ? L : "lists", [Be, Ve] = e.useState(0);
+		e.useEffect(() => {
+			n.settings.panel && Ve((e) => e + 1);
+		}, [n.settings.panel, ze]), e.useEffect(() => {
+			Be && A(!1);
+		}, [Be]);
+		let He = (e) => {
+			e === ze && n.settings.panel ? t.store.update((e) => ({ settings: {
 				...e.settings,
 				panel: !1
-			} })) : de(e);
-		}, Be = [...new Set(a.filter((e) => n.goals.includes(e.id)).flatMap((e) => e.prompts))].slice(0, 6), Ve = n.chat.slice(F ? -40 : -8), He = n.settings.target === "me" && !!c.me, Ge = n.settings.target === "me" ? "all" : n.settings.target, Ke = Ge === "all" ? "the crew" : s(Ge)?.name ?? c.buzzAgents.find((e) => `buzz:${e.key}` === Ge)?.name ?? "the crew", qe = c.buzzAgents.find((e) => `buzz:${e.key}` === Ge), Je = He ? c.me?.picture ? /* @__PURE__ */ e.createElement(Xd, {
+			} })) : R(e);
+		}, Ge = [...new Set(a.filter((e) => n.goals.includes(e.id)).flatMap((e) => e.prompts))].slice(0, 6), Ke = n.chat.slice(I ? -40 : -8), qe = n.settings.target === "me" && !!c.me, Je = n.settings.target === "me" ? "all" : n.settings.target, Ye = Je === "all" ? "the crew" : s(Je)?.name ?? c.buzzAgents.find((e) => `buzz:${e.key}` === Je)?.name ?? "the crew", Xe = c.buzzAgents.find((e) => `buzz:${e.key}` === Je), Ze = qe ? c.me?.picture ? /* @__PURE__ */ e.createElement(Zd, {
 			src: c.me.picture,
 			fallback: "🙂"
-		}) : "🙂" : Ge === "all" ? null : s(Ge)?.icon ?? (qe ? qe.picture ? /* @__PURE__ */ e.createElement(Xd, {
-			src: qe.picture,
+		}) : "🙂" : Je === "all" ? null : s(Je)?.icon ?? (Xe ? Xe.picture ? /* @__PURE__ */ e.createElement(Zd, {
+			src: Xe.picture,
 			fallback: "🐝"
-		}) : "🐝" : null), Ye = Ge === "all" ? "The whole crew" : s(Ge)?.role ?? (c.buzzAgents.some((e) => `buzz:${e.key}` === Ge) ? "Buzz agent" : "The whole crew"), Xe = (e) => t.store.update((t) => ({ settings: {
+		}) : "🐝" : null), Qe = Je === "all" ? "The whole crew" : s(Je)?.role ?? (c.buzzAgents.some((e) => `buzz:${e.key}` === Je) ? "Buzz agent" : "The whole crew"), $e = (e) => t.store.update((t) => ({ settings: {
 			...t.settings,
 			target: e,
 			micSmall: !1
-		} })), Ze = (e) => t.store.update((t) => ({ settings: {
+		} })), et = (e) => t.store.update((t) => ({ settings: {
 			...t.settings,
 			...e
 		} }));
 		return /* @__PURE__ */ e.createElement("div", {
 			ref: te,
 			className: `ws-root ws-${n.season}`,
-			"data-mode": De ? "dark" : "light",
+			"data-mode": Oe ? "dark" : "light",
 			"data-mic": n.settings.micSmall ? "small" : "big",
 			"data-hello": n.settings.helloHidden && !T ? "hidden" : "shown",
 			style: {
-				...Te.css,
-				...De ? Te.cssDark : null,
+				...De.css,
+				...Oe ? De.cssDark : null,
 				"--ws-scale": String(n.settings.textScale)
 			}
 		}, /* @__PURE__ */ e.createElement("div", {
 			id: "fullscreen",
 			ref: l,
 			className: `ws-stage${u ? " ws-kiosk" : ""}`
-		}, n.active.includes("world") ? /* @__PURE__ */ e.createElement(Yd, {
+		}, n.active.includes("world") ? /* @__PURE__ */ e.createElement(Xd, {
 			d: t,
 			s: n,
 			live: c,
-			dark: De
-		}) : /* @__PURE__ */ e.createElement(Zd, { season: n.season }), R && /* @__PURE__ */ e.createElement("div", {
-			key: R.key,
+			dark: Oe,
+			panelPing: Be
+		}) : /* @__PURE__ */ e.createElement(Qd, { season: n.season }), z && /* @__PURE__ */ e.createElement("div", {
+			key: z.key,
 			className: "ws-wipe",
 			style: {
-				left: R.x,
-				top: R.y
+				left: z.x,
+				top: z.y
 			},
-			onAnimationEnd: () => z(null)
+			onAnimationEnd: () => pe(null)
 		}), /* @__PURE__ */ e.createElement("div", {
-			ref: P,
+			ref: ee,
 			className: "ws-hello ws-glass",
 			"data-open": T,
 			"data-closed": n.settings.helloHidden && !T
@@ -16913,7 +16955,7 @@ function ef(t) {
 			className: "ws-hello-season",
 			"aria-pressed": t === n.season,
 			onClick: (e) => {
-				t !== n.season && Ie(t, e), E(!1), n.settings.helloHidden && Ze({ helloHidden: !1 });
+				t !== n.season && Le(t, e), E(!1), n.settings.helloHidden && et({ helloHidden: !1 });
 			},
 			"aria-label": h[t].name,
 			title: h[t].name
@@ -16921,7 +16963,7 @@ function ef(t) {
 			type: "button",
 			className: "ws-hello-x",
 			onClick: () => {
-				E(!1), Ze({ helloHidden: !0 });
+				E(!1), et({ helloHidden: !0 });
 			},
 			"aria-label": "Close the greeting",
 			title: "Close"
@@ -16939,19 +16981,19 @@ function ef(t) {
 			className: "ws-hello-icon",
 			"aria-expanded": !1,
 			onClick: () => E(!0),
-			"aria-label": `${Te.name}: choose a season`,
+			"aria-label": `${De.name}: choose a season`,
 			title: "Choose a season"
-		}, Te.icon) : /* @__PURE__ */ e.createElement(e.Fragment, null, /* @__PURE__ */ e.createElement("button", {
+		}, De.icon) : /* @__PURE__ */ e.createElement(e.Fragment, null, /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-hello-icon",
 			"aria-expanded": !1,
 			onClick: () => E(!0),
-			"aria-label": `${Te.name}: change season`,
+			"aria-label": `${De.name}: change season`,
 			title: "Change season"
-		}, Te.icon), /* @__PURE__ */ e.createElement("div", null, /* @__PURE__ */ e.createElement("b", null, g(re), /* @__PURE__ */ e.createElement("span", null, " – WorldSeasons ", "1.179")), /* @__PURE__ */ e.createElement("small", null, Te.name, " · ", Te.tagline)), /* @__PURE__ */ e.createElement("button", {
+		}, De.icon), /* @__PURE__ */ e.createElement("div", null, /* @__PURE__ */ e.createElement("b", null, g(re), /* @__PURE__ */ e.createElement("span", null, " – WorldSeasons ", "1.183")), /* @__PURE__ */ e.createElement("small", null, De.name, " · ", De.tagline)), /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-hello-x ws-hello-corner-x",
-			onClick: () => Ze({ helloHidden: !0 }),
+			onClick: () => et({ helloHidden: !0 }),
 			"aria-label": "Close the greeting",
 			title: "Close"
 		}, /* @__PURE__ */ e.createElement("svg", {
@@ -16966,10 +17008,10 @@ function ef(t) {
 		}, /* @__PURE__ */ e.createElement("path", { d: "M6 6l12 12M18 6L6 18" }))))), /* @__PURE__ */ e.createElement("header", { className: "ws-top" }, /* @__PURE__ */ e.createElement("div", { className: "ws-spacer" }), /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-pill ws-pill-icon",
-			onClick: () => Ze({ mode: De ? "light" : "dark" }),
-			"aria-label": De ? "Night: switch to day" : "Day: switch to night",
+			onClick: () => et({ mode: Oe ? "light" : "dark" }),
+			"aria-label": Oe ? "Night: switch to day" : "Day: switch to night",
 			title: "Day or night (N)"
-		}, De ? /* @__PURE__ */ e.createElement("svg", {
+		}, Oe ? /* @__PURE__ */ e.createElement("svg", {
 			viewBox: "0 0 24 24",
 			width: "22",
 			height: "22",
@@ -16993,7 +17035,7 @@ function ef(t) {
 			className: "ws-pill ws-pill-icon",
 			"aria-pressed": n.settings.speak,
 			onClick: () => {
-				n.settings.speak && Ce.stop(), Ze({ speak: !n.settings.speak });
+				n.settings.speak && Te.stop(), et({ speak: !n.settings.speak });
 			},
 			"aria-label": "Speak replies",
 			title: n.settings.speak ? "Spoken replies on" : "Spoken replies off"
@@ -17063,7 +17105,7 @@ function ef(t) {
 			type: "button",
 			className: "ws-season",
 			"aria-pressed": n.season === t,
-			onClick: (e) => Ie(t, e)
+			onClick: (e) => Le(t, e)
 		}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, h[t].icon), h[t].name))), /* @__PURE__ */ e.createElement("div", {
 			className: "ws-modes",
 			role: "group",
@@ -17089,7 +17131,7 @@ function ef(t) {
 			type: "button",
 			className: "ws-chip",
 			"aria-pressed": n.settings.mode === t,
-			onClick: () => Ze({ mode: t })
+			onClick: () => et({ mode: t })
 		}, r, " ", i)))), /* @__PURE__ */ e.createElement("div", { className: "ws-set-row" }, /* @__PURE__ */ e.createElement("b", null, "Replies"), /* @__PURE__ */ e.createElement("span", { className: "ws-set-status" }, /* @__PURE__ */ e.createElement("span", {
 			className: "ws-dot",
 			"data-on": c.bridge === "online"
@@ -17101,25 +17143,25 @@ function ef(t) {
 			type: "button",
 			className: "ws-chip",
 			"aria-pressed": n.settings.textScale <= 1,
-			onClick: () => Ze({ textScale: 1 })
+			onClick: () => et({ textScale: 1 })
 		}, "A Normal"), /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-chip",
 			"aria-pressed": n.settings.textScale > 1,
-			onClick: () => Ze({ textScale: 1.22 })
+			onClick: () => et({ textScale: 1.22 })
 		}, /* @__PURE__ */ e.createElement("span", { style: { fontSize: "1.3em" } }, "A"), " Larger"))), /* @__PURE__ */ e.createElement("div", { className: "ws-set-row" }, /* @__PURE__ */ e.createElement("b", null, "Big Keys"), /* @__PURE__ */ e.createElement("div", { className: "ws-set-choices" }, /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-chip",
 			"aria-expanded": _,
 			onClick: () => v(!_)
-		}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, "⌨️"), " ", _ ? "Hide shortcut keys" : "Show shortcut keys")), _ && /* @__PURE__ */ e.createElement(tf, {
+		}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, "⌨️"), " ", _ ? "Hide shortcut keys" : "Show shortcut keys")), _ && /* @__PURE__ */ e.createElement(nf, {
 			s: n,
-			hot: pe
+			hot: B
 		})))), /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-pill ws-pill-icon",
 			"aria-pressed": u,
-			onClick: Le,
+			onClick: Re,
 			"aria-label": u ? "Exit full screen" : "Full screen",
 			title: u ? "Exit full screen (F)" : "Full screen (F)"
 		}, /* @__PURE__ */ e.createElement("svg", {
@@ -17139,17 +17181,17 @@ function ef(t) {
 			type: "button",
 			className: "ws-agent ws-me",
 			"aria-pressed": n.settings.target === "me",
-			onClick: () => Xe("me"),
+			onClick: () => $e("me"),
 			title: "You: your picture in the talk circle, talking to the whole crew",
 			"aria-label": `You, ${c.me.name}`
-		}, /* @__PURE__ */ e.createElement("span", { className: "ws-agent-face" }, c.me.picture ? /* @__PURE__ */ e.createElement(Xd, {
+		}, /* @__PURE__ */ e.createElement("span", { className: "ws-agent-face" }, c.me.picture ? /* @__PURE__ */ e.createElement(Zd, {
 			src: c.me.picture,
 			fallback: "🙂"
 		}) : "🙂"), /* @__PURE__ */ e.createElement("span", { className: "ws-agent-name" }, c.me.name.split(/\s+/)[0])), /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-agent",
 			"aria-pressed": n.settings.target === "all",
-			onClick: () => Xe("all"),
+			onClick: () => $e("all"),
 			title: "The whole crew",
 			style: { "--a": "var(--ws-accent)" }
 		}, /* @__PURE__ */ e.createElement("span", { className: "ws-agent-face" }, "👥"), /* @__PURE__ */ e.createElement("span", { className: "ws-agent-name" }, "Everyone")), o.map((t) => /* @__PURE__ */ e.createElement("button", {
@@ -17158,7 +17200,7 @@ function ef(t) {
 			className: "ws-agent",
 			"aria-pressed": n.settings.target === t.id,
 			"data-speaking": c.speaking === t.id,
-			onClick: () => Xe(t.id),
+			onClick: () => $e(t.id),
 			title: t.role,
 			"aria-label": `${t.name}, ${t.role}`,
 			style: { "--a": t.color }
@@ -17167,11 +17209,11 @@ function ef(t) {
 			type: "button",
 			className: "ws-agent",
 			"aria-pressed": n.settings.target === `buzz:${t.key}`,
-			onClick: () => Xe(`buzz:${t.key}`),
+			onClick: () => $e(`buzz:${t.key}`),
 			title: "Buzz agent",
 			"aria-label": `${t.name}, Buzz agent`,
 			style: { "--a": "#d9a514" }
-		}, /* @__PURE__ */ e.createElement("span", { className: "ws-agent-face" }, t.picture ? /* @__PURE__ */ e.createElement(Xd, {
+		}, /* @__PURE__ */ e.createElement("span", { className: "ws-agent-face" }, t.picture ? /* @__PURE__ */ e.createElement(Zd, {
 			src: t.picture,
 			fallback: "🐝"
 		}) : "🐝"), /* @__PURE__ */ e.createElement("span", { className: "ws-agent-name" }, t.name), c.thinking.includes(`buzz:${t.key}`) && /* @__PURE__ */ e.createElement("span", { className: "ws-think" }, /* @__PURE__ */ e.createElement("i", null), /* @__PURE__ */ e.createElement("i", null), /* @__PURE__ */ e.createElement("i", null))))), /* @__PURE__ */ e.createElement("div", {
@@ -17182,8 +17224,8 @@ function ef(t) {
 			type: "button",
 			role: "tab",
 			className: "ws-tab ws-tab-menu",
-			"aria-selected": n.settings.panel && Re === "lists",
-			onClick: () => ze("lists"),
+			"aria-selected": n.settings.panel && ze === "lists",
+			onClick: () => He("lists"),
 			"aria-label": "My Desktop",
 			title: "My Desktop"
 		}, /* @__PURE__ */ e.createElement("svg", {
@@ -17202,8 +17244,8 @@ function ef(t) {
 				type: "button",
 				role: "tab",
 				className: `ws-tab${t === "caregiver" ? " ws-tab-care" : " ws-tab-extra"}`,
-				"aria-selected": n.settings.panel && Re === t,
-				onClick: () => ze(t),
+				"aria-selected": n.settings.panel && ze === t,
+				onClick: () => He(t),
 				title: r.name
 			}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, r.icon), /* @__PURE__ */ e.createElement("b", { className: "ws-tab-name" }, r.name));
 		}), !n.active.includes("caregiver") && (() => {
@@ -17211,21 +17253,21 @@ function ef(t) {
 			return /* @__PURE__ */ e.createElement("button", {
 				type: "button",
 				className: "ws-tab ws-tab-care ws-tab-narrow",
-				onClick: () => Pe("caregiver"),
+				onClick: () => Fe("caregiver"),
 				title: t.name
 			}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, t.icon), /* @__PURE__ */ e.createElement("b", { className: "ws-tab-name" }, t.name));
 		})(), (() => {
 			let t = n.active.filter((e) => e !== "shortcuts" && e !== "caregiver");
 			return t.length ? /* @__PURE__ */ e.createElement("div", {
-				ref: ee,
+				ref: F,
 				className: "ws-tabs-more"
 			}, /* @__PURE__ */ e.createElement("button", {
 				type: "button",
 				className: "ws-tab ws-tab-menu",
-				"aria-expanded": M,
+				"aria-expanded": N,
 				"aria-haspopup": "menu",
-				"data-active": n.settings.panel && t.some((e) => e === Re),
-				onClick: () => N(!M),
+				"data-active": n.settings.panel && t.some((e) => e === ze),
+				onClick: () => P(!N),
 				"aria-label": "More panels",
 				title: "More panels"
 			}, /* @__PURE__ */ e.createElement("svg", {
@@ -17246,7 +17288,7 @@ function ef(t) {
 				cx: "18.5",
 				cy: "12",
 				r: "2"
-			}))), M && /* @__PURE__ */ e.createElement("div", {
+			}))), N && /* @__PURE__ */ e.createElement("div", {
 				className: "ws-tabs-menu",
 				role: "menu",
 				"aria-label": "More panels"
@@ -17256,24 +17298,27 @@ function ef(t) {
 					key: t,
 					type: "button",
 					role: "menuitem",
-					"aria-current": n.settings.panel && Re === t,
+					"aria-current": n.settings.panel && ze === t,
 					onClick: () => {
-						N(!1), ze(t);
+						P(!1), He(t);
 					}
 				}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, r.icon), r.name);
 			}))) : null;
 		})()), /* @__PURE__ */ e.createElement("aside", {
 			className: "ws-panel ws-glass",
 			"data-open": n.settings.panel,
-			"aria-label": "Lists and open plugins"
-		}, Re === "lists" ? /* @__PURE__ */ e.createElement("div", {
+			"aria-label": "Lists and open plugins",
+			onClickCapture: (e) => {
+				e.target.closest("button, a, input, label") && Ve((e) => e + 1);
+			}
+		}, ze === "lists" ? /* @__PURE__ */ e.createElement("div", {
 			className: "ws-panel-scroll ws-panel-lists",
 			role: "tabpanel"
 		}, /* @__PURE__ */ e.createElement("button", {
 			className: "ws-x ws-card-x ws-panel-x",
 			type: "button",
 			"aria-label": "Close Lists",
-			onClick: () => Ze({ panel: !1 })
+			onClick: () => et({ panel: !1 })
 		}, /* @__PURE__ */ e.createElement("svg", {
 			viewBox: "0 0 24 24",
 			fill: "none",
@@ -17293,15 +17338,15 @@ function ef(t) {
 		}, ["production", "communication"].map((t) => /* @__PURE__ */ e.createElement("div", { key: t }, /* @__PURE__ */ e.createElement("div", { className: "ws-goal-group" }, t === "production" ? "What I'd like to make or get" : "How I'd like to stay in touch"), /* @__PURE__ */ e.createElement("ul", { className: "ws-list" }, a.filter((e) => e.group === t).map((t) => /* @__PURE__ */ e.createElement(Gd, {
 			key: t.id,
 			checked: n.goals.includes(t.id),
-			onChange: () => Fe(t.id),
+			onChange: () => Ie(t.id),
 			icon: t.icon,
 			title: t.name,
 			detail: t.modules.length ? `Opens ${t.modules.map((e) => i(e).name).join(", ")} · ${s(t.lead).name} leads` : `${s(t.lead).name} leads`
 		})))))), /* @__PURE__ */ e.createElement("section", null, /* @__PURE__ */ e.createElement("ul", { className: "ws-list" }, r.filter((e) => e.id !== "shortcuts").map((t) => /* @__PURE__ */ e.createElement(Gd, {
 			key: t.id,
 			checked: n.active.includes(t.id),
-			onChange: () => Pe(t.id),
-			onOpen: () => n.active.includes(t.id) ? de(t.id) : Pe(t.id),
+			onChange: () => Fe(t.id),
+			onOpen: () => n.active.includes(t.id) ? R(t.id) : Fe(t.id),
 			icon: t.icon,
 			title: t.title ?? t.name,
 			detail: t.blurb,
@@ -17319,12 +17364,12 @@ function ef(t) {
 			className: "ws-panel-scroll",
 			role: "tabpanel"
 		}, (() => {
-			let r = ht[Re];
+			let r = ht[ze];
 			return /* @__PURE__ */ e.createElement(We, {
-				key: Re,
-				id: Re,
+				key: ze,
+				id: ze,
 				focus: !1,
-				onClose: () => Pe(Re)
+				onClose: () => Fe(ze)
 			}, /* @__PURE__ */ e.createElement(r, {
 				s: n,
 				live: c,
@@ -17340,12 +17385,12 @@ function ef(t) {
 				className: "ws-link ws-glass"
 			}, /* @__PURE__ */ e.createElement("span", null, a), /* @__PURE__ */ e.createElement("span", { className: "ws-flow" }), /* @__PURE__ */ e.createElement("span", null, r ? `${r.icon} ${r.name}` : t.to), /* @__PURE__ */ e.createElement("span", { className: "ws-badge" }, t.label));
 		})), /* @__PURE__ */ e.createElement("div", {
-			ref: le,
+			ref: ue,
 			className: "ws-chat-head",
 			"data-hidden": f,
 			"data-menu-open": D
 		}, /* @__PURE__ */ e.createElement("span", { className: "ws-chat-brand" }, /* @__PURE__ */ e.createElement("b", null, "Care"), /* @__PURE__ */ e.createElement("i", null, "Craft")), /* @__PURE__ */ e.createElement("div", {
-			ref: j,
+			ref: M,
 			className: "ws-more-wrap"
 		}, /* @__PURE__ */ e.createElement("button", {
 			type: "button",
@@ -17381,20 +17426,20 @@ function ef(t) {
 			role: "menuitemcheckbox",
 			"aria-checked": n.settings.handsFree,
 			onClick: () => {
-				Ze({ handsFree: !n.settings.handsFree }), O(!1);
+				et({ handsFree: !n.settings.handsFree }), O(!1);
 			}
 		}, /* @__PURE__ */ e.createElement(Ue, { size: 18 }), " Hands-free", n.settings.handsFree && /* @__PURE__ */ e.createElement("span", { className: "ws-more-on" }, "On")), /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			role: "menuitemcheckbox",
-			"aria-checked": F,
+			"aria-checked": I,
 			onClick: () => {
-				!F && n.settings.chatHidden && Ze({ chatHidden: !1 }), I(!F), O(!1);
+				!I && n.settings.chatHidden && et({ chatHidden: !1 }), ce(!I), O(!1);
 			}
-		}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, "💬"), " History", F && /* @__PURE__ */ e.createElement("span", { className: "ws-more-on" }, "On")), n.settings.micSmall && /* @__PURE__ */ e.createElement("button", {
+		}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, "💬"), " History", I && /* @__PURE__ */ e.createElement("span", { className: "ws-more-on" }, "On")), n.settings.micSmall && /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			role: "menuitem",
 			onClick: () => {
-				Ze({ micSmall: !1 }), O(!1);
+				et({ micSmall: !1 }), O(!1);
 			}
 		}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, "⭕"), " Show talk circle"), /* @__PURE__ */ e.createElement("button", {
 			type: "button",
@@ -17405,7 +17450,7 @@ function ef(t) {
 		}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, "🤝"), " Get Involved"))), n.settings.chatHidden ? /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-chat-show",
-			onClick: () => Ze({ chatHidden: !1 })
+			onClick: () => et({ chatHidden: !1 })
 		}, /* @__PURE__ */ e.createElement("svg", {
 			viewBox: "0 0 24 24",
 			width: "18",
@@ -17420,7 +17465,7 @@ function ef(t) {
 			type: "button",
 			className: "ws-chat-x",
 			onClick: () => {
-				I(!1), Ze({ chatHidden: !0 });
+				ce(!1), et({ chatHidden: !0 });
 			},
 			"aria-label": "Close the conversation",
 			title: "Close the conversation"
@@ -17434,20 +17479,20 @@ function ef(t) {
 			strokeLinecap: "round",
 			"aria-hidden": "true"
 		}, /* @__PURE__ */ e.createElement("path", { d: "M6 6l12 12M18 6L6 18" })))), /* @__PURE__ */ e.createElement("div", {
-			ref: ce,
-			className: `ws-chat${F ? " ws-glass" : ""}`,
-			"data-open": F,
+			ref: le,
+			className: `ws-chat${I ? " ws-glass" : ""}`,
+			"data-open": I,
 			"data-hidden": f || n.settings.chatHidden,
 			"aria-live": "polite",
 			"aria-label": "Conversation"
-		}, Ve.map((t, n) => /* @__PURE__ */ e.createElement($d, {
+		}, Ke.map((t, n) => /* @__PURE__ */ e.createElement(ef, {
 			key: t.id,
 			m: t,
-			old: !F && n < Ve.length - 3
+			old: !I && n < Ke.length - 3
 		})), c.thinking.length > 0 && /* @__PURE__ */ e.createElement("div", {
 			className: "ws-bubble",
 			style: { "--a": s(c.thinking[0])?.color ?? "#b8860b" }
-		}, /* @__PURE__ */ e.createElement("p", null, /* @__PURE__ */ e.createElement(Qd, { id: c.thinking[0] }), /* @__PURE__ */ e.createElement("span", { className: "ws-think" }, /* @__PURE__ */ e.createElement("i", null), /* @__PURE__ */ e.createElement("i", null), /* @__PURE__ */ e.createElement("i", null))))), /* @__PURE__ */ e.createElement("div", { className: "ws-toasts" }, c.toasts.map((t) => /* @__PURE__ */ e.createElement("div", {
+		}, /* @__PURE__ */ e.createElement("p", null, /* @__PURE__ */ e.createElement($d, { id: c.thinking[0] }), /* @__PURE__ */ e.createElement("span", { className: "ws-think" }, /* @__PURE__ */ e.createElement("i", null), /* @__PURE__ */ e.createElement("i", null), /* @__PURE__ */ e.createElement("i", null))))), /* @__PURE__ */ e.createElement("div", { className: "ws-toasts" }, c.toasts.map((t) => /* @__PURE__ */ e.createElement("div", {
 			key: t.id,
 			className: "ws-toast ws-glass",
 			"data-tone": t.tone
@@ -17458,7 +17503,9 @@ function ef(t) {
 		}), k && /* @__PURE__ */ e.createElement("div", {
 			className: "ws-asset-pop ws-involved ws-glass",
 			role: "dialog",
-			"aria-label": "Get Involved"
+			"aria-label": "Get Involved",
+			style: j.style,
+			onPointerDown: j.onPointerDown
 		}, /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-x ws-card-x",
@@ -17472,7 +17519,7 @@ function ef(t) {
 			strokeWidth: "1.5",
 			strokeLinecap: "round",
 			"aria-hidden": "true"
-		}, /* @__PURE__ */ e.createElement("path", { d: "M5.5 5.5l13 13M18.5 5.5l-13 13" }))), /* @__PURE__ */ e.createElement("div", { className: "ws-asset-pop-head" }, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, "🤝"), /* @__PURE__ */ e.createElement("div", null, /* @__PURE__ */ e.createElement("b", null, "Get Involved"), /* @__PURE__ */ e.createElement("small", null, "Volunteer with the CareCraft World Builder"))), /* @__PURE__ */ e.createElement("p", null, "The CareCraft Buzz App is a talk-first world for older adults and the people who care for them. Volunteers help shape how its AI listens, answers and builds."), /* @__PURE__ */ e.createElement("p", null, "No AI experience is needed. Caregivers, grandkids, designers, developers and neighbors are all welcome."), /* @__PURE__ */ e.createElement("p", null, "Join our senior interaction study using Senara World Builder"), /* @__PURE__ */ e.createElement("div", {
+		}, /* @__PURE__ */ e.createElement("path", { d: "M5.5 5.5l13 13M18.5 5.5l-13 13" }))), /* @__PURE__ */ e.createElement("div", { className: "ws-asset-pop-head" }, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, "🤝"), /* @__PURE__ */ e.createElement("div", null, /* @__PURE__ */ e.createElement("b", null, "Get Involved"), /* @__PURE__ */ e.createElement("small", null, "Volunteer with the CareCraft World Builder"))), /* @__PURE__ */ e.createElement("p", null, "The CareCraft Buzz App is a talk-first world for older adults and the people who care for them."), /* @__PURE__ */ e.createElement("p", null, "Join our senior interaction study using Senara World Builder"), /* @__PURE__ */ e.createElement("div", {
 			className: "ws-row",
 			style: {
 				marginTop: 14,
@@ -17497,7 +17544,7 @@ function ef(t) {
 			type: "button",
 			className: "ws-x ws-card-x",
 			onClick: () => {
-				Me(), se("");
+				Ne(), se("");
 			},
 			"aria-label": "Stop dictation and close",
 			title: "Close"
@@ -17511,7 +17558,7 @@ function ef(t) {
 		}, /* @__PURE__ */ e.createElement("path", { d: "M5.5 5.5l13 13M18.5 5.5l-13 13" }))), /* @__PURE__ */ e.createElement("b", null, "Speak now"), /* @__PURE__ */ e.createElement("span", null, "Press the ", /* @__PURE__ */ e.createElement("kbd", null, "🎤"), " dictation key, or ", /* @__PURE__ */ e.createElement("kbd", null, "🌐 fn"), " twice, and talk. It sends when you pause."), /* @__PURE__ */ e.createElement("small", null, "Dictation is turned on in System Settings → Keyboard. Tap the microphone again to stop.")), !n.settings.micSmall && /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-mic-x",
-			onClick: () => Ze({ micSmall: !0 }),
+			onClick: () => et({ micSmall: !0 }),
 			"aria-label": "Close the talk circle",
 			title: "Close the talk circle (talk with the microphone by “Talk to”)"
 		}, /* @__PURE__ */ e.createElement("svg", {
@@ -17529,10 +17576,10 @@ function ef(t) {
 			"data-on": c.listening || H,
 			onPointerDown: () => V.log("talk", "talk button pressed"),
 			onClick: () => {
-				je(c.listening || H ? "stop" : "start"), Ne();
+				je(c.listening || H ? "stop" : "start"), Pe();
 			},
 			disabled: !we() && !H,
-			"aria-label": c.listening ? "Stop listening" : H ? "Stop dictation" : `Talk to ${Ke}`
+			"aria-label": c.listening ? "Stop listening" : H ? "Stop dictation" : `Talk to ${Ye}`
 		}, /* @__PURE__ */ e.createElement("svg", {
 			className: "ws-mic-level",
 			viewBox: "0 0 100 100",
@@ -17555,11 +17602,11 @@ function ef(t) {
 			width: "12",
 			height: "12",
 			rx: "3"
-		})) : Je ? /* @__PURE__ */ e.createElement("span", {
+		})) : Ze ? /* @__PURE__ */ e.createElement("span", {
 			key: n.settings.target,
 			className: "ws-mic-face",
 			"aria-hidden": "true"
-		}, Je, /* @__PURE__ */ e.createElement("svg", {
+		}, Ze, /* @__PURE__ */ e.createElement("svg", {
 			className: "ws-mic-badge",
 			viewBox: "0 0 24 24",
 			fill: "none",
@@ -17617,7 +17664,7 @@ function ef(t) {
 			type: "button",
 			className: "ws-suggest-help",
 			"aria-pressed": !n.settings.ideasHidden,
-			onClick: () => Ze({ ideasHidden: !n.settings.ideasHidden }),
+			onClick: () => et({ ideasHidden: !n.settings.ideasHidden }),
 			"aria-label": n.settings.ideasHidden ? "Show ideas" : "Hide ideas",
 			title: n.settings.ideasHidden ? "Show ideas" : "Hide ideas"
 		}, n.settings.ideasHidden ? "?" : /* @__PURE__ */ e.createElement("svg", {
@@ -17640,22 +17687,22 @@ function ef(t) {
 			className: "ws-suggest-season",
 			tabIndex: n.settings.ideasHidden ? -1 : void 0,
 			onClick: () => E(!0),
-			"aria-label": `Change Seasons (now ${Te.name})`
-		}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, Te.icon), "Change Seasons"), Be.map((t) => /* @__PURE__ */ e.createElement("button", {
+			"aria-label": `Change Seasons (now ${De.name})`
+		}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, De.icon), "Change Seasons"), Ge.map((t) => /* @__PURE__ */ e.createElement("button", {
 			key: t,
 			type: "button",
 			tabIndex: n.settings.ideasHidden ? -1 : void 0,
-			onClick: () => void ke(t, "text")
+			onClick: () => void Ae(t, "text")
 		}, "“", t, "”"))))), /* @__PURE__ */ e.createElement("div", { className: "ws-talk ws-glass" }, /* @__PURE__ */ e.createElement("div", { className: "ws-talk-head" }, n.settings.micSmall && /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-talk-mic",
 			"data-on": c.listening || H,
 			onPointerDown: () => V.log("talk", "talk button pressed"),
 			onClick: () => {
-				je(c.listening || H ? "stop" : "start"), Ne();
+				je(c.listening || H ? "stop" : "start"), Pe();
 			},
 			disabled: !we() && !H,
-			"aria-label": c.listening ? "Stop listening" : H ? "Stop dictation" : `Talk to ${Ke}`,
+			"aria-label": c.listening ? "Stop listening" : H ? "Stop dictation" : `Talk to ${Ye}`,
 			title: c.listening ? "Stop listening" : "Tap to talk"
 		}, c.listening || H ? /* @__PURE__ */ e.createElement("svg", {
 			viewBox: "0 0 24 24",
@@ -17685,20 +17732,20 @@ function ef(t) {
 			height: "11",
 			rx: "3",
 			fill: "currentColor"
-		}), /* @__PURE__ */ e.createElement("path", { d: "M5 11a7 7 0 0 0 14 0M12 18v3" }))), /* @__PURE__ */ e.createElement("span", { className: "ws-talk-to" }, "Talk to ", /* @__PURE__ */ e.createElement("b", null, Ge === "all" ? "everyone" : Ke), /* @__PURE__ */ e.createElement("small", null, " – ", Ye))), /* @__PURE__ */ e.createElement("form", {
+		}), /* @__PURE__ */ e.createElement("path", { d: "M5 11a7 7 0 0 0 14 0M12 18v3" }))), /* @__PURE__ */ e.createElement("span", { className: "ws-talk-to" }, "Talk to ", /* @__PURE__ */ e.createElement("b", null, Je === "all" ? "everyone" : Ye), /* @__PURE__ */ e.createElement("small", null, " – ", Qe))), /* @__PURE__ */ e.createElement("form", {
 			className: "ws-compose",
 			onSubmit: (e) => {
-				e.preventDefault(), ke(oe, "text");
+				e.preventDefault(), Ae(oe, "text");
 			}
 		}, /* @__PURE__ */ e.createElement("input", {
-			ref: he,
+			ref: ge,
 			"data-dictating": H,
 			className: `ws-input${c.listening ? " ws-interim" : ""}`,
 			value: c.listening ? c.interim || "Listening…" : oe,
 			readOnly: c.listening,
 			onChange: (e) => se(e.target.value),
-			placeholder: H ? "Speak now…" : `Say or type to ${Ke}… “a tall hot cocoa”, “plant three trees”`,
-			"aria-label": `Message ${Ke}`
+			placeholder: H ? "Speak now…" : `Say or type to ${Ye}… “a tall hot cocoa”, “plant three trees”`,
+			"aria-label": `Message ${Ye}`
 		}), /* @__PURE__ */ e.createElement("button", {
 			className: "ws-send",
 			"aria-label": "Send"
@@ -17712,7 +17759,7 @@ function ef(t) {
 		}, /* @__PURE__ */ e.createElement("path", { d: "M5 12h14M13 6l6 6-6 6" }))))))));
 	};
 }
-function tf({ s: t, hot: n }) {
+function nf({ s: t, hot: n }) {
 	let r = Object.values(t.keys).reduce((e, t) => e + t, 0);
 	return /* @__PURE__ */ e.createElement(e.Fragment, null, /* @__PURE__ */ e.createElement("p", {
 		className: "ws-muted",
@@ -17724,7 +17771,7 @@ function tf({ s: t, hot: n }) {
 	}, /* @__PURE__ */ e.createElement("kbd", null, r.key), /* @__PURE__ */ e.createElement("b", null, r.label), t.keys[r.key] ? /* @__PURE__ */ e.createElement("small", { className: "ws-muted" }, t.keys[r.key], "×") : null))));
 }
 // src/buzz.ts
-function nf(e, t, n) {
+function rf(e, t, n) {
 	let r = null, i = null, a = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Set(), s = null, c = (e) => {
 		if (typeof e == "string" && e) {
 			if (e.startsWith("data:image/")) return e.startsWith("data:image/svg") ? void 0 : e;
@@ -17822,20 +17869,20 @@ function nf(e, t, n) {
 	} };
 }
 // src/styles.ts
-var rf = "\n.ws-root { --ws-scale: 1; --ws-r: 22px; --ws-dock-h: calc(125px + 26px * var(--ws-scale)); --ws-font: ui-rounded, \"SF Pro Rounded\", \"Nunito\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  position: relative; height: 100%; min-height: 560px; font-family: var(--ws-font); color: var(--ws-ink); font-size: calc(17px * var(--ws-scale));\n  -webkit-font-smoothing: antialiased; }\n.ws-root { --ws-fill: rgba(255,255,255,.6); --ws-fill-hi: rgba(255,255,255,.85); --ws-solid: #ffffff; --ws-on-ink: #ffffff; --ws-edge: rgba(255,255,255,.55);\n  --ws-halo: rgba(255,255,255,.8); --ws-shadow: rgba(20,20,40,.35); --ws-good: #17794a; --ws-warn: #8a5200; --ws-bad: #a32626; }\n.ws-root[data-mode=\"dark\"] { color-scheme: dark; --ws-fill: rgba(255,255,255,.07); --ws-fill-hi: rgba(255,255,255,.13); --ws-on-ink: #15151c; --ws-edge: rgba(255,255,255,.1);\n  --ws-halo: rgba(0,0,0,.7); --ws-shadow: rgba(0,0,0,.6); --ws-good: #7fe0a8; --ws-warn: #ffc46b; --ws-bad: #ff9a9a; }\n/* In dark mode a chosen tab, chip or pill, and the send button, stay dark: the season's color marks them instead of a white fill. */\n.ws-root[data-mode=\"dark\"] .ws-tab[aria-selected=\"true\"], .ws-root[data-mode=\"dark\"] .ws-chip[aria-pressed=\"true\"], .ws-root[data-mode=\"dark\"] .ws-pill[aria-pressed=\"true\"] { background: var(--ws-glass-strong); color: var(--ws-ink); border-color: var(--ws-accent); box-shadow: inset 0 0 0 1px var(--ws-accent); }\n.ws-root[data-mode=\"dark\"] .ws-send { background: var(--ws-glass-strong); color: var(--ws-ink); box-shadow: inset 0 0 0 1.5px var(--ws-accent); }\n.ws-root *, .ws-root *::before, .ws-root *::after { box-sizing: border-box; }\n.ws-root, .ws-root * { transition-property: background-color, border-color, color, box-shadow; transition-duration: .6s; transition-timing-function: ease; }\n#fullscreen.ws-stage { position: absolute; inset: 0; overflow: hidden; isolation: isolate;\n  background: radial-gradient(120% 90% at 20% 0%, var(--ws-sky-1), transparent 60%), radial-gradient(110% 80% at 100% 100%, var(--ws-sky-3), transparent 55%), linear-gradient(160deg, var(--ws-sky-1), var(--ws-sky-2)); }\n#fullscreen.ws-stage.ws-kiosk { position: fixed; inset: 0; z-index: 2147483000; }\n.ws-world { position: absolute; inset: 0; z-index: 0; }\n.ws-world-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }\n.ws-world-canvas:active { cursor: grabbing; }\n.ws-move-bar { position: absolute; z-index: 12; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 76px; display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 16px; border-radius: 999px; max-width: calc(100% - 32px); animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-asset-pop { position: absolute; z-index: 12; left: 0; right: 0; margin: 0 auto; top: 76px; width: min(600px, calc(100% - 32px)); max-height: calc(100% - 96px); overflow-y: auto; scrollbar-width: thin; padding: 18px 22px 18px; border-radius: 24px; color: var(--ws-ink); animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-asset-pop-head { display: flex; align-items: center; gap: 12px; padding-right: 36px; }\n.ws-asset-pop-head > span { font-size: 38px; line-height: 1; }\n.ws-asset-pop-head b { display: block; font-size: 1.2em; }\n.ws-asset-pop-head small { display: block; font-size: .85em; font-weight: 700; color: var(--ws-ink-soft); }\n.ws-asset-pop p { margin: 10px 0 0; font-size: .95em; line-height: 1.45; }\n.ws-asset-pop-shot { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-top: 14px; border-radius: 16px; box-shadow: 0 10px 28px -16px var(--ws-shadow); }\n.ws-asset-pop a.ws-chip { text-decoration: none; color: var(--ws-ink); }\n/* Get Involved sits in the middle of the screen, top to bottom (auto margins, since the ws-in animation owns transform). */\n.ws-asset-pop.ws-involved { top: 0; bottom: 0; margin: auto; height: fit-content; }\n.ws-move-what { display: flex; align-items: center; gap: 10px; margin-right: 6px; min-width: 0; }\n.ws-move-what > span:first-child { font-size: 28px; line-height: 1; }\n.ws-move-what b { display: block; font-size: 1em; color: var(--ws-ink); }\n.ws-move-what small { display: block; font-size: .78em; font-weight: 600; color: var(--ws-ink-soft); white-space: nowrap; }\n.ws-move-turn { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--ws-line); background: var(--ws-fill); color: var(--ws-ink); cursor: pointer; }\n.ws-move-turn:hover { background: var(--ws-fill-hi); }\n.ws-move-delete { white-space: nowrap; }\n.ws-move-delete:not([data-variant]) { background: var(--ws-fill); color: var(--ws-bad); border: 1px solid var(--ws-line); box-shadow: none; }\n.ws-drift { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }\n.ws-drift span { position: absolute; top: -8%; font-size: 26px; opacity: .8; animation: ws-fall linear infinite; filter: drop-shadow(0 4px 6px rgba(0,0,0,.12)); }\n@keyframes ws-fall { 0% { transform: translate3d(0,-10vh,0) rotate(0) } 100% { transform: translate3d(var(--dx, 40px), 115vh, 0) rotate(var(--rot, 360deg)) } }\n.ws-wipe { position: absolute; z-index: 1; width: 40px; height: 40px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, var(--ws-glow), transparent 70%);\n  animation: ws-wipe 1.4s cubic-bezier(.2,.7,.2,1) forwards; }\n@keyframes ws-wipe { from { transform: translate(-50%,-50%) scale(0); opacity: 1 } to { transform: translate(-50%,-50%) scale(80); opacity: 0 } }\n\n.ws-glass { background: var(--ws-glass); backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5);\n  border: 0; box-shadow: 0 18px 50px -18px var(--ws-shadow); border-radius: var(--ws-r); }\n\n/* top bar */\n.ws-top { position: absolute; z-index: 10; top: 16px; left: 16px; right: 16px; display: flex; align-items: center; gap: 12px; pointer-events: none; }\n.ws-top > * { pointer-events: auto; }\n/* The lower-left corner, 10px in; the X (upper right) and ? (lower right) sit in its right edge. Closed, only the season icon shows. */\n.ws-hello { position: absolute; z-index: 9; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 14px; padding: 10px 44px 10px 12px; }\n.ws-hello[data-closed=\"true\"] { padding: 6px; border-radius: 22px; }\n.ws-hello .ws-hello-corner-x { position: absolute; top: 5px; right: 5px; width: 30px; height: 30px; margin: 0; }\n/* The greeting's close X is a bare X, with no circle around it. */\n.ws-root[data-mode] .ws-hello .ws-hello-corner-x { border: 0; background: none; box-shadow: none; opacity: .75; }\n.ws-root[data-mode] .ws-hello .ws-hello-corner-x:hover { opacity: 1; }\n.ws-hello-icon { flex: none; border: 0; padding: 0; cursor: pointer; width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; font-size: 28px; background: linear-gradient(135deg, var(--ws-accent), var(--ws-accent-2)); box-shadow: 0 6px 18px -6px var(--ws-accent); }\n.ws-hello-seasons { display: flex; gap: 10px; }\n.ws-hello-season { width: 48px; height: 48px; border-radius: 16px; border: 0; padding: 0; display: grid; place-items: center; font-size: 28px; background: var(--ws-fill-hi); cursor: pointer; animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-hello-season:nth-child(2) { animation-delay: .04s; }\n.ws-hello-season:nth-child(3) { animation-delay: .08s; }\n.ws-hello-season:nth-child(4) { animation-delay: .12s; }\n.ws-hello-season[aria-pressed=\"true\"] { background: linear-gradient(135deg, var(--ws-accent), var(--ws-accent-2)); box-shadow: 0 6px 18px -6px var(--ws-accent); }\n.ws-hello-season:hover { background: var(--ws-solid); }\n.ws-hello b { display: block; font-size: 1.2em; letter-spacing: -.01em; white-space: nowrap; }\n.ws-hello b span { font-weight: 600; color: var(--ws-ink-soft); }\n.ws-hello small { color: var(--ws-ink-soft); font-size: .85em; }\n.ws-clock { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.5em; padding: 10px 18px; letter-spacing: -.02em; }\n.ws-spacer { flex: 1; }\n.ws-pill { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: .9em; font-weight: 600; color: var(--ws-ink);\n  border: 1px solid var(--ws-line); background: var(--ws-glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); cursor: pointer; }\n.ws-pill:hover { background: var(--ws-glass-strong); }\n.ws-settings-wrap { position: relative; }\n.ws-settings { position: absolute; top: calc(100% + 10px); right: 0; width: min(340px, calc(100vw - 32px)); padding: 16px 18px 18px; display: grid; gap: 16px; animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-settings { max-height: calc(100vh - 110px); overflow-y: auto; scrollbar-width: thin; }\n.ws-settings[data-wide=\"true\"] { width: min(440px, calc(100vw - 32px)); }\n.ws-settings .ws-h { margin: 0; font-size: 1.25em; letter-spacing: .02em; text-transform: none; color: var(--ws-ink); }\n.ws-set-row { display: grid; gap: 6px; }\n.ws-set-row > b { font-size: .8em; text-transform: uppercase; letter-spacing: .06em; color: var(--ws-ink-soft); }\n.ws-set-status { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }\n.ws-set-row small { font-size: .82em; line-height: 1.4; }\n.ws-set-choices { display: flex; gap: 8px; flex-wrap: wrap; }\n.ws-pill-icon { width: 44px; padding: 0; justify-content: center; }\n.ws-pill.ws-pill-icon[aria-pressed=\"true\"] { background: var(--ws-glass); color: var(--ws-ink); border-color: var(--ws-line); }\n.ws-pill[aria-pressed=\"true\"] { background: var(--ws-ink); color: var(--ws-on-ink); border-color: transparent; }\n.ws-dot { width: 10px; height: 10px; border-radius: 50%; background: #9aa; box-shadow: 0 0 0 3px rgba(150,170,170,.2); }\n.ws-dot[data-on=\"true\"] { background: #2fbf71; box-shadow: 0 0 0 3px rgba(47,191,113,.22); }\n\n/* left panel */\n/* The panel is as tall as what it holds, up to the space above the dock, where it starts to scroll. */\n.ws-panel { position: absolute; z-index: 9; top: 92px; left: 126px; max-height: calc(100% - 92px - var(--ws-dock-h) - 30px); width: min(540px, calc(100% - 142px)); display: flex; flex-direction: column; overflow: hidden;\n  transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; }\n.ws-panel[data-open=\"false\"] { transform: translateX(calc(-100% - 134px)); opacity: 0; pointer-events: none; }\n.ws-panel-scroll { overflow-y: auto; padding: 16px; display: grid; align-content: start; gap: 18px; scrollbar-width: thin; flex: 0 1 auto; min-height: 0; }\n.ws-tabs { position: absolute; z-index: 11; top: 18px; left: 16px; right: 260px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; }\n.ws-tab { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ws-fill); font: inherit; font-size: .86em; font-weight: 700; color: var(--ws-ink); cursor: pointer; flex: none; white-space: nowrap; background: var(--ws-glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 8px 24px -14px var(--ws-shadow); }\n.ws-tabs .ws-tab { border: 1px solid var(--ws-line); }\n.ws-tab span { font-size: 1.2em; }\n.ws-tab-name { font-weight: inherit; }\n.ws-tab-narrow, .ws-tabs-more { display: none; }\n.ws-tabs-menu { position: absolute; z-index: 12; top: calc(100% + 8px); left: 2px; min-width: 230px; max-height: calc(100vh - 120px); overflow-y: auto; padding: 6px; border-radius: 18px; background: var(--ws-solid); box-shadow: 0 18px 40px -16px var(--ws-shadow); display: grid; gap: 2px; animation: ws-in .25s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-tabs-menu button { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border: 0; border-radius: 12px; background: none; font: inherit; font-size: .95em; font-weight: 700; color: var(--ws-ink); text-align: left; cursor: pointer; }\n.ws-tabs-menu button span { font-size: 1.3em; }\n.ws-tabs-menu button:hover { background: var(--ws-fill-hi); }\n.ws-tabs-menu button[aria-current=\"true\"] { background: var(--ws-fill-hi); box-shadow: inset 0 0 0 2px var(--ws-accent); }\n.ws-tabs-more .ws-tab-menu[data-active=\"true\"], .ws-tabs-more .ws-tab-menu[aria-expanded=\"true\"] { box-shadow: 0 0 0 1.5px var(--ws-accent); }\n.ws-tab:hover { background: var(--ws-glass-strong); }\n.ws-tab[aria-selected=\"true\"] { background: var(--ws-ink); color: var(--ws-on-ink); }\n.ws-tab.ws-tab-menu { width: 40px; min-height: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 50%; background: var(--ws-solid); color: var(--ws-ink); }\n.ws-tab.ws-tab-menu[aria-selected=\"true\"] { box-shadow: 0 0 0 1.5px var(--ws-accent); }\n.ws-root[data-mode=\"dark\"] .ws-tab.ws-tab-menu { background: var(--ws-glass); color: var(--ws-ink); }\n.ws-root[data-mode=\"dark\"] .ws-tab.ws-tab-menu:hover, .ws-root[data-mode=\"dark\"] .ws-tab.ws-tab-menu[aria-selected=\"true\"] { background: var(--ws-glass-strong); }\n.ws-panel .ws-card { padding: 0; background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; animation: none; }\n.ws-panel .ws-card-x { top: -8px; right: -8px; }\n.ws-panel .ws-card-x.ws-panel-x { top: 6px; right: 6px; z-index: 1; }\n.ws-panel-scroll.ws-panel-lists { padding-top: 14px; }\n.ws-panel-sub { margin: -10px 0 0 4px; }\n.ws-panel-sub .ws-chip { min-height: 32px; padding: 0 12px; font-size: .8em; }\n.ws-panel-title { margin: 0 44px 0 4px; font-size: 1.35em; font-weight: 800; letter-spacing: -.01em; color: var(--ws-ink); line-height: 34px; }\n.ws-h { margin: 0 0 8px; font-size: .78em; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--ws-ink-soft); display: flex; align-items: center; justify-content: space-between; }\n.ws-seasons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }\n.ws-diag-grid { display: grid; grid-template-columns: max-content 1fr; gap: 5px 12px; margin: 0 0 10px; font-size: .84em; }\n.ws-diag-grid dt { color: var(--ws-ink-soft); font-weight: 600; }\n.ws-diag-grid dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }\n.ws-diag-grid dd[data-tone=\"good\"] { color: var(--ws-good); }\n.ws-diag-grid dd[data-tone=\"warn\"] { color: var(--ws-warn); }\n.ws-diag-grid dd[data-tone=\"bad\"] { color: var(--ws-bad); }\n.ws-diag-tests { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }\n.ws-diag-level { height: 10px; border-radius: 5px; background: var(--ws-fill-hi); overflow: hidden; margin-bottom: 10px; }\n.ws-diag-level i { display: block; height: 100%; border-radius: 5px; background: var(--ws-accent); transition: width .08s linear; }\n.ws-diag-log { font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 300px; overflow: auto; padding: 8px 10px; border-radius: 12px; background: var(--ws-fill); }\n.ws-diag-log div { padding: 2px 0; border-bottom: 1px solid var(--ws-line); overflow-wrap: anywhere; }\n.ws-diag-log span { color: var(--ws-ink-soft); }\n.ws-diag-log div[data-level=\"good\"] { color: var(--ws-good); }\n.ws-diag-log div[data-level=\"warn\"] { color: var(--ws-warn); }\n.ws-diag-log div[data-level=\"error\"] { color: var(--ws-bad); font-weight: 700; }\n.ws-diag-details { margin-top: 10px; font-size: .85em; }\n.ws-diag-details summary { cursor: pointer; font-weight: 700; }\n.ws-diag-report { margin-top: 6px; min-height: 160px; font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }\n/* Day, Night and Match computer share one line. */\n.ws-modes { display: flex; flex-wrap: nowrap; gap: 6px; margin-top: 8px; }\n.ws-modes .ws-chip { min-height: 36px; padding: 0 10px; font-size: .8em; white-space: nowrap; flex: 0 1 auto; min-width: 0; }\n.ws-season { display: grid; justify-items: center; gap: 2px; padding: 10px 0 8px; border-radius: 16px; border: 2px solid transparent; background: var(--ws-fill); cursor: pointer; font: inherit; font-size: .78em; font-weight: 700; color: var(--ws-ink); }\n.ws-season span { font-size: 26px; transition: transform .4s cubic-bezier(.3,1.6,.4,1); }\n.ws-season:hover span { transform: scale(1.18) rotate(-8deg); }\n.ws-season[aria-pressed=\"true\"] { border-color: var(--ws-accent); background: var(--ws-solid); box-shadow: 0 8px 20px -10px var(--ws-accent); }\n.ws-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }\n.ws-check { display: grid; grid-template-columns: 30px 40px 1fr auto; align-items: center; gap: 10px; min-height: 58px; padding: 6px 10px; border-radius: 16px; cursor: pointer; user-select: none; }\n.ws-check:hover { background: var(--ws-fill); }\n.ws-check-box { display: grid; place-items: center; cursor: pointer; align-self: stretch; }\n.ws-check-open { grid-column: 2 / -1; display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 10px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }\n.ws-check input { position: absolute; opacity: 0; pointer-events: none; }\n.ws-box { width: 30px; height: 30px; border-radius: 10px; border: 2.5px solid var(--ws-line); background: var(--ws-solid); display: grid; place-items: center; transition: all .25s cubic-bezier(.3,1.5,.4,1); }\n.ws-box svg { width: 18px; height: 18px; stroke: white; stroke-width: 3.4; fill: none; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .3s ease .05s; }\n.ws-check input:checked + .ws-box { background: var(--ws-accent); border-color: var(--ws-accent); transform: scale(1.06); }\n.ws-check input:checked + .ws-box svg { stroke-dashoffset: 0; }\n.ws-check input:focus-visible + .ws-box { outline: 3px solid var(--ws-accent-2); outline-offset: 2px; }\n.ws-check-icon { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; font-size: 22px; background: var(--ws-chip); }\n.ws-check-text b { display: block; font-size: .98em; line-height: 1.15; }\n.ws-check-text small { display: block; color: var(--ws-ink-soft); font-size: .78em; line-height: 1.25; margin-top: 2px; }\n.ws-kbd { font: 700 .72em/1 var(--ws-font); padding: 5px 7px; border-radius: 7px; border: 1px solid var(--ws-line); color: var(--ws-ink-soft); background: var(--ws-fill); }\n.ws-goal-group { font-size: .8em; font-weight: 700; color: var(--ws-ink-soft); margin: 8px 0 2px 4px; }\n\n/* cards */\n.ws-card { position: relative; padding: 16px 18px 18px; animation: ws-in .5s cubic-bezier(.2,.9,.25,1.15) both; flex: none; }\n.ws-card[data-focus=\"true\"] { box-shadow: 0 0 0 3px var(--ws-accent), 0 18px 50px -18px var(--ws-shadow); }\n@keyframes ws-in { from { opacity: 0; transform: translateY(18px) scale(.96) } to { opacity: 1; transform: none } }\n.ws-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-right: 30px; }\n.ws-card-head h3 { margin: 0; font-size: 1.12em; letter-spacing: -.01em; }\n.ws-card-head .ws-check-icon { width: 38px; height: 38px; }\n.ws-card-head small { display: block; font-size: .72em; color: var(--ws-ink-soft); font-weight: 500; }\n/* Icon buttons set their own padding and sizing, so a host page's button styles (Buzz adds padding) can't push the icon off center. */\n.ws-x, .ws-more, .ws-move-turn, .ws-mic, .ws-send { padding: 0; box-sizing: border-box; }\n.ws-x svg, .ws-more svg, .ws-move-turn svg, .ws-send svg { display: block; flex: none; }\n/* Each round icon is pinned to the middle of its button, whatever alignment, margins or padding the host adds. */\n.ws-x, .ws-more, .ws-move-turn, .ws-send, .ws-chat-x, .ws-hello-x { position: relative; }\n.ws-pill-icon svg, .ws-tab-menu svg { margin: 0; flex: none; }\n.ws-x svg, .ws-more svg, .ws-move-turn svg, .ws-send svg, .ws-chat-x svg, .ws-hello-x svg, .ws-mic-x svg { position: absolute; inset: 0; margin: auto; }\n.ws-x { margin-left: auto; width: 38px; height: 38px; border-radius: 12px; border: 0; background: transparent; color: var(--ws-ink-soft); font-size: 22px; cursor: pointer; }\n.ws-x:hover { background: var(--ws-fill-hi); color: var(--ws-ink); }\n.ws-card-x { position: absolute; top: 3px; right: 3px; width: 40px; height: 40px; margin: 0; border-radius: 50%; display: grid; place-items: center; }\n.ws-card-x svg { width: 24px; height: 24px; }\n.ws-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }\n.ws-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }\n.ws-tile { display: grid; justify-items: center; gap: 4px; padding: 12px 6px 10px; min-height: 92px; border-radius: 16px; border: 2px solid transparent; background: var(--ws-fill); cursor: pointer;\n  font: inherit; font-size: .82em; font-weight: 700; color: var(--ws-ink); text-align: center; line-height: 1.15; }\n.ws-tile span { font-size: 30px; line-height: 1; transition: transform .3s cubic-bezier(.3,1.6,.4,1); }\n.ws-tile:hover span { transform: scale(1.15) translateY(-2px); }\n.ws-tile[aria-pressed=\"true\"] { border-color: var(--ws-accent); background: var(--ws-solid); }\n.ws-tile em { font-style: normal; font-weight: 600; color: var(--ws-ink-soft); font-size: .9em; }\n.ws-views { display: flex; justify-content: flex-end; gap: 4px; margin: -4px 0 10px; }\n.ws-views button { width: 44px; height: 40px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--ws-line); background: transparent; color: var(--ws-ink-soft); cursor: pointer; }\n.ws-views button:hover { background: var(--ws-fill); color: var(--ws-ink); }\n.ws-views button[aria-pressed=\"true\"] { background: var(--ws-fill-hi); color: var(--ws-ink); box-shadow: inset 0 0 0 2px var(--ws-accent); }\n.ws-prod-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }\n.ws-prod-row { width: 100%; display: flex; align-items: center; gap: 14px; padding: 8px 14px 8px 8px; border-radius: 16px; border: 2px solid transparent; background: var(--ws-fill); color: var(--ws-ink); font: inherit; text-align: left; cursor: pointer; }\n.ws-prod-row[aria-pressed=\"true\"] { border-color: var(--ws-accent); background: var(--ws-solid); }\n.ws-prod-pic { flex: none; width: 72px; height: 72px; display: grid; place-items: center; font-size: 44px; line-height: 1; border-radius: 12px; background: var(--ws-glass-strong); transition: transform .3s cubic-bezier(.3,1.6,.4,1); }\n.ws-prod-row:hover .ws-prod-pic { transform: scale(1.06); }\n.ws-prod-text { display: grid; gap: 2px; min-width: 0; }\n.ws-prod-text b { font-size: 1.05em; }\n.ws-prod-text small { color: var(--ws-ink-soft); font-weight: 600; }\n.ws-prod-text em { font-style: normal; font-size: .85em; font-weight: 700; color: var(--ws-ink-soft); }\n.ws-prod-row[aria-pressed=\"true\"] .ws-prod-text em { color: var(--ws-ink); }\n.ws-photo { position: absolute; inset: 0; z-index: 30; display: grid; grid-template-rows: 1fr auto auto; justify-items: center; align-items: center; gap: 18px; padding: 70px 24px 36px;\n  background: var(--ws-solid); color: var(--ws-ink); animation: ws-photo-in .25s ease-out; }\n@keyframes ws-photo-in { from { opacity: 0; } to { opacity: 1; } }\n.ws-photo-pic { font-size: min(46vh, 60vw); line-height: 1; animation: ws-photo-pop .35s cubic-bezier(.3,1.4,.4,1); }\n@keyframes ws-photo-pop { from { transform: scale(.85); opacity: .3; } to { transform: none; opacity: 1; } }\n.ws-photo-text { display: grid; justify-items: center; gap: 6px; text-align: center; }\n.ws-photo-text b { font-size: 2em; }\n.ws-photo-text span { font-size: 1.2em; font-weight: 600; color: var(--ws-ink-soft); margin-bottom: 6px; }\n.ws-photo-nav { display: flex; align-items: center; gap: 22px; }\n.ws-photo-arrow, .ws-photo-x { display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--ws-line); background: var(--ws-fill); color: var(--ws-ink); cursor: pointer; }\n.ws-photo-arrow { width: 68px; height: 68px; }\n.ws-photo-arrow:hover, .ws-photo-x:hover { background: var(--ws-fill-hi); }\n.ws-photo-count { min-width: 90px; text-align: center; font-size: 1.25em; font-weight: 800; font-variant-numeric: tabular-nums; }\n.ws-photo-x { position: absolute; top: 18px; right: 18px; width: 56px; height: 56px; }\n.ws-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 20px; border-radius: 16px; border: 0; cursor: pointer;\n  font: inherit; font-weight: 800; font-size: 1em; background: var(--ws-accent); color: var(--ws-accent-ink); box-shadow: 0 10px 24px -12px var(--ws-accent); }\n.ws-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }\n.ws-btn:active { transform: translateY(1px); }\n.ws-btn:disabled { opacity: .45; cursor: default; transform: none; }\n.ws-btn[data-variant=\"soft\"] { background: var(--ws-fill-hi); color: var(--ws-ink); box-shadow: none; border: 1px solid var(--ws-line); }\n.ws-btn[data-variant=\"alt\"] { background: var(--ws-accent-2); color: white; box-shadow: 0 10px 24px -12px var(--ws-accent-2); }\n.ws-btn[data-variant=\"danger\"] { background: #d63c3c; color: white; box-shadow: 0 10px 24px -12px #d63c3c; }\n.ws-btn[data-size=\"sm\"] { min-height: 40px; padding: 0 14px; font-size: .86em; border-radius: 12px; }\n.ws-btn[data-block=\"true\"] { width: 100%; }\n.ws-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--ws-line); background: var(--ws-fill);\n  font: inherit; font-size: .86em; font-weight: 700; color: var(--ws-ink); cursor: pointer; }\n.ws-chip[aria-pressed=\"true\"] { background: var(--ws-ink); color: var(--ws-on-ink); border-color: var(--ws-ink); }\n.ws-muted { color: var(--ws-ink-soft); font-size: .86em; }\n.ws-sub { margin: 14px 0 8px; font-size: .8em; font-weight: 800; color: var(--ws-ink-soft); text-transform: uppercase; letter-spacing: .08em; }\n.ws-input { width: 100%; min-height: 52px; padding: 12px 16px; border-radius: 16px; border: 2px solid var(--ws-line); background: var(--ws-fill-hi); font: inherit; color: var(--ws-ink); outline: 0; }\n.ws-input:focus { border-color: var(--ws-accent); }\n.ws-items { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }\n.ws-item { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--ws-fill); font-size: .92em; }\n.ws-item small { display: block; color: var(--ws-ink-soft); font-size: .8em; }\n.ws-badge { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; font-size: .74em; font-weight: 800; background: var(--ws-chip); color: var(--ws-ink); white-space: nowrap; }\n.ws-badge[data-tone=\"good\"] { background: rgba(47,191,113,.18); color: var(--ws-good); }\n.ws-badge[data-tone=\"warn\"] { background: rgba(240,160,30,.2); color: var(--ws-warn); }\n.ws-badge[data-tone=\"bad\"] { background: rgba(214,60,60,.16); color: var(--ws-bad); }\n.ws-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 8px; }\n.ws-steps i { height: 6px; border-radius: 3px; background: var(--ws-line); }\n.ws-steps i[data-on=\"true\"] { background: var(--ws-accent); }\n.ws-steps i[data-now=\"true\"] { background: linear-gradient(90deg, var(--ws-accent), rgba(255,255,255,.7), var(--ws-accent)); background-size: 200% 100%; animation: ws-shimmer 1.1s linear infinite; }\n@keyframes ws-shimmer { to { background-position: -200% 0 } }\n.ws-empty { padding: 16px; text-align: center; color: var(--ws-ink-soft); font-size: .9em; border: 2px dashed var(--ws-line); border-radius: 16px; }\n.ws-split { display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: center; }\n.ws-big { font-size: 3em; font-weight: 800; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }\n.ws-switch { position: relative; width: 52px; height: 30px; border-radius: 999px; border: 0; background: var(--ws-line); cursor: pointer; flex: none; }\n.ws-switch::after { content: \"\"; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: white; box-shadow: 0 2px 6px rgba(0,0,0,.2); transition: transform .25s cubic-bezier(.3,1.5,.4,1); }\n.ws-switch[aria-checked=\"true\"] { background: var(--ws-accent-2); }\n.ws-switch[aria-checked=\"true\"]::after { transform: translateX(22px); }\n.ws-thread { display: grid; gap: 8px; max-height: 260px; overflow-y: auto; padding: 4px; }\n.ws-msg { max-width: 85%; padding: 10px 14px; border-radius: 18px; font-size: .92em; line-height: 1.35; background: var(--ws-solid); justify-self: start; border-bottom-left-radius: 6px; }\n.ws-msg[data-me=\"true\"] { justify-self: end; background: var(--ws-accent); color: var(--ws-accent-ink); border-bottom-left-radius: 18px; border-bottom-right-radius: 6px; }\n.ws-msg[data-kind=\"help\"] { background: #d63c3c; color: white; }\n.ws-msg[data-kind=\"approval\"] { background: var(--ws-fill-hi); border: 2px dashed var(--ws-accent); }\n.ws-msg img { display: block; width: 100%; border-radius: 12px; margin-bottom: 6px; }\n.ws-msg small { display: block; opacity: .7; font-size: .76em; margin-top: 3px; }\n.ws-care-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }\n.ws-care-actions .ws-btn { flex-direction: column; min-height: 84px; font-size: .86em; gap: 2px; }\n.ws-care-actions .ws-btn span { font-size: 28px; }\n.ws-avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 1.2em; color: white; background: linear-gradient(135deg, var(--ws-accent-2), var(--ws-accent)); flex: none; }\n.ws-cupviz svg { width: 110px; height: 170px; display: block; }\n.ws-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }\n.ws-gallery figure { margin: 0; position: relative; border-radius: 14px; overflow: hidden; background: var(--ws-fill); }\n.ws-gallery img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; }\n.ws-gallery figcaption { padding: 6px 8px; font-size: .78em; display: flex; justify-content: space-between; align-items: center; gap: 6px; }\n.ws-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }\n.ws-key { display: grid; justify-items: center; align-content: start; gap: 6px; text-align: center; padding: 10px; border-radius: 14px; background: var(--ws-fill); font-size: .8em; }\n.ws-key kbd { min-width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: var(--ws-solid); border: 1px solid var(--ws-line); box-shadow: 0 3px 0 var(--ws-line); font: 800 1.1em var(--ws-font); }\n.ws-key b { font-size: 1.05em; }\n.ws-key[data-hot=\"true\"] kbd { animation: ws-press .4s ease; }\n@keyframes ws-press { 40% { transform: translateY(3px); box-shadow: none; background: var(--ws-accent); color: white } }\n.ws-ring { width: 54px; height: 54px; flex: none; }\n.ws-task { display: flex; gap: 10px; align-items: center; padding: 8px 4px; font-size: .92em; }\n.ws-task i { width: 26px; height: 26px; flex: none; border-radius: 50%; border: 2.5px solid var(--ws-line); display: grid; place-items: center; font-style: normal; font-size: 14px; color: white; transition: all .3s cubic-bezier(.3,1.5,.4,1); }\n.ws-task[data-done=\"true\"] i { background: var(--ws-accent-2); border-color: var(--ws-accent-2); transform: scale(1.08); }\n.ws-task[data-done=\"true\"] span { color: var(--ws-ink-soft); text-decoration: line-through; text-decoration-thickness: 2px; }\n.ws-project { padding: 12px; border-radius: 16px; background: var(--ws-fill); margin-bottom: 10px; }\n.ws-project-head { display: flex; align-items: center; gap: 12px; }\n.ws-project-head b { font-size: 1.02em; }\n.ws-chart { width: 100%; height: auto; display: block; overflow: visible; }\n.ws-chart text { font: 600 11px var(--ws-font); fill: var(--ws-ink-soft); }\n.ws-chart .ws-mark { fill: var(--ws-accent); transition: opacity .2s; }\n.ws-chart .ws-mark:hover { opacity: .75; }\n.ws-chart .ws-line { fill: none; stroke: var(--ws-accent-2); stroke-width: 2; }\n.ws-chart .ws-pt { fill: var(--ws-accent-2); stroke: var(--ws-solid); stroke-width: 2; }\n.ws-chart .ws-grid-line { stroke: var(--ws-line); stroke-width: 1; }\n.ws-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }\n.ws-stat { padding: 10px 12px; border-radius: 14px; background: var(--ws-fill); }\n.ws-stat b { display: block; font-size: 1.6em; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }\n.ws-stat small { color: var(--ws-ink-soft); font-size: .78em; }\n.ws-drink { display: grid; grid-template-columns: 90px 1fr; gap: 14px; align-items: center; margin: 12px 0; padding: 12px; border-radius: 18px; background: var(--ws-fill); }\n.ws-drink svg { width: 90px; height: 140px; }\n.ws-opts { display: grid; gap: 8px; }\n.ws-sweet { display: flex; gap: 6px; }\n.ws-sweet button { width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid var(--ws-line); background: var(--ws-fill-hi); cursor: pointer; font-size: 16px; }\n.ws-sweet button[aria-pressed=\"true\"] { background: var(--ws-accent); border-color: var(--ws-accent); }\n.ws-tool { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 14px; background: var(--ws-fill); font-size: .88em; }\n.ws-tool code { font: 600 .78em ui-monospace, Menlo, monospace; color: var(--ws-ink-soft); }\n.ws-log { display: grid; gap: 6px; font-size: .82em; max-height: 220px; overflow-y: auto; }\n.ws-log div { padding: 8px 10px; border-radius: 12px; background: var(--ws-fill); border-left: 4px solid var(--ws-accent-2); }\n.ws-log div[data-ok=\"false\"] { border-left-color: #d63c3c; }\n.ws-market { display: grid; gap: 8px; }\n.ws-listing { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 10px; border-radius: 14px; background: var(--ws-fill); }\n.ws-listing-art { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: white; font-weight: 800; font-size: 1.2em; }\n.ws-listing b { display: block; font-size: .95em; }\n.ws-listing small { display: block; color: var(--ws-ink-soft); font-size: .78em; line-height: 1.3; }\n\n/* interaction ribbon and toasts */\n.ws-ribbon { position: absolute; z-index: 6; top: 92px; left: 50%; transform: translateX(-50%); display: grid; gap: 6px; justify-items: center; pointer-events: none; }\n.ws-link { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: .86em; font-weight: 700; animation: ws-link 6.4s ease forwards; }\n.ws-link .ws-flow { position: relative; width: 46px; height: 4px; border-radius: 2px; background: var(--ws-line); overflow: hidden; }\n.ws-link .ws-flow::after { content: \"\"; position: absolute; inset: 0; width: 40%; border-radius: 2px; background: var(--ws-accent); animation: ws-flow 1s ease-in-out infinite; }\n@keyframes ws-flow { from { transform: translateX(-100%) } to { transform: translateX(260%) } }\n@keyframes ws-link { 0% { opacity: 0; transform: translateY(-10px) scale(.9) } 8%, 85% { opacity: 1; transform: none } 100% { opacity: 0; transform: translateY(-6px) } }\n.ws-toasts { position: absolute; z-index: 7; left: 50%; bottom: calc(var(--ws-dock-h) + 30px); transform: translateX(-50%); display: grid; gap: 8px; justify-items: center; pointer-events: none; width: min(560px, 90%); }\n.ws-toast { display: flex; align-items: center; gap: 12px; padding: 12px 18px; font-weight: 700; font-size: .98em; animation: ws-toast 5.2s ease forwards; background: var(--ws-glass-strong); }\n.ws-toast span { font-size: 26px; }\n.ws-toast[data-tone=\"good\"] { box-shadow: 0 0 0 2px rgba(47,191,113,.5), 0 18px 50px -18px var(--ws-shadow); }\n.ws-toast[data-tone=\"warn\"] { box-shadow: 0 0 0 3px rgba(214,60,60,.6), 0 18px 50px -18px var(--ws-shadow); }\n@keyframes ws-toast { 0% { opacity: 0; transform: translateY(20px) scale(.95) } 6%, 90% { opacity: 1; transform: none } 100% { opacity: 0; transform: translateY(10px) } }\n\n/* dock */\n.ws-dock { position: absolute; z-index: 8; left: 16px; right: 16px; bottom: 16px; display: grid; grid-template-columns: 1fr clamp(280px, 100% - 568px, 440px); gap: 14px; align-items: end; pointer-events: none; }\n.ws-dock > * { pointer-events: auto; }\n.ws-mic { position: absolute; z-index: 8; left: 50%; top: 50%; margin: -156px 0 0 -156px; width: 312px; height: 312px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; font-size: 120px; color: white;\n  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, color-mix(in srgb, var(--ws-accent) 70%, white) 55%, transparent), color-mix(in srgb, var(--ws-accent) 55%, transparent) 60%, color-mix(in srgb, color-mix(in srgb, var(--ws-accent) 70%, black) 55%, transparent));\n  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);\n  box-shadow: 0 18px 40px -14px color-mix(in srgb, var(--ws-accent) 60%, transparent), 0 0 0 15px color-mix(in srgb, var(--ws-fill-hi) 45%, transparent); }\n.ws-mic::before, .ws-mic::after { content: \"\"; position: absolute; inset: -6px; border-radius: 50%; border: 3px solid var(--ws-accent); opacity: 0; }\n.ws-mic[data-on=\"true\"]::before { animation: ws-ripple 1.6s ease-out infinite; }\n.ws-mic[data-on=\"true\"]::after { animation: ws-ripple 1.6s ease-out .8s infinite; }\n@keyframes ws-ripple { from { transform: scale(1); opacity: .8 } to { transform: scale(1.7); opacity: 0 } }\n.ws-mic svg { width: 126px; height: 126px; }\n.ws-mic-face { position: relative; display: grid; place-items: center; width: 100%; height: 100%; font-size: 174px; line-height: 1; animation: ws-in .45s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-mic-face img { width: 252px; height: 252px; border-radius: 50%; object-fit: cover; }\n.ws-mic .ws-mic-face .ws-mic-badge { position: absolute; right: 0; bottom: 0; width: 90px; height: 90px; padding: 16px; border-radius: 50%; background: var(--ws-accent); box-shadow: 0 0 0 3px var(--ws-fill-hi); }\n.ws-mic-face { padding-bottom: 40px; }\n.ws-mic-time { position: absolute; left: 0; right: 0; bottom: 30px; display: grid; justify-items: center; gap: 1px; font-size: 20px; font-weight: 800; line-height: 1.1; color: #1d1d24; font-variant-numeric: tabular-nums; pointer-events: none; }\n.ws-mic-time span { font-size: 12px; font-weight: 700; opacity: .8; }\n.ws-root[data-mode=\"dark\"] .ws-mic-time { color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.45); }\n.ws-mic .ws-mic-level { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; pointer-events: none; }\n.ws-mic .ws-mic-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }\n.ws-mic-arc text { font-size: 7.6px; font-weight: 800; letter-spacing: .04em; fill: var(--ws-ink); paint-order: stroke; stroke: var(--ws-halo); stroke-width: .9px; stroke-linejoin: round; }\n.ws-mic small { display: none; position: absolute; bottom: -48px; font-size: 24px; font-weight: 800; color: var(--ws-ink); white-space: nowrap; letter-spacing: .02em; text-shadow: 0 1px 2px var(--ws-halo); }\n.ws-talk { min-width: 0; padding: 10px; display: grid; gap: 10px; }\n/* Wide: down to just above the greeting in the corner (--ws-corner), with faces sized to fit (--ws-face); both from app.tsx. */\n.ws-agents { position: absolute; z-index: 4; top: 92px; left: 16px; width: 104px; max-height: calc(100% - 92px - var(--ws-corner, 16px)); display: flex; flex-direction: column; align-items: center; gap: 10px;\n  padding: 6px 0 12px; border-radius: 50px; overflow-y: auto; scrollbar-width: none; }\n.ws-agent { position: relative; display: grid; justify-items: center; gap: 5px; width: 96px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 700; font-size: .78em; color: var(--ws-ink); flex: none; }\n.ws-agent-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 5px; }\n.ws-agents .ws-agent-face { width: var(--ws-face, 88px); height: var(--ws-face, 88px); font-size: calc(var(--ws-face, 88px) * .7); box-shadow: 0 0 0 3px var(--ws-fill-hi); transition: box-shadow .25s, transform .25s cubic-bezier(.3,1.5,.4,1); }\n.ws-me { cursor: default; }\n.ws-me .ws-agent-face { --a: var(--ws-accent-2); }\n.ws-agent:hover .ws-agent-face { transform: scale(1.06); }\n.ws-agent[aria-pressed=\"true\"] .ws-agent-face { box-shadow: 0 0 0 3px var(--ws-solid), 0 0 0 6px var(--a, var(--ws-accent)); }\n.ws-agent[aria-pressed=\"true\"] .ws-agent-name { margin-top: 2px; color: var(--ws-ink); text-decoration: underline 3px var(--a, var(--ws-accent)); text-underline-offset: 4px; }\n.ws-agents .ws-think { position: absolute; top: 2px; right: 2px; margin: 0; padding: 3px 5px; border-radius: 999px; background: var(--ws-solid); }\n.ws-talk-head { display: flex; align-items: center; gap: 8px; font-size: .9em; color: var(--ws-ink-soft); }\n.ws-talk-head b { color: var(--ws-ink); }\n.ws-more-wrap { position: relative; margin-left: auto; flex: none; }\n.ws-more { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--ws-fill-hi); color: var(--ws-ink); display: grid; place-items: center; cursor: pointer; }\n.ws-more:hover, .ws-more[aria-expanded=\"true\"] { background: var(--ws-solid); }\n.ws-root[data-mode=\"dark\"] .ws-more { background: rgba(0,0,0,.45); }\n.ws-root[data-mode=\"dark\"] .ws-more:hover, .ws-root[data-mode=\"dark\"] .ws-more[aria-expanded=\"true\"] { background: #000; }\n.ws-more-menu { position: absolute; z-index: 12; right: 0; bottom: calc(100% + 8px); min-width: 200px; padding: 6px; background: var(--ws-solid); display: grid; gap: 2px; animation: ws-in .25s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-more-menu button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: none; font: inherit; font-size: .95em; font-weight: 700; color: var(--ws-ink); text-align: left; cursor: pointer; }\n.ws-more-menu button:hover { background: var(--ws-fill-hi); }\n.ws-more-on { margin-left: auto; font-size: .75em; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--ws-accent); color: var(--ws-accent-ink); }\n.ws-talk-to { font-size: 1.25em; }\n.ws-talk-to small { font-size: .9em; font-weight: 600; color: var(--ws-ink-soft); }\n.ws-agent-face { position: relative; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; background: var(--a, var(--ws-accent)); color: white; overflow: hidden; }\n.ws-agent-face img { width: 100%; height: 100%; object-fit: cover; }\n.ws-agent[data-speaking=\"true\"] .ws-agent-face { animation: ws-speak .5s ease-in-out infinite alternate; box-shadow: 0 0 0 3px var(--ws-solid), 0 0 0 8px color-mix(in srgb, var(--a) 45%, transparent); }\n@keyframes ws-speak { to { transform: scale(1.1) } }\n.ws-agent small { display: block; font-size: .72em; font-weight: 600; color: var(--ws-ink-soft); }\n.ws-think { display: inline-flex; gap: 3px; margin-left: 2px; }\n.ws-think i { width: 6px; height: 6px; border-radius: 50%; background: var(--a, var(--ws-accent)); animation: ws-bounce 1s ease-in-out infinite; }\n.ws-think i:nth-child(2) { animation-delay: .15s } .ws-think i:nth-child(3) { animation-delay: .3s }\n@keyframes ws-bounce { 0%, 80%, 100% { transform: translateY(0); opacity: .4 } 40% { transform: translateY(-5px); opacity: 1 } }\n.ws-compose { display: flex; gap: 8px; align-items: center; }\n.ws-compose .ws-input { flex: 1; min-height: 58px; font-size: 1.05em; border-radius: 18px; }\n.ws-send { width: 58px; height: 58px; border-radius: 18px; border: 0; background: var(--ws-ink); color: var(--ws-on-ink); cursor: pointer; display: grid; place-items: center; flex: none; }\n.ws-send svg { width: 24px; height: 24px; }\n.ws-suggest { grid-column: 1; margin-left: var(--ws-lower-shift, 0px); margin-bottom: var(--ws-suggest-mb, 40px); display: flex; flex-wrap: wrap; align-content: flex-end; gap: 8px; min-width: 0; }\n.ws-talk { grid-column: 2; }\n.ws-suggest button { flex: none; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px dashed var(--ws-line); background: var(--ws-fill-hi); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 6px 18px -12px var(--ws-shadow); font: inherit; font-size: .82em; font-weight: 600; color: var(--ws-ink); cursor: pointer; }\n.ws-suggest button:hover { background: var(--ws-solid); border-style: solid; }\n.ws-suggest .ws-suggest-help { width: 38px; height: 38px; padding: 0; display: grid; place-items: center; border-radius: 50%; border-style: solid; font-size: 1.05em; font-weight: 800; }\n.ws-suggest .ws-suggest-help[aria-pressed=\"false\"] { background: var(--ws-glass-strong); }\n/* The left-pointing arrow before the ideas tucks them back into itself; it then shows a ? that slides them out again.\n   The items box clips at its left edge, beside the button, and the track inside it slides. */\n.ws-suggest { flex-wrap: nowrap; align-items: flex-end; }\n.ws-suggest .ws-suggest-help { position: relative; z-index: 1; align-self: flex-end; }\n.ws-suggest .ws-suggest-help svg { position: absolute; inset: 0; margin: auto; }\n.ws-suggest-items { flex: 1 1 auto; min-width: 0; clip-path: inset(-40px -40px -40px 0); }\n.ws-suggest-track { display: flex; flex-wrap: wrap; align-content: flex-end; gap: 8px; transform-origin: left center; transition: transform .45s cubic-bezier(.5,0,.2,1), opacity .3s ease, visibility 0s 0s; }\n.ws-suggest-items[data-hidden=\"true\"] .ws-suggest-track { transform: translateX(calc(-100% - 8px)) scale(.6); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .45s cubic-bezier(.5,0,.2,1), opacity .3s ease .15s, visibility 0s .45s; }\n@media (prefers-reduced-motion: reduce) { .ws-suggest-track, .ws-suggest-items[data-hidden=\"true\"] .ws-suggest-track { transition: none; } }\n/* Change Seasons only while the greeting (and the season button in it) is hidden: closed with its X, or in the narrow layout. */\n.ws-suggest .ws-suggest-season { display: none; }\n.ws-root[data-hello=\"hidden\"] .ws-suggest .ws-suggest-season { display: inline-flex; }\n@media (max-width: 820px) { .ws-suggest .ws-suggest-season { display: inline-flex; } }\n.ws-hello[data-open=\"true\"] { padding-right: 10px; }\n.ws-suggest .ws-suggest-season { align-items: center; gap: 6px; border-style: solid; font-weight: 700; }\n.ws-suggest-season span { font-size: 1.25em; line-height: 1; }\n.ws-hello-x { align-self: center; width: 30px; height: 30px; margin-left: 2px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--ws-line); background: var(--ws-fill); color: var(--ws-ink); cursor: pointer; }\n.ws-hello-x:hover { background: var(--ws-solid); }\n.ws-chat { position: absolute; z-index: 7; top: 144px; right: 16px; bottom: var(--ws-chat-b, calc(var(--ws-dock-h) + 30px)); width: min(440px, calc(100% - 600px)); min-width: 280px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; overflow: hidden; pointer-events: none; }\n.ws-chat > * { flex: none; }\n.ws-chat-head { position: absolute; z-index: 8; top: 92px; right: 16px; width: min(440px, calc(100% - 600px)); min-width: 280px; height: 40px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; pointer-events: none; }\n.ws-chat-head > * { pointer-events: auto; }\n/* While its ⋯ menu is open, the row sits above the Talk to panel and the left panel, so the menu is never covered. */\n.ws-chat-head[data-menu-open=\"true\"] { z-index: 12; }\n.ws-chat-head .ws-more-wrap { margin-left: 0; }\n.ws-chat-brand { margin-left: auto; margin-right: 4px; font-size: 1.5em; line-height: 1; color: #fff; text-shadow: 0 1px 10px rgba(0,0,0,.55); pointer-events: none; white-space: nowrap; }\n/* In light mode a deeper shadow keeps the white name readable over the bright garden. */\n.ws-root[data-mode=\"light\"] .ws-chat-brand { text-shadow: 0 1px 2px rgba(10,25,60,.7), 0 2px 12px rgba(10,25,60,.65); }\n.ws-chat-brand b { font-weight: 800; }\n.ws-chat-brand i { font-weight: 500; font-style: italic; }\n.ws-root[data-mode] .ws-chat-head .ws-more { width: 40px; height: 40px; border: 1px solid var(--ws-line); background: var(--ws-glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 8px 24px -14px var(--ws-shadow); }\n.ws-root[data-mode] .ws-chat-head .ws-more:hover, .ws-root[data-mode] .ws-chat-head .ws-more[aria-expanded=\"true\"] { background: var(--ws-glass-strong); }\n.ws-chat-head .ws-more-menu { right: 0; left: auto; top: calc(100% + 8px); bottom: auto; }\n.ws-chat-head[data-menu=\"up\"] .ws-more-menu { top: auto; bottom: calc(100% + 8px); }\n.ws-chat-head[data-hidden=\"true\"] { visibility: hidden; }\n.ws-chat-x, .ws-chat-show { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; border-radius: 999px; border: 1px solid var(--ws-line); background: var(--ws-glass); color: var(--ws-ink); cursor: pointer; font: inherit; font-size: .86em; font-weight: 700; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 8px 24px -14px var(--ws-shadow); }\n.ws-chat-x { width: 40px; padding: 0; }\n.ws-chat-show { padding: 0 16px 0 12px; }\n.ws-chat-x:hover, .ws-chat-show:hover { background: var(--ws-glass-strong); }\n.ws-chat[data-hidden=\"true\"] { visibility: hidden; }\n.ws-chat > [data-cut=\"true\"] { visibility: hidden; }\n.ws-chat[data-open=\"true\"] { justify-content: flex-start; pointer-events: auto; overflow-y: auto; padding: 12px; scrollbar-width: thin; }\n.ws-chat[data-open=\"true\"] > :first-child { margin-top: auto; }\n.ws-bubble { display: flex; gap: 10px; align-items: flex-end; animation: ws-in .45s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-bubble .ws-agent-face { width: 36px; height: 36px; font-size: 18px; flex: none; }\n.ws-bubble p { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 10px 16px 10px 10px; border-radius: 20px; background: var(--ws-glass-strong); box-shadow: 0 10px 30px -16px var(--ws-shadow); font-size: 1em; line-height: 1.38; }\n.ws-bubble p b { display: block; font-size: .74em; color: var(--a); letter-spacing: .02em; margin-bottom: 1px; }\n.ws-bubble[data-me=\"true\"] { flex-direction: row-reverse; }\n/* Every message spans the conversation's full width, so the panels line up on both the left and the right. */\n.ws-bubble p { flex: 1 1 auto; min-width: 0; }\n.ws-bubble[data-me=\"true\"] p { padding: 12px 16px; background: #dedee4; color: #1d1d24; border-radius: 20px 20px 6px 20px; }\n/* Your own messages at night: a darker shade of the season's message color, not black. */\n.ws-root[data-mode=\"dark\"] .ws-bubble[data-me=\"true\"] p { background: color-mix(in srgb, var(--ws-glass-strong) 62%, #000); color: #fff; box-shadow: 0 10px 30px -16px var(--ws-shadow); }\n.ws-bubble[data-old=\"true\"] { opacity: .55; }\n.ws-interim { font-style: italic; color: var(--ws-ink-soft); }\n.ws-input[data-dictating=\"true\"] { border-color: var(--ws-accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--ws-accent) 30%, transparent); }\n.ws-dictate { position: absolute; z-index: 9; left: 50%; top: calc(50% + 190px); transform: translateX(-50%); width: min(520px, 90%); padding: 16px 22px; border-radius: 22px; display: grid; gap: 6px; text-align: center; color: var(--ws-ink); }\n.ws-dictate b { font-size: 1.5em; color: var(--ws-accent); }\n.ws-dictate .ws-card-x { top: 8px; right: 8px; }\n.ws-dictate span { font-size: 1.15em; line-height: 1.45; }\n.ws-dictate small { color: var(--ws-ink-soft); }\n.ws-dictate kbd { display: inline-block; padding: 1px 8px; margin: 0 2px; border-radius: 8px; border: 2px solid var(--ws-line); border-bottom-width: 4px; background: var(--ws-fill-hi); font: inherit; font-weight: 800; }\n\n@media (max-height: 860px) {\n  .ws-mic { width: 250px; height: 250px; margin: -125px 0 0 -125px; }\n  .ws-mic svg { width: 100px; height: 100px; }\n  .ws-mic-face { font-size: 130px; padding-bottom: 34px; }\n  .ws-mic-face img { width: 190px; height: 190px; }\n  .ws-mic .ws-mic-face .ws-mic-badge { width: 70px; height: 70px; padding: 12px; }\n  .ws-mic-time { bottom: 24px; font-size: 17px; }\n  .ws-mic-time span { font-size: 11px; }\n  .ws-mic small { bottom: -40px; font-size: 20px; }\n  .ws-dictate { top: calc(50% + 158px); }\n  .ws-mic-arc text { font-size: 8px; }\n  .ws-mic-arc path { d: path(\"M -9.2 50 A 59.2 59.2 0 0 1 109.2 50\"); }\n}\n@media (max-width: 1100px) {\n  .ws-hello small { display: none; }\n  .ws-hello b span { display: block; font-size: .8em; }\n}\n@media (max-width: 1100px) {\n  .ws-panel { width: min(480px, calc(100% - 142px)); }\n  .ws-chat, .ws-chat-head { width: min(360px, calc(100% - 540px)); }\n  .ws-dock { grid-template-columns: 1fr clamp(280px, 100% - 508px, 360px); }\n}\n@media (max-width: 820px) {\n  .ws-panel { left: 96px; width: calc(100% - 112px); z-index: 9; }\n  .ws-chat { top: 128px; left: 96px; width: auto; }\n  .ws-chat-head { top: 80px; left: 96px; width: auto; min-width: 0; }\n  /* The agents column at 60% of its size, so the panel and conversation get the room. */\n  /* The tabs row keeps only My Desktop, Caregiver and More; the More menu drops down on the left, clear of the buttons on the right. */\n  .ws-tabs { right: auto; overflow: visible; gap: 6px; }\n  .ws-tabs .ws-tab-extra { display: none; }\n  .ws-tab-narrow, .ws-tabs-more { display: block; }\n  .ws-tab-narrow { display: inline-flex; }\n  .ws-agents { width: 70px; gap: 6px; padding: 8px 0 10px; border-radius: 35px; max-height: calc(100% - 92px - var(--ws-dock-h) - 30px); }\n  .ws-agent { width: 58px; gap: 3px; font-size: .62em; }\n  .ws-agent-name { margin-bottom: 3px; }\n  .ws-agents .ws-agent-face { width: 53px; height: 53px; font-size: 37px; }\n  .ws-agents .ws-think { top: 0; right: 0; padding: 2px 3px; }\n  .ws-hello { display: none; }\n  /* The greeting is hidden here, but the seasons it holds open over the dock from the Change Seasons button. */\n  .ws-hello[data-open=\"true\"] { display: flex; left: 50%; transform: translateX(-50%); bottom: calc(var(--ws-dock-h) + 30px); }\n  .ws-mic-time { display: none; }\n  .ws-mic-face { padding-bottom: 0; }\n  .ws-clock, .ws-hello small { display: none; }\n  .ws-hello b span { display: block; font-size: .8em; }\n  .ws-root { --ws-dock-h: calc(170px + 26px * var(--ws-scale)); }\n  .ws-dock { padding-left: 100px; grid-template-columns: 1fr; }\n  .ws-talk { grid-column: 1; }\n  .ws-suggest { grid-column: 1; grid-row: 2; margin-bottom: 0; flex-wrap: nowrap; }\n  .ws-suggest-items { overflow-x: auto; scrollbar-width: none; }\n  .ws-suggest-track { flex-wrap: nowrap; width: max-content; }\n  .ws-dictate { top: auto; bottom: calc(var(--ws-dock-h) + 30px); }\n  .ws-mic { left: 22px; top: auto; bottom: 50px; margin: 0; width: 80px; height: 80px; font-size: 40px; box-shadow: 0 18px 40px -14px var(--ws-accent), 0 0 0 6px var(--ws-fill-hi); }\n  .ws-mic svg { width: 42px; height: 42px; }\n  .ws-mic-face { font-size: 44px; }\n  .ws-mic-face img { width: 64px; height: 64px; }\n  .ws-mic .ws-mic-face .ws-mic-badge { width: 30px; height: 30px; padding: 5px; }\n  .ws-mic small { display: block; bottom: -24px; font-size: 12px; }\n  .ws-mic .ws-mic-arc { display: none; }\n}\n/* The talk circle's close X, up and to the right of the circle, and the expand button on the small corner button it closes to. */\n.ws-mic-x { position: absolute; z-index: 9; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--ws-line); background: var(--ws-glass-strong); color: var(--ws-ink); cursor: pointer; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 16px -8px var(--ws-shadow); }\n.ws-mic-x:hover { background: var(--ws-solid); }\n.ws-mic-x { width: 38px; height: 38px; left: calc(50% + 100px); top: calc(50% - 138px); }\n/* The talk circle closed: no circle and no corner button; the microphone moves into the talk box, before \"Talk to\". */\n.ws-root[data-mic=\"small\"] .ws-mic { display: none; }\n.ws-root[data-mic=\"small\"] .ws-dock { padding-left: 0; }\n.ws-root[data-mic=\"small\"] .ws-dictate { top: auto; bottom: calc(var(--ws-dock-h) + 30px); }\n.ws-talk-mic { position: relative; flex: none; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--ws-accent); color: var(--ws-accent-ink); cursor: pointer; box-shadow: 0 6px 16px -8px var(--ws-accent); }\n.ws-talk-mic:hover { filter: brightness(1.08); }\n.ws-talk-mic:disabled { opacity: .5; cursor: default; }\n.ws-talk-mic[data-on=\"true\"]::after { content: \"\"; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--ws-accent); animation: ws-ripple 1.6s ease-out infinite; }\n@media (max-height: 860px) {\n  .ws-mic-x { left: calc(50% + 80px); top: calc(50% - 116px); }\n}\n@media (max-width: 820px) {\n  .ws-mic-x { display: none; }\n}\n@media (max-width: 480px) {\n  .ws-top { gap: 8px; }\n  .ws-tabs .ws-tab-care { width: 40px; padding: 0; justify-content: center; }\n  .ws-tabs .ws-tab-care .ws-tab-name { display: none; }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ws-root *, .ws-root *::before, .ws-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }\n  .ws-drift { display: none; }\n}\n", af = [
+var af = "\n.ws-root { --ws-scale: 1; --ws-r: 22px; --ws-dock-h: calc(125px + 26px * var(--ws-scale)); --ws-font: ui-rounded, \"SF Pro Rounded\", \"Nunito\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  position: relative; height: 100%; min-height: 560px; font-family: var(--ws-font); color: var(--ws-ink); font-size: calc(17px * var(--ws-scale));\n  -webkit-font-smoothing: antialiased; }\n.ws-root { --ws-fill: rgba(255,255,255,.6); --ws-fill-hi: rgba(255,255,255,.85); --ws-solid: #ffffff; --ws-on-ink: #ffffff; --ws-edge: rgba(255,255,255,.55);\n  --ws-halo: rgba(255,255,255,.8); --ws-shadow: rgba(20,20,40,.35); --ws-good: #17794a; --ws-warn: #8a5200; --ws-bad: #a32626; }\n.ws-root[data-mode=\"dark\"] { color-scheme: dark; --ws-fill: rgba(255,255,255,.07); --ws-fill-hi: rgba(255,255,255,.13); --ws-on-ink: #15151c; --ws-edge: rgba(255,255,255,.1);\n  --ws-halo: rgba(0,0,0,.7); --ws-shadow: rgba(0,0,0,.6); --ws-good: #7fe0a8; --ws-warn: #ffc46b; --ws-bad: #ff9a9a; }\n/* In dark mode a chosen tab, chip or pill, and the send button, stay dark: the season's color marks them instead of a white fill. */\n.ws-root[data-mode=\"dark\"] .ws-tab[aria-selected=\"true\"], .ws-root[data-mode=\"dark\"] .ws-chip[aria-pressed=\"true\"], .ws-root[data-mode=\"dark\"] .ws-pill[aria-pressed=\"true\"] { background: var(--ws-glass-strong); color: var(--ws-ink); border-color: var(--ws-accent); box-shadow: inset 0 0 0 1px var(--ws-accent); }\n.ws-root[data-mode=\"dark\"] .ws-send { background: var(--ws-glass-strong); color: var(--ws-ink); box-shadow: inset 0 0 0 1.5px var(--ws-accent); }\n.ws-root *, .ws-root *::before, .ws-root *::after { box-sizing: border-box; }\n.ws-root, .ws-root * { transition-property: background-color, border-color, color, box-shadow; transition-duration: .6s; transition-timing-function: ease; }\n#fullscreen.ws-stage { position: absolute; inset: 0; overflow: hidden; isolation: isolate;\n  background: radial-gradient(120% 90% at 20% 0%, var(--ws-sky-1), transparent 60%), radial-gradient(110% 80% at 100% 100%, var(--ws-sky-3), transparent 55%), linear-gradient(160deg, var(--ws-sky-1), var(--ws-sky-2)); }\n#fullscreen.ws-stage.ws-kiosk { position: fixed; inset: 0; z-index: 2147483000; }\n.ws-world { position: absolute; inset: 0; z-index: 0; }\n.ws-world-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }\n.ws-world-canvas:active { cursor: grabbing; }\n.ws-move-bar { position: absolute; z-index: 12; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 76px; display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 16px; border-radius: 999px; max-width: calc(100% - 32px); animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-asset-pop { position: absolute; z-index: 12; left: 0; right: 0; margin: 0 auto; top: 76px; width: min(600px, calc(100% - 32px)); max-height: calc(100% - 96px); overflow-y: auto; scrollbar-width: thin; padding: 18px 22px 18px; border-radius: 24px; color: var(--ws-ink); animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-asset-pop-head { display: flex; align-items: center; gap: 12px; padding-right: 36px; }\n.ws-asset-pop-head > span { font-size: 38px; line-height: 1; }\n.ws-asset-pop-head b { display: block; font-size: 1.2em; }\n.ws-asset-pop-head small { display: block; font-size: .85em; font-weight: 700; color: var(--ws-ink-soft); }\n.ws-asset-pop p { margin: 10px 0 0; font-size: .95em; line-height: 1.45; }\n.ws-asset-pop-shot { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-top: 14px; border-radius: 16px; box-shadow: 0 10px 28px -16px var(--ws-shadow); }\n.ws-asset-pop a.ws-chip { text-decoration: none; color: var(--ws-ink); }\n/* Get Involved sits in the middle of the screen, top to bottom (auto margins, since the ws-in animation owns transform). */\n.ws-asset-pop.ws-involved { top: 0; bottom: 0; margin: auto; height: fit-content; }\n/* Drag it from anywhere but its buttons and links. */\n.ws-asset-pop.ws-involved { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }\n.ws-asset-pop.ws-involved[data-dragging=\"true\"] { cursor: grabbing; }\n.ws-asset-pop.ws-involved :is(a, button) { cursor: pointer; }\n.ws-move-what { display: flex; align-items: center; gap: 10px; margin-right: 6px; min-width: 0; }\n.ws-move-what > span:first-child { font-size: 28px; line-height: 1; }\n.ws-move-what b { display: block; font-size: 1em; color: var(--ws-ink); }\n.ws-move-what small { display: block; font-size: .78em; font-weight: 600; color: var(--ws-ink-soft); white-space: nowrap; }\n.ws-move-turn { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--ws-line); background: var(--ws-fill); color: var(--ws-ink); cursor: pointer; }\n.ws-move-turn:hover { background: var(--ws-fill-hi); }\n.ws-move-delete { white-space: nowrap; }\n.ws-move-delete:not([data-variant]) { background: var(--ws-fill); color: var(--ws-bad); border: 1px solid var(--ws-line); box-shadow: none; }\n.ws-drift { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }\n.ws-drift span { position: absolute; top: -8%; font-size: 26px; opacity: .8; animation: ws-fall linear infinite; filter: drop-shadow(0 4px 6px rgba(0,0,0,.12)); }\n@keyframes ws-fall { 0% { transform: translate3d(0,-10vh,0) rotate(0) } 100% { transform: translate3d(var(--dx, 40px), 115vh, 0) rotate(var(--rot, 360deg)) } }\n.ws-wipe { position: absolute; z-index: 1; width: 40px; height: 40px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, var(--ws-glow), transparent 70%);\n  animation: ws-wipe 1.4s cubic-bezier(.2,.7,.2,1) forwards; }\n@keyframes ws-wipe { from { transform: translate(-50%,-50%) scale(0); opacity: 1 } to { transform: translate(-50%,-50%) scale(80); opacity: 0 } }\n\n.ws-glass { background: var(--ws-glass); backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5);\n  border: 0; box-shadow: 0 18px 50px -18px var(--ws-shadow); border-radius: var(--ws-r); }\n\n/* top bar */\n.ws-top { position: absolute; z-index: 10; top: 16px; left: 16px; right: 16px; display: flex; align-items: center; gap: 12px; pointer-events: none; }\n.ws-top > * { pointer-events: auto; }\n/* The lower-left corner, 10px in; the X (upper right) and ? (lower right) sit in its right edge. Closed, only the season icon shows. */\n.ws-hello { position: absolute; z-index: 9; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 14px; padding: 10px 44px 10px 12px; }\n.ws-hello[data-closed=\"true\"] { padding: 6px; border-radius: 22px; }\n.ws-hello .ws-hello-corner-x { position: absolute; top: 5px; right: 5px; width: 30px; height: 30px; margin: 0; }\n/* The greeting's close X is a bare X, with no circle around it. */\n.ws-root[data-mode] .ws-hello .ws-hello-corner-x { border: 0; background: none; box-shadow: none; opacity: .75; }\n/* On hover a soft circle appears behind it, as on the Get Involved panel's X. */\n.ws-root[data-mode] .ws-hello .ws-hello-corner-x:hover, .ws-root[data-mode] .ws-hello .ws-hello-corner-x:focus-visible { opacity: 1; background: var(--ws-fill-hi); }\n.ws-hello-icon { flex: none; border: 0; padding: 0; cursor: pointer; width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; font-size: 28px; background: linear-gradient(135deg, var(--ws-accent), var(--ws-accent-2)); box-shadow: 0 6px 18px -6px var(--ws-accent); }\n.ws-hello-seasons { display: flex; gap: 10px; }\n.ws-hello-season { width: 48px; height: 48px; border-radius: 16px; border: 0; padding: 0; display: grid; place-items: center; font-size: 28px; background: var(--ws-fill-hi); cursor: pointer; animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-hello-season:nth-child(2) { animation-delay: .04s; }\n.ws-hello-season:nth-child(3) { animation-delay: .08s; }\n.ws-hello-season:nth-child(4) { animation-delay: .12s; }\n.ws-hello-season[aria-pressed=\"true\"] { background: linear-gradient(135deg, var(--ws-accent), var(--ws-accent-2)); box-shadow: 0 6px 18px -6px var(--ws-accent); }\n.ws-hello-season:hover { background: var(--ws-solid); }\n.ws-hello b { display: block; font-size: 1.2em; letter-spacing: -.01em; white-space: nowrap; }\n.ws-hello b span { font-weight: 600; color: var(--ws-ink-soft); }\n.ws-hello small { color: var(--ws-ink-soft); font-size: .85em; }\n.ws-clock { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.5em; padding: 10px 18px; letter-spacing: -.02em; }\n.ws-spacer { flex: 1; }\n.ws-pill { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: .9em; font-weight: 600; color: var(--ws-ink);\n  border: 1px solid var(--ws-line); background: var(--ws-glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); cursor: pointer; }\n.ws-pill:hover { background: var(--ws-glass-strong); }\n.ws-settings-wrap { position: relative; }\n.ws-settings { position: absolute; top: calc(100% + 10px); right: 0; width: min(340px, calc(100vw - 32px)); padding: 16px 18px 18px; display: grid; gap: 16px; animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-settings { max-height: calc(100vh - 110px); overflow-y: auto; scrollbar-width: thin; }\n.ws-settings[data-wide=\"true\"] { width: min(440px, calc(100vw - 32px)); }\n.ws-settings .ws-h { margin: 0; font-size: 1.25em; letter-spacing: .02em; text-transform: none; color: var(--ws-ink); }\n.ws-set-row { display: grid; gap: 6px; }\n.ws-set-row > b { font-size: .8em; text-transform: uppercase; letter-spacing: .06em; color: var(--ws-ink-soft); }\n.ws-set-status { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }\n.ws-set-row small { font-size: .82em; line-height: 1.4; }\n.ws-set-choices { display: flex; gap: 8px; flex-wrap: wrap; }\n.ws-pill-icon { width: 44px; padding: 0; justify-content: center; }\n.ws-pill.ws-pill-icon[aria-pressed=\"true\"] { background: var(--ws-glass); color: var(--ws-ink); border-color: var(--ws-line); }\n.ws-pill[aria-pressed=\"true\"] { background: var(--ws-ink); color: var(--ws-on-ink); border-color: transparent; }\n.ws-dot { width: 10px; height: 10px; border-radius: 50%; background: #9aa; box-shadow: 0 0 0 3px rgba(150,170,170,.2); }\n.ws-dot[data-on=\"true\"] { background: #2fbf71; box-shadow: 0 0 0 3px rgba(47,191,113,.22); }\n\n/* left panel */\n/* The panel is as tall as what it holds, up to the space above the dock, where it starts to scroll. */\n.ws-panel { position: absolute; z-index: 9; top: 92px; left: 126px; max-height: calc(100% - 92px - var(--ws-dock-h) - 30px); width: min(540px, calc(100% - 142px)); display: flex; flex-direction: column; overflow: hidden;\n  transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; }\n.ws-panel[data-open=\"false\"] { transform: translateX(calc(-100% - 134px)); opacity: 0; pointer-events: none; }\n.ws-panel-scroll { overflow-y: auto; padding: 16px; display: grid; align-content: start; gap: 18px; scrollbar-width: thin; flex: 0 1 auto; min-height: 0; }\n.ws-tabs { position: absolute; z-index: 11; top: 18px; left: 16px; right: 260px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; }\n.ws-tab { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ws-fill); font: inherit; font-size: .86em; font-weight: 700; color: var(--ws-ink); cursor: pointer; flex: none; white-space: nowrap; background: var(--ws-glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 8px 24px -14px var(--ws-shadow); }\n.ws-tabs .ws-tab { border: 1px solid var(--ws-line); }\n.ws-tab span { font-size: 1.2em; }\n.ws-tab-name { font-weight: inherit; }\n.ws-tab-narrow, .ws-tabs-more { display: none; }\n.ws-tabs-menu { position: absolute; z-index: 12; top: calc(100% + 8px); left: 2px; min-width: 230px; max-height: calc(100vh - 120px); overflow-y: auto; padding: 6px; border-radius: 18px; background: var(--ws-solid); box-shadow: 0 18px 40px -16px var(--ws-shadow); display: grid; gap: 2px; animation: ws-in .25s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-tabs-menu button { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border: 0; border-radius: 12px; background: none; font: inherit; font-size: .95em; font-weight: 700; color: var(--ws-ink); text-align: left; cursor: pointer; }\n.ws-tabs-menu button span { font-size: 1.3em; }\n.ws-tabs-menu button:hover { background: var(--ws-fill-hi); }\n.ws-tabs-menu button[aria-current=\"true\"] { background: var(--ws-fill-hi); box-shadow: inset 0 0 0 2px var(--ws-accent); }\n.ws-tabs-more .ws-tab-menu[data-active=\"true\"], .ws-tabs-more .ws-tab-menu[aria-expanded=\"true\"] { box-shadow: 0 0 0 1.5px var(--ws-accent); }\n.ws-tab:hover { background: var(--ws-glass-strong); }\n.ws-tab[aria-selected=\"true\"] { background: var(--ws-ink); color: var(--ws-on-ink); }\n.ws-tab.ws-tab-menu { width: 40px; min-height: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 50%; background: var(--ws-solid); color: var(--ws-ink); }\n.ws-tab.ws-tab-menu[aria-selected=\"true\"] { box-shadow: 0 0 0 1.5px var(--ws-accent); }\n.ws-root[data-mode=\"dark\"] .ws-tab.ws-tab-menu { background: var(--ws-glass); color: var(--ws-ink); }\n.ws-root[data-mode=\"dark\"] .ws-tab.ws-tab-menu:hover, .ws-root[data-mode=\"dark\"] .ws-tab.ws-tab-menu[aria-selected=\"true\"] { background: var(--ws-glass-strong); }\n.ws-panel .ws-card { padding: 0; background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; animation: none; }\n.ws-panel .ws-card-x { top: -8px; right: -8px; }\n.ws-panel .ws-card-x.ws-panel-x { top: 6px; right: 6px; z-index: 1; }\n.ws-panel-scroll.ws-panel-lists { padding-top: 14px; }\n.ws-panel-sub { margin: -10px 0 0 4px; }\n.ws-panel-sub .ws-chip { min-height: 32px; padding: 0 12px; font-size: .8em; }\n.ws-panel-title { margin: 0 44px 0 4px; font-size: 1.35em; font-weight: 800; letter-spacing: -.01em; color: var(--ws-ink); line-height: 34px; }\n.ws-h { margin: 0 0 8px; font-size: .78em; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--ws-ink-soft); display: flex; align-items: center; justify-content: space-between; }\n.ws-seasons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }\n.ws-diag-grid { display: grid; grid-template-columns: max-content 1fr; gap: 5px 12px; margin: 0 0 10px; font-size: .84em; }\n.ws-diag-grid dt { color: var(--ws-ink-soft); font-weight: 600; }\n.ws-diag-grid dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }\n.ws-diag-grid dd[data-tone=\"good\"] { color: var(--ws-good); }\n.ws-diag-grid dd[data-tone=\"warn\"] { color: var(--ws-warn); }\n.ws-diag-grid dd[data-tone=\"bad\"] { color: var(--ws-bad); }\n.ws-diag-tests { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }\n.ws-diag-level { height: 10px; border-radius: 5px; background: var(--ws-fill-hi); overflow: hidden; margin-bottom: 10px; }\n.ws-diag-level i { display: block; height: 100%; border-radius: 5px; background: var(--ws-accent); transition: width .08s linear; }\n.ws-diag-log { font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 300px; overflow: auto; padding: 8px 10px; border-radius: 12px; background: var(--ws-fill); }\n.ws-diag-log div { padding: 2px 0; border-bottom: 1px solid var(--ws-line); overflow-wrap: anywhere; }\n.ws-diag-log span { color: var(--ws-ink-soft); }\n.ws-diag-log div[data-level=\"good\"] { color: var(--ws-good); }\n.ws-diag-log div[data-level=\"warn\"] { color: var(--ws-warn); }\n.ws-diag-log div[data-level=\"error\"] { color: var(--ws-bad); font-weight: 700; }\n.ws-diag-details { margin-top: 10px; font-size: .85em; }\n.ws-diag-details summary { cursor: pointer; font-weight: 700; }\n.ws-diag-report { margin-top: 6px; min-height: 160px; font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }\n/* Day, Night and Match computer share one line. */\n.ws-modes { display: flex; flex-wrap: nowrap; gap: 6px; margin-top: 8px; }\n.ws-modes .ws-chip { min-height: 36px; padding: 0 10px; font-size: .8em; white-space: nowrap; flex: 0 1 auto; min-width: 0; }\n.ws-season { display: grid; justify-items: center; gap: 2px; padding: 10px 0 8px; border-radius: 16px; border: 2px solid transparent; background: var(--ws-fill); cursor: pointer; font: inherit; font-size: .78em; font-weight: 700; color: var(--ws-ink); }\n.ws-season span { font-size: 26px; transition: transform .4s cubic-bezier(.3,1.6,.4,1); }\n.ws-season:hover span { transform: scale(1.18) rotate(-8deg); }\n.ws-season[aria-pressed=\"true\"] { border-color: var(--ws-accent); background: var(--ws-solid); box-shadow: 0 8px 20px -10px var(--ws-accent); }\n.ws-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }\n.ws-check { display: grid; grid-template-columns: 30px 40px 1fr auto; align-items: center; gap: 10px; min-height: 58px; padding: 6px 10px; border-radius: 16px; cursor: pointer; user-select: none; }\n.ws-check:hover { background: var(--ws-fill); }\n.ws-check-box { display: grid; place-items: center; cursor: pointer; align-self: stretch; }\n.ws-check-open { grid-column: 2 / -1; display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 10px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }\n.ws-check input { position: absolute; opacity: 0; pointer-events: none; }\n.ws-box { width: 30px; height: 30px; border-radius: 10px; border: 2.5px solid var(--ws-line); background: var(--ws-solid); display: grid; place-items: center; transition: all .25s cubic-bezier(.3,1.5,.4,1); }\n.ws-box svg { width: 18px; height: 18px; stroke: white; stroke-width: 3.4; fill: none; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .3s ease .05s; }\n.ws-check input:checked + .ws-box { background: var(--ws-accent); border-color: var(--ws-accent); transform: scale(1.06); }\n.ws-check input:checked + .ws-box svg { stroke-dashoffset: 0; }\n.ws-check input:focus-visible + .ws-box { outline: 3px solid var(--ws-accent-2); outline-offset: 2px; }\n.ws-check-icon { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; font-size: 22px; background: var(--ws-chip); }\n.ws-check-text b { display: block; font-size: .98em; line-height: 1.15; }\n.ws-check-text small { display: block; color: var(--ws-ink-soft); font-size: .78em; line-height: 1.25; margin-top: 2px; }\n.ws-kbd { font: 700 .72em/1 var(--ws-font); padding: 5px 7px; border-radius: 7px; border: 1px solid var(--ws-line); color: var(--ws-ink-soft); background: var(--ws-fill); }\n.ws-goal-group { font-size: .8em; font-weight: 700; color: var(--ws-ink-soft); margin: 8px 0 2px 4px; }\n\n/* cards */\n.ws-card { position: relative; padding: 16px 18px 18px; animation: ws-in .5s cubic-bezier(.2,.9,.25,1.15) both; flex: none; }\n.ws-card[data-focus=\"true\"] { box-shadow: 0 0 0 3px var(--ws-accent), 0 18px 50px -18px var(--ws-shadow); }\n@keyframes ws-in { from { opacity: 0; transform: translateY(18px) scale(.96) } to { opacity: 1; transform: none } }\n.ws-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-right: 30px; }\n.ws-card-head h3 { margin: 0; font-size: 1.12em; letter-spacing: -.01em; }\n.ws-card-head .ws-check-icon { width: 38px; height: 38px; }\n.ws-card-head small { display: block; font-size: .72em; color: var(--ws-ink-soft); font-weight: 500; }\n/* Icon buttons set their own padding and sizing, so a host page's button styles (Buzz adds padding) can't push the icon off center. */\n.ws-x, .ws-more, .ws-move-turn, .ws-mic, .ws-send { padding: 0; box-sizing: border-box; }\n.ws-x svg, .ws-more svg, .ws-move-turn svg, .ws-send svg { display: block; flex: none; }\n/* Each round icon is pinned to the middle of its button, whatever alignment, margins or padding the host adds. */\n.ws-x, .ws-more, .ws-move-turn, .ws-send, .ws-chat-x, .ws-hello-x { position: relative; }\n.ws-pill-icon svg, .ws-tab-menu svg { margin: 0; flex: none; }\n.ws-x svg, .ws-more svg, .ws-move-turn svg, .ws-send svg, .ws-chat-x svg, .ws-hello-x svg, .ws-mic-x svg { position: absolute; inset: 0; margin: auto; }\n.ws-x { margin-left: auto; width: 38px; height: 38px; border-radius: 12px; border: 0; background: transparent; color: var(--ws-ink-soft); font-size: 22px; cursor: pointer; }\n.ws-x:hover { background: var(--ws-fill-hi); color: var(--ws-ink); }\n.ws-card-x { position: absolute; top: 3px; right: 3px; width: 40px; height: 40px; margin: 0; border-radius: 50%; display: grid; place-items: center; }\n.ws-card-x svg { width: 24px; height: 24px; }\n.ws-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }\n.ws-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }\n.ws-tile { display: grid; justify-items: center; gap: 4px; padding: 12px 6px 10px; min-height: 92px; border-radius: 16px; border: 2px solid transparent; background: var(--ws-fill); cursor: pointer;\n  font: inherit; font-size: .82em; font-weight: 700; color: var(--ws-ink); text-align: center; line-height: 1.15; }\n.ws-tile span { font-size: 30px; line-height: 1; transition: transform .3s cubic-bezier(.3,1.6,.4,1); }\n.ws-tile:hover span { transform: scale(1.15) translateY(-2px); }\n.ws-tile[aria-pressed=\"true\"] { border-color: var(--ws-accent); background: var(--ws-solid); }\n.ws-tile em { font-style: normal; font-weight: 600; color: var(--ws-ink-soft); font-size: .9em; }\n.ws-views { display: flex; justify-content: flex-end; gap: 4px; margin: -4px 0 10px; }\n.ws-views button { width: 44px; height: 40px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--ws-line); background: transparent; color: var(--ws-ink-soft); cursor: pointer; }\n.ws-views button:hover { background: var(--ws-fill); color: var(--ws-ink); }\n.ws-views button[aria-pressed=\"true\"] { background: var(--ws-fill-hi); color: var(--ws-ink); box-shadow: inset 0 0 0 2px var(--ws-accent); }\n.ws-prod-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }\n.ws-prod-row { width: 100%; display: flex; align-items: center; gap: 14px; padding: 8px 14px 8px 8px; border-radius: 16px; border: 2px solid transparent; background: var(--ws-fill); color: var(--ws-ink); font: inherit; text-align: left; cursor: pointer; }\n.ws-prod-row[aria-pressed=\"true\"] { border-color: var(--ws-accent); background: var(--ws-solid); }\n.ws-prod-pic { flex: none; width: 72px; height: 72px; display: grid; place-items: center; font-size: 44px; line-height: 1; border-radius: 12px; background: var(--ws-glass-strong); transition: transform .3s cubic-bezier(.3,1.6,.4,1); }\n.ws-prod-row:hover .ws-prod-pic { transform: scale(1.06); }\n.ws-prod-text { display: grid; gap: 2px; min-width: 0; }\n.ws-prod-text b { font-size: 1.05em; }\n.ws-prod-text small { color: var(--ws-ink-soft); font-weight: 600; }\n.ws-prod-text em { font-style: normal; font-size: .85em; font-weight: 700; color: var(--ws-ink-soft); }\n.ws-prod-row[aria-pressed=\"true\"] .ws-prod-text em { color: var(--ws-ink); }\n.ws-photo { position: absolute; inset: 0; z-index: 30; display: grid; grid-template-rows: 1fr auto auto; justify-items: center; align-items: center; gap: 18px; padding: 70px 24px 36px;\n  background: var(--ws-solid); color: var(--ws-ink); animation: ws-photo-in .25s ease-out; }\n@keyframes ws-photo-in { from { opacity: 0; } to { opacity: 1; } }\n.ws-photo-pic { font-size: min(46vh, 60vw); line-height: 1; animation: ws-photo-pop .35s cubic-bezier(.3,1.4,.4,1); }\n@keyframes ws-photo-pop { from { transform: scale(.85); opacity: .3; } to { transform: none; opacity: 1; } }\n.ws-photo-text { display: grid; justify-items: center; gap: 6px; text-align: center; }\n.ws-photo-text b { font-size: 2em; }\n.ws-photo-text span { font-size: 1.2em; font-weight: 600; color: var(--ws-ink-soft); margin-bottom: 6px; }\n.ws-photo-nav { display: flex; align-items: center; gap: 22px; }\n.ws-photo-arrow, .ws-photo-x { display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--ws-line); background: var(--ws-fill); color: var(--ws-ink); cursor: pointer; }\n.ws-photo-arrow { width: 68px; height: 68px; }\n.ws-photo-arrow:hover, .ws-photo-x:hover { background: var(--ws-fill-hi); }\n.ws-photo-count { min-width: 90px; text-align: center; font-size: 1.25em; font-weight: 800; font-variant-numeric: tabular-nums; }\n.ws-photo-x { position: absolute; top: 18px; right: 18px; width: 56px; height: 56px; }\n.ws-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 20px; border-radius: 16px; border: 0; cursor: pointer;\n  font: inherit; font-weight: 800; font-size: 1em; background: var(--ws-accent); color: var(--ws-accent-ink); box-shadow: 0 10px 24px -12px var(--ws-accent); }\n.ws-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }\n.ws-btn:active { transform: translateY(1px); }\n.ws-btn:disabled { opacity: .45; cursor: default; transform: none; }\n.ws-btn[data-variant=\"soft\"] { background: var(--ws-fill-hi); color: var(--ws-ink); box-shadow: none; border: 1px solid var(--ws-line); }\n.ws-btn[data-variant=\"alt\"] { background: var(--ws-accent-2); color: white; box-shadow: 0 10px 24px -12px var(--ws-accent-2); }\n.ws-btn[data-variant=\"danger\"] { background: #d63c3c; color: white; box-shadow: 0 10px 24px -12px #d63c3c; }\n.ws-btn[data-size=\"sm\"] { min-height: 40px; padding: 0 14px; font-size: .86em; border-radius: 12px; }\n.ws-btn[data-block=\"true\"] { width: 100%; }\n.ws-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--ws-line); background: var(--ws-fill);\n  font: inherit; font-size: .86em; font-weight: 700; color: var(--ws-ink); cursor: pointer; }\n.ws-chip[aria-pressed=\"true\"] { background: var(--ws-ink); color: var(--ws-on-ink); border-color: var(--ws-ink); }\n.ws-muted { color: var(--ws-ink-soft); font-size: .86em; }\n.ws-sub { margin: 14px 0 8px; font-size: .8em; font-weight: 800; color: var(--ws-ink-soft); text-transform: uppercase; letter-spacing: .08em; }\n.ws-input { width: 100%; min-height: 52px; padding: 12px 16px; border-radius: 16px; border: 2px solid var(--ws-line); background: var(--ws-fill-hi); font: inherit; color: var(--ws-ink); outline: 0; }\n.ws-input:focus { border-color: var(--ws-accent); }\n.ws-items { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }\n.ws-item { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--ws-fill); font-size: .92em; }\n.ws-item small { display: block; color: var(--ws-ink-soft); font-size: .8em; }\n.ws-badge { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; font-size: .74em; font-weight: 800; background: var(--ws-chip); color: var(--ws-ink); white-space: nowrap; }\n.ws-badge[data-tone=\"good\"] { background: rgba(47,191,113,.18); color: var(--ws-good); }\n.ws-badge[data-tone=\"warn\"] { background: rgba(240,160,30,.2); color: var(--ws-warn); }\n.ws-badge[data-tone=\"bad\"] { background: rgba(214,60,60,.16); color: var(--ws-bad); }\n.ws-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 8px; }\n.ws-steps i { height: 6px; border-radius: 3px; background: var(--ws-line); }\n.ws-steps i[data-on=\"true\"] { background: var(--ws-accent); }\n.ws-steps i[data-now=\"true\"] { background: linear-gradient(90deg, var(--ws-accent), rgba(255,255,255,.7), var(--ws-accent)); background-size: 200% 100%; animation: ws-shimmer 1.1s linear infinite; }\n@keyframes ws-shimmer { to { background-position: -200% 0 } }\n.ws-empty { padding: 16px; text-align: center; color: var(--ws-ink-soft); font-size: .9em; border: 2px dashed var(--ws-line); border-radius: 16px; }\n.ws-split { display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: center; }\n.ws-big { font-size: 3em; font-weight: 800; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }\n.ws-switch { position: relative; width: 52px; height: 30px; border-radius: 999px; border: 0; background: var(--ws-line); cursor: pointer; flex: none; }\n.ws-switch::after { content: \"\"; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: white; box-shadow: 0 2px 6px rgba(0,0,0,.2); transition: transform .25s cubic-bezier(.3,1.5,.4,1); }\n.ws-switch[aria-checked=\"true\"] { background: var(--ws-accent-2); }\n.ws-switch[aria-checked=\"true\"]::after { transform: translateX(22px); }\n.ws-thread { display: grid; gap: 8px; max-height: 260px; overflow-y: auto; padding: 4px; }\n.ws-msg { max-width: 85%; padding: 10px 14px; border-radius: 18px; font-size: .92em; line-height: 1.35; background: var(--ws-solid); justify-self: start; border-bottom-left-radius: 6px; }\n.ws-msg[data-me=\"true\"] { justify-self: end; background: var(--ws-accent); color: var(--ws-accent-ink); border-bottom-left-radius: 18px; border-bottom-right-radius: 6px; }\n.ws-msg[data-kind=\"help\"] { background: #d63c3c; color: white; }\n.ws-msg[data-kind=\"approval\"] { background: var(--ws-fill-hi); border: 2px dashed var(--ws-accent); }\n.ws-msg img { display: block; width: 100%; border-radius: 12px; margin-bottom: 6px; }\n.ws-msg small { display: block; opacity: .7; font-size: .76em; margin-top: 3px; }\n.ws-care-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }\n.ws-care-actions .ws-btn { flex-direction: column; min-height: 84px; font-size: .86em; gap: 2px; }\n.ws-care-actions .ws-btn span { font-size: 28px; }\n.ws-avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 1.2em; color: white; background: linear-gradient(135deg, var(--ws-accent-2), var(--ws-accent)); flex: none; }\n.ws-cupviz svg { width: 110px; height: 170px; display: block; }\n.ws-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }\n.ws-gallery figure { margin: 0; position: relative; border-radius: 14px; overflow: hidden; background: var(--ws-fill); }\n.ws-gallery img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; }\n.ws-gallery figcaption { padding: 6px 8px; font-size: .78em; display: flex; justify-content: space-between; align-items: center; gap: 6px; }\n.ws-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }\n.ws-key { display: grid; justify-items: center; align-content: start; gap: 6px; text-align: center; padding: 10px; border-radius: 14px; background: var(--ws-fill); font-size: .8em; }\n.ws-key kbd { min-width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: var(--ws-solid); border: 1px solid var(--ws-line); box-shadow: 0 3px 0 var(--ws-line); font: 800 1.1em var(--ws-font); }\n.ws-key b { font-size: 1.05em; }\n.ws-key[data-hot=\"true\"] kbd { animation: ws-press .4s ease; }\n@keyframes ws-press { 40% { transform: translateY(3px); box-shadow: none; background: var(--ws-accent); color: white } }\n.ws-ring { width: 54px; height: 54px; flex: none; }\n.ws-task { display: flex; gap: 10px; align-items: center; padding: 8px 4px; font-size: .92em; }\n.ws-task i { width: 26px; height: 26px; flex: none; border-radius: 50%; border: 2.5px solid var(--ws-line); display: grid; place-items: center; font-style: normal; font-size: 14px; color: white; transition: all .3s cubic-bezier(.3,1.5,.4,1); }\n.ws-task[data-done=\"true\"] i { background: var(--ws-accent-2); border-color: var(--ws-accent-2); transform: scale(1.08); }\n.ws-task[data-done=\"true\"] span { color: var(--ws-ink-soft); text-decoration: line-through; text-decoration-thickness: 2px; }\n.ws-project { padding: 12px; border-radius: 16px; background: var(--ws-fill); margin-bottom: 10px; }\n.ws-project-head { display: flex; align-items: center; gap: 12px; }\n.ws-project-head b { font-size: 1.02em; }\n.ws-chart { width: 100%; height: auto; display: block; overflow: visible; }\n.ws-chart text { font: 600 11px var(--ws-font); fill: var(--ws-ink-soft); }\n.ws-chart .ws-mark { fill: var(--ws-accent); transition: opacity .2s; }\n.ws-chart .ws-mark:hover { opacity: .75; }\n.ws-chart .ws-line { fill: none; stroke: var(--ws-accent-2); stroke-width: 2; }\n.ws-chart .ws-pt { fill: var(--ws-accent-2); stroke: var(--ws-solid); stroke-width: 2; }\n.ws-chart .ws-grid-line { stroke: var(--ws-line); stroke-width: 1; }\n.ws-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }\n.ws-stat { padding: 10px 12px; border-radius: 14px; background: var(--ws-fill); }\n.ws-stat b { display: block; font-size: 1.6em; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }\n.ws-stat small { color: var(--ws-ink-soft); font-size: .78em; }\n.ws-drink { display: grid; grid-template-columns: 90px 1fr; gap: 14px; align-items: center; margin: 12px 0; padding: 12px; border-radius: 18px; background: var(--ws-fill); }\n.ws-drink svg { width: 90px; height: 140px; }\n.ws-opts { display: grid; gap: 8px; }\n.ws-sweet { display: flex; gap: 6px; }\n.ws-sweet button { width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid var(--ws-line); background: var(--ws-fill-hi); cursor: pointer; font-size: 16px; }\n.ws-sweet button[aria-pressed=\"true\"] { background: var(--ws-accent); border-color: var(--ws-accent); }\n.ws-tool { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 14px; background: var(--ws-fill); font-size: .88em; }\n.ws-tool code { font: 600 .78em ui-monospace, Menlo, monospace; color: var(--ws-ink-soft); }\n.ws-log { display: grid; gap: 6px; font-size: .82em; max-height: 220px; overflow-y: auto; }\n.ws-log div { padding: 8px 10px; border-radius: 12px; background: var(--ws-fill); border-left: 4px solid var(--ws-accent-2); }\n.ws-log div[data-ok=\"false\"] { border-left-color: #d63c3c; }\n.ws-market { display: grid; gap: 8px; }\n.ws-listing { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 10px; border-radius: 14px; background: var(--ws-fill); }\n.ws-listing-art { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: white; font-weight: 800; font-size: 1.2em; }\n.ws-listing b { display: block; font-size: .95em; }\n.ws-listing small { display: block; color: var(--ws-ink-soft); font-size: .78em; line-height: 1.3; }\n\n/* interaction ribbon and toasts */\n.ws-ribbon { position: absolute; z-index: 6; top: 92px; left: 50%; transform: translateX(-50%); display: grid; gap: 6px; justify-items: center; pointer-events: none; }\n.ws-link { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: .86em; font-weight: 700; animation: ws-link 6.4s ease forwards; }\n.ws-link .ws-flow { position: relative; width: 46px; height: 4px; border-radius: 2px; background: var(--ws-line); overflow: hidden; }\n.ws-link .ws-flow::after { content: \"\"; position: absolute; inset: 0; width: 40%; border-radius: 2px; background: var(--ws-accent); animation: ws-flow 1s ease-in-out infinite; }\n@keyframes ws-flow { from { transform: translateX(-100%) } to { transform: translateX(260%) } }\n@keyframes ws-link { 0% { opacity: 0; transform: translateY(-10px) scale(.9) } 8%, 85% { opacity: 1; transform: none } 100% { opacity: 0; transform: translateY(-6px) } }\n.ws-toasts { position: absolute; z-index: 7; left: 50%; bottom: calc(var(--ws-dock-h) + 30px); transform: translateX(-50%); display: grid; gap: 8px; justify-items: center; pointer-events: none; width: min(560px, 90%); }\n.ws-toast { display: flex; align-items: center; gap: 12px; padding: 12px 18px; font-weight: 700; font-size: .98em; animation: ws-toast 5.2s ease forwards; background: var(--ws-glass-strong); }\n.ws-toast span { font-size: 26px; }\n.ws-toast[data-tone=\"good\"] { box-shadow: 0 0 0 2px rgba(47,191,113,.5), 0 18px 50px -18px var(--ws-shadow); }\n.ws-toast[data-tone=\"warn\"] { box-shadow: 0 0 0 3px rgba(214,60,60,.6), 0 18px 50px -18px var(--ws-shadow); }\n@keyframes ws-toast { 0% { opacity: 0; transform: translateY(20px) scale(.95) } 6%, 90% { opacity: 1; transform: none } 100% { opacity: 0; transform: translateY(10px) } }\n\n/* dock */\n.ws-dock { position: absolute; z-index: 8; left: 16px; right: 16px; bottom: 16px; display: grid; grid-template-columns: 1fr clamp(280px, 100% - 568px, 440px); gap: 14px; align-items: end; pointer-events: none; }\n.ws-dock > * { pointer-events: auto; }\n.ws-mic { position: absolute; z-index: 8; left: 50%; top: 50%; margin: -156px 0 0 -156px; width: 312px; height: 312px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; font-size: 120px; color: white;\n  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, color-mix(in srgb, var(--ws-accent) 70%, white) 55%, transparent), color-mix(in srgb, var(--ws-accent) 55%, transparent) 60%, color-mix(in srgb, color-mix(in srgb, var(--ws-accent) 70%, black) 55%, transparent));\n  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);\n  box-shadow: 0 18px 40px -14px color-mix(in srgb, var(--ws-accent) 60%, transparent), 0 0 0 15px color-mix(in srgb, var(--ws-fill-hi) 45%, transparent); }\n.ws-mic::before, .ws-mic::after { content: \"\"; position: absolute; inset: -6px; border-radius: 50%; border: 3px solid var(--ws-accent); opacity: 0; }\n.ws-mic[data-on=\"true\"]::before { animation: ws-ripple 1.6s ease-out infinite; }\n.ws-mic[data-on=\"true\"]::after { animation: ws-ripple 1.6s ease-out .8s infinite; }\n@keyframes ws-ripple { from { transform: scale(1); opacity: .8 } to { transform: scale(1.7); opacity: 0 } }\n.ws-mic svg { width: 126px; height: 126px; }\n.ws-mic-face { position: relative; display: grid; place-items: center; width: 100%; height: 100%; font-size: 174px; line-height: 1; animation: ws-in .45s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-mic-face img { width: 252px; height: 252px; border-radius: 50%; object-fit: cover; }\n.ws-mic .ws-mic-face .ws-mic-badge { position: absolute; right: 0; bottom: 0; width: 90px; height: 90px; padding: 16px; border-radius: 50%; background: var(--ws-accent); box-shadow: 0 0 0 3px var(--ws-fill-hi); }\n.ws-mic-face { padding-bottom: 40px; }\n.ws-mic-time { position: absolute; left: 0; right: 0; bottom: 30px; display: grid; justify-items: center; gap: 1px; font-size: 20px; font-weight: 800; line-height: 1.1; color: #1d1d24; font-variant-numeric: tabular-nums; pointer-events: none; }\n.ws-mic-time span { font-size: 12px; font-weight: 700; opacity: .8; }\n.ws-root[data-mode=\"dark\"] .ws-mic-time { color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.45); }\n.ws-mic .ws-mic-level { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; pointer-events: none; }\n.ws-mic .ws-mic-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }\n.ws-mic-arc text { font-size: 7.6px; font-weight: 800; letter-spacing: .04em; fill: var(--ws-ink); paint-order: stroke; stroke: var(--ws-halo); stroke-width: .9px; stroke-linejoin: round; }\n.ws-mic small { display: none; position: absolute; bottom: -48px; font-size: 24px; font-weight: 800; color: var(--ws-ink); white-space: nowrap; letter-spacing: .02em; text-shadow: 0 1px 2px var(--ws-halo); }\n.ws-talk { min-width: 0; padding: 10px; display: grid; gap: 10px; }\n/* Wide: down to just above the greeting in the corner (--ws-corner), with faces sized to fit (--ws-face); both from app.tsx. */\n.ws-agents { position: absolute; z-index: 4; top: 92px; left: 16px; width: 104px; max-height: calc(100% - 92px - var(--ws-corner, 16px)); display: flex; flex-direction: column; align-items: center; gap: 10px;\n  padding: 6px 0 12px; border-radius: 50px; overflow-y: auto; scrollbar-width: none; }\n.ws-agent { position: relative; display: grid; justify-items: center; gap: 5px; width: 96px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 700; font-size: .78em; color: var(--ws-ink); flex: none; }\n.ws-agent-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 5px; }\n.ws-agents .ws-agent-face { width: var(--ws-face, 88px); height: var(--ws-face, 88px); font-size: calc(var(--ws-face, 88px) * .7); box-shadow: 0 0 0 3px var(--ws-fill-hi); transition: box-shadow .25s, transform .25s cubic-bezier(.3,1.5,.4,1); }\n.ws-me { cursor: default; }\n.ws-me .ws-agent-face { --a: var(--ws-accent-2); }\n.ws-agent:hover .ws-agent-face { transform: scale(1.06); }\n.ws-agent[aria-pressed=\"true\"] .ws-agent-face { box-shadow: 0 0 0 3px var(--ws-solid), 0 0 0 6px var(--a, var(--ws-accent)); }\n.ws-agent[aria-pressed=\"true\"] .ws-agent-name { margin-top: 2px; color: var(--ws-ink); text-decoration: underline 3px var(--a, var(--ws-accent)); text-underline-offset: 4px; }\n.ws-agents .ws-think { position: absolute; top: 2px; right: 2px; margin: 0; padding: 3px 5px; border-radius: 999px; background: var(--ws-solid); }\n.ws-talk-head { display: flex; align-items: center; gap: 8px; font-size: .9em; color: var(--ws-ink-soft); }\n.ws-talk-head b { color: var(--ws-ink); }\n.ws-more-wrap { position: relative; margin-left: auto; flex: none; }\n.ws-more { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--ws-fill-hi); color: var(--ws-ink); display: grid; place-items: center; cursor: pointer; }\n.ws-more:hover, .ws-more[aria-expanded=\"true\"] { background: var(--ws-solid); }\n.ws-root[data-mode=\"dark\"] .ws-more { background: rgba(0,0,0,.45); }\n.ws-root[data-mode=\"dark\"] .ws-more:hover, .ws-root[data-mode=\"dark\"] .ws-more[aria-expanded=\"true\"] { background: #000; }\n.ws-more-menu { position: absolute; z-index: 12; right: 0; bottom: calc(100% + 8px); min-width: 200px; padding: 6px; background: var(--ws-solid); display: grid; gap: 2px; animation: ws-in .25s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-more-menu button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: none; font: inherit; font-size: .95em; font-weight: 700; color: var(--ws-ink); text-align: left; cursor: pointer; }\n.ws-more-menu button:hover { background: var(--ws-fill-hi); }\n.ws-more-on { margin-left: auto; font-size: .75em; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--ws-accent); color: var(--ws-accent-ink); }\n.ws-talk-to { font-size: 1.25em; }\n.ws-talk-to small { font-size: .9em; font-weight: 600; color: var(--ws-ink-soft); }\n.ws-agent-face { position: relative; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; background: var(--a, var(--ws-accent)); color: white; overflow: hidden; }\n.ws-agent-face img { width: 100%; height: 100%; object-fit: cover; }\n.ws-agent[data-speaking=\"true\"] .ws-agent-face { animation: ws-speak .5s ease-in-out infinite alternate; box-shadow: 0 0 0 3px var(--ws-solid), 0 0 0 8px color-mix(in srgb, var(--a) 45%, transparent); }\n@keyframes ws-speak { to { transform: scale(1.1) } }\n.ws-agent small { display: block; font-size: .72em; font-weight: 600; color: var(--ws-ink-soft); }\n.ws-think { display: inline-flex; gap: 3px; margin-left: 2px; }\n.ws-think i { width: 6px; height: 6px; border-radius: 50%; background: var(--a, var(--ws-accent)); animation: ws-bounce 1s ease-in-out infinite; }\n.ws-think i:nth-child(2) { animation-delay: .15s } .ws-think i:nth-child(3) { animation-delay: .3s }\n@keyframes ws-bounce { 0%, 80%, 100% { transform: translateY(0); opacity: .4 } 40% { transform: translateY(-5px); opacity: 1 } }\n.ws-compose { display: flex; gap: 8px; align-items: center; }\n.ws-compose .ws-input { flex: 1; min-height: 58px; font-size: 1.05em; border-radius: 18px; }\n.ws-send { width: 58px; height: 58px; border-radius: 18px; border: 0; background: var(--ws-ink); color: var(--ws-on-ink); cursor: pointer; display: grid; place-items: center; flex: none; }\n.ws-send svg { width: 24px; height: 24px; }\n.ws-suggest { grid-column: 1; margin-left: var(--ws-lower-shift, 0px); margin-bottom: var(--ws-suggest-mb, 40px); display: flex; flex-wrap: wrap; align-content: flex-end; gap: 8px; min-width: 0; }\n.ws-talk { grid-column: 2; }\n.ws-suggest button { flex: none; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px dashed var(--ws-line); background: var(--ws-fill-hi); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 6px 18px -12px var(--ws-shadow); font: inherit; font-size: .82em; font-weight: 600; color: var(--ws-ink); cursor: pointer; }\n.ws-suggest button:hover { background: var(--ws-solid); border-style: solid; }\n.ws-suggest .ws-suggest-help { width: 38px; height: 38px; padding: 0; display: grid; place-items: center; border-radius: 50%; border-style: solid; font-size: 1.05em; font-weight: 800; }\n.ws-suggest .ws-suggest-help[aria-pressed=\"false\"] { background: var(--ws-glass-strong); }\n/* The left-pointing arrow before the ideas tucks them back into itself; it then shows a ? that slides them out again.\n   The items box clips at its left edge, beside the button, and the track inside it slides. */\n.ws-suggest { flex-wrap: nowrap; align-items: flex-end; }\n.ws-suggest .ws-suggest-help { position: relative; z-index: 1; align-self: flex-end; }\n.ws-suggest .ws-suggest-help svg { position: absolute; inset: 0; margin: auto; }\n.ws-root[data-mode=\"light\"] .ws-suggest .ws-suggest-help svg { color: #8a8a90; }\n.ws-suggest-items { flex: 1 1 auto; min-width: 0; clip-path: inset(-40px -40px -40px 0); }\n.ws-suggest-track { display: flex; flex-wrap: wrap; align-content: flex-end; gap: 8px; transform-origin: left center; transition: transform .45s cubic-bezier(.5,0,.2,1), opacity .3s ease, visibility 0s 0s; }\n.ws-suggest-items[data-hidden=\"true\"] .ws-suggest-track { transform: translateX(calc(-100% - 8px)) scale(.6); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .45s cubic-bezier(.5,0,.2,1), opacity .3s ease .15s, visibility 0s .45s; }\n@media (prefers-reduced-motion: reduce) { .ws-suggest-track, .ws-suggest-items[data-hidden=\"true\"] .ws-suggest-track { transition: none; } }\n/* Change Seasons only while the greeting (and the season button in it) is hidden: closed with its X, or in the narrow layout. */\n.ws-suggest .ws-suggest-season { display: none; }\n.ws-root[data-hello=\"hidden\"] .ws-suggest .ws-suggest-season { display: inline-flex; }\n@media (max-width: 820px) { .ws-suggest .ws-suggest-season { display: inline-flex; } }\n.ws-hello[data-open=\"true\"] { padding-right: 10px; }\n.ws-suggest .ws-suggest-season { align-items: center; gap: 6px; border-style: solid; font-weight: 700; }\n.ws-suggest-season span { font-size: 1.25em; line-height: 1; }\n.ws-hello-x { align-self: center; width: 30px; height: 30px; margin-left: 2px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--ws-line); background: var(--ws-fill); color: var(--ws-ink); cursor: pointer; }\n.ws-hello-x:hover { background: var(--ws-solid); }\n.ws-chat { position: absolute; z-index: 7; top: 144px; right: 16px; bottom: var(--ws-chat-b, calc(var(--ws-dock-h) + 30px)); width: min(440px, calc(100% - 600px)); min-width: 280px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; overflow: hidden; pointer-events: none; }\n.ws-chat > * { flex: none; }\n.ws-chat-head { position: absolute; z-index: 8; top: 92px; right: 16px; width: min(440px, calc(100% - 600px)); min-width: 280px; height: 40px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; pointer-events: none; }\n.ws-chat-head > * { pointer-events: auto; }\n/* While its ⋯ menu is open, the row sits above the Talk to panel and the left panel, so the menu is never covered. */\n.ws-chat-head[data-menu-open=\"true\"] { z-index: 12; }\n.ws-chat-head .ws-more-wrap { margin-left: 0; }\n.ws-chat-brand { margin-left: auto; margin-right: 4px; font-size: 1.5em; line-height: 1; color: #fff; text-shadow: 0 1px 10px rgba(0,0,0,.55); pointer-events: none; white-space: nowrap; }\n/* In light mode a deeper shadow keeps the white name readable over the bright garden. */\n.ws-root[data-mode=\"light\"] .ws-chat-brand { text-shadow: 0 1px 2px rgba(10,25,60,.7), 0 2px 12px rgba(10,25,60,.65); }\n.ws-chat-brand b { font-weight: 800; }\n.ws-chat-brand i { font-weight: 500; font-style: italic; }\n.ws-root[data-mode] .ws-chat-head .ws-more { width: 40px; height: 40px; border: 1px solid var(--ws-line); background: var(--ws-glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 8px 24px -14px var(--ws-shadow); }\n.ws-root[data-mode] .ws-chat-head .ws-more:hover, .ws-root[data-mode] .ws-chat-head .ws-more[aria-expanded=\"true\"] { background: var(--ws-glass-strong); }\n.ws-chat-head .ws-more-menu { right: 0; left: auto; top: calc(100% + 8px); bottom: auto; }\n.ws-chat-head[data-menu=\"up\"] .ws-more-menu { top: auto; bottom: calc(100% + 8px); }\n.ws-chat-head[data-hidden=\"true\"] { visibility: hidden; }\n.ws-chat-x, .ws-chat-show { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; border-radius: 999px; border: 1px solid var(--ws-line); background: var(--ws-glass); color: var(--ws-ink); cursor: pointer; font: inherit; font-size: .86em; font-weight: 700; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 8px 24px -14px var(--ws-shadow); }\n.ws-chat-x { width: 40px; padding: 0; }\n.ws-chat-show { padding: 0 16px 0 12px; }\n.ws-chat-x:hover, .ws-chat-show:hover { background: var(--ws-glass-strong); }\n.ws-chat[data-hidden=\"true\"] { visibility: hidden; }\n.ws-chat > [data-cut=\"true\"] { visibility: hidden; }\n.ws-chat[data-open=\"true\"] { justify-content: flex-start; pointer-events: auto; overflow-y: auto; padding: 12px; scrollbar-width: thin; }\n.ws-chat[data-open=\"true\"] > :first-child { margin-top: auto; }\n.ws-bubble { display: flex; gap: 10px; align-items: flex-end; animation: ws-in .45s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-bubble .ws-agent-face { width: 36px; height: 36px; font-size: 18px; flex: none; }\n.ws-bubble p { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 10px 16px 10px 10px; border-radius: 20px; background: var(--ws-glass-strong); box-shadow: 0 10px 30px -16px var(--ws-shadow); font-size: 1em; line-height: 1.38; }\n.ws-bubble p b { display: block; font-size: .74em; color: var(--a); letter-spacing: .02em; margin-bottom: 1px; }\n.ws-bubble[data-me=\"true\"] { flex-direction: row-reverse; }\n/* Every message spans the conversation's full width, so the panels line up on both the left and the right. */\n.ws-bubble p { flex: 1 1 auto; min-width: 0; }\n.ws-bubble[data-me=\"true\"] p { padding: 12px 16px; background: #dedee4; color: #1d1d24; border-radius: 20px 20px 6px 20px; }\n/* Your own messages at night: a darker shade of the season's message color, not black. */\n.ws-root[data-mode=\"dark\"] .ws-bubble[data-me=\"true\"] p { background: color-mix(in srgb, var(--ws-glass-strong) 62%, #000); color: #fff; box-shadow: 0 10px 30px -16px var(--ws-shadow); }\n.ws-bubble[data-old=\"true\"] { opacity: .55; }\n.ws-interim { font-style: italic; color: var(--ws-ink-soft); }\n.ws-input[data-dictating=\"true\"] { border-color: var(--ws-accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--ws-accent) 30%, transparent); }\n.ws-dictate { position: absolute; z-index: 9; left: 50%; top: calc(50% + 190px); transform: translateX(-50%); width: min(520px, 90%); padding: 16px 22px; border-radius: 22px; display: grid; gap: 6px; text-align: center; color: var(--ws-ink); }\n.ws-dictate b { font-size: 1.5em; color: var(--ws-accent); }\n.ws-dictate .ws-card-x { top: 8px; right: 8px; }\n.ws-dictate span { font-size: 1.15em; line-height: 1.45; }\n.ws-dictate small { color: var(--ws-ink-soft); }\n.ws-dictate kbd { display: inline-block; padding: 1px 8px; margin: 0 2px; border-radius: 8px; border: 2px solid var(--ws-line); border-bottom-width: 4px; background: var(--ws-fill-hi); font: inherit; font-weight: 800; }\n\n@media (max-height: 860px) {\n  .ws-mic { width: 250px; height: 250px; margin: -125px 0 0 -125px; }\n  .ws-mic svg { width: 100px; height: 100px; }\n  .ws-mic-face { font-size: 130px; padding-bottom: 34px; }\n  .ws-mic-face img { width: 190px; height: 190px; }\n  .ws-mic .ws-mic-face .ws-mic-badge { width: 70px; height: 70px; padding: 12px; }\n  .ws-mic-time { bottom: 24px; font-size: 17px; }\n  .ws-mic-time span { font-size: 11px; }\n  .ws-mic small { bottom: -40px; font-size: 20px; }\n  .ws-dictate { top: calc(50% + 158px); }\n  .ws-mic-arc text { font-size: 8px; }\n  .ws-mic-arc path { d: path(\"M -9.2 50 A 59.2 59.2 0 0 1 109.2 50\"); }\n}\n@media (max-width: 1100px) {\n  .ws-hello small { display: none; }\n  .ws-hello b span { display: block; font-size: .8em; }\n}\n@media (max-width: 1100px) {\n  .ws-panel { width: min(480px, calc(100% - 142px)); }\n  .ws-chat, .ws-chat-head { width: min(360px, calc(100% - 540px)); }\n  .ws-dock { grid-template-columns: 1fr clamp(280px, 100% - 508px, 360px); }\n}\n@media (max-width: 820px) {\n  .ws-panel { left: 96px; width: calc(100% - 112px); z-index: 9; }\n  .ws-chat { top: 128px; left: 96px; width: auto; }\n  .ws-chat-head { top: 80px; left: 96px; width: auto; min-width: 0; }\n  /* The agents column at 60% of its size, so the panel and conversation get the room. */\n  /* The tabs row keeps only My Desktop, Caregiver and More; the More menu drops down on the left, clear of the buttons on the right. */\n  .ws-tabs { right: auto; overflow: visible; gap: 6px; }\n  .ws-tabs .ws-tab-extra { display: none; }\n  .ws-tab-narrow, .ws-tabs-more { display: block; }\n  .ws-tab-narrow { display: inline-flex; }\n  .ws-agents { width: 70px; gap: 6px; padding: 8px 0 10px; border-radius: 35px; max-height: calc(100% - 92px - var(--ws-dock-h) - 30px); }\n  .ws-agent { width: 58px; gap: 3px; font-size: .62em; }\n  .ws-agent-name { margin-bottom: 3px; }\n  .ws-agents .ws-agent-face { width: 53px; height: 53px; font-size: 37px; }\n  .ws-agents .ws-think { top: 0; right: 0; padding: 2px 3px; }\n  .ws-hello { display: none; }\n  /* The greeting is hidden here, but the seasons it holds open over the dock from the Change Seasons button. */\n  .ws-hello[data-open=\"true\"] { display: flex; left: 50%; transform: translateX(-50%); bottom: calc(var(--ws-dock-h) + 30px); }\n  .ws-mic-time { display: none; }\n  .ws-mic-face { padding-bottom: 0; }\n  .ws-clock, .ws-hello small { display: none; }\n  .ws-hello b span { display: block; font-size: .8em; }\n  .ws-root { --ws-dock-h: calc(170px + 26px * var(--ws-scale)); }\n  .ws-dock { padding-left: 100px; grid-template-columns: 1fr; }\n  .ws-talk { grid-column: 1; }\n  .ws-suggest { grid-column: 1; grid-row: 2; margin-bottom: 0; flex-wrap: nowrap; }\n  .ws-suggest-items { overflow-x: auto; scrollbar-width: none; }\n  .ws-suggest-track { flex-wrap: nowrap; width: max-content; }\n  .ws-dictate { top: auto; bottom: calc(var(--ws-dock-h) + 30px); }\n  .ws-mic { left: 22px; top: auto; bottom: 50px; margin: 0; width: 80px; height: 80px; font-size: 40px; box-shadow: 0 18px 40px -14px var(--ws-accent), 0 0 0 6px var(--ws-fill-hi); }\n  .ws-mic svg { width: 42px; height: 42px; }\n  .ws-mic-face { font-size: 44px; }\n  .ws-mic-face img { width: 64px; height: 64px; }\n  .ws-mic .ws-mic-face .ws-mic-badge { width: 30px; height: 30px; padding: 5px; }\n  .ws-mic small { display: block; bottom: -24px; font-size: 12px; }\n  .ws-mic .ws-mic-arc { display: none; }\n}\n/* The talk circle's close X, up and to the right of the circle, and the expand button on the small corner button it closes to. */\n.ws-mic-x { position: absolute; z-index: 9; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--ws-line); background: var(--ws-glass-strong); color: var(--ws-ink); cursor: pointer; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 16px -8px var(--ws-shadow); }\n.ws-mic-x:hover { background: var(--ws-solid); }\n.ws-mic-x { width: 38px; height: 38px; left: calc(50% + 100px); top: calc(50% - 138px); }\n/* The talk circle closed: no circle and no corner button; the microphone moves into the talk box, before \"Talk to\". */\n.ws-root[data-mic=\"small\"] .ws-mic { display: none; }\n.ws-root[data-mic=\"small\"] .ws-dock { padding-left: 0; }\n.ws-root[data-mic=\"small\"] .ws-dictate { top: auto; bottom: calc(var(--ws-dock-h) + 30px); }\n.ws-talk-mic { position: relative; flex: none; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--ws-accent); color: var(--ws-accent-ink); cursor: pointer; box-shadow: 0 6px 16px -8px var(--ws-accent); }\n.ws-talk-mic:hover { filter: brightness(1.08); }\n.ws-talk-mic:disabled { opacity: .5; cursor: default; }\n.ws-talk-mic[data-on=\"true\"]::after { content: \"\"; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--ws-accent); animation: ws-ripple 1.6s ease-out infinite; }\n@media (max-height: 860px) {\n  .ws-mic-x { left: calc(50% + 80px); top: calc(50% - 116px); }\n}\n@media (max-width: 820px) {\n  .ws-mic-x { display: none; }\n}\n@media (max-width: 480px) {\n  .ws-top { gap: 8px; }\n  .ws-tabs .ws-tab-care { width: 40px; padding: 0; justify-content: center; }\n  .ws-tabs .ws-tab-care .ws-tab-name { display: none; }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ws-root *, .ws-root *::before, .ws-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }\n  .ws-drift { display: none; }\n}\n", of = [
 	"react",
 	"pages",
 	"host"
-], of = "data:image/svg+xml;base64," + btoa("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"><style>svg{color:#525252}@media (prefers-color-scheme:dark){svg{color:#c7c7c7}}</style><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3a9 9 0 0 1 0 18\"/><path d=\"M12 7.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3\"/></svg>");
-function sf(e) {
+], sf = "data:image/svg+xml;base64," + btoa("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"><style>svg{color:#525252}@media (prefers-color-scheme:dark){svg{color:#c7c7c7}}</style><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3a9 9 0 0 1 0 18\"/><path d=\"M12 7.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3\"/></svg>");
+function cf(e) {
 	t(e.react);
 	let n = document.createElement("style");
-	n.dataset.plugin = "earth.model.worldseasons", n.textContent = rf, document.head.append(n), e.effect?.(() => () => n.remove());
+	n.dataset.plugin = "earth.model.worldseasons", n.textContent = af, document.head.append(n), e.effect?.(() => () => n.remove());
 	let r = (e) => V.log("page", `error: ${e.message}${e.filename ? ` (${e.filename.split("/").pop()}:${e.lineno})` : ""}`, "error"), i = (e) => V.log("page", `unhandled rejection: ${me(e.reason)}`, "error");
 	window.addEventListener("error", r), window.addEventListener("unhandledrejection", i), e.effect?.(() => () => {
 		window.removeEventListener("error", r), window.removeEventListener("unhandledrejection", i);
-	}), V.log("start", `WorldSeasons 1.179 started at ${location.protocol}//${location.host}`);
-	let a = E(), o = { current: null }, s = te(a, o), c = async (t) => {
+	}), V.log("start", `WorldSeasons 1.183 started at ${location.protocol}//${location.host}`);
+	let a = E(), o = { current: null }, s = ee(a, o), c = async (t) => {
 		let n = await e.host.request({
 			url: t.url,
 			method: t.method ?? "GET",
@@ -17851,17 +17898,17 @@ function sf(e) {
 		store: a,
 		tools: s,
 		net: c,
-		buzz: nf(e, a, s),
+		buzz: rf(e, a, s),
 		installer: typeof l?.requestInstall == "function" ? l : null,
 		scene: o
 	};
 	e.pages.register({
 		id: "main",
-		title: "WorldSeasons 1.179",
+		title: "WorldSeasons 1.183",
 		layout: "workspace",
 		primary: !0,
-		icon: of,
-		component: ef(u)
+		icon: sf,
+		component: tf(u)
 	});
 }
-export { sf as apply, af as inject };
+export { cf as apply, of as inject };

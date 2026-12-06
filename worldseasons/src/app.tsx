@@ -73,12 +73,47 @@ function useDark(mode: State["settings"]["mode"]) {
   return mode === "dark" || (mode === "auto" && system);
 }
 
-function WorldLayer({ d, s, live, dark }: { d: Deps; s: State; live: Live; dark: boolean }) {
+/** Lets a floating panel be dragged from any spot that isn't a button or link; it stays inside the screen. */
+function useDrag() {
+  const [pos, setPos] = React.useState<{ x: number; y: number } | null>(null);
+  const onPointerDown = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.button !== 0 || (e.target as Element).closest("button, a, input, textarea, select, label")) return;
+    const el = e.currentTarget;
+    const box = el.offsetParent as HTMLElement | null;
+    if (!box) return;
+    const r = el.getBoundingClientRect();
+    const b = box.getBoundingClientRect();
+    const dx = e.clientX - r.left;
+    const dy = e.clientY - r.top;
+    el.setPointerCapture(e.pointerId);
+    el.dataset.dragging = "true";
+    const move = (ev: PointerEvent) => setPos({
+      x: Math.round(Math.min(Math.max(ev.clientX - dx - b.left, 0), b.width - r.width)),
+      y: Math.round(Math.min(Math.max(ev.clientY - dy - b.top, 0), b.height - r.height)),
+    });
+    const up = () => {
+      delete el.dataset.dragging;
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", up);
+      el.removeEventListener("pointercancel", up);
+    };
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
+    e.preventDefault();
+  };
+  const style: React.CSSProperties | undefined = pos ? { left: pos.x, top: pos.y, right: "auto", bottom: "auto", margin: 0 } : undefined;
+  return { style, onPointerDown, reset: () => setPos(null) };
+}
+
+function WorldLayer({ d, s, live, dark, panelPing }: { d: Deps; s: State; live: Live; dark: boolean; panelPing: number }) {
   const host = React.useRef<HTMLDivElement>(null);
   const scene = React.useRef<WorldScene | null>(null);
   const [sel, setSel] = React.useState<{ id: string; kind: WorldKind } | null>(null);
   const [info, setInfo] = React.useState<{ id: string; kind: WorldKind } | null>(null);
   const about = info ? worldKind(info.kind)?.about : undefined;
+  // The info card closes when the My Desktop panel opens, changes tab or is used.
+  React.useEffect(() => { if (panelPing) setInfo(null); }, [panelPing]);
   const [shot, setShot] = React.useState<string | null>(null);
   React.useEffect(() => { setShot(info && about ? about.picture ?? scene.current?.closeUp(info.id) ?? null : null); }, [info?.id]);
   React.useEffect(() => {
@@ -252,6 +287,9 @@ export function createApp(d: Deps) {
       document.addEventListener("keydown", esc);
       return () => document.removeEventListener("keydown", esc);
     }, [involved]);
+    // It can be dragged around, and opens centered again each time.
+    const involvedDrag = useDrag();
+    React.useEffect(() => { if (!involved) involvedDrag.reset(); }, [involved]);
     const moreBox = React.useRef<HTMLDivElement>(null);
     React.useEffect(() => {
       if (!moreOpen) return;
@@ -549,6 +587,10 @@ export function createApp(d: Deps) {
     });
 
     const tabNow = tab !== "shortcuts" && (tab === "lists" || s.active.includes(tab)) ? tab : "lists";
+    // Opening the My Desktop panel, changing its tab or using anything in it closes the Get Involved panel and the world's info card.
+    const [panelPing, setPanelPing] = React.useState(0);
+    React.useEffect(() => { if (s.settings.panel) setPanelPing((n) => n + 1); }, [s.settings.panel, tabNow]);
+    React.useEffect(() => { if (panelPing) setInvolved(false); }, [panelPing]);
     /** A tap on the tab already showing closes the panel; any other tab is shown. */
     const pickTab = (id: "lists" | ModuleId) => {
       if (id === tabNow && s.settings.panel) d.store.update((st) => ({ settings: { ...st.settings, panel: false } }));
@@ -570,7 +612,7 @@ export function createApp(d: Deps) {
     return (
       <div ref={rootBox} className={`ws-root ws-${s.season}`} data-mode={dark ? "dark" : "light"} data-mic={s.settings.micSmall ? "small" : "big"} data-hello={s.settings.helloHidden && !seasonsOpen ? "hidden" : "shown"} style={{ ...theme.css, ...(dark ? theme.cssDark : null), ["--ws-scale" as string]: String(s.settings.textScale) } as React.CSSProperties}>
         <div id="fullscreen" ref={stage} className={`ws-stage${kiosk ? " ws-kiosk" : ""}`}>
-          {s.active.includes("world") ? <WorldLayer d={d} s={s} live={live} dark={dark} /> : <Drift season={s.season} />}
+          {s.active.includes("world") ? <WorldLayer d={d} s={s} live={live} dark={dark} panelPing={panelPing} /> : <Drift season={s.season} />}
           {wipe && <div key={wipe.key} className="ws-wipe" style={{ left: wipe.x, top: wipe.y }} onAnimationEnd={() => setWipe(null)} />}
 
           {/* The greeting, in the lower-left corner: X (upper right) closes it to just its season icon, ? (lower right) hides the ideas. */}
@@ -730,7 +772,7 @@ export function createApp(d: Deps) {
               );
             })()}
           </div>
-          <aside className="ws-panel ws-glass" data-open={s.settings.panel} aria-label="Lists and open plugins">
+          <aside className="ws-panel ws-glass" data-open={s.settings.panel} aria-label="Lists and open plugins" onClickCapture={(e) => { if ((e.target as Element).closest("button, a, input, label")) setPanelPing((n) => n + 1); }}>
             {tabNow !== "lists" ? (
               <div className="ws-panel-scroll" role="tabpanel">
                 {(() => {
@@ -836,7 +878,7 @@ export function createApp(d: Deps) {
           {live.shop.view === "photo" && s.active.includes("shop") && <ShopPhoto s={s} live={live} d={d} />}
 
           {involved && (
-            <div className="ws-asset-pop ws-involved ws-glass" role="dialog" aria-label="Get Involved">
+            <div className="ws-asset-pop ws-involved ws-glass" role="dialog" aria-label="Get Involved" style={involvedDrag.style} onPointerDown={involvedDrag.onPointerDown}>
               <button type="button" className="ws-x ws-card-x" onClick={() => setInvolved(false)} aria-label="Close" title="Close">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" /></svg>
               </button>
@@ -844,8 +886,7 @@ export function createApp(d: Deps) {
                 <span aria-hidden="true">🤝</span>
                 <div><b>Get Involved</b><small>Volunteer with the CareCraft World Builder</small></div>
               </div>
-              <p>The CareCraft Buzz App is a talk-first world for older adults and the people who care for them. Volunteers help shape how its AI listens, answers and builds.</p>
-              <p>No AI experience is needed. Caregivers, grandkids, designers, developers and neighbors are all welcome.</p>
+              <p>The CareCraft Buzz App is a talk-first world for older adults and the people who care for them.</p>
               <p>Join our senior interaction study using Senara World Builder</p>
               {/* Both links on one line; on a narrow screen the second moves down whole, never breaking inside a link. */}
               <div className="ws-row" style={{ marginTop: 14, flexWrap: "wrap" }}>
