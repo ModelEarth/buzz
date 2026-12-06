@@ -4,3 +4,6 @@ dist/
 demo/out/
 template/plugin.js
 .DS_Store
+
+# WorldSeasons ships only buzz-spring.zip; the buzz plugin is not zipped
+worldseasons/buzz.zip
