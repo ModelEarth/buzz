@@ -1,0 +1,3 @@
+# esbuild (used by build-world.mjs) runs without its install script, which only checks its binary.
+allowBuilds:
+  esbuild: false

@@ -10,7 +10,8 @@
   "scripts": {
     "build": "tsc && node scripts/bump-version.mjs && vite build && vite build --config demo/vite.config.ts",
     "check": "tsc",
-    "preview": "vite --config demo/vite.config.ts"
+    "preview": "vite --config demo/vite.config.ts",
+    "build:world": "tsc && node build-world.mjs"
   },
   "devDependencies": {
     "@buzz/author": "file:vendor/buzz-author-0.0.0-preview.1-89e2d15.tgz",
@@ -18,6 +19,7 @@
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.7",
     "@types/three": "0.180.0",
+    "esbuild": "0.28.2",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "three": "0.180.0",

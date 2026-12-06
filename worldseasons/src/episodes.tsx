@@ -1,0 +1,142 @@
+import { React } from "./react";
+
+// WorldSeasons Spring's episodes: the five Project Goals worlds, built by build-world.mjs from worlds-plugin's build-goals.mjs
+// sources. Each is a page of its own in an iframe in place of the garden, under WorldSeasons' controls. In each page, before
+// the episode's own scripts, run spring/bridge.js (which moves the episode's controls clear of WorldSeasons') and goals/nav.js
+// (the Episodes tab, travel between them, the tour, keys and tools).
+
+export type Episode = Readonly<{ title: string; goal: number; name: string; color: string; key: string }>;
+export type Spring = Readonly<{
+  /** The episodes' ids (their goal's story), in world/episodes.js's order. */
+  order: readonly string[];
+  episodes: Readonly<Record<string, Episode>>;
+  /** Each page's html between its scripts, the scripts, and which ring script it loads. */
+  worlds: Readonly<Record<string, Readonly<{ chunks: readonly string[]; scripts: readonly string[]; ring?: string }>>>;
+  rings: Readonly<Record<string, string>>;
+  nav: string;
+  bridge: string;
+}>;
+/** Which episode is open, the one before it (for the iris and card on arriving), and whether the tour goes on there. */
+export type Trip = Readonly<{ world: string; from: string | null; tour: boolean }>;
+/** The episode's fly-through controls (#flyThru): in view, closed with their X, or neither (loading, cinematic mode). */
+export type Fly = "shown" | "closed" | "none";
+
+const SAVED = "worldseasons-spring.episode";
+
+/** The episode last open, or the first. */
+export function lastEpisode(spring: Spring): string {
+  try {
+    const w = localStorage.getItem(SAVED);
+    if (w && spring.worlds[w]) return w;
+  } catch {
+    /* no storage */
+  }
+  return spring.order[0];
+}
+
+/** Where WorldSeasons' controls are, as lengths in the episode's page (px): spring/bridge.js puts them in --ws-* there. */
+function measure(frame: HTMLElement): Record<string, number> | null {
+  const root = frame.closest(".ws-root");
+  if (!root) return null;
+  const f = frame.getBoundingClientRect();
+  const box = (sel: string) => {
+    const el = root.querySelector<HTMLElement>(sel);
+    return el && el.getClientRects().length ? el.getBoundingClientRect() : null;
+  };
+  // The tabs row is as wide as the stage: its buttons end where the last one does.
+  const tabEls = [...root.querySelectorAll<HTMLElement>(".ws-tabs > *")].filter((el) => el.getClientRects().length);
+  const tabs = tabEls.length ? tabEls.map((el) => el.getBoundingClientRect()).reduce((u, r) => new DOMRect(u.left, Math.min(u.top, r.top), Math.max(u.right, r.right) - u.left, Math.max(u.bottom, r.bottom) - Math.min(u.top, r.top))) : null;
+  const agents = box(".ws-agents"), hello = box(".ws-hello"), talk = box(".ws-talk"), sug = box(".ws-suggest"), top = box(".ws-top"), chat = box(".ws-chat");
+  const v: Record<string, number> = {};
+  // Its Episodes, Hotspots and Assets icons: just right of the tabs row, centered on it. Its panel opens below them.
+  if (tabs) { v["icons-left"] = tabs.right - f.left + 10; v["icons-top"] = tabs.top - f.top + (tabs.height - 40) / 2; }
+  // The panel stops short of the conversation column.
+  if (chat) v["right"] = chat.left - f.left - 16;
+  // Its menu (in the three scenes), right of the agents column.
+  v["side-left"] = agents ? agents.right - f.left + 16 : 16;
+  // What's in its lower left: right of the Good Evening panel, level with its bottom.
+  if (hello) { v["bl-left"] = hello.right - f.left + 12; v["bl-bottom"] = f.bottom - hello.bottom; }
+  // Its ring and found card, low in the middle: above the idea buttons.
+  if (sug || talk) v["dock-b"] = f.bottom - Math.min(sug?.top ?? Infinity, talk?.top ?? Infinity) + 10;
+  // The fly-through: where the conversation is, just above the Talk to panel, at its right edge.
+  if (talk) { v["fly-b"] = f.bottom - talk.top + 12; v["fly-r"] = f.right - talk.right; }
+  // Its upper right: under the header's buttons.
+  if (top) v["top-b"] = top.bottom - f.top + 8;
+  for (const k in v) v[k] = Math.round(v[k]);
+  return v;
+}
+
+/** The open episode, in an iframe filling the stage. */
+/** onFly and onPanel hear what spring/bridge.js tells: whether the fly-through controls show, and whether its panel is open. */
+export function EpisodeLayer({ spring, trip, onTrip, onFly, onPanel, flyAsk }: { spring: Spring; trip: Trip; onTrip(t: Trip): void; onFly(f: Fly): void; onPanel(open: boolean): void; flyAsk: number }) {
+  const frame = React.useRef<HTMLIFrameElement>(null);
+  const [src, setSrc] = React.useState<{ world: string; html: string } | null>(null);
+  React.useEffect(() => {
+    const urls: string[] = [];
+    const url = (text: string) => { const u = URL.createObjectURL(new Blob([text], { type: "text/javascript" })); urls.push(u); return u; };
+    const tag = (u: string) => `<script src="${u}"></script>`;
+    const w = spring.worlds[trip.world];
+    // First in the page: where its ring script is and which episode this is (for nav.js), then the bridge and nav.js.
+    const boot = (w.ring ? `window.RING_URL=${JSON.stringify(url(spring.rings[w.ring]))};` : "") + `window.GOALS_BOOT=${JSON.stringify(trip)};`;
+    let html = w.chunks[0] + tag(url(boot)) + tag(url(spring.bridge)) + tag(url(spring.nav));
+    w.scripts.forEach((s, i) => { html += tag(url(s)) + w.chunks[i + 1]; });
+    setSrc({ world: trip.world, html });
+    onFly("none");
+    onPanel(false);
+    try { localStorage.setItem(SAVED, trip.world); } catch { /* no storage */ }
+    return () => urls.forEach((u) => URL.revokeObjectURL(u));
+  }, [trip]);
+
+  // Tells the page where WorldSeasons' controls are: when it's ready, and whenever they move.
+  const sent = React.useRef("");
+  const post = React.useCallback((force = false) => {
+    const el = frame.current;
+    const v = el && measure(el);
+    if (!el || !v) return;
+    const json = JSON.stringify(v);
+    if (!force && json === sent.current) return;
+    sent.current = json;
+    el.contentWindow?.postMessage({ wsLayout: v }, "*");
+  }, []);
+  React.useLayoutEffect(() => {
+    const el = frame.current;
+    const root = el?.closest(".ws-root");
+    if (!el || !root) return;
+    const ro = new ResizeObserver(() => post());
+    for (const sel of [".ws-root", ".ws-tabs", ".ws-agents", ".ws-hello", ".ws-talk", ".ws-suggest", ".ws-top", ".ws-chat"]) {
+      const target = sel === ".ws-root" ? root : root.querySelector(sel);
+      if (target) ro.observe(target);
+    }
+    const t = setInterval(() => post(), 1000); // moves that don't resize anything, as when the agents column changes
+    return () => { ro.disconnect(); clearInterval(t); };
+  }, [src]);
+
+  React.useEffect(() => {
+    const on = (e: MessageEvent) => {
+      if (!frame.current || e.source !== frame.current.contentWindow) return;
+      const d = (e.data ?? {}) as { buzzWorld?: string; goalsFrom?: string; goalsTour?: boolean; wsFly?: Fly; wsPanel?: boolean; wsReady?: boolean };
+      if (d.wsReady) post(true);
+      if (d.wsFly) onFly(d.wsFly);
+      if (typeof d.wsPanel === "boolean") onPanel(d.wsPanel);
+      if (d.buzzWorld && spring.worlds[d.buzzWorld]) onTrip({ world: d.buzzWorld, from: d.goalsFrom && spring.worlds[d.goalsFrom] ? d.goalsFrom : null, tour: !!d.goalsTour });
+    };
+    window.addEventListener("message", on);
+    return () => window.removeEventListener("message", on);
+  }, []);
+
+  // The button in the conversation's row asks for the fly-through controls again.
+  React.useEffect(() => { if (flyAsk) frame.current?.contentWindow?.postMessage({ wsFlyShow: true }, "*"); }, [flyAsk]);
+
+  if (!src) return null;
+  return (
+    <iframe
+      ref={frame}
+      key={src.world}
+      className="ws-episode"
+      srcDoc={src.html}
+      title={spring.episodes[src.world]?.title ?? "Episode"}
+      allow="fullscreen; autoplay; gamepad"
+      onLoad={() => { post(true); frame.current?.focus(); }}
+    />
+  );
+}

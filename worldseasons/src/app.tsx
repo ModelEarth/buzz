@@ -8,6 +8,7 @@ import { uid, type ChatMsg, type Live, type State } from "./store";
 import { diag } from "./diag";
 import { canListen, canTranscribe, chime, createSpeaker, listen, talkPath } from "./voice";
 import { WorldScene } from "./world";
+import { EpisodeLayer, lastEpisode, type Fly, type Trip } from "./episodes";
 
 const DRIFT: Record<Season, string[]> = {
   spring: ["🌸", "🌷", "🦋", "🌼", "🌸"],
@@ -376,6 +377,14 @@ export function createApp(d: Deps) {
     const [now, setNow] = React.useState(() => new Date());
     const [text, setText] = React.useState("");
     const [chatOpen, setChatOpen] = React.useState(false);
+    // WorldSeasons Spring: the episode open in place of the garden (null: the garden, the intro), and its fly-through
+    // controls, which take the conversation's place while they show. flyAsk brings them back after their X.
+    const [trip, setTrip] = React.useState<Trip | null>(null);
+    const [fly, setFly] = React.useState<Fly>("none");
+    // and while its panel (Episodes, Hotspots or Assets) is open, the talk circle steps aside for it
+    const [epPanel, setEpPanel] = React.useState(false);
+    const [flyAsk, setFlyAsk] = React.useState(0);
+    const episode = trip && d.spring ? d.spring.episodes[trip.world] : null;
     const chatBox = React.useRef<HTMLDivElement>(null);
     const chatHead = React.useRef<HTMLDivElement>(null);
     React.useEffect(() => { const el = chatBox.current; if (el && chatOpen) el.scrollTop = el.scrollHeight; }, [chatOpen, s.chat.length]);
@@ -610,9 +619,10 @@ export function createApp(d: Deps) {
     const settings = (patch: Partial<State["settings"]>) => d.store.update((st) => ({ settings: { ...st.settings, ...patch } }));
 
     return (
-      <div ref={rootBox} className={`ws-root ws-${s.season}`} data-mode={dark ? "dark" : "light"} data-mic={s.settings.micSmall ? "small" : "big"} data-hello={s.settings.helloHidden && !seasonsOpen ? "hidden" : "shown"} style={{ ...theme.css, ...(dark ? theme.cssDark : null), ["--ws-scale" as string]: String(s.settings.textScale) } as React.CSSProperties}>
+      <div ref={rootBox} className={`ws-root ws-${s.season}`} data-mode={dark ? "dark" : "light"} data-mic={s.settings.micSmall ? "small" : "big"} data-hello={s.settings.helloHidden && !seasonsOpen ? "hidden" : "shown"} data-fly={trip ? fly : undefined} data-episode-panel={trip && epPanel ? "open" : undefined} style={{ ...theme.css, ...(dark ? theme.cssDark : null), ["--ws-scale" as string]: String(s.settings.textScale) } as React.CSSProperties}>
         <div id="fullscreen" ref={stage} className={`ws-stage${kiosk ? " ws-kiosk" : ""}`}>
-          {s.active.includes("world") ? <WorldLayer d={d} s={s} live={live} dark={dark} panelPing={panelPing} /> : <Drift season={s.season} />}
+          {d.spring && trip ? <EpisodeLayer spring={d.spring} trip={trip} onTrip={setTrip} onFly={setFly} onPanel={setEpPanel} flyAsk={flyAsk} />
+            : s.active.includes("world") ? <WorldLayer d={d} s={s} live={live} dark={dark} panelPing={panelPing} /> : <Drift season={s.season} />}
           {wipe && <div key={wipe.key} className="ws-wipe" style={{ left: wipe.x, top: wipe.y }} onAnimationEnd={() => setWipe(null)} />}
 
           {/* The greeting, in the lower-left corner: X (upper right) closes it to just its season icon, ? (lower right) hides the ideas. */}
@@ -633,7 +643,7 @@ export function createApp(d: Deps) {
             ) : (
               <>
                 <button type="button" className="ws-hello-icon" aria-expanded={false} onClick={() => setSeasonsOpen(true)} aria-label={`${theme.name}: change season`} title="Change season">{theme.icon}</button>
-                <div><b>{greeting(now)}<span> – WorldSeasons {__WS_VERSION__}</span></b><small>{theme.name} · {theme.tagline}</small></div>
+                <div><b>{greeting(now)}<span> – WorldSeasons {__WS_VERSION__}</span></b><small>{episode ? `${episode.title} · Goal ${episode.goal}: ${episode.name}` : `${theme.name} · ${theme.tagline}`}</small></div>
                 <button type="button" className="ws-hello-x ws-hello-corner-x" onClick={() => settings({ helloHidden: true })} aria-label="Close the greeting" title="Close">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
                 </button>
@@ -838,6 +848,11 @@ export function createApp(d: Deps) {
           {/* Above the conversation, at the right: the CareCraft name, the ⋯ talk options, then its close X, or, once closed, a button to bring it back. */}
           <div ref={chatHead} className="ws-chat-head" data-hidden={setOpen} data-menu-open={moreOpen}>
             <span className="ws-chat-brand"><b>Care</b><i>Craft</i></span>
+            {trip && fly === "closed" && (
+              <button type="button" className="ws-more ws-chat-fly" onClick={() => setFlyAsk((n) => n + 1)} aria-label="Show the fly-through controls" title="Show the fly-through controls">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" /></svg>
+              </button>
+            )}
             <div ref={moreBox} className="ws-more-wrap">
               <button type="button" className="ws-more" aria-expanded={moreOpen} aria-haspopup="menu" aria-label="More talk options" title="More" onClick={() => setMoreOpen(!moreOpen)}>
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2.2" /><circle cx="12" cy="12" r="2.2" /><circle cx="19" cy="12" r="2.2" /></svg>
@@ -942,6 +957,12 @@ export function createApp(d: Deps) {
               <div className="ws-suggest-items" data-hidden={s.settings.ideasHidden} aria-hidden={s.settings.ideasHidden || undefined}>
                 {/* The track slides out of the arrow button and back into it; the box around it hides what is tucked away. */}
                 <div className="ws-suggest-track">
+                  {/* WorldSeasons Spring: from the garden into the five worlds (the last one visited), and back. */}
+                  {d.spring && (
+                    <button type="button" className="ws-suggest-season ws-suggest-world" tabIndex={s.settings.ideasHidden ? -1 : undefined} onClick={() => setTrip(trip ? null : { world: lastEpisode(d.spring!), from: null, tour: false })}>
+                      <span aria-hidden="true">{trip ? "🏡" : "🌍"}</span>{trip ? "Back to the garden" : "Explore 5 worlds"}
+                    </button>
+                  )}
                   {!seasonsOpen && (
                     <button type="button" className="ws-suggest-season" tabIndex={s.settings.ideasHidden ? -1 : undefined} onClick={() => setSeasonsOpen(true)} aria-label={`Change Seasons (now ${theme.name})`}>
                       <span aria-hidden="true">{theme.icon}</span>Change Seasons

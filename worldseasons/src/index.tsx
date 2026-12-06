@@ -8,6 +8,7 @@ import { bindReact } from "./react";
 import { createStore } from "./store";
 import { styles } from "./styles";
 import { createTools, type SceneApi } from "./tools";
+import type { Spring } from "./episodes";
 
 export const inject = ["react", "pages", "host"];
 
@@ -18,10 +19,16 @@ const ICON =
   );
 
 export function apply(ctx: Context) {
+  start(ctx, null);
+}
+
+/** WorldSeasons, or with `spring` (src/spring.tsx, built by build-world.mjs), WorldSeasons Spring: the same intro, with the
+ *  five Project Goals episodes it can open in place of the garden. Each saves its state under its own name. */
+export function start(ctx: Context, spring: Spring | null) {
   bindReact(ctx.react);
 
   const style = document.createElement("style");
-  style.dataset.plugin = "earth.model.worldseasons";
+  style.dataset.plugin = spring ? "earth.model.worldseasons.spring" : "earth.model.worldseasons";
   style.textContent = styles;
   document.head.append(style);
   (ctx as unknown as { effect?: (fn: () => () => void) => void }).effect?.(() => () => style.remove());
@@ -37,7 +44,7 @@ export function apply(ctx: Context) {
   });
   diag.log("start", `WorldSeasons ${__WS_VERSION__} started at ${location.protocol}//${location.host}`);
 
-  const store = createStore();
+  const store = createStore(spring ? "worldseasons-spring.v1" : undefined);
   const scene: { current: SceneApi | null } = { current: null };
   const tools = createTools(store, scene);
 
@@ -56,6 +63,7 @@ export function apply(ctx: Context) {
     buzz: linkBuzz(ctx, store, tools),
     installer: typeof capability?.requestInstall === "function" ? capability : null,
     scene,
+    spring,
   };
 
   ctx.pages.register({

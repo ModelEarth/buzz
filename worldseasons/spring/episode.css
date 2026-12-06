@@ -1,0 +1,33 @@
+/* WorldSeasons Spring: an episode's controls placed clear of WorldSeasons' own, over it (build-world.mjs adds this to each
+   episode, after build-goals.mjs's CSS). bridge.js sets html.ws-spring and the --ws-* lengths, measured in the page around it
+   (src/episodes.tsx): before they come, each has its place from the Goals plugin. */
+
+/* The Episodes, Hotspots and Assets icons: right of WorldSeasons' tabs, in line with them. Their panel opens below them and
+   stops short of the conversation column. */
+html.ws-spring #worldIcons { top: var(--ws-icons-top, 18px); left: var(--ws-icons-left, 16px); }
+html.ws-spring #worldPanel { top: calc(var(--ws-icons-top, 18px) + 52px); left: var(--ws-icons-left, 16px); width: min(var(--wp-max, 820px), max(360px, calc(var(--ws-right, 100vw) - var(--ws-icons-left, 16px)))); }
+html.ws-spring #worldPanel[data-section=commands] { --wp-max: 400px; }
+html.ws-spring #worldPanel[data-tab=goals] { --wp-max: 660px; }
+
+/* The fly-through controls: where the conversation is, just above the Talk to panel (which hides the conversation while
+   they show). Their own button to show them again is in WorldSeasons' conversation row instead. */
+html.ws-spring #fullscreen > #flyThru { right: var(--ws-fly-r, 16px); bottom: var(--ws-fly-b, 62px); }
+html.ws-spring #fly-show { display: none !important; }
+
+/* Cave's water table and viewpoints, right of the agents column and below the tabs. */
+html.ws-spring #gw-views { left: var(--ws-side-left, 76px); top: calc(var(--ws-icons-top, 18px) + 52px); max-height: calc(100% - var(--ws-icons-top, 18px) - 52px - var(--ws-dock-b, 72px)); }
+
+/* The lower left: right of the Good Evening panel, level with its bottom. */
+html.ws-spring .abyss-credit { left: var(--ws-bl-left, 12px); bottom: calc(var(--ws-bl-bottom, 0px) + 6px); }
+
+/* Canopy's guide, in its lower left (or upper right): too tall to fit right of the Good Evening panel without going behind
+   the idea buttons and the talk circle, so it stands right of the agents column, just above the idea buttons. */
+html.ws-spring #cg { top: auto; right: auto; left: var(--ws-side-left, 16px); bottom: var(--ws-dock-b, 16px); }
+
+/* Low in the middle (a scene's ring, a found thing's card): above WorldSeasons' idea buttons. */
+html.ws-spring #rw { bottom: var(--ws-dock-b, 1.2em); }
+html.ws-spring .found-card, html.ws-spring :is(#gw-caption, #abyss #abyss-caption) { bottom: var(--ws-dock-b, 72px); }
+
+/* A scene's menu, right of the agents column, and its Menu button, under the header's buttons. */
+html.ws-spring #n { left: max(var(--edge, 0px), var(--ws-side-left, 0px)); }
+html.ws-spring #o { top: var(--ws-top-b, .6em); }

@@ -1,6 +1,7 @@
 import type { Net } from "./brain";
 import type { BuzzLink } from "./buzz";
 import type { Live, State, Store } from "./store";
+import type { Spring } from "./episodes";
 import type { SceneApi, Tools } from "./tools";
 
 export type InstallSource = Readonly<{ repository: string; reference: string; commit?: string; path?: string }>;
@@ -13,6 +14,8 @@ export type Deps = Readonly<{
   buzz: BuzzLink | null;
   installer: Installer | null;
   scene: { current: SceneApi | null };
+  /** WorldSeasons Spring's episodes (build-world.mjs), or null in WorldSeasons. */
+  spring: Spring | null;
 }>;
 
 export type CardProps = Readonly<{ s: State; live: Live; d: Deps }>;

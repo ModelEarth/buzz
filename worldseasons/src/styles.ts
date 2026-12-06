@@ -102,6 +102,9 @@ export const styles = `
 .ws-panel[data-open="false"] { transform: translateX(calc(-100% - 134px)); opacity: 0; pointer-events: none; }
 .ws-panel-scroll { overflow-y: auto; padding: 16px; display: grid; align-content: start; gap: 18px; scrollbar-width: thin; flex: 0 1 auto; min-height: 0; }
 .ws-tabs { position: absolute; z-index: 11; top: 18px; left: 16px; right: 260px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+/* Only its buttons take the pointer: past them, what's under the row does (an episode's own icons, in WorldSeasons Spring). */
+.ws-tabs { pointer-events: none; }
+.ws-tabs > * { pointer-events: auto; }
 .ws-tab { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ws-fill); font: inherit; font-size: .86em; font-weight: 700; color: var(--ws-ink); cursor: pointer; flex: none; white-space: nowrap; background: var(--ws-glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 8px 24px -14px var(--ws-shadow); }
 .ws-tabs .ws-tab { border: 1px solid var(--ws-line); }
 .ws-tab span { font-size: 1.2em; }
@@ -418,6 +421,15 @@ export const styles = `
 .ws-hello[data-open="true"] { padding-right: 10px; }
 .ws-suggest .ws-suggest-season { align-items: center; gap: 6px; border-style: solid; font-weight: 700; }
 .ws-suggest-season span { font-size: 1.25em; line-height: 1; }
+/* WorldSeasons Spring: Explore 5 worlds (or Back to the garden) always shows, first of the ideas. */
+.ws-suggest .ws-suggest-world { display: inline-flex; }
+/* The episode in place of the garden (episodes.tsx). Its fly-through controls take the conversation's place while they show. */
+.ws-episode { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; border: 0; background: #000; }
+.ws-root[data-fly="shown"] :is(.ws-chat, .ws-chat-head) { visibility: hidden; }
+.ws-root[data-episode-panel="open"] :is(.ws-mic, .ws-mic-x) { visibility: hidden; }
+/* Only the idea buttons take the pointer, not the gaps between them, over the world or an episode. */
+.ws-suggest-track { pointer-events: none; }
+.ws-suggest-track > * { pointer-events: auto; }
 .ws-hello-x { align-self: center; width: 30px; height: 30px; margin-left: 2px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--ws-line); background: var(--ws-fill); color: var(--ws-ink); cursor: pointer; }
 .ws-hello-x:hover { background: var(--ws-solid); }
 .ws-chat { position: absolute; z-index: 7; top: 144px; right: 16px; bottom: var(--ws-chat-b, calc(var(--ws-dock-h) + 30px)); width: min(440px, calc(100% - 600px)); min-width: 280px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; overflow: hidden; pointer-events: none; }

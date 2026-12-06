@@ -46,6 +46,7 @@ export type State = Readonly<{
   settings: Readonly<{ textScale: number; speak: boolean; handsFree: boolean; rate: number; panel: boolean; target: string; tour: boolean; mode: "auto" | "light" | "dark"; /** The talk circle closed down to the small talk button in the corner. */ micSmall: boolean; /** The Good Evening greeting closed; Change Seasons by the idea chips brings it back. */ helloHidden: boolean; /** The conversation in the right column closed with its X. */ chatHidden: boolean; /** The idea buttons (and Change Seasons) put away with the ? button. */ ideasHidden: boolean }>;
 }>;
 
+/** Where the state is saved. WorldSeasons Spring (build-world.mjs) saves its own, under "worldseasons-spring.v1". */
 const KEY = "worldseasons.v1";
 
 export const DEFAULT: State = {
@@ -99,9 +100,9 @@ const LIVE: Live = {
 let counter = 0;
 export const uid = (prefix = "id") => `${prefix}-${Date.now().toString(36)}-${(counter++).toString(36)}`;
 
-function load(): State {
+function load(key: string): State {
   try {
-    const raw = globalThis.localStorage?.getItem(KEY);
+    const raw = globalThis.localStorage?.getItem(key);
     if (!raw) return DEFAULT;
     const saved = JSON.parse(raw) as Partial<State>;
     if (saved.v !== 1) return DEFAULT;
@@ -119,8 +120,8 @@ function load(): State {
 
 export type Store = ReturnType<typeof createStore>;
 
-export function createStore() {
-  let state = load();
+export function createStore(key = KEY) {
+  let state = load(key);
   let live = LIVE;
   const listeners = new Set<() => void>();
   let saveTimer: ReturnType<typeof setTimeout> | undefined;
@@ -137,7 +138,7 @@ export function createStore() {
           care: { ...state.care, thread: state.care.thread.slice(-60) },
           moments: state.moments.slice(-8),
         };
-        globalThis.localStorage?.setItem(KEY, JSON.stringify(kept));
+        globalThis.localStorage?.setItem(key, JSON.stringify(kept));
       } catch {
         /* storage full or unavailable: keep going in memory */
       }
