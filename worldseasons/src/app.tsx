@@ -8,7 +8,7 @@ import { uid, type ChatMsg, type Live, type State } from "./store";
 import { diag } from "./diag";
 import { canListen, canTranscribe, chime, createSpeaker, listen, talkPath } from "./voice";
 import { WorldScene } from "./world";
-import { EpisodeLayer, lastEpisode, type Fly, type Trip } from "./episodes";
+import { EpisodeLayer, EpisodesMenu, lastEpisode, type Fly, type Trip } from "./episodes";
 
 const DRIFT: Record<Season, string[]> = {
   spring: ["🌸", "🌷", "🦋", "🌼", "🌸"],
@@ -385,6 +385,14 @@ export function createApp(d: Deps) {
     const [epPanel, setEpPanel] = React.useState(false);
     const [flyAsk, setFlyAsk] = React.useState(0);
     const episode = trip && d.spring ? d.spring.episodes[trip.world] : null;
+    // In the garden, the Episodes button (where an episode's own icons are) opens a menu of the five, below it.
+    const [epMenu, setEpMenu] = React.useState<{ left: number; top: number } | null>(null);
+    React.useEffect(() => { if (trip) setEpMenu(null); }, [trip]);
+    const toggleEpMenu = (e: React.MouseEvent<HTMLElement>) => {
+      if (epMenu) return setEpMenu(null);
+      const b = e.currentTarget.getBoundingClientRect(), r = stage.current?.getBoundingClientRect();
+      setEpMenu({ left: Math.round(b.left - (r?.left ?? 0)), top: Math.round(b.bottom - (r?.top ?? 0) + 8) });
+    };
     const chatBox = React.useRef<HTMLDivElement>(null);
     const chatHead = React.useRef<HTMLDivElement>(null);
     React.useEffect(() => { const el = chatBox.current; if (el && chatOpen) el.scrollTop = el.scrollHeight; }, [chatOpen, s.chat.length]);
@@ -599,7 +607,7 @@ export function createApp(d: Deps) {
     // Opening the My Desktop panel, changing its tab or using anything in it closes the Get Involved panel and the world's info card.
     const [panelPing, setPanelPing] = React.useState(0);
     React.useEffect(() => { if (s.settings.panel) setPanelPing((n) => n + 1); }, [s.settings.panel, tabNow]);
-    React.useEffect(() => { if (panelPing) setInvolved(false); }, [panelPing]);
+    React.useEffect(() => { if (panelPing) { setInvolved(false); setEpMenu(null); } }, [panelPing]);
     /** A tap on the tab already showing closes the panel; any other tab is shown. */
     const pickTab = (id: "lists" | ModuleId) => {
       if (id === tabNow && s.settings.panel) d.store.update((st) => ({ settings: { ...st.settings, panel: false } }));
@@ -781,7 +789,13 @@ export function createApp(d: Deps) {
                 </div>
               );
             })()}
+            {d.spring && !trip && (
+              <button type="button" className="ws-tab ws-tab-menu ws-episodes-btn" aria-expanded={!!epMenu} aria-controls="ws-episodes" onClick={toggleEpMenu} aria-label="Episodes: the five worlds" title="Episodes">
+                <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M1.5 6.5h13M6 2.5v4M10.5 2.5v4" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
+              </button>
+            )}
           </div>
+          {d.spring && epMenu && !trip && <EpisodesMenu spring={d.spring} at={epMenu} onPick={(t) => { setEpMenu(null); setTrip(t); }} onClose={() => setEpMenu(null)} />}
           <aside className="ws-panel ws-glass" data-open={s.settings.panel} aria-label="Lists and open plugins" onClickCapture={(e) => { if ((e.target as Element).closest("button, a, input, label")) setPanelPing((n) => n + 1); }}>
             {tabNow !== "lists" ? (
               <div className="ws-panel-scroll" role="tabpanel">

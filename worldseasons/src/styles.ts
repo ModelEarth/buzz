@@ -427,6 +427,20 @@ export const styles = `
 .ws-episode { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; border: 0; background: #000; }
 .ws-root[data-fly="shown"] :is(.ws-chat, .ws-chat-head) { visibility: hidden; }
 .ws-root[data-episode-panel="open"] :is(.ws-mic, .ws-mic-x) { visibility: hidden; }
+/* The garden's Episodes button (in the tabs row, where an episode's own icons go) and its menu of the five. */
+.ws-tab.ws-episodes-btn[aria-expanded="true"] { box-shadow: 0 0 0 1.5px var(--ws-accent); }
+.ws-episodes { position: absolute; z-index: 12; width: min(380px, calc(100% - 32px)); max-height: calc(100% - 120px); overflow-y: auto; box-sizing: border-box; padding: 12px 10px 10px; border-radius: 18px; background: var(--ws-solid); color: var(--ws-ink); box-shadow: 0 18px 40px -16px var(--ws-shadow); }
+.ws-episodes h2 { margin: 0 10px 2px; font-size: 1.05em; }
+.ws-episodes > p { margin: 0 10px 10px; font-size: .8em; opacity: .75; }
+.ws-episodes ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.ws-episode-pick { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 6px 10px; border: 0; border-radius: 12px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.ws-episode-pick:hover, .ws-episode-pick:focus-visible { background: var(--ws-fill-hi); }
+.ws-episode-num { width: 1em; flex: none; font-size: .85em; font-weight: 700; opacity: .55; }
+.ws-episode-icon { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 11px; }
+.ws-episode-icon svg { width: 26px; height: 26px; }
+.ws-episode-pick b { display: block; font-size: .95em; }
+.ws-episode-pick small { display: block; font-size: .78em; opacity: .7; }
+.ws-episodes-tour { width: 100%; justify-content: center; margin-top: 8px; }
 /* Only the idea buttons take the pointer, not the gaps between them, over the world or an episode. */
 .ws-suggest-track { pointer-events: none; }
 .ws-suggest-track > * { pointer-events: auto; }

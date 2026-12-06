@@ -4,8 +4,8 @@
 // keys and tools; the fly-through, hotspots and floorplan, and assets to add), go into WorldSeasons in place of its garden.
 //   pnpm build:world             ->  buzz-spring/manifest.json + buzz-spring/plugin.js, as WorldSeasons Spring 1.(n+1)
 //   pnpm build:world --same      ->  the same, keeping the version number
-// and buzz/spring/index.html, a page that runs it outside Buzz (demo/spring.html built, as preview/ is for WorldSeasons), at
-// https://model.earth/buzz/worldseasons/buzz/spring/ once pushed. While working: pnpm preview and open
+// and spring/index.html, a page that runs it outside Buzz (demo/spring.html built, as preview/ is for WorldSeasons), at
+// https://model.earth/buzz/worldseasons/spring/ once pushed. While working: pnpm preview and open
 // http://localhost:8766/spring.html. In Buzz, load the buzz-spring folder.
 //
 // Nothing it reads is changed. What it reads:
@@ -15,7 +15,7 @@
 //  * here: src/ (the intro, built with vite as for WorldSeasons, from src/spring.tsx), spring/bridge.js and spring/episode.css
 // The readable copies of the scenes (worlds-plugin's unminified/) are written by build-goals.mjs, not here: a patch that no
 // longer applies is found by comparing those with the last ones.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, renameSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, renameSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -222,7 +222,8 @@ if (!/\b__WS_SPRING__\b/.test(intro)) throw new Error('The built intro never rea
 const q = (x) => JSON.stringify(x).replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 const spring = {
   order: ORDER,
-  episodes: Object.fromEntries(ORDER.map((id) => [id, { title: EP[id].title, goal: EP[id].goal, name: EP[id].name, color: EP[id].color, key: EP[id].key }])),
+  // with its goal's icon (an .svg, white on the goal's color), for the garden's Episodes menu
+  episodes: Object.fromEntries(ORDER.map((id) => [id, { title: EP[id].title, goal: EP[id].goal, name: EP[id].name, color: EP[id].color, key: EP[id].key, icon: FILES[EP[id].icon].replace(/<!--[^]*?-->/g, '').trim() }])),
   worlds, rings, nav: NAV, bridge: BRIDGE,
 };
 const kelp = EP.kelp?.license ? `// Abyssal Garden (the kelp episode) is MIT licensed: its notice is at the top of its script in __WS_SPRING__.worlds.kelp.\n` : '';
@@ -253,13 +254,16 @@ console.log(`buzz-spring/plugin.js: ${(pluginJs.length / 1024).toFixed(0)} kB (i
 console.log(`buzz-spring/manifest.json: ${manifest.name}`);
 
 // ---- The page that shows it outside Buzz: demo/spring.html (the demo's stand-in host running buzz-spring/plugin.js), built
-// with relative paths into buzz/spring/, its index.html
-const PAGE = path.join(here, 'buzz/spring');
+// with relative paths into spring/, as its index.html and assets/, beside the episode's bridge.js and episode.css there (so
+// only the page's own files are cleared first)
+const PAGE = path.join(here, 'spring');
+rmSync(path.join(PAGE, 'assets'), { recursive: true, force: true });
+rmSync(path.join(PAGE, 'index.html'), { force: true });
 await viteBuild({
   configFile: path.join(here, 'demo/vite.config.ts'),
   root: path.join(here, 'demo'),
   logLevel: 'warn',
-  build: { outDir: PAGE, emptyOutDir: true, chunkSizeWarningLimit: 6000, rolldownOptions: { input: path.join(here, 'demo/spring.html') } },
+  build: { outDir: PAGE, emptyOutDir: false, chunkSizeWarningLimit: 6000, rolldownOptions: { input: path.join(here, 'demo/spring.html') } },
 });
 renameSync(path.join(PAGE, 'spring.html'), path.join(PAGE, 'index.html'));
-console.log(`buzz/spring/index.html: ${readdirSync(path.join(PAGE, 'assets')).length} asset file(s)`);
+console.log(`spring/index.html: ${readdirSync(path.join(PAGE, 'assets')).length} asset file(s)`);

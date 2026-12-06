@@ -5,7 +5,8 @@ import { React } from "./react";
 // the episode's own scripts, run spring/bridge.js (which moves the episode's controls clear of WorldSeasons') and goals/nav.js
 // (the Episodes tab, travel between them, the tour, keys and tools).
 
-export type Episode = Readonly<{ title: string; goal: number; name: string; color: string; key: string }>;
+/** icon: its goal's icon, an <svg> in white. */
+export type Episode = Readonly<{ title: string; goal: number; name: string; color: string; key: string; icon: string }>;
 export type Spring = Readonly<{
   /** The episodes' ids (their goal's story), in world/episodes.js's order. */
   order: readonly string[];
@@ -138,5 +139,40 @@ export function EpisodeLayer({ spring, trip, onTrip, onFly, onPanel, flyAsk }: {
       allow="fullscreen; autoplay; gamepad"
       onLoad={() => { post(true); frame.current?.focus(); }}
     />
+  );
+}
+
+/** The garden's Episodes menu (WorldSeasons Spring): the five, as the Episodes tab in each episode lists them. Picking one
+ *  opens it in place of the garden; "Tour all episodes" starts at the first and goes on through them. */
+export function EpisodesMenu({ spring, at, onPick, onClose }: { spring: Spring; at: { left: number; top: number }; onPick(t: Trip): void; onClose(): void }) {
+  const box = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node) && !(e.target as Element).closest?.(".ws-episodes-btn")) onClose(); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", esc);
+    box.current?.querySelector<HTMLElement>("button")?.focus();
+    return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", esc); };
+  }, []);
+  return (
+    <div ref={box} id="ws-episodes" className="ws-episodes" role="dialog" aria-label="Episodes" style={{ left: at.left, top: at.top }}>
+      <h2>Episodes</h2>
+      <p>Each episode is a world for one of the goals. Pick one to go there.</p>
+      <ol>
+        {spring.order.map((id, i) => {
+          const e = spring.episodes[id];
+          return (
+            <li key={id}>
+              <button type="button" className="ws-episode-pick" onClick={() => onPick({ world: id, from: null, tour: false })}>
+                <span className="ws-episode-num">{i + 1}</span>
+                <span className="ws-episode-icon" style={{ background: e.color }} aria-hidden="true" dangerouslySetInnerHTML={{ __html: e.icon }} />
+                <span><b>{e.title}</b><small>Goal {e.goal} · {e.name}</small></span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      <button type="button" className="ws-chip ws-episodes-tour" onClick={() => onPick({ world: spring.order[0], from: null, tour: true })}>▶ Tour all episodes</button>
+    </div>
   );
 }
