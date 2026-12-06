@@ -2209,7 +2209,7 @@ async function Me(e) {
 		value: n,
 		tone: r
 	});
-	n("Version", "WorldSeasons 1.150"), n("Page", `${location.protocol}//${location.host}${isSecureContext ? " (secure)" : " (not secure: no microphone)"}`, isSecureContext ? void 0 : "bad"), n("Browser", navigator.userAgent);
+	n("Version", "WorldSeasons 1.151"), n("Page", `${location.protocol}//${location.host}${isSecureContext ? " (secure)" : " (not secure: no microphone)"}`, isSecureContext ? void 0 : "bad"), n("Browser", navigator.userAgent);
 	let r = e.net ? await ae(e.net).catch(() => !1) : !1;
 	n("Claude bridge", r ? "Answering (localhost:3703)" : "Not reachable from here", r ? "good" : "warn");
 	let i = ye();
@@ -16876,7 +16876,7 @@ function $d(t) {
 			onClick: () => E(!0),
 			"aria-label": `${Ce.name}: change season`,
 			title: "Change season"
-		}, Ce.icon), /* @__PURE__ */ e.createElement("div", null, /* @__PURE__ */ e.createElement("b", null, g(ne), /* @__PURE__ */ e.createElement("span", null, " – WorldSeasons ", "1.150")), /* @__PURE__ */ e.createElement("small", null, Ce.name, " · ", Ce.tagline)))), /* @__PURE__ */ e.createElement("header", { className: "ws-top" }, /* @__PURE__ */ e.createElement("div", { className: "ws-spacer" }), /* @__PURE__ */ e.createElement("button", {
+		}, Ce.icon), /* @__PURE__ */ e.createElement("div", null, /* @__PURE__ */ e.createElement("b", null, g(ne), /* @__PURE__ */ e.createElement("span", null, " – WorldSeasons ", "1.151")), /* @__PURE__ */ e.createElement("small", null, Ce.name, " · ", Ce.tagline)))), /* @__PURE__ */ e.createElement("header", { className: "ws-top" }, /* @__PURE__ */ e.createElement("div", { className: "ws-spacer" }), /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-pill ws-pill-icon",
 			onClick: () => Je({ mode: Te ? "light" : "dark" }),
@@ -17695,7 +17695,7 @@ function of(e) {
 	let r = (e) => V.log("page", `error: ${e.message}${e.filename ? ` (${e.filename.split("/").pop()}:${e.lineno})` : ""}`, "error"), i = (e) => V.log("page", `unhandled rejection: ${me(e.reason)}`, "error");
 	window.addEventListener("error", r), window.addEventListener("unhandledrejection", i), e.effect?.(() => () => {
 		window.removeEventListener("error", r), window.removeEventListener("unhandledrejection", i);
-	}), V.log("start", `WorldSeasons 1.150 started at ${location.protocol}//${location.host}`);
+	}), V.log("start", `WorldSeasons 1.151 started at ${location.protocol}//${location.host}`);
 	let a = E(), o = { current: null }, s = te(a, o), c = async (t) => {
 		let n = await e.host.request({
 			url: t.url,
@@ -17718,7 +17718,7 @@ function of(e) {
 	};
 	e.pages.register({
 		id: "main",
-		title: "WorldSeasons 1.150",
+		title: "WorldSeasons 1.151",
 		layout: "workspace",
 		primary: !0,
 		icon: af,

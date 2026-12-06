@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title>CareCraft for Buzz</title>
+<link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link type="text/css" rel="stylesheet" href="/localsite/css/base.css" id="/localsite/css/base.css" />
+<script type="text/javascript" src="/localsite/js/localsite.js?showheader=true&showsearch=true"></script>
+<script>
+loadMarkdown("README.md", "readmeDiv", "_parent");
+</script>
+<style>
+  /* The WorldSeasons interface, running outside Buzz from the static build in worldseasons/preview (pnpm build there). */
+  .ws-frame-wrap { max-width: 1600px; margin: 0 auto 32px; }
+  .ws-frame { display: block; width: 100%; height: 86vh; min-height: 620px; border: 0; border-radius: 18px; background: #111; box-shadow: 0 18px 50px -24px rgba(0,0,0,.6); }
+  .ws-frame-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 4px 0; font-size: .95em; }
+</style>
+</head>
+
+<body>
+<div class="content contentpadding large-list">
+  <div class="ws-frame-wrap">
+    <iframe class="ws-frame" src="worldseasons/preview/index.html" title="CareCraft WorldSeasons interface" allow="microphone; autoplay; fullscreen; clipboard-write" allowfullscreen></iframe>
+    <div class="ws-frame-links">
+      <a href="worldseasons/preview/index.html" target="_blank" rel="noopener">Open the interface full screen ↗</a>
+      <a href="https://github.com/ModelEarth/buzz/tree/main/worldseasons">WorldSeasons plugin source</a>
+    </div>
+  </div>
+  <div id="readmeDiv"></div>
+</div>
+</body>
+</html>

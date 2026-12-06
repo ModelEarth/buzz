@@ -1,6 +1,6 @@
 {
   "name": "earth.model.worldseasons",
-  "version": "1.150.0",
+  "version": "1.151.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.8.0",
@@ -8,7 +8,7 @@
     "node": "24.x"
   },
   "scripts": {
-    "build": "tsc && node scripts/bump-version.mjs && vite build",
+    "build": "tsc && node scripts/bump-version.mjs && vite build && vite build --config demo/vite.config.ts",
     "check": "tsc",
     "preview": "vite --config demo/vite.config.ts"
   },
