@@ -1,0 +1,15 @@
+tagline: A seasonal kiosk where seniors build 3D worlds, order drinks and talk with their caregiver
+description: |
+  WorldSeasons fills the screen with a 3D garden that changes with Spring, Summer, Fall and Winter, and gathers the
+  directory's plugins into one kiosk: a checkbox list turns each on, and they work together. A drink ordered in the
+  Café arrives in a tall cup on the garden's patio table and is counted by the Cup Counter; things built in the world
+  tick off Projects and show in Vizz; a check-in reaches the caregiver and becomes a care note.
+
+  A crew of four agents (Sage, Juniper, Bea and Cal) answers by voice or text, as can the Buzz agents on this device,
+  which get the kiosk's tools. Goals in a second list choose what to make or order and how to stay in touch, such as
+  having the caregiver approve every order.
+category: productivity
+tags: [kiosk, seniors, caregivers, 3d, voice, agents]
+setup:
+  - title: Open WorldSeasons
+    detail: Choose WorldSeasons in the sidebar, then Kiosk in its top bar to fill the screen.

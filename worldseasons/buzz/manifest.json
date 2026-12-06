@@ -1,0 +1,13 @@
+{
+  "id": "earth.model.worldseasons",
+  "name": "WorldSeasons 1.150",
+  "apiVersion": 1,
+  "description": "A full-screen kiosk for seniors and their caregivers: a seasonal 3D world to build, drinks in a tall cup and products to order, and a crew of voice and text agents, combining the directory's plugins.",
+  "discovery": {
+    "category": "productivity",
+    "tags": ["Kiosk", "Seniors", "Caregivers", "3D", "Voice", "Agents"]
+  },
+  "host": {
+    "networkOrigins": ["https://raw.githubusercontent.com"]
+  }
+}

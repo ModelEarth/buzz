@@ -1,0 +1,27 @@
+{
+  "name": "earth.model.worldseasons",
+  "version": "1.150.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.8.0",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/bump-version.mjs && vite build",
+    "check": "tsc",
+    "preview": "vite --config demo/vite.config.ts"
+  },
+  "devDependencies": {
+    "@buzz/author": "file:vendor/buzz-author-0.0.0-preview.1-89e2d15.tgz",
+    "@deepseek-ai/cordis": "4.0.2",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "@types/three": "0.180.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "three": "0.180.0",
+    "typescript": "7.0.2",
+    "vite": "8.2.2"
+  }
+}

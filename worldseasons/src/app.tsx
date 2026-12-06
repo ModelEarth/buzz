@@ -1,0 +1,858 @@
+import { React } from "./react";
+import { ask, bridgeOnline } from "./brain";
+import { CARDS, Card, MicIcon, SHORTCUTS, ShopPhoto } from "./cards";
+import { CREW, GOALS, MODULES, agentById, moduleById, worldKind, type ModuleId, type WorldKind } from "./catalog";
+import type { Deps } from "./deps";
+import { SEASONS, THEMES, greeting, type Season } from "./seasons";
+import { uid, type ChatMsg, type Live, type State } from "./store";
+import { diag } from "./diag";
+import { canListen, canTranscribe, chime, createSpeaker, listen, talkPath } from "./voice";
+import { WorldScene } from "./world";
+
+const DRIFT: Record<Season, string[]> = {
+  spring: ["🌸", "🌷", "🦋", "🌼", "🌸"],
+  summer: ["✨", "🌻", "🫧", "✨", "🐝"],
+  fall: ["🍁", "🍂", "🍃", "🍁", "🌰"],
+  winter: ["❄️", "❅", "❆", "❄️", "✦"],
+};
+
+function useStore(d: Deps) {
+  const s = React.useSyncExternalStore(d.store.subscribe, d.store.get, d.store.get);
+  const live = React.useSyncExternalStore(d.store.subscribe, d.store.live, d.store.live);
+  return { s, live };
+}
+
+// A component, not a constant: React is only there once apply(ctx) has run.
+const Tick = () => <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8.2 14.5 16 6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+
+function Check(props: { checked: boolean; onChange(): void; onOpen?(): void; icon: string; title: string; detail?: string; kbd?: string }) {
+  if (props.onOpen) {
+    // The box turns it on or off; the rest of the row opens it.
+    return (
+      <li>
+        <div className="ws-check">
+          <label className="ws-check-box" aria-label={`${props.title} on`}>
+            <input type="checkbox" checked={props.checked} onChange={props.onChange} />
+            <span className="ws-box"><Tick /></span>
+          </label>
+          <button type="button" className="ws-check-open" onClick={props.onOpen} aria-label={`Open ${props.title}`}>
+            <span className="ws-check-icon" aria-hidden="true">{props.icon}</span>
+            <span className="ws-check-text"><b>{props.title}</b>{props.detail && <small>{props.detail}</small>}</span>
+            {props.kbd ? <span className="ws-kbd" aria-hidden="true">{props.kbd}</span> : <span />}
+          </button>
+        </div>
+      </li>
+    );
+  }
+  return (
+    <li>
+      <label className="ws-check">
+        <input type="checkbox" checked={props.checked} onChange={props.onChange} />
+        <span className="ws-box"><Tick /></span>
+        <span className="ws-check-icon" aria-hidden="true">{props.icon}</span>
+        <span className="ws-check-text"><b>{props.title}</b>{props.detail && <small>{props.detail}</small>}</span>
+        {props.kbd ? <span className="ws-kbd" aria-hidden="true">{props.kbd}</span> : <span />}
+      </label>
+    </li>
+  );
+}
+
+const systemDark = () => !!globalThis.matchMedia?.("(prefers-color-scheme: dark)").matches;
+const isDark = (mode: State["settings"]["mode"]) => mode === "dark" || (mode === "auto" && systemDark());
+
+/** Whether dark mode is on: Night or Day when the person picked one, else the system's appearance, followed live. */
+function useDark(mode: State["settings"]["mode"]) {
+  const [system, setSystem] = React.useState(systemDark);
+  React.useEffect(() => {
+    const q = globalThis.matchMedia?.("(prefers-color-scheme: dark)");
+    if (!q) return;
+    const on = () => setSystem(q.matches);
+    q.addEventListener("change", on);
+    return () => q.removeEventListener("change", on);
+  }, []);
+  return mode === "dark" || (mode === "auto" && system);
+}
+
+function WorldLayer({ d, s, live, dark }: { d: Deps; s: State; live: Live; dark: boolean }) {
+  const host = React.useRef<HTMLDivElement>(null);
+  const scene = React.useRef<WorldScene | null>(null);
+  const [sel, setSel] = React.useState<{ id: string; kind: WorldKind } | null>(null);
+  const [info, setInfo] = React.useState<{ id: string; kind: WorldKind } | null>(null);
+  const about = info ? worldKind(info.kind)?.about : undefined;
+  const [shot, setShot] = React.useState<string | null>(null);
+  React.useEffect(() => { setShot(info && about ? about.picture ?? scene.current?.closeUp(info.id) ?? null : null); }, [info?.id]);
+  React.useEffect(() => {
+    if (!info) return;
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setInfo(null); };
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [info]);
+  React.useEffect(() => { if (info && !s.world.some((o) => o.id === info.id)) setInfo(null); }, [s.world]);
+  React.useEffect(() => {
+    if (!sel) return;
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") scene.current?.select(null); };
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [sel]);
+  React.useEffect(() => {
+    let sc: WorldScene;
+    try {
+      sc = new WorldScene(host.current!, (x, z) => {
+        const k = d.store.live().placing;
+        if (!k) return;
+        d.tools.addObject(k, "me", { x, z });
+        d.store.link("you", "world", `${worldKind(k)?.icon ?? ""} Placed`);
+      });
+    } catch {
+      d.store.toast("🧊", "This screen can't show the 3D world, so the garden stays in 2D.", "warn");
+      return;
+    }
+    scene.current = sc;
+    sc.onSelect = (x) => { setSel(x); if (x) setInfo(null); };
+    sc.onInfo = setInfo;
+    sc.onMove = (id, patch) => d.store.update((st) => ({ world: st.world.map((o) => (o.id === id ? { ...o, ...patch } : o)) }));
+    d.scene.current = { snapshot: () => sc.snapshot(), focus: (x, z) => sc.focus(x, z) };
+    sc.setSeason(THEMES[d.store.get().season], true, dark);
+    sc.sync(d.store.get().world);
+    sc.tour = d.store.get().settings.tour;
+    return () => {
+      sc.dispose();
+      scene.current = null;
+      d.scene.current = null;
+      d.store.setLive(() => ({ placing: null }));
+    };
+  }, []);
+  React.useEffect(() => { scene.current?.setSeason(THEMES[s.season], false, dark); }, [s.season, dark]);
+  React.useEffect(() => { scene.current?.sync(s.world); }, [s.world]);
+  React.useEffect(() => { scene.current?.setPlacing(live.placing); }, [live.placing]);
+  React.useEffect(() => { if (scene.current) scene.current.tour = s.settings.tour; }, [s.settings.tour]);
+  const k = sel ? worldKind(sel.kind) : undefined;
+  const turn = (step: number) => scene.current?.rotateSelected(step);
+  return (
+    <>
+      <div className="ws-world" ref={host} />
+      {info && about && !sel && (() => {
+        const ik = worldKind(info.kind)!;
+        return (
+          <div className="ws-asset-pop ws-glass" role="dialog" aria-label={ik.name}>
+            <button type="button" className="ws-x ws-card-x" onClick={() => setInfo(null)} aria-label="Close" title="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" /></svg>
+            </button>
+            <div className="ws-asset-pop-head">
+              <span aria-hidden="true">{ik.icon}</span>
+              <div><b>{ik.name}</b><small>{about.heading}</small></div>
+            </div>
+            {about.text.map((t) => <p key={t}>{t}</p>)}
+            {shot && <img className="ws-asset-pop-shot" src={shot} alt={`A close-up of the ${ik.name.toLowerCase()} in your garden`} />}
+            <div className="ws-row" style={{ marginTop: 12 }}>
+              {about.link && <a className="ws-chip" href={about.link.url} target="_blank" rel="noopener noreferrer">{about.link.label} ↗</a>}
+              <button type="button" className="ws-chip" onClick={() => { scene.current?.select(info.id); setInfo(null); }}>✋ Move or turn it</button>
+            </div>
+          </div>
+        );
+      })()}
+      {sel && (
+        <div className="ws-move-bar ws-glass" role="toolbar" aria-label={`Move the ${k?.name.toLowerCase() ?? "item"}`}>
+          <span className="ws-move-what"><span aria-hidden="true">{k?.icon}</span><span><b>{k?.name}</b><small>Drag it to move it. Turn it here.</small></span></span>
+          <button type="button" className="ws-move-turn" onClick={() => turn(Math.PI / 12)} aria-label="Turn left" title="Turn left">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 4v5h5" /><path d="M4.6 9A8 8 0 1 1 6 17.3" /></svg>
+          </button>
+          <button type="button" className="ws-move-turn" onClick={() => turn(-Math.PI / 12)} aria-label="Turn right" title="Turn right">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 4v5h-5" /><path d="M19.4 9A8 8 0 1 0 18 17.3" /></svg>
+          </button>
+          <button type="button" className="ws-btn" data-size="sm" onClick={() => scene.current?.select(null)}>Done</button>
+        </div>
+      )}
+    </>
+  );
+}
+
+function Drift({ season }: { season: Season }) {
+  const items = React.useMemo(() => Array.from({ length: 22 }, (_, i) => ({
+    i, left: Math.random() * 100, dur: 9 + Math.random() * 12, delay: -Math.random() * 20, dx: (Math.random() - 0.3) * 200, size: 18 + Math.random() * 22, rot: (Math.random() - 0.5) * 720,
+  })), [season]);
+  return (
+    <div className="ws-drift" aria-hidden="true">
+      {items.map((p) => (
+        <span key={`${season}${p.i}`} style={{ left: `${p.left}%`, animationDuration: `${p.dur}s`, animationDelay: `${p.delay}s`, fontSize: p.size, ["--dx" as string]: `${p.dx}px`, ["--rot" as string]: `${p.rot}deg` }}>
+          {DRIFT[season][p.i % DRIFT[season].length]}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function Face({ id, size }: { id: string; size?: number }) {
+  const a = agentById(id);
+  return (
+    <span className="ws-agent-face" style={{ ["--a" as string]: a?.color ?? "#d9a514", width: size, height: size }} aria-hidden="true">
+      {a?.icon ?? (id === "me" ? "🙂" : "🐝")}
+    </span>
+  );
+}
+
+function Bubble({ m, old }: { m: ChatMsg; old: boolean }) {
+  const me = m.from === "me";
+  const a = agentById(m.from);
+  const name = me ? "You" : a ? `${a.name} · ${a.role}` : m.from.startsWith("buzz:") ? `${m.from.slice(5)} · Buzz agent` : m.from;
+  return (
+    <div className="ws-bubble" data-me={me} data-old={old} style={{ ["--a" as string]: a?.color ?? "#b8860b" }}>
+      <p>{!me && <Face id={m.from} />}<span><b>{name}</b>{m.text}</span></p>
+    </div>
+  );
+}
+
+export function createApp(d: Deps) {
+  return function WorldSeasons() {
+    const { s, live } = useStore(d);
+    const stage = React.useRef<HTMLDivElement>(null);
+    const [kiosk, setKiosk] = React.useState(false);
+    const [setOpen, setSetOpen] = React.useState(false);
+    const [keysOpen, setKeysOpen] = React.useState(false);
+    const [goalsOpen, setGoalsOpen] = React.useState(false);
+    /** Big Keys lives in Settings, not in the tabs: K (or an agent opening it) shows Settings with the keys, and K again closes it. */
+    const showKeys = () => {
+      if (setOpenRef.current && keysOpenRef.current) { setSetOpen(false); return; }
+      setKeysOpen(true);
+      setSetOpen(true);
+    };
+    const setOpenRef = React.useRef(false);
+    const keysOpenRef = React.useRef(false);
+    setOpenRef.current = setOpen;
+    keysOpenRef.current = keysOpen;
+    const [seasonsOpen, setSeasonsOpen] = React.useState(false);
+    const [moreOpen, setMoreOpen] = React.useState(false);
+    // The Get Involved panel, opened from the ⋯ menu above the conversation; Escape closes it.
+    const [involved, setInvolved] = React.useState(false);
+    React.useEffect(() => {
+      if (!involved) return;
+      const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setInvolved(false); };
+      document.addEventListener("keydown", esc);
+      return () => document.removeEventListener("keydown", esc);
+    }, [involved]);
+    const moreBox = React.useRef<HTMLDivElement>(null);
+    React.useEffect(() => {
+      if (!moreOpen) return;
+      const away = (e: PointerEvent) => { if (!moreBox.current?.contains(e.target as Node)) setMoreOpen(false); };
+      const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setMoreOpen(false); };
+      document.addEventListener("pointerdown", away);
+      document.addEventListener("keydown", esc);
+      return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", esc); };
+    }, [moreOpen]);
+    // The narrow layout's More button in the tabs row, holding every tab but Caregiver.
+    const [tabsMore, setTabsMore] = React.useState(false);
+    const tabsMoreBox = React.useRef<HTMLDivElement>(null);
+    React.useEffect(() => {
+      if (!tabsMore) return;
+      const away = (e: PointerEvent) => { if (!tabsMoreBox.current?.contains(e.target as Node)) setTabsMore(false); };
+      const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setTabsMore(false); };
+      document.addEventListener("pointerdown", away);
+      document.addEventListener("keydown", esc);
+      return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", esc); };
+    }, [tabsMore]);
+    const seasonBox = React.useRef<HTMLDivElement>(null);
+    React.useEffect(() => {
+      if (!seasonsOpen) return;
+      const away = (e: PointerEvent) => { if (!seasonBox.current?.contains(e.target as Node)) setSeasonsOpen(false); };
+      const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setSeasonsOpen(false); };
+      document.addEventListener("pointerdown", away);
+      document.addEventListener("keydown", esc);
+      return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", esc); };
+    }, [seasonsOpen]);
+    const setBox = React.useRef<HTMLDivElement>(null);
+    React.useEffect(() => {
+      if (!setOpen) return;
+      const away = (e: PointerEvent) => { if (!setBox.current?.contains(e.target as Node)) setSetOpen(false); };
+      const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setSetOpen(false); };
+      document.addEventListener("pointerdown", away);
+      document.addEventListener("keydown", esc);
+      return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", esc); };
+    }, [setOpen]);
+    const [now, setNow] = React.useState(() => new Date());
+    const [text, setText] = React.useState("");
+    const [chatOpen, setChatOpen] = React.useState(false);
+    const chatBox = React.useRef<HTMLDivElement>(null);
+    const chatHead = React.useRef<HTMLDivElement>(null);
+    React.useEffect(() => { const el = chatBox.current; if (el && chatOpen) el.scrollTop = el.scrollHeight; }, [chatOpen, s.chat.length]);
+    // While History is closed, the conversation shows only the newest bubbles that fit whole: one that would be cut off at the top is hidden.
+    React.useLayoutEffect(() => {
+      const el = chatBox.current;
+      if (!el) return;
+      const fit = () => {
+        const kids = [...el.children] as HTMLElement[];
+        const box = el.getBoundingClientRect();
+        kids.forEach((k) => (k.dataset.cut = String(!chatOpen && k.getBoundingClientRect().top < box.top - 1)));
+        // The row above the conversation (⋯ and the X) sits just over its top bubble, or over the History box. With the
+        // conversation closed or empty, it drops to the bottom of the column, just above the Talk to panel.
+        const head = chatHead.current;
+        const parent = head?.offsetParent;
+        if (!head || !parent) return;
+        const shown = kids.find((k) => k.dataset.cut !== "true");
+        const hidden = d.store.get().settings.chatHidden;
+        const at = hidden || (!chatOpen && !shown) ? "bottom" : "top";
+        const y = at === "bottom" ? box.bottom - head.offsetHeight : (chatOpen ? box.top : shown!.getBoundingClientRect().top) - head.offsetHeight - 8;
+        head.style.top = `${Math.round(y - parent.getBoundingClientRect().top)}px`;
+        head.dataset.at = at;
+      };
+      fit();
+      const ro = new ResizeObserver(fit);
+      ro.observe(el);
+      return () => ro.disconnect();
+    });
+    // The left panel's tabs: the lists (season, plugins, goals) and one tab per open plugin.
+    const [tab, setTab] = React.useState<"lists" | ModuleId>("lists");
+    const showTab = (id: "lists" | ModuleId) => {
+      if (id === "shortcuts") return showKeys();
+      setTab(id);
+      if (!d.store.get().settings.panel) d.store.update((st) => ({ settings: { ...st.settings, panel: true } }));
+    };
+    React.useEffect(() => { if (live.focus) showTab(live.focus); }, [live.focus]);
+    const [wipe, setWipe] = React.useState<{ key: string; x: number; y: number } | null>(null);
+    const [hotKey, setHotKey] = React.useState<string | null>(null);
+    const listener = React.useRef<{ stop(): void } | null>(null);
+    const input = React.useRef<HTMLInputElement>(null);
+    // Dictation: where nothing here can turn speech into text, the talk button readies the message box for the
+    // system's own dictation, and a pause in what it writes sends it.
+    const [dictating, setDictatingState] = React.useState(false);
+    const dictatingRef = React.useRef(false);
+    const setDictating = (on: boolean) => { dictatingRef.current = on; setDictatingState(on); };
+    const voiceTurn = React.useRef(false);
+    const speaker = React.useMemo(() => createSpeaker((agent) => d.store.setLive(() => ({ speaking: agent }))), []);
+    const theme = THEMES[s.season];
+    const dark = useDark(s.settings.mode);
+
+    React.useEffect(() => {
+      const t = setInterval(() => setNow(new Date()), 15000);
+      let stop = false;
+      const check = async () => {
+        if (!d.net || stop) return;
+        const on = await bridgeOnline(d.net);
+        if (!stop) d.store.setLive(() => ({ bridge: on ? "online" : "offline" }));
+      };
+      void check();
+      if (window.innerWidth < 820 && d.store.get().settings.panel) d.store.update((st) => ({ settings: { ...st.settings, panel: false } }));
+      const b = setInterval(() => { if (d.store.live().bridge !== "online") void check(); }, 45000);
+      if (!d.store.get().chat.length) {
+        d.store.update((st) => ({ chat: [{ id: uid("a"), from: "sage", text: `${greeting()}! It's ${THEMES[st.season].name.toLowerCase()} in your garden. Tap the microphone or type, and the crew will help.`, at: Date.now() }] }));
+      }
+      return () => { stop = true; clearInterval(t); clearInterval(b); speaker.stop(); listener.current?.stop(); };
+    }, []);
+
+    // ---------- talking ----------
+
+    const push = (m: Omit<ChatMsg, "id" | "at">) => d.store.update((st) => ({ chat: [...st.chat.slice(-80), { ...m, id: uid("m"), at: Date.now() }] }));
+
+    const send = async (raw: string, via: "voice" | "text") => {
+      const said = raw.trim();
+      if (!said) return;
+      diag.log("talk", `sending by ${via} to ${d.store.get().settings.target}: "${said.slice(0, 80)}"`);
+      setText("");
+      voiceTurn.current = via === "voice";
+      const target = d.store.get().settings.target;
+      push({ from: "me", text: said, to: target, via });
+      if (target.startsWith("buzz:")) {
+        d.store.setLive(() => ({ thinking: [target] }));
+        const r = (await d.buzz?.send(target.slice(5), said)) ?? "Buzz agents aren't on this device.";
+        d.store.setLive(() => ({ thinking: [] }));
+        const name = d.store.live().buzzAgents.find((a) => a.key === target.slice(5))?.name ?? "Buzz agent";
+        push({ from: `buzz:${name}`, text: r, buzz: true });
+        return;
+      }
+      d.store.setLive(() => ({ thinking: target === "all" ? CREW.map((a) => a.id) : [target] }));
+      const { replies } = await ask(d.net, d.store, d.tools, said, target);
+      d.store.setLive(() => ({ thinking: [] }));
+      const st = d.store.get();
+      for (const [i, r] of replies.entries()) {
+        setTimeout(() => push({ from: r.agent, text: r.text }), i * 420);
+        if (st.settings.speak) speaker.say(r.agent, r.text, st.settings.rate);
+      }
+      if (!st.settings.speak && voiceTurn.current && st.settings.handsFree) setTimeout(startListen, 900);
+    };
+
+    const startDictation = () => {
+      diag.log("talk", "dictation: message box ready for the system's dictation");
+      speaker.stop();
+      setText("");
+      setDictating(true);
+      requestAnimationFrame(() => input.current?.focus());
+    };
+    const stopDictation = () => {
+      diag.log("talk", "dictation: stopped");
+      setDictating(false);
+      input.current?.blur(); // leaving the box ends the system's dictation
+    };
+
+    React.useEffect(() => {
+      if (!dictating || !text.trim()) return;
+      diag.log("talk", `dictation: text in the box (${text.trim().length} characters); sends after a pause`);
+      const t = setTimeout(() => { stopDictation(); void send(text, "voice"); }, 2400);
+      return () => clearTimeout(t);
+    }, [dictating, text]);
+
+    const startListen = () => {
+      const bridge = d.store.live().bridge;
+      diag.log("talk", `talk: ${dictatingRef.current ? "stop dictation" : listener.current ? "stop listening" : `start, using ${talkPath(bridge === "online")} (bridge ${bridge})`}`);
+      if (dictatingRef.current) return stopDictation();
+      if (listener.current) {
+        listener.current.stop();
+        return;
+      }
+      if (!canTranscribe(bridge === "online")) return startDictation();
+      speaker.stop();
+      d.store.setLive(() => ({ listening: true, interim: "" }));
+      listener.current = listen({
+        onInterim: (t) => d.store.setLive(() => ({ interim: t })),
+        onFinal: (t) => { d.store.setLive(() => ({ interim: "" })); void send(t, "voice"); },
+        onLevel: (level) => d.store.setLive(() => ({ level })),
+        onEnd: (err, refused) => {
+          diag.log("talk", `listening ended${err ? `: ${err}` : ""}${refused ? " (refused; trying the next way)" : ""}`, err ? "error" : "info");
+          listener.current = null;
+          d.store.setLive(() => ({ listening: false, level: 0, interim: "" }));
+          if (refused) return startListen(); // records for the bridge, or hands over to dictation
+          if (err) d.store.toast("🎙️", err, "warn");
+        },
+      });
+    };
+
+    React.useEffect(() => {
+      if (live.speaking === null && voiceTurn.current && s.settings.handsFree && !listener.current && !speaker.busy) {
+        const t = setTimeout(() => { if (!listener.current && !speaker.busy) startListen(); }, 600);
+        return () => clearTimeout(t);
+      }
+    }, [live.speaking]);
+
+    // ---------- plugins, goals, seasons ----------
+
+    const toggleModule = (id: ModuleId) => {
+      if (id === "shortcuts") return showKeys();
+      const on = !d.store.get().active.includes(id);
+      d.store.update((st) => ({ active: on ? [...st.active, id] : st.active.filter((x) => x !== id) }));
+      if (on) { d.store.setLive(() => ({ focus: id })); showTab(id); }
+    };
+    const toggleGoal = (id: string) => void d.tools.run("select_goal", { goal: id, on: !d.store.get().goals.includes(id) }, "me");
+    const setSeason = (season: Season, e?: { clientX: number; clientY: number }) => {
+      if (season === d.store.get().season) return;
+      const r = stage.current?.getBoundingClientRect();
+      setWipe({ key: uid("w"), x: e && r ? e.clientX - r.left : (r?.width ?? 0) / 2, y: e && r ? e.clientY - r.top : 120 });
+      void d.tools.run("set_season", { season }, "me");
+    };
+
+    const toggleKiosk = () => {
+      const el = stage.current;
+      if (!kiosk) {
+        setKiosk(true);
+        el?.requestFullscreen?.().catch(() => {});
+      } else {
+        if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+        setKiosk(false);
+      }
+    };
+    React.useEffect(() => {
+      const f = () => { if (!document.fullscreenElement) setKiosk(false); };
+      document.addEventListener("fullscreenchange", f);
+      return () => document.removeEventListener("fullscreenchange", f);
+    }, []);
+
+    // Big Keys: shortcuts anywhere outside a text box, each press counted.
+    React.useEffect(() => {
+      const onKey = (e: KeyboardEvent) => {
+        const t = e.target as HTMLElement | null;
+        if (e.metaKey || e.ctrlKey || e.altKey || t?.closest?.("input, textarea, select, [contenteditable='true']")) return;
+        if (!stage.current?.isConnected) return;
+        const key = e.key.length === 1 ? e.key.toUpperCase() : e.key;
+        const count = (k: string) => { d.store.update((st) => ({ keys: { ...st.keys, [k]: (st.keys[k] ?? 0) + 1 } })); setHotKey(k); setTimeout(() => setHotKey(null), 450); };
+        const m = MODULES.find((x) => x.key === key);
+        if (m) { toggleModule(m.id); count(key); return; }
+        if (key === "M") { startListen(); count(key); return; }
+        if (key === "S") { const i = SEASONS.indexOf(d.store.get().season); setSeason(SEASONS[(i + 1) % 4]); count(key); return; }
+        if (key === "L") { d.store.update((st) => ({ settings: { ...st.settings, panel: !st.settings.panel } })); count(key); return; }
+        if (key === "F") { toggleKiosk(); count(key); return; }
+        if (key === "N") { d.store.update((st) => ({ settings: { ...st.settings, mode: isDark(st.settings.mode) ? "light" : "dark" } })); count(key); return; }
+        if (key === "Escape") { d.store.setLive(() => ({ placing: null })); setChatOpen(false); if (dictatingRef.current) stopDictation(); }
+      };
+      window.addEventListener("keydown", onKey);
+      return () => window.removeEventListener("keydown", onKey);
+    });
+
+    const tabNow = tab !== "shortcuts" && (tab === "lists" || s.active.includes(tab)) ? tab : "lists";
+    /** A tap on the tab already showing closes the panel; any other tab is shown. */
+    const pickTab = (id: "lists" | ModuleId) => {
+      if (id === tabNow && s.settings.panel) d.store.update((st) => ({ settings: { ...st.settings, panel: false } }));
+      else showTab(id);
+    };
+    const suggestions = [...new Set(GOALS.filter((g) => s.goals.includes(g.id)).flatMap((g) => g.prompts))].slice(0, 6);
+    const chat = s.chat.slice(chatOpen ? -40 : -8);
+    const targetName = s.settings.target === "all" ? "the crew" : agentById(s.settings.target)?.name ?? live.buzzAgents.find((a) => `buzz:${a.key}` === s.settings.target)?.name ?? "the crew";
+    const targetBuzz = live.buzzAgents.find((a) => `buzz:${a.key}` === s.settings.target);
+    const targetIcon = s.settings.target === "all" ? null : agentById(s.settings.target)?.icon ?? (targetBuzz ? (targetBuzz.picture ? <img src={targetBuzz.picture} alt="" /> : "🐝") : null);
+    const targetRole = s.settings.target === "all" ? "The whole crew" : agentById(s.settings.target)?.role ?? (live.buzzAgents.some((a) => `buzz:${a.key}` === s.settings.target) ? "Buzz agent" : "The whole crew");
+    /** Picking someone in the agents column talks to them, and brings back the big talk circle if it was closed. */
+    const setTarget = (target: string) => d.store.update((st) => ({ settings: { ...st.settings, target, micSmall: false } }));
+    const settings = (patch: Partial<State["settings"]>) => d.store.update((st) => ({ settings: { ...st.settings, ...patch } }));
+
+    return (
+      <div className={`ws-root ws-${s.season}`} data-mode={dark ? "dark" : "light"} data-mic={s.settings.micSmall ? "small" : "big"} data-hello={s.settings.helloHidden && !seasonsOpen ? "hidden" : "shown"} style={{ ...theme.css, ...(dark ? theme.cssDark : null), ["--ws-scale" as string]: String(s.settings.textScale) } as React.CSSProperties}>
+        <div id="fullscreen" ref={stage} className={`ws-stage${kiosk ? " ws-kiosk" : ""}`}>
+          {s.active.includes("world") ? <WorldLayer d={d} s={s} live={live} dark={dark} /> : <Drift season={s.season} />}
+          {wipe && <div key={wipe.key} className="ws-wipe" style={{ left: wipe.x, top: wipe.y }} onAnimationEnd={() => setWipe(null)} />}
+
+          <div ref={seasonBox} className="ws-hello ws-glass" data-open={seasonsOpen}>
+            {seasonsOpen ? (
+              // All four seasons, always spring, summer, fall, winter; the current one is marked, and tapping it just closes.
+              <div className="ws-hello-seasons" role="group" aria-label="Choose a season">
+                {SEASONS.map((id) => (
+                  <button key={id} type="button" className="ws-hello-season" aria-pressed={id === s.season} onClick={(e) => { if (id !== s.season) setSeason(id, e); setSeasonsOpen(false); }} aria-label={THEMES[id].name} title={THEMES[id].name}>{THEMES[id].icon}</button>
+                ))}
+                <button type="button" className="ws-hello-x" onClick={() => { setSeasonsOpen(false); settings({ helloHidden: true }); }} aria-label="Close the greeting" title="Close">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                </button>
+              </div>
+            ) : (
+              <>
+                <button type="button" className="ws-hello-icon" aria-expanded={false} onClick={() => setSeasonsOpen(true)} aria-label={`${theme.name}: change season`} title="Change season">{theme.icon}</button>
+                <div><b>{greeting(now)}<span> – WorldSeasons {__WS_VERSION__}</span></b><small>{theme.name} · {theme.tagline}</small></div>
+              </>
+            )}
+          </div>
+          <header className="ws-top">
+            <div className="ws-spacer" />
+            <button type="button" className="ws-pill ws-pill-icon" onClick={() => settings({ mode: dark ? "light" : "dark" })} aria-label={dark ? "Night: switch to day" : "Day: switch to night"} title="Day or night (N)">
+              {dark ? (<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" /></svg>) : (<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>)}
+            </button>
+            <button type="button" className="ws-pill ws-pill-icon" aria-pressed={s.settings.speak} onClick={() => { if (s.settings.speak) speaker.stop(); settings({ speak: !s.settings.speak }); }} aria-label="Speak replies" title={s.settings.speak ? "Spoken replies on" : "Spoken replies off"}>
+              {s.settings.speak ? (<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" /><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" /></svg>) : (<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" /><path d="M16 9.5l5 5M21 9.5l-5 5" /></svg>)}
+            </button>
+            <div ref={setBox} className="ws-settings-wrap">
+              <button type="button" className="ws-pill ws-pill-icon" aria-expanded={setOpen} aria-controls="ws-settings" onClick={() => setSetOpen(!setOpen)} aria-label="Settings" title="Settings">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3.2" />
+                  <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z" />
+                </svg>
+              </button>
+              {setOpen && (
+                <div id="ws-settings" className="ws-settings ws-glass" data-wide={keysOpen} role="dialog" aria-label="Settings">
+                  <h2 className="ws-h">Settings</h2>
+                  <div className="ws-set-row">
+                    <b>Season</b>
+                    <div className="ws-seasons" role="group" aria-label="Season">
+                      {SEASONS.map((id) => (
+                        <button key={id} type="button" className="ws-season" aria-pressed={s.season === id} onClick={(e) => setSeason(id, e)}>
+                          <span aria-hidden="true">{THEMES[id].icon}</span>{THEMES[id].name}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="ws-modes" role="group" aria-label="Day or night">
+                      {([["light", "☀️", "Day"], ["dark", "🌙", "Night"], ["auto", "🌓", "Match computer"]] as const).map(([mode, icon, label]) => (
+                        <button key={mode} type="button" className="ws-chip" aria-pressed={s.settings.mode === mode} onClick={() => settings({ mode })}>{icon} {label}</button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="ws-set-row">
+                    <b>Replies</b>
+                    <span className="ws-set-status"><span className="ws-dot" data-on={live.bridge === "online"} />{live.bridge === "online" ? "Claude" : "On-device"}</span>
+                    <small className="ws-muted">{live.bridge === "online" ? "The crew answers through Claude, using the local bridge on this computer." : "The local Claude bridge isn't reachable, so the crew gives simpler built-in replies. It checks again every 45 seconds."}</small>
+                  </div>
+                  <div className="ws-set-row">
+                    <b>Text size</b>
+                    <div className="ws-set-choices" role="group" aria-label="Text size">
+                      <button type="button" className="ws-chip" aria-pressed={s.settings.textScale <= 1} onClick={() => settings({ textScale: 1 })}>A Normal</button>
+                      <button type="button" className="ws-chip" aria-pressed={s.settings.textScale > 1} onClick={() => settings({ textScale: 1.22 })}><span style={{ fontSize: "1.3em" }}>A</span> Larger</button>
+                    </div>
+                  </div>
+                  <div className="ws-set-row">
+                    <b>Big Keys</b>
+                    <div className="ws-set-choices">
+                      <button type="button" className="ws-chip" aria-expanded={keysOpen} onClick={() => setKeysOpen(!keysOpen)}><span aria-hidden="true">⌨️</span> {keysOpen ? "Hide shortcut keys" : "Show shortcut keys"}</button>
+                    </div>
+                    {keysOpen && <ShortcutsLive s={s} hot={hotKey} />}
+                  </div>
+                </div>
+              )}
+            </div>
+            <button type="button" className="ws-pill ws-pill-icon" aria-pressed={kiosk} onClick={toggleKiosk} aria-label={kiosk ? "Exit full screen" : "Full screen"} title={kiosk ? "Exit full screen (F)" : "Full screen (F)"}>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d={kiosk ? "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" : "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"} />
+              </svg>
+            </button>
+          </header>
+
+          <nav className="ws-agents ws-glass" aria-label="Who you're talking to">
+            {live.me && (
+              <div className="ws-agent ws-me" title="You" aria-label={`You, ${live.me.name}`}>
+                <span className="ws-agent-face">{live.me.picture ? <img src={live.me.picture} alt="" /> : "🙂"}</span>
+                <span className="ws-agent-name">{live.me.name.split(/\s+/)[0]}</span>
+              </div>
+            )}
+            <button type="button" className="ws-agent" aria-pressed={s.settings.target === "all"} onClick={() => setTarget("all")} title="The whole crew" style={{ ["--a" as string]: "var(--ws-accent)" }}>
+              <span className="ws-agent-face">👥</span><span className="ws-agent-name">Everyone</span>
+            </button>
+            {CREW.map((a) => (
+              <button key={a.id} type="button" className="ws-agent" aria-pressed={s.settings.target === a.id} data-speaking={live.speaking === a.id} onClick={() => setTarget(a.id)} title={a.role} aria-label={`${a.name}, ${a.role}`} style={{ ["--a" as string]: a.color }}>
+                <span className="ws-agent-face">{a.icon}</span>
+                <span className="ws-agent-name">{a.name}</span>
+                {live.thinking.includes(a.id) && <span className="ws-think"><i /><i /><i /></span>}
+              </button>
+            ))}
+            {live.buzzAgents.map((a) => (
+              <button key={a.key} type="button" className="ws-agent" aria-pressed={s.settings.target === `buzz:${a.key}`} onClick={() => setTarget(`buzz:${a.key}`)} title="Buzz agent" aria-label={`${a.name}, Buzz agent`} style={{ ["--a" as string]: "#d9a514" }}>
+                <span className="ws-agent-face">{a.picture ? <img src={a.picture} alt="" /> : "🐝"}</span>
+                <span className="ws-agent-name">{a.name}</span>
+                {live.thinking.includes(`buzz:${a.key}`) && <span className="ws-think"><i /><i /><i /></span>}
+              </button>
+            ))}
+          </nav>
+
+          <div className="ws-tabs" role="tablist" aria-label="Panel">
+            <button type="button" role="tab" className="ws-tab ws-tab-menu" aria-selected={s.settings.panel && tabNow === "lists"} onClick={() => pickTab("lists")} aria-label="My Desktop" title="My Desktop">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+              </button>
+            {s.active.filter((id) => id !== "shortcuts").map((id) => {
+              const m = moduleById(id)!;
+              return (
+                <button key={id} type="button" role="tab" className={`ws-tab${id === "caregiver" ? " ws-tab-care" : " ws-tab-extra"}`} aria-selected={s.settings.panel && tabNow === id} onClick={() => pickTab(id)} title={m.name}>
+                  <span aria-hidden="true">{m.icon}</span><b className="ws-tab-name">{m.name}</b>
+                </button>
+              );
+            })}
+            {!s.active.includes("caregiver") && (() => {
+              const m = moduleById("caregiver")!;
+              return (
+                <button type="button" className="ws-tab ws-tab-care ws-tab-narrow" onClick={() => toggleModule("caregiver")} title={m.name}>
+                  <span aria-hidden="true">{m.icon}</span><b className="ws-tab-name">{m.name}</b>
+                </button>
+              );
+            })()}
+            {(() => {
+              const extra = s.active.filter((id) => id !== "shortcuts" && id !== "caregiver");
+              if (!extra.length) return null;
+              return (
+                <div ref={tabsMoreBox} className="ws-tabs-more">
+                  <button type="button" className="ws-tab ws-tab-menu" aria-expanded={tabsMore} aria-haspopup="menu" data-active={s.settings.panel && extra.some((id) => id === tabNow)} onClick={() => setTabsMore(!tabsMore)} aria-label="More panels" title="More panels">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="18.5" cy="12" r="2" /></svg>
+                  </button>
+                  {tabsMore && (
+                    <div className="ws-tabs-menu" role="menu" aria-label="More panels">
+                      {extra.map((id) => {
+                        const m = moduleById(id)!;
+                        return (
+                          <button key={id} type="button" role="menuitem" aria-current={s.settings.panel && tabNow === id} onClick={() => { setTabsMore(false); pickTab(id); }}>
+                            <span aria-hidden="true">{m.icon}</span>{m.name}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
+          </div>
+          <aside className="ws-panel ws-glass" data-open={s.settings.panel} aria-label="Lists and open plugins">
+            {tabNow !== "lists" ? (
+              <div className="ws-panel-scroll" role="tabpanel">
+                {(() => {
+                  const Body = CARDS[tabNow];
+                  return (
+                    <Card key={tabNow} id={tabNow} focus={false} onClose={() => toggleModule(tabNow)}>
+                      <Body s={s} live={live} d={d} />
+                    </Card>
+                  );
+                })()}
+              </div>
+            ) : (
+            <div className="ws-panel-scroll ws-panel-lists" role="tabpanel">
+              <button className="ws-x ws-card-x ws-panel-x" type="button" aria-label="Close Lists" onClick={() => settings({ panel: false })}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" /></svg>
+              </button>
+              <h2 className="ws-panel-title">My Desktop</h2>
+              <div className="ws-panel-sub">
+                <button type="button" className="ws-chip" aria-expanded={goalsOpen} aria-controls="ws-goals" onClick={() => setGoalsOpen(!goalsOpen)}>🎯 My Goals <span className="ws-muted">{GOALS.filter((g) => s.goals.includes(g.id)).length}</span></button>
+              </div>
+              {goalsOpen && (
+              <section id="ws-goals" aria-label="My Goals">
+                {(["production", "communication"] as const).map((group) => (
+                  <div key={group}>
+                    <div className="ws-goal-group">{group === "production" ? "What I'd like to make or get" : "How I'd like to stay in touch"}</div>
+                    <ul className="ws-list">
+                      {GOALS.filter((g) => g.group === group).map((g) => (
+                        <Check key={g.id} checked={s.goals.includes(g.id)} onChange={() => toggleGoal(g.id)} icon={g.icon} title={g.name}
+                          detail={g.modules.length ? `Opens ${g.modules.map((m) => moduleById(m)!.name).join(", ")} · ${agentById(g.lead)!.name} leads` : `${agentById(g.lead)!.name} leads`} />
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </section>
+              )}
+              <section>
+                <ul className="ws-list">
+                  {MODULES.filter((m) => m.id !== "shortcuts").map((m) => <Check key={m.id} checked={s.active.includes(m.id)} onChange={() => toggleModule(m.id)} onOpen={() => (s.active.includes(m.id) ? showTab(m.id) : toggleModule(m.id))} icon={m.icon} title={m.title ?? m.name} detail={m.blurb} kbd={m.key} />)}
+                </ul>
+              </section>
+              <section className="ws-muted" style={{ fontSize: ".78em" }}>
+                <button type="button" className="ws-chip" onClick={() => { if (confirm("Start over? This clears the world, notes, orders and messages on this device.")) d.store.reset(); }}>Start over</button>
+              </section>
+            </div>
+            )}
+          </aside>
+
+
+          <div className="ws-ribbon" aria-live="polite">
+            {live.links.map((l) => {
+              const from = moduleById(l.from);
+              const to = moduleById(l.to);
+              const fromLabel = from ? `${from.icon} ${from.name}` : agentById(l.from) ? `${agentById(l.from)!.icon} ${agentById(l.from)!.name}` : l.from === "you" ? "🙂 You" : l.from === "season" ? "🗓️ Season" : `🐝 ${l.from.replace(/^buzz:/, "")}`;
+              return (
+                <div key={l.id} className="ws-link ws-glass">
+                  <span>{fromLabel}</span><span className="ws-flow" /><span>{to ? `${to.icon} ${to.name}` : l.to}</span>
+                  <span className="ws-badge">{l.label}</span>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Above the conversation, at the right: the CareCraft name, the ⋯ talk options, then its close X, or, once closed, a button to bring it back. */}
+          <div ref={chatHead} className="ws-chat-head" data-hidden={setOpen}>
+            <span className="ws-chat-brand"><b>Care</b><i>Craft</i></span>
+            <div ref={moreBox} className="ws-more-wrap">
+              <button type="button" className="ws-more" aria-expanded={moreOpen} aria-haspopup="menu" aria-label="More talk options" title="More" onClick={() => setMoreOpen(!moreOpen)}>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2.2" /><circle cx="12" cy="12" r="2.2" /><circle cx="19" cy="12" r="2.2" /></svg>
+              </button>
+              {moreOpen && (
+                <div className="ws-more-menu ws-glass" role="menu">
+                  <button type="button" role="menuitemcheckbox" aria-checked={s.settings.handsFree} onClick={() => { settings({ handsFree: !s.settings.handsFree }); setMoreOpen(false); }}><MicIcon size={18} /> Hands-free{s.settings.handsFree && <span className="ws-more-on">On</span>}</button>
+                  <button type="button" role="menuitemcheckbox" aria-checked={chatOpen} onClick={() => { if (!chatOpen && s.settings.chatHidden) settings({ chatHidden: false }); setChatOpen(!chatOpen); setMoreOpen(false); }}><span aria-hidden="true">💬</span> History{chatOpen && <span className="ws-more-on">On</span>}</button>
+                  {s.settings.micSmall && <button type="button" role="menuitem" onClick={() => { settings({ micSmall: false }); setMoreOpen(false); }}><span aria-hidden="true">⭕</span> Show talk circle</button>}
+                  <button type="button" role="menuitem" onClick={() => { setInvolved(true); setMoreOpen(false); }}><span aria-hidden="true">🤝</span> Get Involved</button>
+                </div>
+              )}
+            </div>
+            {s.settings.chatHidden ? (
+              <button type="button" className="ws-chat-show" onClick={() => settings({ chatHidden: false })}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z" /></svg>
+                Show conversation
+              </button>
+            ) : (
+              <button type="button" className="ws-chat-x" onClick={() => { setChatOpen(false); settings({ chatHidden: true }); }} aria-label="Close the conversation" title="Close the conversation">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              </button>
+            )}
+          </div>
+          <div ref={chatBox} className={`ws-chat${chatOpen ? " ws-glass" : ""}`} data-open={chatOpen} data-hidden={setOpen || s.settings.chatHidden} aria-live="polite" aria-label="Conversation">
+            {chat.map((m, i) => <Bubble key={m.id} m={m} old={!chatOpen && i < chat.length - 3} />)}
+            {live.thinking.length > 0 && (
+              <div className="ws-bubble" style={{ ["--a" as string]: agentById(live.thinking[0])?.color ?? "#b8860b" }}>
+                <p><Face id={live.thinking[0]} /><span className="ws-think"><i /><i /><i /></span></p>
+              </div>
+            )}
+          </div>
+
+          <div className="ws-toasts">
+            {live.toasts.map((t) => <div key={t.id} className="ws-toast ws-glass" data-tone={t.tone}><span>{t.icon}</span>{t.text}</div>)}
+          </div>
+
+          {live.shop.view === "photo" && s.active.includes("shop") && <ShopPhoto s={s} live={live} d={d} />}
+
+          {involved && (
+            <div className="ws-asset-pop ws-involved ws-glass" role="dialog" aria-label="Get Involved">
+              <button type="button" className="ws-x ws-card-x" onClick={() => setInvolved(false)} aria-label="Close" title="Close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" /></svg>
+              </button>
+              <div className="ws-asset-pop-head">
+                <span aria-hidden="true">🤝</span>
+                <div><b>Get Involved</b><small>Volunteer with the CareCraft World Builder</small></div>
+              </div>
+              <p>The CareCraft Buzz App is a talk-first world for older adults and the people who care for them. Volunteers help shape how its AI listens, answers and builds.</p>
+              <p>No AI experience is needed. Caregivers, grandkids, designers, developers and neighbors are all welcome.</p>
+              {/* Both links on one line; on a narrow screen the second moves down whole, never breaking inside a link. */}
+              <div className="ws-row" style={{ marginTop: 14, flexWrap: "wrap" }}>
+                <a className="ws-chip" style={{ whiteSpace: "nowrap" }} href="https://neighborhood.org/project/goals/#tab=goals&display=grid" target="_blank" rel="noopener noreferrer">🏘️ Explore Neighborhood Goals ↗</a>
+                <a className="ws-chip" style={{ whiteSpace: "nowrap" }} href="https://dreamstudio.com/contact/" target="_blank" rel="noopener noreferrer">✉️ Contact DreamStudio ↗</a>
+              </div>
+            </div>
+          )}
+
+            {dictating && (
+              <div className="ws-dictate ws-glass" role="status">
+                <b>Speak now</b>
+                <span>Press the <kbd>🎤</kbd> dictation key, or <kbd>🌐 fn</kbd> twice, and talk. It sends when you pause.</span>
+                <small>Dictation is turned on in System Settings → Keyboard. Tap the microphone again to stop.</small>
+              </div>
+            )}
+            {!s.settings.micSmall && (
+              <button type="button" className="ws-mic-x" onClick={() => settings({ micSmall: true })} aria-label="Close the talk circle" title="Close the talk circle (talk with the microphone by “Talk to”)">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              </button>
+            )}
+            <button type="button" className="ws-mic" data-on={live.listening || dictating} onPointerDown={() => diag.log("talk", "talk button pressed")} onClick={() => { chime(live.listening || dictating ? "stop" : "start"); startListen(); }} disabled={!canListen() && !dictating} aria-label={live.listening ? "Stop listening" : dictating ? "Stop dictation" : `Talk to ${targetName}`}>
+              <svg className="ws-mic-level" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r={44 + live.level * 6} fill="none" stroke="white" strokeOpacity={0.25 + live.level * 0.6} strokeWidth={2 + live.level * 6} />
+              </svg>
+              {live.listening || dictating ? (
+                <svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3" /></svg>
+              ) : targetIcon ? (
+                <span key={s.settings.target} className="ws-mic-face" aria-hidden="true">
+                  {targetIcon}
+                  <svg className="ws-mic-badge" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.4" strokeLinecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="white" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+                </span>
+              ) : (
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="white" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+              )}
+              <span className="ws-mic-time" aria-label="Time">{now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}<span>{now.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" })}</span></span>
+              <svg className="ws-mic-arc" viewBox="0 0 100 100" aria-hidden="true">
+                <path id="ws-mic-arc-path" d="M -7.4 50 A 57.4 57.4 0 0 1 107.4 50" fill="none" />
+                <text><textPath href="#ws-mic-arc-path" startOffset="50%" textAnchor="middle">{live.listening ? "Listening…" : dictating ? "Speak now" : "Tap to talk"}</textPath></text>
+              </svg>
+              <small>{live.listening ? "Listening…" : dictating ? "Speak now" : "Tap to talk"}</small>
+            </button>
+          <footer className="ws-dock">
+            <div className="ws-suggest" aria-label="Ideas">
+              {suggestions.map((p) => <button key={p} type="button" onClick={() => void send(p, "text")}>“{p}”</button>)}
+              {!seasonsOpen && (
+                <button type="button" className="ws-suggest-season" onClick={() => { settings({ helloHidden: false }); setSeasonsOpen(true); }} aria-label={`Change Seasons (now ${theme.name})`}>
+                  <span aria-hidden="true">{theme.icon}</span>Change Seasons
+                </button>
+              )}
+            </div>
+            <div className="ws-talk ws-glass">
+              <div className="ws-talk-head">
+                {/* With the talk circle closed, its microphone sits here, before "Talk to". */}
+                {s.settings.micSmall && (
+                  <button type="button" className="ws-talk-mic" data-on={live.listening || dictating} onPointerDown={() => diag.log("talk", "talk button pressed")} onClick={() => { chime(live.listening || dictating ? "stop" : "start"); startListen(); }} disabled={!canListen() && !dictating} aria-label={live.listening ? "Stop listening" : dictating ? "Stop dictation" : `Talk to ${targetName}`} title={live.listening ? "Stop listening" : "Tap to talk"}>
+                    {live.listening || dictating ? (
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3" /></svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+                    )}
+                  </button>
+                )}
+                <span className="ws-talk-to">Talk to <b>{s.settings.target === "all" ? "everyone" : targetName}</b><small> – {targetRole}</small></span>
+              </div>
+              <form className="ws-compose" onSubmit={(e) => { e.preventDefault(); void send(text, "text"); }}>
+                <input ref={input} data-dictating={dictating} className={`ws-input${live.listening ? " ws-interim" : ""}`} value={live.listening ? live.interim || "Listening…" : text} readOnly={live.listening}
+                  onChange={(e) => setText(e.target.value)} placeholder={dictating ? "Speak now…" : `Say or type to ${targetName}… “a tall hot cocoa”, “plant three trees”`} aria-label={`Message ${targetName}`} />
+                <button className="ws-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+              </form>
+            </div>
+          </footer>
+        </div>
+      </div>
+    );
+  };
+}
+
+function ShortcutsLive({ s, hot }: { s: State; hot: string | null }) {
+  const total = Object.values(s.keys).reduce((a, b) => a + b, 0);
+  return (
+    <>
+      <p className="ws-muted" style={{ marginTop: 0 }}>Press a key anywhere outside a text box.{total ? ` ${total} presses so far.` : ""}</p>
+      <div className="ws-keys">
+        {SHORTCUTS.map((k) => (
+          <div key={k.key} className="ws-key" data-hot={hot === k.key}>
+            <kbd>{k.key}</kbd>
+            <b>{k.label}</b>
+            {s.keys[k.key] ? <small className="ws-muted">{s.keys[k.key]}×</small> : null}
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}

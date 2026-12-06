@@ -1,0 +1,18 @@
+import type { Net } from "./brain";
+import type { BuzzLink } from "./buzz";
+import type { Live, State, Store } from "./store";
+import type { SceneApi, Tools } from "./tools";
+
+export type InstallSource = Readonly<{ repository: string; reference: string; commit?: string; path?: string }>;
+export type Installer = Readonly<{ requestInstall(source: InstallSource): Promise<string> }>;
+
+export type Deps = Readonly<{
+  store: Store;
+  tools: Tools;
+  net: Net | null;
+  buzz: BuzzLink | null;
+  installer: Installer | null;
+  scene: { current: SceneApi | null };
+}>;
+
+export type CardProps = Readonly<{ s: State; live: Live; d: Deps }>;
