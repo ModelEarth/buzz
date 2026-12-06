@@ -64,6 +64,7 @@ export function start(ctx: Context, spring: Spring | null) {
     installer: typeof capability?.requestInstall === "function" ? capability : null,
     scene,
     spring,
+    garden: { current: null },
   };
 
   ctx.pages.register({

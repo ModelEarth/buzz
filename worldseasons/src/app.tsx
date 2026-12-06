@@ -8,7 +8,7 @@ import { uid, type ChatMsg, type Live, type State } from "./store";
 import { diag } from "./diag";
 import { canListen, canTranscribe, chime, createSpeaker, listen, talkPath } from "./voice";
 import { WorldScene } from "./world";
-import { EpisodeLayer, EpisodesMenu, lastEpisode, type Fly, type Trip } from "./episodes";
+import { EpisodeLayer, EpisodesMenu, hashTrip, lastEpisode, setHashTrip, type Fly, type Trip } from "./episodes";
 
 const DRIFT: Record<Season, string[]> = {
   spring: ["🌸", "🌷", "🦋", "🌼", "🌸"],
@@ -337,9 +337,10 @@ export function createApp(d: Deps) {
         const corner = helloH ? 10 + helloH + 10 : 16;
         set("--ws-corner", corner);
         set("--ws-suggest-mb", Math.max(40, corner - 16));
-        // The agents column's faces get as large as fits above the corner (56 to 88px), so every circle shows.
+        // The agents column's faces get as large as fits above the corner (56 to 88px), so every circle shows. Minimized to
+        // one circle, the column keeps the size they had.
         const faces = agents?.querySelectorAll<HTMLElement>(".ws-agent-face");
-        if (agents && faces?.length) {
+        if (agents && faces?.length && agents.dataset.min !== "true") {
           const other = agents.scrollHeight - faces[0].offsetHeight * faces.length;
           set("--ws-face", Math.max(56, Math.min(88, Math.floor((box.height - 92 - corner - other) / faces.length))));
         }
@@ -379,7 +380,15 @@ export function createApp(d: Deps) {
     const [chatOpen, setChatOpen] = React.useState(false);
     // WorldSeasons Spring: the episode open in place of the garden (null: the garden, the intro), and its fly-through
     // controls, which take the conversation's place while they show. flyAsk brings them back after their X.
-    const [trip, setTrip] = React.useState<Trip | null>(null);
+    // The address can open one: #scene=cave, kelp, canopy, meridian or mars (and &tour=1). It follows along as you travel.
+    const [trip, setTrip] = React.useState<Trip | null>(() => (d.spring ? hashTrip(d.spring) : null));
+    React.useEffect(() => { if (d.spring) setHashTrip(trip); }, [trip]);
+    React.useEffect(() => {
+      if (!d.spring) return;
+      const go = () => { const t = hashTrip(d.spring!); setTrip((now) => (now?.world === t?.world && now?.tour === t?.tour ? now : t)); };
+      window.addEventListener("hashchange", go);
+      return () => window.removeEventListener("hashchange", go);
+    }, []);
     const [fly, setFly] = React.useState<Fly>("none");
     // and while its panel (Episodes, Hotspots or Assets) is open, the talk circle steps aside for it
     const [epPanel, setEpPanel] = React.useState(false);
@@ -388,6 +397,18 @@ export function createApp(d: Deps) {
     // In the garden, the Episodes button (where an episode's own icons are) opens a menu of the five, below it.
     const [epMenu, setEpMenu] = React.useState<{ left: number; top: number } | null>(null);
     React.useEffect(() => { if (trip) setEpMenu(null); }, [trip]);
+    // Garden Layout (My Desktop) and View Garden (the Garden panel): back to the garden, and the panel closes.
+    const viewGarden = () => { setTrip(null); setEpMenu(null); d.store.update((st) => ({ settings: { ...st.settings, panel: false } })); };
+    d.garden.current = viewGarden;
+    // Going into an episode (or on to another) clears the left side for it: My Desktop and any panel in its place, and the
+    // tabs' More menu, close; the conversation is put away to its Show conversation button, and History closes.
+    React.useEffect(() => {
+      if (!trip) return;
+      setTabsMore(false);
+      setChatOpen(false);
+      const st = d.store.get().settings;
+      if (st.panel || !st.chatHidden) d.store.update((x) => ({ settings: { ...x.settings, panel: false, chatHidden: true } }));
+    }, [trip?.world]);
     const toggleEpMenu = (e: React.MouseEvent<HTMLElement>) => {
       if (epMenu) return setEpMenu(null);
       const b = e.currentTarget.getBoundingClientRect(), r = stage.current?.getBoundingClientRect();
@@ -720,7 +741,16 @@ export function createApp(d: Deps) {
             </button>
           </header>
 
-          <nav className="ws-agents ws-glass" aria-label="Who you're talking to">
+          <nav className="ws-agents ws-glass" aria-label="Who you're talking to" data-min={s.settings.agentsHidden}>
+            {s.settings.agentsHidden ? (
+              // Minimized: one circle, whoever you're talking to; tapping it brings back the whole column.
+              <button type="button" className="ws-agent ws-agents-open" aria-expanded={false} onClick={() => settings({ agentsHidden: false })} title="Show everyone you can talk to" aria-label={`Talking to ${routed === "all" ? "everyone" : targetName}: show everyone you can talk to`}>
+                <span className="ws-agent-face" style={{ ["--a" as string]: s.settings.target === "me" ? "var(--ws-accent-2)" : agentById(routed)?.color ?? (targetBuzz ? "#d9a514" : "var(--ws-accent)") }}>
+                  {meShown || (routed !== "all" && targetIcon) ? targetIcon : "👥"}
+                </span>
+                <svg className="ws-agents-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+              </button>
+            ) : (<>
             {live.me && (
               <button type="button" className="ws-agent ws-me" aria-pressed={s.settings.target === "me"} onClick={() => setTarget("me")} title="You: your picture in the talk circle, talking to the whole crew" aria-label={`You, ${live.me.name}`}>
                 <span className="ws-agent-face">{live.me.picture ? <FaceImg src={live.me.picture} fallback="🙂" /> : "🙂"}</span>
@@ -744,6 +774,10 @@ export function createApp(d: Deps) {
                 {live.thinking.includes(`buzz:${a.key}`) && <span className="ws-think"><i /><i /><i /></span>}
               </button>
             ))}
+            <button type="button" className="ws-agents-toggle" aria-expanded={true} onClick={() => settings({ agentsHidden: true })} title="Minimize these circles" aria-label="Minimize these circles">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg>
+            </button>
+            </>)}
           </nav>
 
           <div className="ws-tabs" role="tablist" aria-label="Panel">
@@ -795,7 +829,7 @@ export function createApp(d: Deps) {
               </button>
             )}
           </div>
-          {d.spring && epMenu && !trip && <EpisodesMenu spring={d.spring} at={epMenu} onPick={(t) => { setEpMenu(null); setTrip(t); }} onClose={() => setEpMenu(null)} />}
+          {d.spring && epMenu && !trip && <EpisodesMenu spring={d.spring} at={epMenu} onPick={(t) => { setEpMenu(null); setTrip(t); }} onHome={viewGarden} onClose={() => setEpMenu(null)} />}
           <aside className="ws-panel ws-glass" data-open={s.settings.panel} aria-label="Lists and open plugins" onClickCapture={(e) => { if ((e.target as Element).closest("button, a, input, label")) setPanelPing((n) => n + 1); }}>
             {tabNow !== "lists" ? (
               <div className="ws-panel-scroll" role="tabpanel">
@@ -816,6 +850,7 @@ export function createApp(d: Deps) {
               <h2 className="ws-panel-title">My Desktop</h2>
               <div className="ws-panel-sub">
                 <button type="button" className="ws-chip" aria-expanded={goalsOpen} aria-controls="ws-goals" onClick={() => setGoalsOpen(!goalsOpen)}>🎯 My Goals <span className="ws-muted">{GOALS.filter((g) => s.goals.includes(g.id)).length}</span></button>
+                {d.spring && <button type="button" className="ws-chip" onClick={viewGarden}>🏡 Garden Layout</button>}
               </div>
               {goalsOpen && (
               <section id="ws-goals" aria-label="My Goals">

@@ -24,6 +24,29 @@ export type Fly = "shown" | "closed" | "none";
 
 const SAVED = "worldseasons-spring.episode";
 
+/** The episode in the address, as #scene=kelp (with &tour=1 to tour them from there), or null for the garden. */
+export function hashTrip(spring: Spring): Trip | null {
+  try {
+    const h = new URLSearchParams(location.hash.slice(1)), id = h.get("scene");
+    return id && spring.worlds[id] ? { world: id, from: null, tour: h.get("tour") === "1" } : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Puts the open episode in the address (#scene=...), or takes it out in the garden, without adding to the history. */
+export function setHashTrip(trip: Trip | null) {
+  try {
+    const h = new URLSearchParams(location.hash.slice(1));
+    if (trip) h.set("scene", trip.world); else h.delete("scene");
+    if (trip?.tour) h.set("tour", "1"); else h.delete("tour");
+    const hash = h.toString().replace(/%2C/g, ",");
+    if (hash !== location.hash.slice(1)) history.replaceState(history.state, "", hash ? `#${hash}` : location.pathname + location.search);
+  } catch {
+    /* an address that can't change (in Buzz, perhaps) */
+  }
+}
+
 /** The episode last open, or the first. */
 export function lastEpisode(spring: Spring): string {
   try {
@@ -144,7 +167,7 @@ export function EpisodeLayer({ spring, trip, onTrip, onFly, onPanel, flyAsk }: {
 
 /** The garden's Episodes menu (WorldSeasons Spring): the five, as the Episodes tab in each episode lists them. Picking one
  *  opens it in place of the garden; "Tour all episodes" starts at the first and goes on through them. */
-export function EpisodesMenu({ spring, at, onPick, onClose }: { spring: Spring; at: { left: number; top: number }; onPick(t: Trip): void; onClose(): void }) {
+export function EpisodesMenu({ spring, at, onPick, onHome, onClose }: { spring: Spring; at: { left: number; top: number }; onPick(t: Trip): void; onHome(): void; onClose(): void }) {
   const box = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
     const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node) && !(e.target as Element).closest?.(".ws-episodes-btn")) onClose(); };
@@ -159,6 +182,17 @@ export function EpisodesMenu({ spring, at, onPick, onClose }: { spring: Spring; 
       <h2>Episodes</h2>
       <p>Each episode is a world for one of the goals. Pick one to go there.</p>
       <ol>
+        {/* Home first: the garden, where this menu is (so it just closes the menu) */}
+        <li>
+          <button type="button" className="ws-episode-pick" aria-current="true" onClick={onHome}>
+            <span className="ws-episode-num" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5" /></svg>
+            </span>
+            <span className="ws-episode-icon ws-episode-home" aria-hidden="true">🏡</span>
+            <span><b>Home</b><small>Visit your virtual garden</small></span>
+            <em className="ws-episode-here">You're here</em>
+          </button>
+        </li>
         {spring.order.map((id, i) => {
           const e = spring.episodes[id];
           return (

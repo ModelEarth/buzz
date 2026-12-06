@@ -103,6 +103,8 @@ export function WorldCard({ s, live, d }: CardProps) {
         ))}
       </div>
       <div className="ws-row" style={{ marginTop: 12 }}>
+        {/* WorldSeasons Spring: from an episode back to the garden; in the garden it just closes the panel. */}
+        {d.spring && <button type="button" className="ws-btn" data-variant="soft" onClick={() => d.garden.current?.()}>🏡 View Garden</button>}
         <button type="button" className="ws-btn" data-variant="alt" onClick={surprise}>✨ Surprise me</button>
         <button type="button" className="ws-btn" data-variant="soft" onClick={() => d.tools.run("take_picture", {}, "me")}>📸 Picture</button>
         <button type="button" className="ws-btn" data-variant="soft" aria-pressed={s.settings.tour} onClick={() => d.store.update((st) => ({ settings: { ...st.settings, tour: !st.settings.tour } }))}>

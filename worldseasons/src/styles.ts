@@ -126,7 +126,7 @@ export const styles = `
 .ws-panel .ws-card-x { top: -8px; right: -8px; }
 .ws-panel .ws-card-x.ws-panel-x { top: 6px; right: 6px; z-index: 1; }
 .ws-panel-scroll.ws-panel-lists { padding-top: 14px; }
-.ws-panel-sub { margin: -10px 0 0 4px; }
+.ws-panel-sub { margin: -10px 0 0 4px; display: flex; flex-wrap: wrap; gap: 8px; }
 .ws-panel-sub .ws-chip { min-height: 32px; padding: 0 12px; font-size: .8em; }
 .ws-panel-title { margin: 0 44px 0 4px; font-size: 1.35em; font-weight: 800; letter-spacing: -.01em; color: var(--ws-ink); line-height: 34px; }
 .ws-h { margin: 0 0 8px; font-size: .78em; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--ws-ink-soft); display: flex; align-items: center; justify-content: space-between; }
@@ -363,6 +363,13 @@ export const styles = `
 /* Wide: down to just above the greeting in the corner (--ws-corner), with faces sized to fit (--ws-face); both from app.tsx. */
 .ws-agents { position: absolute; z-index: 4; top: 92px; left: 16px; width: 104px; max-height: calc(100% - 92px - var(--ws-corner, 16px)); display: flex; flex-direction: column; align-items: center; gap: 10px;
   padding: 6px 0 12px; border-radius: 50px; overflow-y: auto; scrollbar-width: none; }
+/* Its minimize button, last in the column; minimized, the column is one circle (whoever you're talking to) that opens it again. */
+.ws-agents-toggle { flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin: 2px 0 0; padding: 0; border: 1px solid var(--ws-line); border-radius: 50%; background: var(--ws-fill); color: var(--ws-ink); cursor: pointer; }
+.ws-agents-toggle:hover, .ws-agents-toggle:focus-visible { background: var(--ws-fill-hi); }
+.ws-agents[data-min="true"] { gap: 0; padding-bottom: 4px; }
+.ws-agents[data-min="true"] .ws-agents-open { gap: 2px; }
+.ws-agents-chev { color: var(--ws-ink); opacity: .7; }
+.ws-agents-open:hover .ws-agents-chev { opacity: 1; }
 .ws-agent { position: relative; display: grid; justify-items: center; gap: 5px; width: 96px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 700; font-size: .78em; color: var(--ws-ink); flex: none; }
 .ws-agent-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 5px; }
 .ws-agents .ws-agent-face { width: var(--ws-face, 88px); height: var(--ws-face, 88px); font-size: calc(var(--ws-face, 88px) * .7); box-shadow: 0 0 0 3px var(--ws-fill-hi); transition: box-shadow .25s, transform .25s cubic-bezier(.3,1.5,.4,1); }
@@ -441,6 +448,9 @@ export const styles = `
 .ws-episode-pick b { display: block; font-size: .95em; }
 .ws-episode-pick small { display: block; font-size: .78em; opacity: .7; }
 .ws-episodes-tour { width: 100%; justify-content: center; margin-top: 8px; }
+.ws-episode-num svg { display: block; }
+.ws-episode-icon.ws-episode-home { background: var(--ws-accent); font-size: 22px; line-height: 1; }
+.ws-episode-here { margin-left: auto; flex: none; padding: 2px 9px; border-radius: 999px; background: var(--ws-accent); color: #fff; font-size: .7em; font-style: normal; font-weight: 700; }
 /* Only the idea buttons take the pointer, not the gaps between them, over the world or an episode. */
 .ws-suggest-track { pointer-events: none; }
 .ws-suggest-track > * { pointer-events: auto; }

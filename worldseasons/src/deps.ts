@@ -16,6 +16,8 @@ export type Deps = Readonly<{
   scene: { current: SceneApi | null };
   /** WorldSeasons Spring's episodes (build-world.mjs), or null in WorldSeasons. */
   spring: Spring | null;
+  /** WorldSeasons Spring: back to the garden from an episode, closing the left panel (set by the app; cards call it). */
+  garden: { current: (() => void) | null };
 }>;
 
 export type CardProps = Readonly<{ s: State; live: Live; d: Deps }>;
