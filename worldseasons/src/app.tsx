@@ -128,6 +128,18 @@ function WorldLayer({ d, s, live, dark }: { d: Deps; s: State; live: Live; dark:
   React.useEffect(() => { if (scene.current) scene.current.tour = s.settings.tour; }, [s.settings.tour]);
   const k = sel ? worldKind(sel.kind) : undefined;
   const turn = (step: number) => scene.current?.rotateSelected(step);
+  // Delete takes two taps: the first asks "Delete it?" for a few seconds, the second removes the thing from the garden.
+  const [sure, setSure] = React.useState(false);
+  React.useEffect(() => setSure(false), [sel?.id]);
+  React.useEffect(() => { if (!sure) return; const t = setTimeout(() => setSure(false), 4000); return () => clearTimeout(t); }, [sure]);
+  const remove = () => {
+    if (!sel) return;
+    if (!sure) return setSure(true);
+    const id = sel.id;
+    scene.current?.select(null);
+    d.store.update((st) => ({ world: st.world.filter((o) => o.id !== id) }));
+    d.store.toast(k?.icon ?? "🗑️", `Removed the ${k?.name.toLowerCase() ?? "item"} from your garden.`, "info");
+  };
   return (
     <>
       <div className="ws-world" ref={host} />
@@ -159,6 +171,9 @@ function WorldLayer({ d, s, live, dark }: { d: Deps; s: State; live: Live; dark:
           </button>
           <button type="button" className="ws-move-turn" onClick={() => turn(-Math.PI / 12)} aria-label="Turn right" title="Turn right">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 4v5h-5" /><path d="M19.4 9A8 8 0 1 0 18 17.3" /></svg>
+          </button>
+          <button type="button" className="ws-btn ws-move-delete" data-size="sm" data-variant={sure ? "danger" : undefined} onClick={remove} aria-label={sure ? `Tap again to delete the ${k?.name.toLowerCase() ?? "item"}` : `Delete the ${k?.name.toLowerCase() ?? "item"}`}>
+            {sure ? "Delete it?" : "🗑️ Delete"}
           </button>
           <button type="button" className="ws-btn" data-size="sm" onClick={() => scene.current?.select(null)}>Done</button>
         </div>
@@ -251,6 +266,36 @@ export function createApp(d: Deps) {
       return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", esc); };
     }, [tabsMore]);
     const seasonBox = React.useRef<HTMLDivElement>(null);
+    // The greeting sits at the lower left, just above the idea buttons. When the agents column reaches down to them,
+    // both move right, clear of it. Measured after each render and on resize; the narrow layout keeps its own places.
+    const rootBox = React.useRef<HTMLDivElement>(null);
+    React.useLayoutEffect(() => {
+      const root = rootBox.current;
+      if (!root) return;
+      const place = () => {
+        const sug = root.querySelector<HTMLElement>(".ws-suggest");
+        const hello = root.querySelector<HTMLElement>(".ws-hello");
+        const agents = root.querySelector<HTMLElement>(".ws-agents");
+        if (!sug || window.innerWidth <= 820) {
+          root.style.removeProperty("--ws-lower-shift");
+          root.style.removeProperty("--ws-hello-bottom");
+          return;
+        }
+        const box = root.getBoundingClientRect();
+        const top = sug.getBoundingClientRect().top;
+        root.style.setProperty("--ws-hello-bottom", `${Math.round(box.bottom - top + 10)}px`);
+        const reach = hello && hello.getClientRects().length ? top - 10 - hello.offsetHeight : top;
+        const a = agents?.getBoundingClientRect();
+        const shift = a && a.height && a.bottom + 10 > reach ? Math.round(a.right - box.left + 12 - 16) : 0;
+        root.style.setProperty("--ws-lower-shift", `${shift}px`);
+      };
+      place();
+      const ro = new ResizeObserver(place);
+      ro.observe(root);
+      const sug = root.querySelector(".ws-suggest");
+      if (sug) ro.observe(sug);
+      return () => ro.disconnect();
+    });
     React.useEffect(() => {
       if (!seasonsOpen) return;
       const away = (e: PointerEvent) => { if (!seasonBox.current?.contains(e.target as Node)) setSeasonsOpen(false); };
@@ -293,6 +338,10 @@ export function createApp(d: Deps) {
         const y = at === "bottom" ? box.bottom - head.offsetHeight : (chatOpen ? box.top : shown!.getBoundingClientRect().top) - head.offsetHeight - 8;
         head.style.top = `${Math.round(y - parent.getBoundingClientRect().top)}px`;
         head.dataset.at = at;
+        // The ⋯ menu opens downward unless that would run into the Talk to panel; then it opens upward.
+        const dock = parent.querySelector<HTMLElement>(".ws-dock");
+        const room = (dock ? dock.getBoundingClientRect().top : box.bottom) - (y + head.offsetHeight);
+        head.dataset.menu = at === "bottom" || room < 220 ? "up" : "down";
       };
       fit();
       const ro = new ResizeObserver(fit);
@@ -492,7 +541,7 @@ export function createApp(d: Deps) {
     const settings = (patch: Partial<State["settings"]>) => d.store.update((st) => ({ settings: { ...st.settings, ...patch } }));
 
     return (
-      <div className={`ws-root ws-${s.season}`} data-mode={dark ? "dark" : "light"} data-mic={s.settings.micSmall ? "small" : "big"} data-hello={s.settings.helloHidden && !seasonsOpen ? "hidden" : "shown"} style={{ ...theme.css, ...(dark ? theme.cssDark : null), ["--ws-scale" as string]: String(s.settings.textScale) } as React.CSSProperties}>
+      <div ref={rootBox} className={`ws-root ws-${s.season}`} data-mode={dark ? "dark" : "light"} data-mic={s.settings.micSmall ? "small" : "big"} data-hello={s.settings.helloHidden && !seasonsOpen ? "hidden" : "shown"} style={{ ...theme.css, ...(dark ? theme.cssDark : null), ["--ws-scale" as string]: String(s.settings.textScale) } as React.CSSProperties}>
         <div id="fullscreen" ref={stage} className={`ws-stage${kiosk ? " ws-kiosk" : ""}`}>
           {s.active.includes("world") ? <WorldLayer d={d} s={s} live={live} dark={dark} /> : <Drift season={s.season} />}
           {wipe && <div key={wipe.key} className="ws-wipe" style={{ left: wipe.x, top: wipe.y }} onAnimationEnd={() => setWipe(null)} />}
@@ -711,7 +760,7 @@ export function createApp(d: Deps) {
           </div>
 
           {/* Above the conversation, at the right: the CareCraft name, the ⋯ talk options, then its close X, or, once closed, a button to bring it back. */}
-          <div ref={chatHead} className="ws-chat-head" data-hidden={setOpen}>
+          <div ref={chatHead} className="ws-chat-head" data-hidden={setOpen} data-menu-open={moreOpen}>
             <span className="ws-chat-brand"><b>Care</b><i>Craft</i></span>
             <div ref={moreBox} className="ws-more-wrap">
               <button type="button" className="ws-more" aria-expanded={moreOpen} aria-haspopup="menu" aria-label="More talk options" title="More" onClick={() => setMoreOpen(!moreOpen)}>
@@ -809,12 +858,18 @@ export function createApp(d: Deps) {
               <small>{live.listening ? "Listening…" : dictating ? "Speak now" : "Tap to talk"}</small>
             </button>
           <footer className="ws-dock">
-            <div className="ws-suggest" aria-label="Ideas">
-              {suggestions.map((p) => <button key={p} type="button" onClick={() => void send(p, "text")}>“{p}”</button>)}
-              {!seasonsOpen && (
-                <button type="button" className="ws-suggest-season" onClick={() => { settings({ helloHidden: false }); setSeasonsOpen(true); }} aria-label={`Change Seasons (now ${theme.name})`}>
-                  <span aria-hidden="true">{theme.icon}</span>Change Seasons
-                </button>
+            <div className="ws-suggest" aria-label="Ideas" data-hidden={s.settings.ideasHidden}>
+              {/* The ? hides and shows the idea buttons, Change Seasons included. */}
+              <button type="button" className="ws-suggest-help" aria-pressed={!s.settings.ideasHidden} onClick={() => settings({ ideasHidden: !s.settings.ideasHidden })} aria-label={s.settings.ideasHidden ? "Show ideas" : "Hide ideas"} title={s.settings.ideasHidden ? "Show ideas" : "Hide ideas"}>?</button>
+              {!s.settings.ideasHidden && (
+                <>
+                  {!seasonsOpen && (
+                    <button type="button" className="ws-suggest-season" onClick={() => { settings({ helloHidden: false }); setSeasonsOpen(true); }} aria-label={`Change Seasons (now ${theme.name})`}>
+                      <span aria-hidden="true">{theme.icon}</span>Change Seasons
+                    </button>
+                  )}
+                  {suggestions.map((p) => <button key={p} type="button" onClick={() => void send(p, "text")}>“{p}”</button>)}
+                </>
               )}
             </div>
             <div className="ws-talk ws-glass">

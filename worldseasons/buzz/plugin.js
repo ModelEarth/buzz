@@ -1030,7 +1030,8 @@ var b = "worldseasons.v1", x = {
 		mode: "auto",
 		micSmall: !1,
 		helloHidden: !1,
-		chatHidden: !1
+		chatHidden: !1,
+		ideasHidden: !1
 	}
 }, S = {
 	toasts: [],
@@ -1746,7 +1747,7 @@ async function ae(e) {
 	}
 }
 var oe = o.map((e) => e.name).join("|");
-function F(e, t, n) {
+function se(e, t, n) {
 	let r = s(t);
 	return [
 		"[WorldSeasons kiosk] You are a crew of helpers on a full-screen kiosk used by an older adult, who builds a 3D garden,",
@@ -1759,7 +1760,7 @@ function F(e, t, n) {
 		`The kiosk now: ${JSON.stringify(re(e))}`
 	].join("\n");
 }
-function se(e) {
+function F(e) {
 	let t = "", n = "";
 	for (let r of e.split("\n")) if (r.trim()) try {
 		let e = JSON.parse(r);
@@ -1804,7 +1805,7 @@ async function ce(e, t, n, r, i) {
 		content: e.from === "me" ? e.text : `${s(e.from)?.name ?? e.from}: ${e.text}`
 	})), {
 		role: "user",
-		content: `${F(t, i, n)}\n\nThe person says: ${r}`
+		content: `${se(t, i, n)}\n\nThe person says: ${r}`
 	}], o = await e({
 		url: ie,
 		method: "POST",
@@ -1822,7 +1823,7 @@ async function ce(e, t, n, r, i) {
 		timeoutMs: 12e4
 	});
 	if (o.status !== 200) throw Error(`The bridge answered ${o.status}`);
-	let { actions: c, spoken: l } = se(o.body), u = s(i)?.id ?? L(t, r);
+	let { actions: c, spoken: l } = F(o.body), u = s(i)?.id ?? L(t, r);
 	for (let e of c) await n.run(e.name, e.input, u);
 	let d = I(l, u);
 	return !d.length && c.length ? [{
@@ -1958,12 +1959,12 @@ function me(e) {
 	}
 	return String(e);
 }
-var H = (e) => {
+var he = (e) => {
 	let t = new Date(e);
 	return `${t.toLocaleTimeString([], { hour12: !1 })}.${String(t.getMilliseconds()).padStart(3, "0")}`;
-}, he = () => globalThis.SpeechRecognition ?? globalThis.webkitSpeechRecognition, ge = !1, _e = (e) => !!he() && !ge || e;
+}, H = () => globalThis.SpeechRecognition ?? globalThis.webkitSpeechRecognition, ge = !1, _e = (e) => !!H() && !ge || e;
 function ve(e) {
-	return he() && !ge ? "recognition" : e ? "record" : "dictation";
+	return H() && !ge ? "recognition" : e ? "record" : "dictation";
 }
 function ye() {
 	let e = globalThis;
@@ -1976,7 +1977,7 @@ function be(e, t) {
 	e.onstart = () => V.log(t, "recognition started"), e.onaudiostart = () => V.log(t, "audio capture started", "good"), e.onsoundstart = () => V.log(t, "sound heard"), e.onspeechstart = () => V.log(t, "speech heard", "good"), e.onspeechend = () => V.log(t, "speech ended"), e.onnomatch = () => V.log(t, "no match for what was said", "warn");
 }
 function xe(e) {
-	let t = !1, n = null, r = he();
+	let t = !1, n = null, r = H();
 	if (r && !ge) {
 		V.log("voice", `listening with ${ye().name} (${navigator.language || "en-US"})`);
 		let i = new r();
@@ -2090,7 +2091,7 @@ function Ce(e, t, n) {
 	}
 	return new Blob([o], { type: "audio/wav" });
 }
-var we = () => !!he() || !!navigator.mediaDevices?.getUserMedia, Te = () => typeof speechSynthesis < "u";
+var we = () => !!H() || !!navigator.mediaDevices?.getUserMedia, Te = () => typeof speechSynthesis < "u";
 function Ee(e) {
 	let t = [], n = !1, r = () => {
 		let i = t.shift();
@@ -2150,7 +2151,7 @@ async function De(e, t = 4) {
 	return V.log("test", `microphone loudest level ${c}%`, c > 8 ? "good" : "warn"), c > 8 ? `Working: loudest level ${c}%` : `Open, but quiet: loudest level ${c}% (try speaking)`;
 }
 function Oe() {
-	let e = he();
+	let e = H();
 	return e ? new Promise((t) => {
 		let n = new e();
 		n.lang = navigator.language || "en-US", n.interimResults = !0, n.continuous = !1, be(n, "test");
@@ -2209,7 +2210,7 @@ async function Me(e) {
 		value: n,
 		tone: r
 	});
-	n("Version", "WorldSeasons 1.154"), n("Page", `${location.protocol}//${location.host}${isSecureContext ? " (secure)" : " (not secure: no microphone)"}`, isSecureContext ? void 0 : "bad"), n("Browser", navigator.userAgent);
+	n("Version", "WorldSeasons 1.158"), n("Page", `${location.protocol}//${location.host}${isSecureContext ? " (secure)" : " (not secure: no microphone)"}`, isSecureContext ? void 0 : "bad"), n("Browser", navigator.userAgent);
 	let r = e.net ? await ae(e.net).catch(() => !1) : !1;
 	n("Claude bridge", r ? "Answering (localhost:3703)" : "Not reachable from here", r ? "good" : "warn");
 	let i = ye();
@@ -2248,7 +2249,7 @@ function Ne(e, t, n) {
 		"",
 		...Object.entries(t).map(([e, t]) => `Test ${e}: ${t}`),
 		"",
-		...n.map((e) => `${H(e.at)} [${e.area}] ${e.level === "info" ? "" : `${e.level.toUpperCase()} `}${e.text}`)
+		...n.map((e) => `${he(e.at)} [${e.area}] ${e.level === "info" ? "" : `${e.level.toUpperCase()} `}${e.text}`)
 	].join("\n");
 }
 var Pe = [
@@ -2336,7 +2337,7 @@ function Fe({ d: t }) {
 	}, n.length === 0 && /* @__PURE__ */ e.createElement("div", { className: "ws-muted" }, "Nothing yet. Tap the talk button, then look here."), [...n].reverse().map((t) => /* @__PURE__ */ e.createElement("div", {
 		key: t.id,
 		"data-level": t.level
-	}, /* @__PURE__ */ e.createElement("span", null, H(t.at)), " ", /* @__PURE__ */ e.createElement("b", null, t.area), " ", t.text))), /* @__PURE__ */ e.createElement("details", { className: "ws-diag-details" }, /* @__PURE__ */ e.createElement("summary", null, "Report as text"), /* @__PURE__ */ e.createElement("textarea", {
+	}, /* @__PURE__ */ e.createElement("span", null, he(t.at)), " ", /* @__PURE__ */ e.createElement("b", null, t.area), " ", t.text))), /* @__PURE__ */ e.createElement("details", { className: "ws-diag-details" }, /* @__PURE__ */ e.createElement("summary", null, "Report as text"), /* @__PURE__ */ e.createElement("textarea", {
 		ref: h,
 		className: "ws-input ws-diag-report",
 		readOnly: !0,
@@ -8918,21 +8919,21 @@ var Os = class e extends ca {
 					let e = 0, t = k * e;
 					for (let e = 0; e < te; e++) {
 						let n = P[e];
-						F(n[2] + t, n[1] + t, n[0] + t);
+						se(n[2] + t, n[1] + t, n[0] + t);
 					}
 					e = s + p * 2, t = k * e;
 					for (let e = 0; e < te; e++) {
 						let n = P[e];
-						F(n[0] + t, n[1] + t, n[2] + t);
+						se(n[0] + t, n[1] + t, n[2] + t);
 					}
 				} else {
 					for (let e = 0; e < te; e++) {
 						let t = P[e];
-						F(t[2], t[1], t[0]);
+						se(t[2], t[1], t[0]);
 					}
 					for (let e = 0; e < te; e++) {
 						let t = P[e];
-						F(t[0] + k * s, t[1] + k * s, t[2] + k * s);
+						se(t[0] + k * s, t[1] + k * s, t[2] + k * s);
 					}
 				}
 				n.addGroup(e, r.length / 3 - e, 0);
@@ -8953,19 +8954,19 @@ var Os = class e extends ca {
 					i < 0 && (i = e.length - 1);
 					for (let e = 0, n = s + p * 2; e < n; e++) {
 						let n = k * e, a = k * (e + 1);
-						se(t + r + n, t + i + n, t + i + a, t + r + a);
+						F(t + r + n, t + i + n, t + i + a, t + r + a);
 					}
 				}
 			}
 			function oe(e, t, n) {
 				a.push(e), a.push(t), a.push(n);
 			}
-			function F(e, t, i) {
+			function se(e, t, i) {
 				I(e), I(t), I(i);
 				let a = r.length / 3, o = h.generateTopUV(n, r, a - 3, a - 2, a - 1);
 				ce(o[0]), ce(o[1]), ce(o[2]);
 			}
-			function se(e, t, i, a) {
+			function F(e, t, i, a) {
 				I(e), I(t), I(a), I(t), I(i), I(a);
 				let o = r.length / 3, s = h.generateSideWallUV(n, r, o - 6, o - 3, o - 2, o - 1);
 				ce(s[0]), ce(s[1]), ce(s[3]), ce(s[1]), ce(s[2]), ce(s[3]);
@@ -12726,7 +12727,7 @@ function sd(e, t, n, r, i, a, o) {
 			let e = Ic[C];
 			D = e.vertexShader, O = e.fragmentShader;
 		} else D = a.vertexShader, O = a.fragmentShader, c.update(a), k = c.getVertexShaderID(a), A = c.getFragmentShaderID(a);
-		let j = e.getRenderTarget(), M = e.state.buffers.depth.getReversed(), N = _.isInstancedMesh === !0, ee = _.isBatchedMesh === !0, P = !!a.map, te = !!a.matcap, ne = !!x, re = !!a.aoMap, ie = !!a.lightMap, ae = !!a.bumpMap, oe = !!a.normalMap, F = !!a.displacementMap, se = !!a.emissiveMap, I = !!a.metalnessMap, ce = !!a.roughnessMap, le = a.anisotropy > 0, ue = a.clearcoat > 0, L = a.dispersion > 0, de = a.iridescence > 0, R = a.sheen > 0, fe = a.transmission > 0, z = le && !!a.anisotropyMap, pe = ue && !!a.clearcoatMap, B = ue && !!a.clearcoatNormalMap, V = ue && !!a.clearcoatRoughnessMap, me = de && !!a.iridescenceMap, H = de && !!a.iridescenceThicknessMap, he = R && !!a.sheenColorMap, ge = R && !!a.sheenRoughnessMap, _e = !!a.specularMap, ve = !!a.specularColorMap, ye = !!a.specularIntensityMap, be = fe && !!a.transmissionMap, xe = fe && !!a.thicknessMap, Se = !!a.gradientMap, Ce = !!a.alphaMap, we = a.alphaTest > 0, Te = !!a.alphaHash, Ee = !!a.extensions, De = 0;
+		let j = e.getRenderTarget(), M = e.state.buffers.depth.getReversed(), N = _.isInstancedMesh === !0, ee = _.isBatchedMesh === !0, P = !!a.map, te = !!a.matcap, ne = !!x, re = !!a.aoMap, ie = !!a.lightMap, ae = !!a.bumpMap, oe = !!a.normalMap, se = !!a.displacementMap, F = !!a.emissiveMap, I = !!a.metalnessMap, ce = !!a.roughnessMap, le = a.anisotropy > 0, ue = a.clearcoat > 0, L = a.dispersion > 0, de = a.iridescence > 0, R = a.sheen > 0, fe = a.transmission > 0, z = le && !!a.anisotropyMap, pe = ue && !!a.clearcoatMap, B = ue && !!a.clearcoatNormalMap, V = ue && !!a.clearcoatRoughnessMap, me = de && !!a.iridescenceMap, he = de && !!a.iridescenceThicknessMap, H = R && !!a.sheenColorMap, ge = R && !!a.sheenRoughnessMap, _e = !!a.specularMap, ve = !!a.specularColorMap, ye = !!a.specularIntensityMap, be = fe && !!a.transmissionMap, xe = fe && !!a.thicknessMap, Se = !!a.gradientMap, Ce = !!a.alphaMap, we = a.alphaTest > 0, Te = !!a.alphaHash, Ee = !!a.extensions, De = 0;
 		a.toneMapped && (j === null || j.isXRRenderTarget === !0) && (De = e.toneMapping);
 		let Oe = {
 			shaderID: C,
@@ -12757,8 +12758,8 @@ function sd(e, t, n, r, i, a, o) {
 			lightMap: ie,
 			bumpMap: ae,
 			normalMap: oe,
-			displacementMap: f && F,
-			emissiveMap: se,
+			displacementMap: f && se,
+			emissiveMap: F,
 			normalMapObjectSpace: oe && a.normalMapType === 1,
 			normalMapTangentSpace: oe && a.normalMapType === 0,
 			metalnessMap: I,
@@ -12772,9 +12773,9 @@ function sd(e, t, n, r, i, a, o) {
 			dispersion: L,
 			iridescence: de,
 			iridescenceMap: me,
-			iridescenceThicknessMap: H,
+			iridescenceThicknessMap: he,
 			sheen: R,
-			sheenColorMap: he,
+			sheenColorMap: H,
 			sheenRoughnessMap: ge,
 			specularMap: _e,
 			specularColorMap: ve,
@@ -12793,8 +12794,8 @@ function sd(e, t, n, r, i, a, o) {
 			lightMapUv: ie && h(a.lightMap.channel),
 			bumpMapUv: ae && h(a.bumpMap.channel),
 			normalMapUv: oe && h(a.normalMap.channel),
-			displacementMapUv: F && h(a.displacementMap.channel),
-			emissiveMapUv: se && h(a.emissiveMap.channel),
+			displacementMapUv: se && h(a.displacementMap.channel),
+			emissiveMapUv: F && h(a.emissiveMap.channel),
 			metalnessMapUv: I && h(a.metalnessMap.channel),
 			roughnessMapUv: ce && h(a.roughnessMap.channel),
 			anisotropyMapUv: z && h(a.anisotropyMap.channel),
@@ -12802,8 +12803,8 @@ function sd(e, t, n, r, i, a, o) {
 			clearcoatNormalMapUv: B && h(a.clearcoatNormalMap.channel),
 			clearcoatRoughnessMapUv: V && h(a.clearcoatRoughnessMap.channel),
 			iridescenceMapUv: me && h(a.iridescenceMap.channel),
-			iridescenceThicknessMapUv: H && h(a.iridescenceThicknessMap.channel),
-			sheenColorMapUv: he && h(a.sheenColorMap.channel),
+			iridescenceThicknessMapUv: he && h(a.iridescenceThicknessMap.channel),
+			sheenColorMapUv: H && h(a.sheenColorMap.channel),
 			sheenRoughnessMapUv: ge && h(a.sheenRoughnessMap.channel),
 			specularMapUv: _e && h(a.specularMap.channel),
 			specularColorMapUv: ve && h(a.specularColorMap.channel),
@@ -12846,7 +12847,7 @@ function sd(e, t, n, r, i, a, o) {
 			shadowMapType: e.shadowMap.type,
 			toneMapping: De,
 			decodeVideoTexture: P && a.map.isVideoTexture === !0 && q.getTransfer(a.map.colorSpace) === "srgb",
-			decodeVideoTextureEmissive: se && a.emissiveMap.isVideoTexture === !0 && q.getTransfer(a.emissiveMap.colorSpace) === "srgb",
+			decodeVideoTextureEmissive: F && a.emissiveMap.isVideoTexture === !0 && q.getTransfer(a.emissiveMap.colorSpace) === "srgb",
 			premultipliedAlpha: a.premultipliedAlpha,
 			doubleSided: a.side === 2,
 			flipSided: a.side === 1,
@@ -13414,7 +13415,7 @@ function wd(e, t) {
 				return r;
 			},
 			setTest: function(t) {
-				t ? se(e.DEPTH_TEST) : I(e.DEPTH_TEST);
+				t ? F(e.DEPTH_TEST) : I(e.DEPTH_TEST);
 			},
 			setMask: function(t) {
 				i !== t && !n && (e.depthMask(t), i = t);
@@ -13466,7 +13467,7 @@ function wd(e, t) {
 		let t = !1, n = null, r = null, i = null, a = null, o = null, s = null, c = null, l = null;
 		return {
 			setTest: function(n) {
-				t || (n ? se(e.STENCIL_TEST) : I(e.STENCIL_TEST));
+				t || (n ? F(e.STENCIL_TEST) : I(e.STENCIL_TEST));
 			},
 			setMask: function(r) {
 				n !== r && !t && (e.stencilMask(r), n = r);
@@ -13497,9 +13498,9 @@ function wd(e, t) {
 		for (let o = 0; o < r; o++) t === e.TEXTURE_3D || t === e.TEXTURE_2D_ARRAY ? e.texImage3D(n, 0, e.RGBA, 1, 1, i, 0, e.RGBA, e.UNSIGNED_BYTE, a) : e.texImage2D(n + o, 0, e.RGBA, 1, 1, 0, e.RGBA, e.UNSIGNED_BYTE, a);
 		return o;
 	}
-	let F = {};
-	F[e.TEXTURE_2D] = oe(e.TEXTURE_2D, e.TEXTURE_2D, 1), F[e.TEXTURE_CUBE_MAP] = oe(e.TEXTURE_CUBE_MAP, e.TEXTURE_CUBE_MAP_POSITIVE_X, 6), F[e.TEXTURE_2D_ARRAY] = oe(e.TEXTURE_2D_ARRAY, e.TEXTURE_2D_ARRAY, 1, 1), F[e.TEXTURE_3D] = oe(e.TEXTURE_3D, e.TEXTURE_3D, 1, 1), a.setClear(0, 0, 0, 1), o.setClear(1), s.setClear(0), se(e.DEPTH_TEST), o.setFunc(3), z(!1), pe(1), se(e.CULL_FACE), R(0);
-	function se(t) {
+	let se = {};
+	se[e.TEXTURE_2D] = oe(e.TEXTURE_2D, e.TEXTURE_2D, 1), se[e.TEXTURE_CUBE_MAP] = oe(e.TEXTURE_CUBE_MAP, e.TEXTURE_CUBE_MAP_POSITIVE_X, 6), se[e.TEXTURE_2D_ARRAY] = oe(e.TEXTURE_2D_ARRAY, e.TEXTURE_2D_ARRAY, 1, 1), se[e.TEXTURE_3D] = oe(e.TEXTURE_3D, e.TEXTURE_3D, 1, 1), a.setClear(0, 0, 0, 1), o.setClear(1), s.setClear(0), F(e.DEPTH_TEST), o.setFunc(3), z(!1), pe(1), F(e.CULL_FACE), R(0);
+	function F(t) {
 		u[t] !== !0 && (e.enable(t), u[t] = !0);
 	}
 	function I(t) {
@@ -13548,7 +13549,7 @@ function wd(e, t) {
 	};
 	function R(t, n, r, i, a, o, s, c, l, u) {
 		if (t === 0) h === !0 && (I(e.BLEND), h = !1);
-		else if (h === !1 && (se(e.BLEND), h = !0), t !== 5) {
+		else if (h === !1 && (F(e.BLEND), h = !0), t !== 5) {
 			if (t !== g || u !== T) {
 				if ((_ !== 100 || b !== 100) && (e.blendEquation(e.FUNC_ADD), _ = 100, b = 100), u) switch (t) {
 					case 1:
@@ -13585,37 +13586,37 @@ function wd(e, t) {
 		} else a ||= n, o ||= r, s ||= i, (n !== _ || a !== b) && (e.blendEquationSeparate(L[n], L[a]), _ = n, b = a), (r !== v || i !== y || o !== x || s !== S) && (e.blendFuncSeparate(de[r], de[i], de[o], de[s]), v = r, y = i, x = o, S = s), (c.equals(C) === !1 || l !== w) && (e.blendColor(c.r, c.g, c.b, l), C.copy(c), w = l), g = t, T = !1;
 	}
 	function fe(t, n) {
-		t.side === 2 ? I(e.CULL_FACE) : se(e.CULL_FACE);
+		t.side === 2 ? I(e.CULL_FACE) : F(e.CULL_FACE);
 		let r = t.side === 1;
 		n && (r = !r), z(r), t.blending === 1 && t.transparent === !1 ? R(0) : R(t.blending, t.blendEquation, t.blendSrc, t.blendDst, t.blendEquationAlpha, t.blendSrcAlpha, t.blendDstAlpha, t.blendColor, t.blendAlpha, t.premultipliedAlpha), o.setFunc(t.depthFunc), o.setTest(t.depthTest), o.setMask(t.depthWrite), a.setMask(t.colorWrite);
 		let i = t.stencilWrite;
-		s.setTest(i), i && (s.setMask(t.stencilWriteMask), s.setFunc(t.stencilFunc, t.stencilRef, t.stencilFuncMask), s.setOp(t.stencilFail, t.stencilZFail, t.stencilZPass)), V(t.polygonOffset, t.polygonOffsetFactor, t.polygonOffsetUnits), t.alphaToCoverage === !0 ? se(e.SAMPLE_ALPHA_TO_COVERAGE) : I(e.SAMPLE_ALPHA_TO_COVERAGE);
+		s.setTest(i), i && (s.setMask(t.stencilWriteMask), s.setFunc(t.stencilFunc, t.stencilRef, t.stencilFuncMask), s.setOp(t.stencilFail, t.stencilZFail, t.stencilZPass)), V(t.polygonOffset, t.polygonOffsetFactor, t.polygonOffsetUnits), t.alphaToCoverage === !0 ? F(e.SAMPLE_ALPHA_TO_COVERAGE) : I(e.SAMPLE_ALPHA_TO_COVERAGE);
 	}
 	function z(t) {
 		E !== t && (t ? e.frontFace(e.CW) : e.frontFace(e.CCW), E = t);
 	}
 	function pe(t) {
-		t === 0 ? I(e.CULL_FACE) : (se(e.CULL_FACE), t !== D && (t === 1 ? e.cullFace(e.BACK) : t === 2 ? e.cullFace(e.FRONT) : e.cullFace(e.FRONT_AND_BACK))), D = t;
+		t === 0 ? I(e.CULL_FACE) : (F(e.CULL_FACE), t !== D && (t === 1 ? e.cullFace(e.BACK) : t === 2 ? e.cullFace(e.FRONT) : e.cullFace(e.FRONT_AND_BACK))), D = t;
 	}
 	function B(t) {
 		t !== O && (M && e.lineWidth(t), O = t);
 	}
 	function V(t, n, r) {
-		t ? (se(e.POLYGON_OFFSET_FILL), (k !== n || A !== r) && (e.polygonOffset(n, r), k = n, A = r)) : I(e.POLYGON_OFFSET_FILL);
+		t ? (F(e.POLYGON_OFFSET_FILL), (k !== n || A !== r) && (e.polygonOffset(n, r), k = n, A = r)) : I(e.POLYGON_OFFSET_FILL);
 	}
 	function me(t) {
-		t ? se(e.SCISSOR_TEST) : I(e.SCISSOR_TEST);
+		t ? F(e.SCISSOR_TEST) : I(e.SCISSOR_TEST);
 	}
-	function H(t) {
+	function he(t) {
 		t === void 0 && (t = e.TEXTURE0 + j - 1), P !== t && (e.activeTexture(t), P = t);
 	}
-	function he(t, n, r) {
+	function H(t, n, r) {
 		r === void 0 && (r = P === null ? e.TEXTURE0 + j - 1 : P);
 		let i = te[r];
 		i === void 0 && (i = {
 			type: void 0,
 			texture: void 0
-		}, te[r] = i), (i.type !== t || i.texture !== n) && (P !== r && (e.activeTexture(r), P = r), e.bindTexture(t, n || F[t]), i.type = t, i.texture = n);
+		}, te[r] = i), (i.type !== t || i.texture !== n) && (P !== r && (e.activeTexture(r), P = r), e.bindTexture(t, n || se[t]), i.type = t, i.texture = n);
 	}
 	function ge() {
 		let t = te[P];
@@ -13716,7 +13717,7 @@ function wd(e, t) {
 			depth: o,
 			stencil: s
 		},
-		enable: se,
+		enable: F,
 		disable: I,
 		bindFramebuffer: ce,
 		drawBuffers: le,
@@ -13728,8 +13729,8 @@ function wd(e, t) {
 		setLineWidth: B,
 		setPolygonOffset: V,
 		setScissorTest: me,
-		activeTexture: H,
-		bindTexture: he,
+		activeTexture: he,
+		bindTexture: H,
 		unbindTexture: ge,
 		compressedTexImage2D: _e,
 		compressedTexImage3D: ve,
@@ -13757,7 +13758,7 @@ function Td(e, t, n, r, i, a, o) {
 		return p ? new OffscreenCanvas(e, t) : nr("canvas");
 	}
 	function h(e, t, n) {
-		let r = 1, i = he(e);
+		let r = 1, i = H(e);
 		if ((i.width > n || i.height > n) && (r = n / Math.max(i.width, i.height)), r < 1) {
 			if (typeof HTMLImageElement < "u" && e instanceof HTMLImageElement || typeof HTMLCanvasElement < "u" && e instanceof HTMLCanvasElement || typeof ImageBitmap < "u" && e instanceof ImageBitmap || typeof VideoFrame < "u" && e instanceof VideoFrame) {
 				let n = Math.floor(r * i.width), a = Math.floor(r * i.height);
@@ -13860,7 +13861,7 @@ function Td(e, t, n, r, i, a, o) {
 			if (e === null) console.warn("THREE.WebGLRenderer: Texture marked for update but no image data found.");
 			else if (e.complete === !1) console.warn("THREE.WebGLRenderer: Texture marked for update but image is incomplete");
 			else {
-				F(a, t, i);
+				se(a, t, i);
 				return;
 			}
 		} else t.isExternalTexture && (a.__webglTexture = t.sourceTexture ? t.sourceTexture : null);
@@ -13868,15 +13869,15 @@ function Td(e, t, n, r, i, a, o) {
 	}
 	function M(t, i) {
 		let a = r.get(t);
-		t.isRenderTargetTexture === !1 && t.version > 0 && a.__version !== t.version ? F(a, t, i) : n.bindTexture(e.TEXTURE_2D_ARRAY, a.__webglTexture, e.TEXTURE0 + i);
+		t.isRenderTargetTexture === !1 && t.version > 0 && a.__version !== t.version ? se(a, t, i) : n.bindTexture(e.TEXTURE_2D_ARRAY, a.__webglTexture, e.TEXTURE0 + i);
 	}
 	function N(t, i) {
 		let a = r.get(t);
-		t.isRenderTargetTexture === !1 && t.version > 0 && a.__version !== t.version ? F(a, t, i) : n.bindTexture(e.TEXTURE_3D, a.__webglTexture, e.TEXTURE0 + i);
+		t.isRenderTargetTexture === !1 && t.version > 0 && a.__version !== t.version ? se(a, t, i) : n.bindTexture(e.TEXTURE_3D, a.__webglTexture, e.TEXTURE0 + i);
 	}
 	function ee(t, i) {
 		let a = r.get(t);
-		t.version > 0 && a.__version !== t.version ? se(a, t, i) : n.bindTexture(e.TEXTURE_CUBE_MAP, a.__webglTexture, e.TEXTURE0 + i);
+		t.version > 0 && a.__version !== t.version ? F(a, t, i) : n.bindTexture(e.TEXTURE_CUBE_MAP, a.__webglTexture, e.TEXTURE0 + i);
 	}
 	let P = {
 		[gt]: e.REPEAT,
@@ -13947,7 +13948,7 @@ function Td(e, t, n, r, i, a, o) {
 			t.clearUpdateRanges(), e.pixelStorei(e.UNPACK_ROW_LENGTH, c), e.pixelStorei(e.UNPACK_SKIP_PIXELS, l), e.pixelStorei(e.UNPACK_SKIP_ROWS, u);
 		}
 	}
-	function F(t, o, s) {
+	function se(t, o, s) {
 		let c = e.TEXTURE_2D;
 		(o.isDataArrayTexture || o.isCompressedArrayTexture) && (c = e.TEXTURE_2D_ARRAY), o.isData3DTexture && (c = e.TEXTURE_3D);
 		let l = ie(t, o), u = o.source;
@@ -13958,7 +13959,7 @@ function Td(e, t, n, r, i, a, o) {
 			let t = q.getPrimaries(q.workingColorSpace), r = o.colorSpace === "" ? null : q.getPrimaries(o.colorSpace), f = o.colorSpace === "" || t === r ? e.NONE : e.BROWSER_DEFAULT_WEBGL;
 			e.pixelStorei(e.UNPACK_FLIP_Y_WEBGL, o.flipY), e.pixelStorei(e.UNPACK_PREMULTIPLY_ALPHA_WEBGL, o.premultiplyAlpha), e.pixelStorei(e.UNPACK_ALIGNMENT, o.unpackAlignment), e.pixelStorei(e.UNPACK_COLORSPACE_CONVERSION_WEBGL, f);
 			let p = h(o.image, !1, i.maxTextureSize);
-			p = H(o, p);
+			p = he(o, p);
 			let m = a.convert(o.format, o.colorSpace), v = a.convert(o.type), S = y(o.internalFormat, m, v, o.colorSpace, o.isVideoTexture);
 			re(c, o);
 			let C, w = o.mipmaps, T = o.isVideoTexture !== !0, E = d.__version === void 0 || l === !0, D = u.dataReady, O = x(o, p);
@@ -14016,14 +14017,14 @@ function Td(e, t, n, r, i, a, o) {
 				}
 			} else if (w.length > 0) {
 				if (T && E) {
-					let t = he(w[0]);
+					let t = H(w[0]);
 					n.texStorage2D(e.TEXTURE_2D, O, S, t.width, t.height);
 				}
 				for (let t = 0, r = w.length; t < r; t++) C = w[t], T ? D && n.texSubImage2D(e.TEXTURE_2D, t, 0, 0, m, v, C) : n.texImage2D(e.TEXTURE_2D, t, S, m, v, C);
 				o.generateMipmaps = !1;
 			} else if (T) {
 				if (E) {
-					let t = he(p);
+					let t = H(p);
 					n.texStorage2D(e.TEXTURE_2D, O, S, t.width, t.height);
 				}
 				D && n.texSubImage2D(e.TEXTURE_2D, 0, 0, 0, m, v, p);
@@ -14032,7 +14033,7 @@ function Td(e, t, n, r, i, a, o) {
 		}
 		t.__version = o.version;
 	}
-	function se(t, o, s) {
+	function F(t, o, s) {
 		if (o.image.length !== 6) return;
 		let c = ie(t, o), l = o.source;
 		n.bindTexture(e.TEXTURE_CUBE_MAP, t.__webglTexture, e.TEXTURE0 + s);
@@ -14042,7 +14043,7 @@ function Td(e, t, n, r, i, a, o) {
 			let t = q.getPrimaries(q.workingColorSpace), r = o.colorSpace === "" ? null : q.getPrimaries(o.colorSpace), d = o.colorSpace === "" || t === r ? e.NONE : e.BROWSER_DEFAULT_WEBGL;
 			e.pixelStorei(e.UNPACK_FLIP_Y_WEBGL, o.flipY), e.pixelStorei(e.UNPACK_PREMULTIPLY_ALPHA_WEBGL, o.premultiplyAlpha), e.pixelStorei(e.UNPACK_ALIGNMENT, o.unpackAlignment), e.pixelStorei(e.UNPACK_COLORSPACE_CONVERSION_WEBGL, d);
 			let f = o.isCompressedTexture || o.image[0].isCompressedTexture, p = o.image[0] && o.image[0].isDataTexture, m = [];
-			for (let e = 0; e < 6; e++) !f && !p ? m[e] = h(o.image[e], !0, i.maxCubemapSize) : m[e] = p ? o.image[e].image : o.image[e], m[e] = H(o, m[e]);
+			for (let e = 0; e < 6; e++) !f && !p ? m[e] = h(o.image[e], !0, i.maxCubemapSize) : m[e] = p ? o.image[e].image : o.image[e], m[e] = he(o, m[e]);
 			let v = m[0], b = a.convert(o.format, o.colorSpace), S = a.convert(o.type), C = y(o.internalFormat, b, S, o.colorSpace), w = o.isVideoTexture !== !0, T = u.__version === void 0 || c === !0, E = l.dataReady, D = x(o, v);
 			re(e.TEXTURE_CUBE_MAP, o);
 			let O;
@@ -14058,7 +14059,7 @@ function Td(e, t, n, r, i, a, o) {
 			} else {
 				if (O = o.mipmaps, w && T) {
 					O.length > 0 && D++;
-					let t = he(m[0]);
+					let t = H(m[0]);
 					n.texStorage2D(e.TEXTURE_CUBE_MAP, D, C, t.width, t.height);
 				}
 				for (let t = 0; t < 6; t++) if (p) {
@@ -14246,11 +14247,11 @@ function Td(e, t, n, r, i, a, o) {
 		let t = o.render.frame;
 		u.get(e) !== t && (u.set(e, t), e.update());
 	}
-	function H(e, t) {
+	function he(e, t) {
 		let n = e.colorSpace, r = e.format, i = e.type;
 		return e.isCompressedTexture === !0 || e.isVideoTexture === !0 || n !== "srgb-linear" && n !== "" && (q.getTransfer(n) === "srgb" ? (r !== 1023 || i !== 1009) && console.warn("THREE.WebGLTextures: sRGB encoded textures have to use RGBAFormat and UnsignedByteType.") : console.error("THREE.WebGLTextures: Unsupported texture color space:", n)), t;
 	}
-	function he(e) {
+	function H(e) {
 		return typeof HTMLImageElement < "u" && e instanceof HTMLImageElement ? (l.width = e.naturalWidth || e.width, l.height = e.naturalHeight || e.height) : typeof VideoFrame < "u" && e instanceof VideoFrame ? (l.width = e.displayWidth, l.height = e.displayHeight) : (l.width = e.width, l.height = e.height), l;
 	}
 	this.allocateTextureUnit = k, this.resetTextureUnits = O, this.setTexture2D = j, this.setTexture2DArray = M, this.setTexture3D = N, this.setTextureCube = ee, this.rebindTextures = L, this.setupRenderTarget = de, this.updateRenderTargetMipmap = R, this.updateMultisampleRenderTarget = pe, this.setupDepthRenderbuffer = ue, this.setupFrameBufferTexture = I, this.useMultisampledRTT = V;
@@ -14746,7 +14747,7 @@ var Fd = class {
 		}, this.autoClear = !0, this.autoClearColor = !0, this.autoClearDepth = !0, this.autoClearStencil = !0, this.sortObjects = !0, this.clippingPlanes = [], this.localClippingEnabled = !1, this.toneMapping = 0, this.toneMappingExposure = 1, this.transmissionResolutionScale = 1;
 		let y = this, b = !1;
 		this._outputColorSpace = Fn;
-		let x = 0, S = 0, C = null, w = -1, T = null, E = new br(), D = new br(), O = null, k = new J(0), A = 0, j = t.width, M = t.height, N = 1, ee = null, P = null, te = new br(0, 0, j, M), ne = new br(0, 0, j, M), re = !1, ie = new $a(), ae = !1, oe = !1, F = new Qr(), se = new G(), I = new br(), ce = {
+		let x = 0, S = 0, C = null, w = -1, T = null, E = new br(), D = new br(), O = null, k = new J(0), A = 0, j = t.width, M = t.height, N = 1, ee = null, P = null, te = new br(0, 0, j, M), ne = new br(0, 0, j, M), re = !1, ie = new $a(), ae = !1, oe = !1, se = new Qr(), F = new G(), I = new br(), ce = {
 			background: null,
 			fog: null,
 			environment: null,
@@ -14778,9 +14779,9 @@ var Fd = class {
 		} catch (e) {
 			throw console.error("THREE.WebGLRenderer: " + e.message), e;
 		}
-		let R, fe, z, pe, B, V, me, H, he, ge, _e, ve, ye, be, xe, Se, Ce, we, Te, Ee, De, Oe, ke, Ae;
+		let R, fe, z, pe, B, V, me, he, H, ge, _e, ve, ye, be, xe, Se, Ce, we, Te, Ee, De, Oe, ke, Ae;
 		function je() {
-			R = new ml(L), R.init(), Oe = new Ed(L, R), fe = new Uc(L, R, e, Oe), z = new wd(L, R), fe.reversedDepthBuffer && d && z.buffers.depth.setReversed(!0), pe = new _l(L), B = new cd(), V = new Td(L, R, z, B, fe, Oe, pe), me = new Gc(y), H = new pl(y), he = new Fc(L), ke = new Vc(L, he), ge = new hl(L, he, pe, ke), _e = new yl(L, ge, he, pe), Te = new vl(L, fe, V), Se = new Wc(B), ve = new sd(y, me, H, R, fe, ke, Se), ye = new Nd(y, B), be = new fd(), xe = new yd(R), we = new Bc(y, me, H, z, _e, f, s), Ce = new Sd(y, _e, fe), Ae = new Pd(L, pe, fe, z), Ee = new Hc(L, R, pe), De = new gl(L, R, pe), pe.programs = ve.programs, y.capabilities = fe, y.extensions = R, y.properties = B, y.renderLists = be, y.shadowMap = Ce, y.state = z, y.info = pe;
+			R = new ml(L), R.init(), Oe = new Ed(L, R), fe = new Uc(L, R, e, Oe), z = new wd(L, R), fe.reversedDepthBuffer && d && z.buffers.depth.setReversed(!0), pe = new _l(L), B = new cd(), V = new Td(L, R, z, B, fe, Oe, pe), me = new Gc(y), he = new pl(y), H = new Fc(L), ke = new Vc(L, H), ge = new hl(L, H, pe, ke), _e = new yl(L, ge, H, pe), Te = new vl(L, fe, V), Se = new Wc(B), ve = new sd(y, me, he, R, fe, ke, Se), ye = new Nd(y, B), be = new fd(), xe = new yd(R), we = new Bc(y, me, he, z, _e, f, s), Ce = new Sd(y, _e, fe), Ae = new Pd(L, pe, fe, z), Ee = new Hc(L, R, pe), De = new gl(L, R, pe), pe.programs = ve.programs, y.capabilities = fe, y.extensions = R, y.properties = B, y.renderLists = be, y.shadowMap = Ce, y.state = z, y.info = pe;
 		}
 		je();
 		let Me = new Ad(y, L);
@@ -14853,7 +14854,7 @@ var Fd = class {
 		}, this.clearStencil = function() {
 			this.clear(!1, !1, !0);
 		}, this.dispose = function() {
-			t.removeEventListener("webglcontextlost", Ne, !1), t.removeEventListener("webglcontextrestored", Pe, !1), t.removeEventListener("webglcontextcreationerror", Fe, !1), we.dispose(), be.dispose(), xe.dispose(), B.dispose(), me.dispose(), H.dispose(), _e.dispose(), ke.dispose(), Ae.dispose(), ve.dispose(), Me.dispose(), Me.removeEventListener("sessionstart", He), Me.removeEventListener("sessionend", Ue), We.stop();
+			t.removeEventListener("webglcontextlost", Ne, !1), t.removeEventListener("webglcontextrestored", Pe, !1), t.removeEventListener("webglcontextcreationerror", Fe, !1), we.dispose(), be.dispose(), xe.dispose(), B.dispose(), me.dispose(), he.dispose(), _e.dispose(), ke.dispose(), Ae.dispose(), ve.dispose(), Me.dispose(), Me.removeEventListener("sessionstart", He), Me.removeEventListener("sessionend", Ue), We.stop();
 		};
 		function Ne(e) {
 			e.preventDefault(), console.log("THREE.WebGLRenderer: Context Lost."), b = !0;
@@ -14894,7 +14895,7 @@ var Fd = class {
 			if (m < 0 || m === Infinity) return;
 			ke.setup(i, r, s, n, c);
 			let h, g = Ee;
-			if (c !== null && (h = he.get(c), g = De, g.setIndex(h)), i.isMesh) r.wireframe === !0 ? (z.setLineWidth(r.wireframeLinewidth * ue()), g.setMode(L.LINES)) : g.setMode(L.TRIANGLES);
+			if (c !== null && (h = H.get(c), g = De, g.setIndex(h)), i.isMesh) r.wireframe === !0 ? (z.setLineWidth(r.wireframeLinewidth * ue()), g.setMode(L.LINES)) : g.setMode(L.TRIANGLES);
 			else if (i.isLine) {
 				let e = r.linewidth;
 				e === void 0 && (e = 1), z.setLineWidth(e * ue()), i.isLineSegments ? g.setMode(L.LINES) : i.isLineLoop ? g.setMode(L.LINE_LOOP) : g.setMode(L.LINE_STRIP);
@@ -14903,7 +14904,7 @@ var Fd = class {
 				if (i._multiDrawInstances !== null) ar("THREE.WebGLRenderer: renderMultiDrawInstances has been deprecated and will be removed in r184. Append to renderMultiDraw arguments and use indirection."), g.renderMultiDrawInstances(i._multiDrawStarts, i._multiDrawCounts, i._multiDrawCount, i._multiDrawInstances);
 				else if (R.get("WEBGL_multi_draw")) g.renderMultiDraw(i._multiDrawStarts, i._multiDrawCounts, i._multiDrawCount);
 				else {
-					let e = i._multiDrawStarts, t = i._multiDrawCounts, n = i._multiDrawCount, a = c ? he.get(c).bytesPerElement : 1, o = B.get(r).currentProgram.getUniforms();
+					let e = i._multiDrawStarts, t = i._multiDrawCounts, n = i._multiDrawCount, a = c ? H.get(c).bytesPerElement : 1, o = B.get(r).currentProgram.getUniforms();
 					for (let r = 0; r < n; r++) o.setValue(L, "_gl_DrawID", r), g.render(e[r] / a, t[r]);
 				}
 			} else if (i.isInstancedMesh) g.renderInstances(f, m, i.count);
@@ -14963,7 +14964,7 @@ var Fd = class {
 				return;
 			}
 			if (b === !0) return;
-			if (e.matrixWorldAutoUpdate === !0 && e.updateMatrixWorld(), t.parent === null && t.matrixWorldAutoUpdate === !0 && t.updateMatrixWorld(), Me.enabled === !0 && Me.isPresenting === !0 && (Me.cameraAutoUpdate === !0 && Me.updateCamera(t), t = Me.getCamera()), e.isScene === !0 && e.onBeforeRender(y, e, t, C), g = xe.get(e, v.length), g.init(t), v.push(g), F.multiplyMatrices(t.projectionMatrix, t.matrixWorldInverse), ie.setFromProjectionMatrix(F, Vn, t.reversedDepth), oe = this.localClippingEnabled, ae = Se.init(this.clippingPlanes, oe), h = be.get(e, _.length), h.init(), _.push(h), Me.enabled === !0 && Me.isPresenting === !0) {
+			if (e.matrixWorldAutoUpdate === !0 && e.updateMatrixWorld(), t.parent === null && t.matrixWorldAutoUpdate === !0 && t.updateMatrixWorld(), Me.enabled === !0 && Me.isPresenting === !0 && (Me.cameraAutoUpdate === !0 && Me.updateCamera(t), t = Me.getCamera()), e.isScene === !0 && e.onBeforeRender(y, e, t, C), g = xe.get(e, v.length), g.init(t), v.push(g), se.multiplyMatrices(t.projectionMatrix, t.matrixWorldInverse), ie.setFromProjectionMatrix(se, Vn, t.reversedDepth), oe = this.localClippingEnabled, ae = Se.init(this.clippingPlanes, oe), h = be.get(e, _.length), h.init(), _.push(h), Me.enabled === !0 && Me.isPresenting === !0) {
 				let e = y.xr.getDepthSensingMesh();
 				e !== null && Ge(e, t, -Infinity, y.sortObjects);
 			}
@@ -14993,13 +14994,13 @@ var Fd = class {
 				else if (e.isLight) g.pushLight(e), e.castShadow && g.pushShadow(e);
 				else if (e.isSprite) {
 					if (!e.frustumCulled || ie.intersectsSprite(e)) {
-						r && I.setFromMatrixPosition(e.matrixWorld).applyMatrix4(F);
+						r && I.setFromMatrixPosition(e.matrixWorld).applyMatrix4(se);
 						let t = _e.update(e), i = e.material;
 						i.visible && h.push(e, t, i, n, I.z, null);
 					}
 				} else if ((e.isMesh || e.isLine || e.isPoints) && (!e.frustumCulled || ie.intersectsObject(e))) {
 					let t = _e.update(e), i = e.material;
-					if (r && (e.boundingSphere === void 0 ? (t.boundingSphere === null && t.computeBoundingSphere(), I.copy(t.boundingSphere.center)) : (e.boundingSphere === null && e.computeBoundingSphere(), I.copy(e.boundingSphere.center)), I.applyMatrix4(e.matrixWorld).applyMatrix4(F)), Array.isArray(i)) {
+					if (r && (e.boundingSphere === void 0 ? (t.boundingSphere === null && t.computeBoundingSphere(), I.copy(t.boundingSphere.center)) : (e.boundingSphere === null && e.computeBoundingSphere(), I.copy(e.boundingSphere.center)), I.applyMatrix4(e.matrixWorld).applyMatrix4(se)), Array.isArray(i)) {
 						let r = t.groups;
 						for (let a = 0, o = r.length; a < o; a++) {
 							let o = r[a], s = i[o.materialIndex];
@@ -15060,7 +15061,7 @@ var Fd = class {
 		function Xe(e, t, n) {
 			t.isScene !== !0 && (t = ce);
 			let r = B.get(e), i = g.state.lights, a = g.state.shadowsArray, o = i.state.version, s = ve.getParameters(e, i.state, a, t, n), c = ve.getProgramCacheKey(s), l = r.programs;
-			r.environment = e.isMeshStandardMaterial ? t.environment : null, r.fog = t.fog, r.envMap = (e.isMeshStandardMaterial ? H : me).get(e.envMap || r.environment), r.envMapRotation = r.environment !== null && e.envMap === null ? t.environmentRotation : e.envMapRotation, l === void 0 && (e.addEventListener("dispose", Ie), l = /* @__PURE__ */ new Map(), r.programs = l);
+			r.environment = e.isMeshStandardMaterial ? t.environment : null, r.fog = t.fog, r.envMap = (e.isMeshStandardMaterial ? he : me).get(e.envMap || r.environment), r.envMapRotation = r.environment !== null && e.envMap === null ? t.environmentRotation : e.envMapRotation, l === void 0 && (e.addEventListener("dispose", Ie), l = /* @__PURE__ */ new Map(), r.programs = l);
 			let u = l.get(c);
 			if (u !== void 0) {
 				if (r.currentProgram === u && r.lightsStateVersion === o) return Qe(e, s), u;
@@ -15081,7 +15082,7 @@ var Fd = class {
 		}
 		function $e(e, t, n, r, i) {
 			t.isScene !== !0 && (t = ce), V.resetTextureUnits();
-			let a = t.fog, o = r.isMeshStandardMaterial ? t.environment : null, s = C === null ? y.outputColorSpace : C.isXRRenderTarget === !0 ? C.texture.colorSpace : In, c = (r.isMeshStandardMaterial ? H : me).get(r.envMap || o), l = r.vertexColors === !0 && !!n.attributes.color && n.attributes.color.itemSize === 4, u = !!n.attributes.tangent && (!!r.normalMap || r.anisotropy > 0), d = !!n.morphAttributes.position, f = !!n.morphAttributes.normal, p = !!n.morphAttributes.color, m = 0;
+			let a = t.fog, o = r.isMeshStandardMaterial ? t.environment : null, s = C === null ? y.outputColorSpace : C.isXRRenderTarget === !0 ? C.texture.colorSpace : In, c = (r.isMeshStandardMaterial ? he : me).get(r.envMap || o), l = r.vertexColors === !0 && !!n.attributes.color && n.attributes.color.itemSize === 4, u = !!n.attributes.tangent && (!!r.normalMap || r.anisotropy > 0), d = !!n.morphAttributes.position, f = !!n.morphAttributes.normal, p = !!n.morphAttributes.color, m = 0;
 			r.toneMapped && (C === null || C.isXRRenderTarget === !0) && (m = y.toneMapping);
 			let h = n.morphAttributes.position || n.morphAttributes.normal || n.morphAttributes.color, _ = h === void 0 ? 0 : h.length, v = B.get(r), b = g.state.lights;
 			if (ae === !0 && (oe === !0 || e !== T)) {
@@ -15096,7 +15097,7 @@ var Fd = class {
 			if (z.useProgram(S.program) && (E = !0, D = !0, O = !0), r.id !== w && (w = r.id, D = !0), E || T !== e) {
 				z.buffers.depth.getReversed() && e.reversedDepth !== !0 && (e._reversedDepth = !0, e.updateProjectionMatrix()), k.setValue(L, "projectionMatrix", e.projectionMatrix), k.setValue(L, "viewMatrix", e.matrixWorldInverse);
 				let t = k.map.cameraPosition;
-				t !== void 0 && t.setValue(L, se.setFromMatrixPosition(e.matrixWorld)), fe.logarithmicDepthBuffer && k.setValue(L, "logDepthBufFC", 2 / (Math.log(e.far + 1) / Math.LN2)), (r.isMeshPhongMaterial || r.isMeshToonMaterial || r.isMeshLambertMaterial || r.isMeshBasicMaterial || r.isMeshStandardMaterial || r.isShaderMaterial) && k.setValue(L, "isOrthographic", e.isOrthographicCamera === !0), T !== e && (T = e, D = !0, O = !0);
+				t !== void 0 && t.setValue(L, F.setFromMatrixPosition(e.matrixWorld)), fe.logarithmicDepthBuffer && k.setValue(L, "logDepthBufFC", 2 / (Math.log(e.far + 1) / Math.LN2)), (r.isMeshPhongMaterial || r.isMeshToonMaterial || r.isMeshLambertMaterial || r.isMeshBasicMaterial || r.isMeshStandardMaterial || r.isShaderMaterial) && k.setValue(L, "isOrthographic", e.isOrthographicCamera === !0), T !== e && (T = e, D = !0, O = !0);
 			}
 			if (i.isSkinnedMesh) {
 				k.setOptional(L, i, "bindMatrix"), k.setOptional(L, i, "bindMatrixInverse");
@@ -16413,8 +16414,12 @@ function Yd({ d: t, s: n, live: r, dark: i }) {
 	}, [r.placing]), e.useEffect(() => {
 		o.current && (o.current.tour = n.settings.tour);
 	}, [n.settings.tour]);
-	let g = s ? p(s.kind) : void 0, _ = (e) => o.current?.rotateSelected(e);
-	return /* @__PURE__ */ e.createElement(e.Fragment, null, /* @__PURE__ */ e.createElement("div", {
+	let g = s ? p(s.kind) : void 0, _ = (e) => o.current?.rotateSelected(e), [v, y] = e.useState(!1);
+	return e.useEffect(() => y(!1), [s?.id]), e.useEffect(() => {
+		if (!v) return;
+		let e = setTimeout(() => y(!1), 4e3);
+		return () => clearTimeout(e);
+	}, [v]), /* @__PURE__ */ e.createElement(e.Fragment, null, /* @__PURE__ */ e.createElement("div", {
 		className: "ws-world",
 		ref: a
 	}), l && d && !s && (() => {
@@ -16492,6 +16497,18 @@ function Yd({ d: t, s: n, live: r, dark: i }) {
 		strokeLinejoin: "round",
 		"aria-hidden": "true"
 	}, /* @__PURE__ */ e.createElement("path", { d: "M20 4v5h-5" }), /* @__PURE__ */ e.createElement("path", { d: "M19.4 9A8 8 0 1 0 18 17.3" }))), /* @__PURE__ */ e.createElement("button", {
+		type: "button",
+		className: "ws-btn ws-move-delete",
+		"data-size": "sm",
+		"data-variant": v ? "danger" : void 0,
+		onClick: () => {
+			if (!s) return;
+			if (!v) return y(!0);
+			let e = s.id;
+			o.current?.select(null), t.store.update((t) => ({ world: t.world.filter((t) => t.id !== e) })), t.store.toast(g?.icon ?? "🗑️", `Removed the ${g?.name.toLowerCase() ?? "item"} from your garden.`, "info");
+		},
+		"aria-label": v ? `Tap again to delete the ${g?.name.toLowerCase() ?? "item"}` : `Delete the ${g?.name.toLowerCase() ?? "item"}`
+	}, v ? "Delete it?" : "🗑️ Delete"), /* @__PURE__ */ e.createElement("button", {
 		type: "button",
 		className: "ws-btn",
 		"data-size": "sm",
@@ -16582,8 +16599,27 @@ function $d(t) {
 				document.removeEventListener("pointerdown", e), document.removeEventListener("keydown", t);
 			};
 		}, [M]);
-		let P = e.useRef(null);
-		e.useEffect(() => {
+		let P = e.useRef(null), te = e.useRef(null);
+		e.useLayoutEffect(() => {
+			let e = te.current;
+			if (!e) return;
+			let t = () => {
+				let t = e.querySelector(".ws-suggest"), n = e.querySelector(".ws-hello"), r = e.querySelector(".ws-agents");
+				if (!t || window.innerWidth <= 820) {
+					e.style.removeProperty("--ws-lower-shift"), e.style.removeProperty("--ws-hello-bottom");
+					return;
+				}
+				let i = e.getBoundingClientRect(), a = t.getBoundingClientRect().top;
+				e.style.setProperty("--ws-hello-bottom", `${Math.round(i.bottom - a + 10)}px`);
+				let o = n && n.getClientRects().length ? a - 10 - n.offsetHeight : a, s = r?.getBoundingClientRect(), c = s && s.height && s.bottom + 10 > o ? Math.round(s.right - i.left + 12 - 16) : 0;
+				e.style.setProperty("--ws-lower-shift", `${c}px`);
+			};
+			t();
+			let n = new ResizeObserver(t);
+			n.observe(e);
+			let r = e.querySelector(".ws-suggest");
+			return r && n.observe(r), () => n.disconnect();
+		}), e.useEffect(() => {
 			if (!T) return;
 			let e = (e) => {
 				P.current?.contains(e.target) || E(!1);
@@ -16594,11 +16630,11 @@ function $d(t) {
 				document.removeEventListener("pointerdown", e), document.removeEventListener("keydown", t);
 			};
 		}, [T]);
-		let te = e.useRef(null);
+		let ne = e.useRef(null);
 		e.useEffect(() => {
 			if (!f) return;
 			let e = (e) => {
-				te.current?.contains(e.target) || p(!1);
+				ne.current?.contains(e.target) || p(!1);
 			}, t = (e) => {
 				e.key === "Escape" && p(!1);
 			};
@@ -16606,40 +16642,42 @@ function $d(t) {
 				document.removeEventListener("pointerdown", e), document.removeEventListener("keydown", t);
 			};
 		}, [f]);
-		let [ne, re] = e.useState(() => /* @__PURE__ */ new Date()), [ie, oe] = e.useState(""), [F, se] = e.useState(!1), I = e.useRef(null), ce = e.useRef(null);
+		let [re, ie] = e.useState(() => /* @__PURE__ */ new Date()), [oe, se] = e.useState(""), [F, I] = e.useState(!1), ce = e.useRef(null), le = e.useRef(null);
 		e.useEffect(() => {
-			let e = I.current;
+			let e = ce.current;
 			e && F && (e.scrollTop = e.scrollHeight);
 		}, [F, n.chat.length]), e.useLayoutEffect(() => {
-			let e = I.current;
+			let e = ce.current;
 			if (!e) return;
 			let n = () => {
 				let n = [...e.children], r = e.getBoundingClientRect();
 				n.forEach((e) => e.dataset.cut = String(!F && e.getBoundingClientRect().top < r.top - 1));
-				let i = ce.current, a = i?.offsetParent;
+				let i = le.current, a = i?.offsetParent;
 				if (!i || !a) return;
 				let o = n.find((e) => e.dataset.cut !== "true"), s = t.store.get().settings.chatHidden || !F && !o ? "bottom" : "top", c = s === "bottom" ? r.bottom - i.offsetHeight : (F ? r.top : o.getBoundingClientRect().top) - i.offsetHeight - 8;
 				i.style.top = `${Math.round(c - a.getBoundingClientRect().top)}px`, i.dataset.at = s;
+				let l = a.querySelector(".ws-dock"), u = (l ? l.getBoundingClientRect().top : r.bottom) - (c + i.offsetHeight);
+				i.dataset.menu = s === "bottom" || u < 220 ? "up" : "down";
 			};
 			n();
 			let r = new ResizeObserver(n);
 			return r.observe(e), () => r.disconnect();
 		});
-		let [le, ue] = e.useState("lists"), L = (e) => {
+		let [ue, L] = e.useState("lists"), de = (e) => {
 			if (e === "shortcuts") return x();
-			ue(e), t.store.get().settings.panel || t.store.update((e) => ({ settings: {
+			L(e), t.store.get().settings.panel || t.store.update((e) => ({ settings: {
 				...e.settings,
 				panel: !0
 			} }));
 		};
 		e.useEffect(() => {
-			c.focus && L(c.focus);
+			c.focus && de(c.focus);
 		}, [c.focus]);
-		let [de, R] = e.useState(null), [z, pe] = e.useState(null), B = e.useRef(null), me = e.useRef(null), [H, he] = e.useState(!1), ge = e.useRef(!1), ye = (e) => {
-			ge.current = e, he(e);
-		}, be = e.useRef(!1), Se = e.useMemo(() => Ee((e) => t.store.setLive(() => ({ speaking: e }))), []), Ce = h[n.season], Te = Jd(n.settings.mode);
+		let [R, z] = e.useState(null), [pe, B] = e.useState(null), me = e.useRef(null), he = e.useRef(null), [H, ge] = e.useState(!1), ye = e.useRef(!1), be = (e) => {
+			ye.current = e, ge(e);
+		}, Se = e.useRef(!1), Ce = e.useMemo(() => Ee((e) => t.store.setLive(() => ({ speaking: e }))), []), Te = h[n.season], De = Jd(n.settings.mode);
 		e.useEffect(() => {
-			let e = setInterval(() => re(/* @__PURE__ */ new Date()), 15e3), n = !1, r = async () => {
+			let e = setInterval(() => ie(/* @__PURE__ */ new Date()), 15e3), n = !1, r = async () => {
 				if (!t.net || n) return;
 				let e = await ae(t.net);
 				n || t.store.setLive(() => ({ bridge: e ? "online" : "offline" }));
@@ -16657,19 +16695,19 @@ function $d(t) {
 				text: `${g()}! It's ${h[e.season].name.toLowerCase()} in your garden. Tap the microphone or type, and the crew will help.`,
 				at: Date.now()
 			}] })), () => {
-				n = !0, clearInterval(e), clearInterval(i), Se.stop(), B.current?.stop();
+				n = !0, clearInterval(e), clearInterval(i), Ce.stop(), me.current?.stop();
 			};
 		}, []);
-		let De = (e) => t.store.update((t) => ({ chat: [...t.chat.slice(-80), {
+		let Oe = (e) => t.store.update((t) => ({ chat: [...t.chat.slice(-80), {
 			...e,
 			id: w("m"),
 			at: Date.now()
-		}] })), Oe = async (e, n) => {
+		}] })), ke = async (e, n) => {
 			let r = e.trim();
 			if (!r) return;
-			V.log("talk", `sending by ${n} to ${t.store.get().settings.target}: "${r.slice(0, 80)}"`), oe(""), be.current = n === "voice";
+			V.log("talk", `sending by ${n} to ${t.store.get().settings.target}: "${r.slice(0, 80)}"`), se(""), Se.current = n === "voice";
 			let i = t.store.get().settings.target;
-			if (De({
+			if (Oe({
 				from: "me",
 				text: r,
 				to: i,
@@ -16679,7 +16717,7 @@ function $d(t) {
 				let e = await t.buzz?.send(i.slice(5), r) ?? "Buzz agents aren't on this device.";
 				t.store.setLive(() => ({ thinking: [] }));
 				let n = t.store.live().buzzAgents.find((e) => e.key === i.slice(5))?.name ?? "Buzz agent";
-				De({
+				Oe({
 					from: `buzz:${n}`,
 					text: e,
 					buzz: !0
@@ -16690,74 +16728,74 @@ function $d(t) {
 			let { replies: a } = await fe(t.net, t.store, t.tools, r, i);
 			t.store.setLive(() => ({ thinking: [] }));
 			let s = t.store.get();
-			for (let [e, t] of a.entries()) setTimeout(() => De({
+			for (let [e, t] of a.entries()) setTimeout(() => Oe({
 				from: t.agent,
 				text: t.text
-			}), e * 420), s.settings.speak && Se.say(t.agent, t.text, s.settings.rate);
-			!s.settings.speak && be.current && s.settings.handsFree && setTimeout(Me, 900);
-		}, ke = () => {
-			V.log("talk", "dictation: message box ready for the system's dictation"), Se.stop(), oe(""), ye(!0), requestAnimationFrame(() => me.current?.focus());
+			}), e * 420), s.settings.speak && Ce.say(t.agent, t.text, s.settings.rate);
+			!s.settings.speak && Se.current && s.settings.handsFree && setTimeout(Ne, 900);
 		}, Ae = () => {
-			V.log("talk", "dictation: stopped"), ye(!1), me.current?.blur();
+			V.log("talk", "dictation: message box ready for the system's dictation"), Ce.stop(), se(""), be(!0), requestAnimationFrame(() => he.current?.focus());
+		}, Me = () => {
+			V.log("talk", "dictation: stopped"), be(!1), he.current?.blur();
 		};
 		e.useEffect(() => {
-			if (!H || !ie.trim()) return;
-			V.log("talk", `dictation: text in the box (${ie.trim().length} characters); sends after a pause`);
+			if (!H || !oe.trim()) return;
+			V.log("talk", `dictation: text in the box (${oe.trim().length} characters); sends after a pause`);
 			let e = setTimeout(() => {
-				Ae(), Oe(ie, "voice");
+				Me(), ke(oe, "voice");
 			}, 2400);
 			return () => clearTimeout(e);
-		}, [H, ie]);
-		let Me = () => {
+		}, [H, oe]);
+		let Ne = () => {
 			let e = t.store.live().bridge;
-			if (V.log("talk", `talk: ${ge.current ? "stop dictation" : B.current ? "stop listening" : `start, using ${ve(e === "online")} (bridge ${e})`}`), ge.current) return Ae();
-			if (B.current) B.current.stop();
+			if (V.log("talk", `talk: ${ye.current ? "stop dictation" : me.current ? "stop listening" : `start, using ${ve(e === "online")} (bridge ${e})`}`), ye.current) return Me();
+			if (me.current) me.current.stop();
 			else {
-				if (!_e(e === "online")) return ke();
-				Se.stop(), t.store.setLive(() => ({
+				if (!_e(e === "online")) return Ae();
+				Ce.stop(), t.store.setLive(() => ({
 					listening: !0,
 					interim: ""
-				})), B.current = xe({
+				})), me.current = xe({
 					onInterim: (e) => t.store.setLive(() => ({ interim: e })),
 					onFinal: (e) => {
-						t.store.setLive(() => ({ interim: "" })), Oe(e, "voice");
+						t.store.setLive(() => ({ interim: "" })), ke(e, "voice");
 					},
 					onLevel: (e) => t.store.setLive(() => ({ level: e })),
 					onEnd: (e, n) => {
-						if (V.log("talk", `listening ended${e ? `: ${e}` : ""}${n ? " (refused; trying the next way)" : ""}`, e ? "error" : "info"), B.current = null, t.store.setLive(() => ({
+						if (V.log("talk", `listening ended${e ? `: ${e}` : ""}${n ? " (refused; trying the next way)" : ""}`, e ? "error" : "info"), me.current = null, t.store.setLive(() => ({
 							listening: !1,
 							level: 0,
 							interim: ""
-						})), n) return Me();
+						})), n) return Ne();
 						e && t.store.toast("🎙️", e, "warn");
 					}
 				});
 			}
 		};
 		e.useEffect(() => {
-			if (c.speaking === null && be.current && n.settings.handsFree && !B.current && !Se.busy) {
+			if (c.speaking === null && Se.current && n.settings.handsFree && !me.current && !Ce.busy) {
 				let e = setTimeout(() => {
-					!B.current && !Se.busy && Me();
+					!me.current && !Ce.busy && Ne();
 				}, 600);
 				return () => clearTimeout(e);
 			}
 		}, [c.speaking]);
-		let Ne = (e) => {
+		let Pe = (e) => {
 			if (e === "shortcuts") return x();
 			let n = !t.store.get().active.includes(e);
-			t.store.update((t) => ({ active: n ? [...t.active, e] : t.active.filter((t) => t !== e) })), n && (t.store.setLive(() => ({ focus: e })), L(e));
-		}, Pe = (e) => void t.tools.run("select_goal", {
+			t.store.update((t) => ({ active: n ? [...t.active, e] : t.active.filter((t) => t !== e) })), n && (t.store.setLive(() => ({ focus: e })), de(e));
+		}, Fe = (e) => void t.tools.run("select_goal", {
 			goal: e,
 			on: !t.store.get().goals.includes(e)
-		}, "me"), Fe = (e, n) => {
+		}, "me"), Ie = (e, n) => {
 			if (e === t.store.get().season) return;
 			let r = l.current?.getBoundingClientRect();
-			R({
+			z({
 				key: w("w"),
 				x: n && r ? n.clientX - r.left : (r?.width ?? 0) / 2,
 				y: n && r ? n.clientY - r.top : 120
 			}), t.tools.run("set_season", { season: e }, "me");
-		}, Ie = () => {
+		}, Le = () => {
 			let e = l.current;
 			u ? (document.fullscreenElement && document.exitFullscreen().catch(() => {}), d(!1)) : (d(!0), e?.requestFullscreen?.().catch(() => {}));
 		};
@@ -16774,47 +16812,48 @@ function $d(t) {
 					t.store.update((t) => ({ keys: {
 						...t.keys,
 						[e]: (t.keys[e] ?? 0) + 1
-					} })), pe(e), setTimeout(() => pe(null), 450);
+					} })), B(e), setTimeout(() => B(null), 450);
 				}, o = r.find((e) => e.key === i);
-				if (o) Ne(o.id), a(i);
-				else if (i === "M") Me(), a(i);
+				if (o) Pe(o.id), a(i);
+				else if (i === "M") Ne(), a(i);
 				else if (i === "S") {
 					let e = m.indexOf(t.store.get().season);
-					Fe(m[(e + 1) % 4]), a(i);
+					Ie(m[(e + 1) % 4]), a(i);
 				} else i === "L" ? (t.store.update((e) => ({ settings: {
 					...e.settings,
 					panel: !e.settings.panel
-				} })), a(i)) : i === "F" ? (Ie(), a(i)) : i === "N" ? (t.store.update((e) => ({ settings: {
+				} })), a(i)) : i === "F" ? (Le(), a(i)) : i === "N" ? (t.store.update((e) => ({ settings: {
 					...e.settings,
 					mode: qd(e.settings.mode) ? "light" : "dark"
-				} })), a(i)) : i === "Escape" && (t.store.setLive(() => ({ placing: null })), se(!1), ge.current && Ae());
+				} })), a(i)) : i === "Escape" && (t.store.setLive(() => ({ placing: null })), I(!1), ye.current && Me());
 			};
 			return window.addEventListener("keydown", e), () => window.removeEventListener("keydown", e);
 		});
-		let Le = le !== "shortcuts" && (le === "lists" || n.active.includes(le)) ? le : "lists", Re = (e) => {
-			e === Le && n.settings.panel ? t.store.update((e) => ({ settings: {
+		let Re = ue !== "shortcuts" && (ue === "lists" || n.active.includes(ue)) ? ue : "lists", ze = (e) => {
+			e === Re && n.settings.panel ? t.store.update((e) => ({ settings: {
 				...e.settings,
 				panel: !1
-			} })) : L(e);
-		}, ze = [...new Set(a.filter((e) => n.goals.includes(e.id)).flatMap((e) => e.prompts))].slice(0, 6), Be = n.chat.slice(F ? -40 : -8), Ve = n.settings.target === "all" ? "the crew" : s(n.settings.target)?.name ?? c.buzzAgents.find((e) => `buzz:${e.key}` === n.settings.target)?.name ?? "the crew", He = c.buzzAgents.find((e) => `buzz:${e.key}` === n.settings.target), Ge = n.settings.target === "all" ? null : s(n.settings.target)?.icon ?? (He ? He.picture ? /* @__PURE__ */ e.createElement("img", {
-			src: He.picture,
+			} })) : de(e);
+		}, Be = [...new Set(a.filter((e) => n.goals.includes(e.id)).flatMap((e) => e.prompts))].slice(0, 6), Ve = n.chat.slice(F ? -40 : -8), He = n.settings.target === "all" ? "the crew" : s(n.settings.target)?.name ?? c.buzzAgents.find((e) => `buzz:${e.key}` === n.settings.target)?.name ?? "the crew", Ge = c.buzzAgents.find((e) => `buzz:${e.key}` === n.settings.target), Ke = n.settings.target === "all" ? null : s(n.settings.target)?.icon ?? (Ge ? Ge.picture ? /* @__PURE__ */ e.createElement("img", {
+			src: Ge.picture,
 			alt: ""
-		}) : "🐝" : null), Ke = n.settings.target === "all" ? "The whole crew" : s(n.settings.target)?.role ?? (c.buzzAgents.some((e) => `buzz:${e.key}` === n.settings.target) ? "Buzz agent" : "The whole crew"), qe = (e) => t.store.update((t) => ({ settings: {
+		}) : "🐝" : null), qe = n.settings.target === "all" ? "The whole crew" : s(n.settings.target)?.role ?? (c.buzzAgents.some((e) => `buzz:${e.key}` === n.settings.target) ? "Buzz agent" : "The whole crew"), Je = (e) => t.store.update((t) => ({ settings: {
 			...t.settings,
 			target: e,
 			micSmall: !1
-		} })), Je = (e) => t.store.update((t) => ({ settings: {
+		} })), Ye = (e) => t.store.update((t) => ({ settings: {
 			...t.settings,
 			...e
 		} }));
 		return /* @__PURE__ */ e.createElement("div", {
+			ref: te,
 			className: `ws-root ws-${n.season}`,
-			"data-mode": Te ? "dark" : "light",
+			"data-mode": De ? "dark" : "light",
 			"data-mic": n.settings.micSmall ? "small" : "big",
 			"data-hello": n.settings.helloHidden && !T ? "hidden" : "shown",
 			style: {
-				...Ce.css,
-				...Te ? Ce.cssDark : null,
+				...Te.css,
+				...De ? Te.cssDark : null,
 				"--ws-scale": String(n.settings.textScale)
 			}
 		}, /* @__PURE__ */ e.createElement("div", {
@@ -16825,15 +16864,15 @@ function $d(t) {
 			d: t,
 			s: n,
 			live: c,
-			dark: Te
-		}) : /* @__PURE__ */ e.createElement(Xd, { season: n.season }), de && /* @__PURE__ */ e.createElement("div", {
-			key: de.key,
+			dark: De
+		}) : /* @__PURE__ */ e.createElement(Xd, { season: n.season }), R && /* @__PURE__ */ e.createElement("div", {
+			key: R.key,
 			className: "ws-wipe",
 			style: {
-				left: de.x,
-				top: de.y
+				left: R.x,
+				top: R.y
 			},
-			onAnimationEnd: () => R(null)
+			onAnimationEnd: () => z(null)
 		}), /* @__PURE__ */ e.createElement("div", {
 			ref: P,
 			className: "ws-hello ws-glass",
@@ -16848,7 +16887,7 @@ function $d(t) {
 			className: "ws-hello-season",
 			"aria-pressed": t === n.season,
 			onClick: (e) => {
-				t !== n.season && Fe(t, e), E(!1);
+				t !== n.season && Ie(t, e), E(!1);
 			},
 			"aria-label": h[t].name,
 			title: h[t].name
@@ -16856,7 +16895,7 @@ function $d(t) {
 			type: "button",
 			className: "ws-hello-x",
 			onClick: () => {
-				E(!1), Je({ helloHidden: !0 });
+				E(!1), Ye({ helloHidden: !0 });
 			},
 			"aria-label": "Close the greeting",
 			title: "Close"
@@ -16874,15 +16913,15 @@ function $d(t) {
 			className: "ws-hello-icon",
 			"aria-expanded": !1,
 			onClick: () => E(!0),
-			"aria-label": `${Ce.name}: change season`,
+			"aria-label": `${Te.name}: change season`,
 			title: "Change season"
-		}, Ce.icon), /* @__PURE__ */ e.createElement("div", null, /* @__PURE__ */ e.createElement("b", null, g(ne), /* @__PURE__ */ e.createElement("span", null, " – WorldSeasons ", "1.154")), /* @__PURE__ */ e.createElement("small", null, Ce.name, " · ", Ce.tagline)))), /* @__PURE__ */ e.createElement("header", { className: "ws-top" }, /* @__PURE__ */ e.createElement("div", { className: "ws-spacer" }), /* @__PURE__ */ e.createElement("button", {
+		}, Te.icon), /* @__PURE__ */ e.createElement("div", null, /* @__PURE__ */ e.createElement("b", null, g(re), /* @__PURE__ */ e.createElement("span", null, " – WorldSeasons ", "1.158")), /* @__PURE__ */ e.createElement("small", null, Te.name, " · ", Te.tagline)))), /* @__PURE__ */ e.createElement("header", { className: "ws-top" }, /* @__PURE__ */ e.createElement("div", { className: "ws-spacer" }), /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-pill ws-pill-icon",
-			onClick: () => Je({ mode: Te ? "light" : "dark" }),
-			"aria-label": Te ? "Night: switch to day" : "Day: switch to night",
+			onClick: () => Ye({ mode: De ? "light" : "dark" }),
+			"aria-label": De ? "Night: switch to day" : "Day: switch to night",
 			title: "Day or night (N)"
-		}, Te ? /* @__PURE__ */ e.createElement("svg", {
+		}, De ? /* @__PURE__ */ e.createElement("svg", {
 			viewBox: "0 0 24 24",
 			width: "22",
 			height: "22",
@@ -16906,7 +16945,7 @@ function $d(t) {
 			className: "ws-pill ws-pill-icon",
 			"aria-pressed": n.settings.speak,
 			onClick: () => {
-				n.settings.speak && Se.stop(), Je({ speak: !n.settings.speak });
+				n.settings.speak && Ce.stop(), Ye({ speak: !n.settings.speak });
 			},
 			"aria-label": "Speak replies",
 			title: n.settings.speak ? "Spoken replies on" : "Spoken replies off"
@@ -16937,7 +16976,7 @@ function $d(t) {
 			d: "M4 9.5h3.5L12 5.5v13l-4.5-4H4z",
 			fill: "currentColor"
 		}), /* @__PURE__ */ e.createElement("path", { d: "M16 9.5l5 5M21 9.5l-5 5" }))), /* @__PURE__ */ e.createElement("div", {
-			ref: te,
+			ref: ne,
 			className: "ws-settings-wrap"
 		}, /* @__PURE__ */ e.createElement("button", {
 			type: "button",
@@ -16976,7 +17015,7 @@ function $d(t) {
 			type: "button",
 			className: "ws-season",
 			"aria-pressed": n.season === t,
-			onClick: (e) => Fe(t, e)
+			onClick: (e) => Ie(t, e)
 		}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, h[t].icon), h[t].name))), /* @__PURE__ */ e.createElement("div", {
 			className: "ws-modes",
 			role: "group",
@@ -17002,7 +17041,7 @@ function $d(t) {
 			type: "button",
 			className: "ws-chip",
 			"aria-pressed": n.settings.mode === t,
-			onClick: () => Je({ mode: t })
+			onClick: () => Ye({ mode: t })
 		}, r, " ", i)))), /* @__PURE__ */ e.createElement("div", { className: "ws-set-row" }, /* @__PURE__ */ e.createElement("b", null, "Replies"), /* @__PURE__ */ e.createElement("span", { className: "ws-set-status" }, /* @__PURE__ */ e.createElement("span", {
 			className: "ws-dot",
 			"data-on": c.bridge === "online"
@@ -17014,12 +17053,12 @@ function $d(t) {
 			type: "button",
 			className: "ws-chip",
 			"aria-pressed": n.settings.textScale <= 1,
-			onClick: () => Je({ textScale: 1 })
+			onClick: () => Ye({ textScale: 1 })
 		}, "A Normal"), /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-chip",
 			"aria-pressed": n.settings.textScale > 1,
-			onClick: () => Je({ textScale: 1.22 })
+			onClick: () => Ye({ textScale: 1.22 })
 		}, /* @__PURE__ */ e.createElement("span", { style: { fontSize: "1.3em" } }, "A"), " Larger"))), /* @__PURE__ */ e.createElement("div", { className: "ws-set-row" }, /* @__PURE__ */ e.createElement("b", null, "Big Keys"), /* @__PURE__ */ e.createElement("div", { className: "ws-set-choices" }, /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-chip",
@@ -17027,12 +17066,12 @@ function $d(t) {
 			onClick: () => v(!_)
 		}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, "⌨️"), " ", _ ? "Hide shortcut keys" : "Show shortcut keys")), _ && /* @__PURE__ */ e.createElement(ef, {
 			s: n,
-			hot: z
+			hot: pe
 		})))), /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-pill ws-pill-icon",
 			"aria-pressed": u,
-			onClick: Ie,
+			onClick: Le,
 			"aria-label": u ? "Exit full screen" : "Full screen",
 			title: u ? "Exit full screen (F)" : "Full screen (F)"
 		}, /* @__PURE__ */ e.createElement("svg", {
@@ -17059,7 +17098,7 @@ function $d(t) {
 			type: "button",
 			className: "ws-agent",
 			"aria-pressed": n.settings.target === "all",
-			onClick: () => qe("all"),
+			onClick: () => Je("all"),
 			title: "The whole crew",
 			style: { "--a": "var(--ws-accent)" }
 		}, /* @__PURE__ */ e.createElement("span", { className: "ws-agent-face" }, "👥"), /* @__PURE__ */ e.createElement("span", { className: "ws-agent-name" }, "Everyone")), o.map((t) => /* @__PURE__ */ e.createElement("button", {
@@ -17068,7 +17107,7 @@ function $d(t) {
 			className: "ws-agent",
 			"aria-pressed": n.settings.target === t.id,
 			"data-speaking": c.speaking === t.id,
-			onClick: () => qe(t.id),
+			onClick: () => Je(t.id),
 			title: t.role,
 			"aria-label": `${t.name}, ${t.role}`,
 			style: { "--a": t.color }
@@ -17077,7 +17116,7 @@ function $d(t) {
 			type: "button",
 			className: "ws-agent",
 			"aria-pressed": n.settings.target === `buzz:${t.key}`,
-			onClick: () => qe(`buzz:${t.key}`),
+			onClick: () => Je(`buzz:${t.key}`),
 			title: "Buzz agent",
 			"aria-label": `${t.name}, Buzz agent`,
 			style: { "--a": "#d9a514" }
@@ -17092,8 +17131,8 @@ function $d(t) {
 			type: "button",
 			role: "tab",
 			className: "ws-tab ws-tab-menu",
-			"aria-selected": n.settings.panel && Le === "lists",
-			onClick: () => Re("lists"),
+			"aria-selected": n.settings.panel && Re === "lists",
+			onClick: () => ze("lists"),
 			"aria-label": "My Desktop",
 			title: "My Desktop"
 		}, /* @__PURE__ */ e.createElement("svg", {
@@ -17112,8 +17151,8 @@ function $d(t) {
 				type: "button",
 				role: "tab",
 				className: `ws-tab${t === "caregiver" ? " ws-tab-care" : " ws-tab-extra"}`,
-				"aria-selected": n.settings.panel && Le === t,
-				onClick: () => Re(t),
+				"aria-selected": n.settings.panel && Re === t,
+				onClick: () => ze(t),
 				title: r.name
 			}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, r.icon), /* @__PURE__ */ e.createElement("b", { className: "ws-tab-name" }, r.name));
 		}), !n.active.includes("caregiver") && (() => {
@@ -17121,7 +17160,7 @@ function $d(t) {
 			return /* @__PURE__ */ e.createElement("button", {
 				type: "button",
 				className: "ws-tab ws-tab-care ws-tab-narrow",
-				onClick: () => Ne("caregiver"),
+				onClick: () => Pe("caregiver"),
 				title: t.name
 			}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, t.icon), /* @__PURE__ */ e.createElement("b", { className: "ws-tab-name" }, t.name));
 		})(), (() => {
@@ -17134,7 +17173,7 @@ function $d(t) {
 				className: "ws-tab ws-tab-menu",
 				"aria-expanded": M,
 				"aria-haspopup": "menu",
-				"data-active": n.settings.panel && t.some((e) => e === Le),
+				"data-active": n.settings.panel && t.some((e) => e === Re),
 				onClick: () => N(!M),
 				"aria-label": "More panels",
 				title: "More panels"
@@ -17166,9 +17205,9 @@ function $d(t) {
 					key: t,
 					type: "button",
 					role: "menuitem",
-					"aria-current": n.settings.panel && Le === t,
+					"aria-current": n.settings.panel && Re === t,
 					onClick: () => {
-						N(!1), Re(t);
+						N(!1), ze(t);
 					}
 				}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, r.icon), r.name);
 			}))) : null;
@@ -17176,14 +17215,14 @@ function $d(t) {
 			className: "ws-panel ws-glass",
 			"data-open": n.settings.panel,
 			"aria-label": "Lists and open plugins"
-		}, Le === "lists" ? /* @__PURE__ */ e.createElement("div", {
+		}, Re === "lists" ? /* @__PURE__ */ e.createElement("div", {
 			className: "ws-panel-scroll ws-panel-lists",
 			role: "tabpanel"
 		}, /* @__PURE__ */ e.createElement("button", {
 			className: "ws-x ws-card-x ws-panel-x",
 			type: "button",
 			"aria-label": "Close Lists",
-			onClick: () => Je({ panel: !1 })
+			onClick: () => Ye({ panel: !1 })
 		}, /* @__PURE__ */ e.createElement("svg", {
 			viewBox: "0 0 24 24",
 			fill: "none",
@@ -17203,15 +17242,15 @@ function $d(t) {
 		}, ["production", "communication"].map((t) => /* @__PURE__ */ e.createElement("div", { key: t }, /* @__PURE__ */ e.createElement("div", { className: "ws-goal-group" }, t === "production" ? "What I'd like to make or get" : "How I'd like to stay in touch"), /* @__PURE__ */ e.createElement("ul", { className: "ws-list" }, a.filter((e) => e.group === t).map((t) => /* @__PURE__ */ e.createElement(Gd, {
 			key: t.id,
 			checked: n.goals.includes(t.id),
-			onChange: () => Pe(t.id),
+			onChange: () => Fe(t.id),
 			icon: t.icon,
 			title: t.name,
 			detail: t.modules.length ? `Opens ${t.modules.map((e) => i(e).name).join(", ")} · ${s(t.lead).name} leads` : `${s(t.lead).name} leads`
 		})))))), /* @__PURE__ */ e.createElement("section", null, /* @__PURE__ */ e.createElement("ul", { className: "ws-list" }, r.filter((e) => e.id !== "shortcuts").map((t) => /* @__PURE__ */ e.createElement(Gd, {
 			key: t.id,
 			checked: n.active.includes(t.id),
-			onChange: () => Ne(t.id),
-			onOpen: () => n.active.includes(t.id) ? L(t.id) : Ne(t.id),
+			onChange: () => Pe(t.id),
+			onOpen: () => n.active.includes(t.id) ? de(t.id) : Pe(t.id),
 			icon: t.icon,
 			title: t.title ?? t.name,
 			detail: t.blurb,
@@ -17229,12 +17268,12 @@ function $d(t) {
 			className: "ws-panel-scroll",
 			role: "tabpanel"
 		}, (() => {
-			let r = ht[Le];
+			let r = ht[Re];
 			return /* @__PURE__ */ e.createElement(We, {
-				key: Le,
-				id: Le,
+				key: Re,
+				id: Re,
 				focus: !1,
-				onClose: () => Ne(Le)
+				onClose: () => Pe(Re)
 			}, /* @__PURE__ */ e.createElement(r, {
 				s: n,
 				live: c,
@@ -17250,9 +17289,10 @@ function $d(t) {
 				className: "ws-link ws-glass"
 			}, /* @__PURE__ */ e.createElement("span", null, a), /* @__PURE__ */ e.createElement("span", { className: "ws-flow" }), /* @__PURE__ */ e.createElement("span", null, r ? `${r.icon} ${r.name}` : t.to), /* @__PURE__ */ e.createElement("span", { className: "ws-badge" }, t.label));
 		})), /* @__PURE__ */ e.createElement("div", {
-			ref: ce,
+			ref: le,
 			className: "ws-chat-head",
-			"data-hidden": f
+			"data-hidden": f,
+			"data-menu-open": D
 		}, /* @__PURE__ */ e.createElement("span", { className: "ws-chat-brand" }, /* @__PURE__ */ e.createElement("b", null, "Care"), /* @__PURE__ */ e.createElement("i", null, "Craft")), /* @__PURE__ */ e.createElement("div", {
 			ref: j,
 			className: "ws-more-wrap"
@@ -17290,20 +17330,20 @@ function $d(t) {
 			role: "menuitemcheckbox",
 			"aria-checked": n.settings.handsFree,
 			onClick: () => {
-				Je({ handsFree: !n.settings.handsFree }), O(!1);
+				Ye({ handsFree: !n.settings.handsFree }), O(!1);
 			}
 		}, /* @__PURE__ */ e.createElement(Ue, { size: 18 }), " Hands-free", n.settings.handsFree && /* @__PURE__ */ e.createElement("span", { className: "ws-more-on" }, "On")), /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			role: "menuitemcheckbox",
 			"aria-checked": F,
 			onClick: () => {
-				!F && n.settings.chatHidden && Je({ chatHidden: !1 }), se(!F), O(!1);
+				!F && n.settings.chatHidden && Ye({ chatHidden: !1 }), I(!F), O(!1);
 			}
 		}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, "💬"), " History", F && /* @__PURE__ */ e.createElement("span", { className: "ws-more-on" }, "On")), n.settings.micSmall && /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			role: "menuitem",
 			onClick: () => {
-				Je({ micSmall: !1 }), O(!1);
+				Ye({ micSmall: !1 }), O(!1);
 			}
 		}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, "⭕"), " Show talk circle"), /* @__PURE__ */ e.createElement("button", {
 			type: "button",
@@ -17314,7 +17354,7 @@ function $d(t) {
 		}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, "🤝"), " Get Involved"))), n.settings.chatHidden ? /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-chat-show",
-			onClick: () => Je({ chatHidden: !1 })
+			onClick: () => Ye({ chatHidden: !1 })
 		}, /* @__PURE__ */ e.createElement("svg", {
 			viewBox: "0 0 24 24",
 			width: "18",
@@ -17329,7 +17369,7 @@ function $d(t) {
 			type: "button",
 			className: "ws-chat-x",
 			onClick: () => {
-				se(!1), Je({ chatHidden: !0 });
+				I(!1), Ye({ chatHidden: !0 });
 			},
 			"aria-label": "Close the conversation",
 			title: "Close the conversation"
@@ -17343,16 +17383,16 @@ function $d(t) {
 			strokeLinecap: "round",
 			"aria-hidden": "true"
 		}, /* @__PURE__ */ e.createElement("path", { d: "M6 6l12 12M18 6L6 18" })))), /* @__PURE__ */ e.createElement("div", {
-			ref: I,
+			ref: ce,
 			className: `ws-chat${F ? " ws-glass" : ""}`,
 			"data-open": F,
 			"data-hidden": f || n.settings.chatHidden,
 			"aria-live": "polite",
 			"aria-label": "Conversation"
-		}, Be.map((t, n) => /* @__PURE__ */ e.createElement(Qd, {
+		}, Ve.map((t, n) => /* @__PURE__ */ e.createElement(Qd, {
 			key: t.id,
 			m: t,
-			old: !F && n < Be.length - 3
+			old: !F && n < Ve.length - 3
 		})), c.thinking.length > 0 && /* @__PURE__ */ e.createElement("div", {
 			className: "ws-bubble",
 			style: { "--a": s(c.thinking[0])?.color ?? "#b8860b" }
@@ -17406,7 +17446,7 @@ function $d(t) {
 			type: "button",
 			className: "ws-x ws-card-x",
 			onClick: () => {
-				Ae(), oe("");
+				Me(), se("");
 			},
 			"aria-label": "Stop dictation and close",
 			title: "Close"
@@ -17420,7 +17460,7 @@ function $d(t) {
 		}, /* @__PURE__ */ e.createElement("path", { d: "M5.5 5.5l13 13M18.5 5.5l-13 13" }))), /* @__PURE__ */ e.createElement("b", null, "Speak now"), /* @__PURE__ */ e.createElement("span", null, "Press the ", /* @__PURE__ */ e.createElement("kbd", null, "🎤"), " dictation key, or ", /* @__PURE__ */ e.createElement("kbd", null, "🌐 fn"), " twice, and talk. It sends when you pause."), /* @__PURE__ */ e.createElement("small", null, "Dictation is turned on in System Settings → Keyboard. Tap the microphone again to stop.")), !n.settings.micSmall && /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-mic-x",
-			onClick: () => Je({ micSmall: !0 }),
+			onClick: () => Ye({ micSmall: !0 }),
 			"aria-label": "Close the talk circle",
 			title: "Close the talk circle (talk with the microphone by “Talk to”)"
 		}, /* @__PURE__ */ e.createElement("svg", {
@@ -17438,10 +17478,10 @@ function $d(t) {
 			"data-on": c.listening || H,
 			onPointerDown: () => V.log("talk", "talk button pressed"),
 			onClick: () => {
-				je(c.listening || H ? "stop" : "start"), Me();
+				je(c.listening || H ? "stop" : "start"), Ne();
 			},
 			disabled: !we() && !H,
-			"aria-label": c.listening ? "Stop listening" : H ? "Stop dictation" : `Talk to ${Ve}`
+			"aria-label": c.listening ? "Stop listening" : H ? "Stop dictation" : `Talk to ${He}`
 		}, /* @__PURE__ */ e.createElement("svg", {
 			className: "ws-mic-level",
 			viewBox: "0 0 100 100",
@@ -17464,11 +17504,11 @@ function $d(t) {
 			width: "12",
 			height: "12",
 			rx: "3"
-		})) : Ge ? /* @__PURE__ */ e.createElement("span", {
+		})) : Ke ? /* @__PURE__ */ e.createElement("span", {
 			key: n.settings.target,
 			className: "ws-mic-face",
 			"aria-hidden": "true"
-		}, Ge, /* @__PURE__ */ e.createElement("svg", {
+		}, Ke, /* @__PURE__ */ e.createElement("svg", {
 			className: "ws-mic-badge",
 			viewBox: "0 0 24 24",
 			fill: "none",
@@ -17499,10 +17539,10 @@ function $d(t) {
 		}), /* @__PURE__ */ e.createElement("path", { d: "M5 11a7 7 0 0 0 14 0M12 18v3" })), /* @__PURE__ */ e.createElement("span", {
 			className: "ws-mic-time",
 			"aria-label": "Time"
-		}, ne.toLocaleTimeString([], {
+		}, re.toLocaleTimeString([], {
 			hour: "numeric",
 			minute: "2-digit"
-		}), /* @__PURE__ */ e.createElement("span", null, ne.toLocaleDateString([], {
+		}), /* @__PURE__ */ e.createElement("span", null, re.toLocaleDateString([], {
 			weekday: "long",
 			month: "long",
 			day: "numeric"
@@ -17520,28 +17560,36 @@ function $d(t) {
 			textAnchor: "middle"
 		}, c.listening ? "Listening…" : H ? "Speak now" : "Tap to talk"))), /* @__PURE__ */ e.createElement("small", null, c.listening ? "Listening…" : H ? "Speak now" : "Tap to talk")), /* @__PURE__ */ e.createElement("footer", { className: "ws-dock" }, /* @__PURE__ */ e.createElement("div", {
 			className: "ws-suggest",
-			"aria-label": "Ideas"
-		}, ze.map((t) => /* @__PURE__ */ e.createElement("button", {
-			key: t,
+			"aria-label": "Ideas",
+			"data-hidden": n.settings.ideasHidden
+		}, /* @__PURE__ */ e.createElement("button", {
 			type: "button",
-			onClick: () => void Oe(t, "text")
-		}, "“", t, "”")), !T && /* @__PURE__ */ e.createElement("button", {
+			className: "ws-suggest-help",
+			"aria-pressed": !n.settings.ideasHidden,
+			onClick: () => Ye({ ideasHidden: !n.settings.ideasHidden }),
+			"aria-label": n.settings.ideasHidden ? "Show ideas" : "Hide ideas",
+			title: n.settings.ideasHidden ? "Show ideas" : "Hide ideas"
+		}, "?"), !n.settings.ideasHidden && /* @__PURE__ */ e.createElement(e.Fragment, null, !T && /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-suggest-season",
 			onClick: () => {
-				Je({ helloHidden: !1 }), E(!0);
+				Ye({ helloHidden: !1 }), E(!0);
 			},
-			"aria-label": `Change Seasons (now ${Ce.name})`
-		}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, Ce.icon), "Change Seasons")), /* @__PURE__ */ e.createElement("div", { className: "ws-talk ws-glass" }, /* @__PURE__ */ e.createElement("div", { className: "ws-talk-head" }, n.settings.micSmall && /* @__PURE__ */ e.createElement("button", {
+			"aria-label": `Change Seasons (now ${Te.name})`
+		}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, Te.icon), "Change Seasons"), Be.map((t) => /* @__PURE__ */ e.createElement("button", {
+			key: t,
+			type: "button",
+			onClick: () => void ke(t, "text")
+		}, "“", t, "”")))), /* @__PURE__ */ e.createElement("div", { className: "ws-talk ws-glass" }, /* @__PURE__ */ e.createElement("div", { className: "ws-talk-head" }, n.settings.micSmall && /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-talk-mic",
 			"data-on": c.listening || H,
 			onPointerDown: () => V.log("talk", "talk button pressed"),
 			onClick: () => {
-				je(c.listening || H ? "stop" : "start"), Me();
+				je(c.listening || H ? "stop" : "start"), Ne();
 			},
 			disabled: !we() && !H,
-			"aria-label": c.listening ? "Stop listening" : H ? "Stop dictation" : `Talk to ${Ve}`,
+			"aria-label": c.listening ? "Stop listening" : H ? "Stop dictation" : `Talk to ${He}`,
 			title: c.listening ? "Stop listening" : "Tap to talk"
 		}, c.listening || H ? /* @__PURE__ */ e.createElement("svg", {
 			viewBox: "0 0 24 24",
@@ -17571,20 +17619,20 @@ function $d(t) {
 			height: "11",
 			rx: "3",
 			fill: "currentColor"
-		}), /* @__PURE__ */ e.createElement("path", { d: "M5 11a7 7 0 0 0 14 0M12 18v3" }))), /* @__PURE__ */ e.createElement("span", { className: "ws-talk-to" }, "Talk to ", /* @__PURE__ */ e.createElement("b", null, n.settings.target === "all" ? "everyone" : Ve), /* @__PURE__ */ e.createElement("small", null, " – ", Ke))), /* @__PURE__ */ e.createElement("form", {
+		}), /* @__PURE__ */ e.createElement("path", { d: "M5 11a7 7 0 0 0 14 0M12 18v3" }))), /* @__PURE__ */ e.createElement("span", { className: "ws-talk-to" }, "Talk to ", /* @__PURE__ */ e.createElement("b", null, n.settings.target === "all" ? "everyone" : He), /* @__PURE__ */ e.createElement("small", null, " – ", qe))), /* @__PURE__ */ e.createElement("form", {
 			className: "ws-compose",
 			onSubmit: (e) => {
-				e.preventDefault(), Oe(ie, "text");
+				e.preventDefault(), ke(oe, "text");
 			}
 		}, /* @__PURE__ */ e.createElement("input", {
-			ref: me,
+			ref: he,
 			"data-dictating": H,
 			className: `ws-input${c.listening ? " ws-interim" : ""}`,
-			value: c.listening ? c.interim || "Listening…" : ie,
+			value: c.listening ? c.interim || "Listening…" : oe,
 			readOnly: c.listening,
-			onChange: (e) => oe(e.target.value),
-			placeholder: H ? "Speak now…" : `Say or type to ${Ve}… “a tall hot cocoa”, “plant three trees”`,
-			"aria-label": `Message ${Ve}`
+			onChange: (e) => se(e.target.value),
+			placeholder: H ? "Speak now…" : `Say or type to ${He}… “a tall hot cocoa”, “plant three trees”`,
+			"aria-label": `Message ${He}`
 		}), /* @__PURE__ */ e.createElement("button", {
 			className: "ws-send",
 			"aria-label": "Send"
@@ -17698,7 +17746,7 @@ function tf(e, t, n) {
 	} };
 }
 // src/styles.ts
-var nf = "\n.ws-root { --ws-scale: 1; --ws-r: 22px; --ws-dock-h: calc(125px + 26px * var(--ws-scale)); --ws-font: ui-rounded, \"SF Pro Rounded\", \"Nunito\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  position: relative; height: 100%; min-height: 560px; font-family: var(--ws-font); color: var(--ws-ink); font-size: calc(17px * var(--ws-scale));\n  -webkit-font-smoothing: antialiased; }\n.ws-root { --ws-fill: rgba(255,255,255,.6); --ws-fill-hi: rgba(255,255,255,.85); --ws-solid: #ffffff; --ws-on-ink: #ffffff; --ws-edge: rgba(255,255,255,.55);\n  --ws-halo: rgba(255,255,255,.8); --ws-shadow: rgba(20,20,40,.35); --ws-good: #17794a; --ws-warn: #8a5200; --ws-bad: #a32626; }\n.ws-root[data-mode=\"dark\"] { color-scheme: dark; --ws-fill: rgba(255,255,255,.07); --ws-fill-hi: rgba(255,255,255,.13); --ws-on-ink: #15151c; --ws-edge: rgba(255,255,255,.1);\n  --ws-halo: rgba(0,0,0,.7); --ws-shadow: rgba(0,0,0,.6); --ws-good: #7fe0a8; --ws-warn: #ffc46b; --ws-bad: #ff9a9a; }\n/* In dark mode a chosen tab, chip or pill, and the send button, stay dark: the season's color marks them instead of a white fill. */\n.ws-root[data-mode=\"dark\"] .ws-tab[aria-selected=\"true\"], .ws-root[data-mode=\"dark\"] .ws-chip[aria-pressed=\"true\"], .ws-root[data-mode=\"dark\"] .ws-pill[aria-pressed=\"true\"] { background: var(--ws-glass-strong); color: var(--ws-ink); border-color: var(--ws-accent); box-shadow: inset 0 0 0 1px var(--ws-accent); }\n.ws-root[data-mode=\"dark\"] .ws-send { background: var(--ws-glass-strong); color: var(--ws-ink); box-shadow: inset 0 0 0 1.5px var(--ws-accent); }\n.ws-root *, .ws-root *::before, .ws-root *::after { box-sizing: border-box; }\n.ws-root, .ws-root * { transition-property: background-color, border-color, color, box-shadow; transition-duration: .6s; transition-timing-function: ease; }\n#fullscreen.ws-stage { position: absolute; inset: 0; overflow: hidden; isolation: isolate;\n  background: radial-gradient(120% 90% at 20% 0%, var(--ws-sky-1), transparent 60%), radial-gradient(110% 80% at 100% 100%, var(--ws-sky-3), transparent 55%), linear-gradient(160deg, var(--ws-sky-1), var(--ws-sky-2)); }\n#fullscreen.ws-stage.ws-kiosk { position: fixed; inset: 0; z-index: 2147483000; }\n.ws-world { position: absolute; inset: 0; z-index: 0; }\n.ws-world-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }\n.ws-world-canvas:active { cursor: grabbing; }\n.ws-move-bar { position: absolute; z-index: 12; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 76px; display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 16px; border-radius: 999px; max-width: calc(100% - 32px); animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-asset-pop { position: absolute; z-index: 12; left: 0; right: 0; margin: 0 auto; top: 76px; width: min(600px, calc(100% - 32px)); max-height: calc(100% - 96px); overflow-y: auto; scrollbar-width: thin; padding: 18px 22px 18px; border-radius: 24px; color: var(--ws-ink); animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-asset-pop-head { display: flex; align-items: center; gap: 12px; padding-right: 36px; }\n.ws-asset-pop-head > span { font-size: 38px; line-height: 1; }\n.ws-asset-pop-head b { display: block; font-size: 1.2em; }\n.ws-asset-pop-head small { display: block; font-size: .85em; font-weight: 700; color: var(--ws-ink-soft); }\n.ws-asset-pop p { margin: 10px 0 0; font-size: .95em; line-height: 1.45; }\n.ws-asset-pop-shot { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-top: 14px; border-radius: 16px; box-shadow: 0 10px 28px -16px var(--ws-shadow); }\n.ws-asset-pop a.ws-chip { text-decoration: none; color: var(--ws-ink); }\n/* Get Involved sits in the middle of the screen, top to bottom (auto margins, since the ws-in animation owns transform). */\n.ws-asset-pop.ws-involved { top: 0; bottom: 0; margin: auto; height: fit-content; }\n.ws-move-what { display: flex; align-items: center; gap: 10px; margin-right: 6px; min-width: 0; }\n.ws-move-what > span:first-child { font-size: 28px; line-height: 1; }\n.ws-move-what b { display: block; font-size: 1em; color: var(--ws-ink); }\n.ws-move-what small { display: block; font-size: .78em; font-weight: 600; color: var(--ws-ink-soft); white-space: nowrap; }\n.ws-move-turn { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--ws-line); background: var(--ws-fill); color: var(--ws-ink); cursor: pointer; }\n.ws-move-turn:hover { background: var(--ws-fill-hi); }\n.ws-drift { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }\n.ws-drift span { position: absolute; top: -8%; font-size: 26px; opacity: .8; animation: ws-fall linear infinite; filter: drop-shadow(0 4px 6px rgba(0,0,0,.12)); }\n@keyframes ws-fall { 0% { transform: translate3d(0,-10vh,0) rotate(0) } 100% { transform: translate3d(var(--dx, 40px), 115vh, 0) rotate(var(--rot, 360deg)) } }\n.ws-wipe { position: absolute; z-index: 1; width: 40px; height: 40px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, var(--ws-glow), transparent 70%);\n  animation: ws-wipe 1.4s cubic-bezier(.2,.7,.2,1) forwards; }\n@keyframes ws-wipe { from { transform: translate(-50%,-50%) scale(0); opacity: 1 } to { transform: translate(-50%,-50%) scale(80); opacity: 0 } }\n\n.ws-glass { background: var(--ws-glass); backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5);\n  border: 0; box-shadow: 0 18px 50px -18px var(--ws-shadow); border-radius: var(--ws-r); }\n\n/* top bar */\n.ws-top { position: absolute; z-index: 10; top: 16px; left: 16px; right: 16px; display: flex; align-items: center; gap: 12px; pointer-events: none; }\n.ws-top > * { pointer-events: auto; }\n.ws-hello { position: absolute; z-index: 6; left: 50%; top: calc(50% + 190px); transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 10px 18px 10px 12px; }\n.ws-hello-icon { flex: none; border: 0; padding: 0; cursor: pointer; width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; font-size: 28px; background: linear-gradient(135deg, var(--ws-accent), var(--ws-accent-2)); box-shadow: 0 6px 18px -6px var(--ws-accent); }\n.ws-hello-seasons { display: flex; gap: 10px; }\n.ws-hello-season { width: 48px; height: 48px; border-radius: 16px; border: 0; padding: 0; display: grid; place-items: center; font-size: 28px; background: var(--ws-fill-hi); cursor: pointer; animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-hello-season:nth-child(2) { animation-delay: .04s; }\n.ws-hello-season:nth-child(3) { animation-delay: .08s; }\n.ws-hello-season:nth-child(4) { animation-delay: .12s; }\n.ws-hello-season[aria-pressed=\"true\"] { background: linear-gradient(135deg, var(--ws-accent), var(--ws-accent-2)); box-shadow: 0 6px 18px -6px var(--ws-accent); }\n.ws-hello-season:hover { background: var(--ws-solid); }\n.ws-hello b { display: block; font-size: 1.2em; letter-spacing: -.01em; white-space: nowrap; }\n.ws-hello b span { font-weight: 600; color: var(--ws-ink-soft); }\n.ws-hello small { color: var(--ws-ink-soft); font-size: .85em; }\n.ws-clock { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.5em; padding: 10px 18px; letter-spacing: -.02em; }\n.ws-spacer { flex: 1; }\n.ws-pill { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: .9em; font-weight: 600; color: var(--ws-ink);\n  border: 1px solid var(--ws-line); background: var(--ws-glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); cursor: pointer; }\n.ws-pill:hover { background: var(--ws-glass-strong); }\n.ws-settings-wrap { position: relative; }\n.ws-settings { position: absolute; top: calc(100% + 10px); right: 0; width: min(340px, calc(100vw - 32px)); padding: 16px 18px 18px; display: grid; gap: 16px; animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-settings { max-height: calc(100vh - 110px); overflow-y: auto; scrollbar-width: thin; }\n.ws-settings[data-wide=\"true\"] { width: min(440px, calc(100vw - 32px)); }\n.ws-settings .ws-h { margin: 0; font-size: 1.25em; letter-spacing: .02em; text-transform: none; color: var(--ws-ink); }\n.ws-set-row { display: grid; gap: 6px; }\n.ws-set-row > b { font-size: .8em; text-transform: uppercase; letter-spacing: .06em; color: var(--ws-ink-soft); }\n.ws-set-status { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }\n.ws-set-row small { font-size: .82em; line-height: 1.4; }\n.ws-set-choices { display: flex; gap: 8px; flex-wrap: wrap; }\n.ws-pill-icon { width: 44px; padding: 0; justify-content: center; }\n.ws-pill.ws-pill-icon[aria-pressed=\"true\"] { background: var(--ws-glass); color: var(--ws-ink); border-color: var(--ws-line); }\n.ws-pill[aria-pressed=\"true\"] { background: var(--ws-ink); color: var(--ws-on-ink); border-color: transparent; }\n.ws-dot { width: 10px; height: 10px; border-radius: 50%; background: #9aa; box-shadow: 0 0 0 3px rgba(150,170,170,.2); }\n.ws-dot[data-on=\"true\"] { background: #2fbf71; box-shadow: 0 0 0 3px rgba(47,191,113,.22); }\n\n/* left panel */\n/* The panel is as tall as what it holds, up to the space above the dock, where it starts to scroll. */\n.ws-panel { position: absolute; z-index: 9; top: 92px; left: 126px; max-height: calc(100% - 92px - var(--ws-dock-h) - 30px); width: min(540px, calc(100% - 142px)); display: flex; flex-direction: column; overflow: hidden;\n  transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; }\n.ws-panel[data-open=\"false\"] { transform: translateX(calc(-100% - 134px)); opacity: 0; pointer-events: none; }\n.ws-panel-scroll { overflow-y: auto; padding: 16px; display: grid; align-content: start; gap: 18px; scrollbar-width: thin; flex: 0 1 auto; min-height: 0; }\n.ws-tabs { position: absolute; z-index: 11; top: 18px; left: 16px; right: 260px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; }\n.ws-tab { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ws-fill); font: inherit; font-size: .86em; font-weight: 700; color: var(--ws-ink); cursor: pointer; flex: none; white-space: nowrap; background: var(--ws-glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 8px 24px -14px var(--ws-shadow); }\n.ws-tabs .ws-tab { border: 1px solid var(--ws-line); }\n.ws-tab span { font-size: 1.2em; }\n.ws-tab-name { font-weight: inherit; }\n.ws-tab-narrow, .ws-tabs-more { display: none; }\n.ws-tabs-menu { position: absolute; z-index: 12; top: calc(100% + 8px); left: 2px; min-width: 230px; max-height: calc(100vh - 120px); overflow-y: auto; padding: 6px; border-radius: 18px; background: var(--ws-solid); box-shadow: 0 18px 40px -16px var(--ws-shadow); display: grid; gap: 2px; animation: ws-in .25s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-tabs-menu button { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border: 0; border-radius: 12px; background: none; font: inherit; font-size: .95em; font-weight: 700; color: var(--ws-ink); text-align: left; cursor: pointer; }\n.ws-tabs-menu button span { font-size: 1.3em; }\n.ws-tabs-menu button:hover { background: var(--ws-fill-hi); }\n.ws-tabs-menu button[aria-current=\"true\"] { background: var(--ws-fill-hi); box-shadow: inset 0 0 0 2px var(--ws-accent); }\n.ws-tabs-more .ws-tab-menu[data-active=\"true\"], .ws-tabs-more .ws-tab-menu[aria-expanded=\"true\"] { box-shadow: 0 0 0 1.5px var(--ws-accent); }\n.ws-tab:hover { background: var(--ws-glass-strong); }\n.ws-tab[aria-selected=\"true\"] { background: var(--ws-ink); color: var(--ws-on-ink); }\n.ws-tab.ws-tab-menu { width: 40px; min-height: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 50%; background: var(--ws-solid); color: var(--ws-ink); }\n.ws-tab.ws-tab-menu[aria-selected=\"true\"] { box-shadow: 0 0 0 1.5px var(--ws-accent); }\n.ws-root[data-mode=\"dark\"] .ws-tab.ws-tab-menu { background: var(--ws-glass); color: var(--ws-ink); }\n.ws-root[data-mode=\"dark\"] .ws-tab.ws-tab-menu:hover, .ws-root[data-mode=\"dark\"] .ws-tab.ws-tab-menu[aria-selected=\"true\"] { background: var(--ws-glass-strong); }\n.ws-panel .ws-card { padding: 0; background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; animation: none; }\n.ws-panel .ws-card-x { top: -8px; right: -8px; }\n.ws-panel .ws-card-x.ws-panel-x { top: 6px; right: 6px; z-index: 1; }\n.ws-panel-scroll.ws-panel-lists { padding-top: 14px; }\n.ws-panel-sub { margin: -10px 0 0 4px; }\n.ws-panel-sub .ws-chip { min-height: 32px; padding: 0 12px; font-size: .8em; }\n.ws-panel-title { margin: 0 44px 0 4px; font-size: 1.35em; font-weight: 800; letter-spacing: -.01em; color: var(--ws-ink); line-height: 34px; }\n.ws-h { margin: 0 0 8px; font-size: .78em; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--ws-ink-soft); display: flex; align-items: center; justify-content: space-between; }\n.ws-seasons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }\n.ws-diag-grid { display: grid; grid-template-columns: max-content 1fr; gap: 5px 12px; margin: 0 0 10px; font-size: .84em; }\n.ws-diag-grid dt { color: var(--ws-ink-soft); font-weight: 600; }\n.ws-diag-grid dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }\n.ws-diag-grid dd[data-tone=\"good\"] { color: var(--ws-good); }\n.ws-diag-grid dd[data-tone=\"warn\"] { color: var(--ws-warn); }\n.ws-diag-grid dd[data-tone=\"bad\"] { color: var(--ws-bad); }\n.ws-diag-tests { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }\n.ws-diag-level { height: 10px; border-radius: 5px; background: var(--ws-fill-hi); overflow: hidden; margin-bottom: 10px; }\n.ws-diag-level i { display: block; height: 100%; border-radius: 5px; background: var(--ws-accent); transition: width .08s linear; }\n.ws-diag-log { font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 300px; overflow: auto; padding: 8px 10px; border-radius: 12px; background: var(--ws-fill); }\n.ws-diag-log div { padding: 2px 0; border-bottom: 1px solid var(--ws-line); overflow-wrap: anywhere; }\n.ws-diag-log span { color: var(--ws-ink-soft); }\n.ws-diag-log div[data-level=\"good\"] { color: var(--ws-good); }\n.ws-diag-log div[data-level=\"warn\"] { color: var(--ws-warn); }\n.ws-diag-log div[data-level=\"error\"] { color: var(--ws-bad); font-weight: 700; }\n.ws-diag-details { margin-top: 10px; font-size: .85em; }\n.ws-diag-details summary { cursor: pointer; font-weight: 700; }\n.ws-diag-report { margin-top: 6px; min-height: 160px; font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }\n.ws-modes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }\n.ws-modes .ws-chip { min-height: 36px; padding: 0 12px; font-size: .8em; }\n.ws-season { display: grid; justify-items: center; gap: 2px; padding: 10px 0 8px; border-radius: 16px; border: 2px solid transparent; background: var(--ws-fill); cursor: pointer; font: inherit; font-size: .78em; font-weight: 700; color: var(--ws-ink); }\n.ws-season span { font-size: 26px; transition: transform .4s cubic-bezier(.3,1.6,.4,1); }\n.ws-season:hover span { transform: scale(1.18) rotate(-8deg); }\n.ws-season[aria-pressed=\"true\"] { border-color: var(--ws-accent); background: var(--ws-solid); box-shadow: 0 8px 20px -10px var(--ws-accent); }\n.ws-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }\n.ws-check { display: grid; grid-template-columns: 30px 40px 1fr auto; align-items: center; gap: 10px; min-height: 58px; padding: 6px 10px; border-radius: 16px; cursor: pointer; user-select: none; }\n.ws-check:hover { background: var(--ws-fill); }\n.ws-check-box { display: grid; place-items: center; cursor: pointer; align-self: stretch; }\n.ws-check-open { grid-column: 2 / -1; display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 10px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }\n.ws-check input { position: absolute; opacity: 0; pointer-events: none; }\n.ws-box { width: 30px; height: 30px; border-radius: 10px; border: 2.5px solid var(--ws-line); background: var(--ws-solid); display: grid; place-items: center; transition: all .25s cubic-bezier(.3,1.5,.4,1); }\n.ws-box svg { width: 18px; height: 18px; stroke: white; stroke-width: 3.4; fill: none; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .3s ease .05s; }\n.ws-check input:checked + .ws-box { background: var(--ws-accent); border-color: var(--ws-accent); transform: scale(1.06); }\n.ws-check input:checked + .ws-box svg { stroke-dashoffset: 0; }\n.ws-check input:focus-visible + .ws-box { outline: 3px solid var(--ws-accent-2); outline-offset: 2px; }\n.ws-check-icon { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; font-size: 22px; background: var(--ws-chip); }\n.ws-check-text b { display: block; font-size: .98em; line-height: 1.15; }\n.ws-check-text small { display: block; color: var(--ws-ink-soft); font-size: .78em; line-height: 1.25; margin-top: 2px; }\n.ws-kbd { font: 700 .72em/1 var(--ws-font); padding: 5px 7px; border-radius: 7px; border: 1px solid var(--ws-line); color: var(--ws-ink-soft); background: var(--ws-fill); }\n.ws-goal-group { font-size: .8em; font-weight: 700; color: var(--ws-ink-soft); margin: 8px 0 2px 4px; }\n\n/* cards */\n.ws-card { position: relative; padding: 16px 18px 18px; animation: ws-in .5s cubic-bezier(.2,.9,.25,1.15) both; flex: none; }\n.ws-card[data-focus=\"true\"] { box-shadow: 0 0 0 3px var(--ws-accent), 0 18px 50px -18px var(--ws-shadow); }\n@keyframes ws-in { from { opacity: 0; transform: translateY(18px) scale(.96) } to { opacity: 1; transform: none } }\n.ws-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-right: 30px; }\n.ws-card-head h3 { margin: 0; font-size: 1.12em; letter-spacing: -.01em; }\n.ws-card-head .ws-check-icon { width: 38px; height: 38px; }\n.ws-card-head small { display: block; font-size: .72em; color: var(--ws-ink-soft); font-weight: 500; }\n.ws-x { margin-left: auto; width: 38px; height: 38px; border-radius: 12px; border: 0; background: transparent; color: var(--ws-ink-soft); font-size: 22px; cursor: pointer; }\n.ws-x:hover { background: var(--ws-fill-hi); color: var(--ws-ink); }\n.ws-card-x { position: absolute; top: 3px; right: 3px; width: 40px; height: 40px; margin: 0; border-radius: 50%; display: grid; place-items: center; }\n.ws-card-x svg { width: 24px; height: 24px; }\n.ws-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }\n.ws-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }\n.ws-tile { display: grid; justify-items: center; gap: 4px; padding: 12px 6px 10px; min-height: 92px; border-radius: 16px; border: 2px solid transparent; background: var(--ws-fill); cursor: pointer;\n  font: inherit; font-size: .82em; font-weight: 700; color: var(--ws-ink); text-align: center; line-height: 1.15; }\n.ws-tile span { font-size: 30px; line-height: 1; transition: transform .3s cubic-bezier(.3,1.6,.4,1); }\n.ws-tile:hover span { transform: scale(1.15) translateY(-2px); }\n.ws-tile[aria-pressed=\"true\"] { border-color: var(--ws-accent); background: var(--ws-solid); }\n.ws-tile em { font-style: normal; font-weight: 600; color: var(--ws-ink-soft); font-size: .9em; }\n.ws-views { display: flex; justify-content: flex-end; gap: 4px; margin: -4px 0 10px; }\n.ws-views button { width: 44px; height: 40px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--ws-line); background: transparent; color: var(--ws-ink-soft); cursor: pointer; }\n.ws-views button:hover { background: var(--ws-fill); color: var(--ws-ink); }\n.ws-views button[aria-pressed=\"true\"] { background: var(--ws-fill-hi); color: var(--ws-ink); box-shadow: inset 0 0 0 2px var(--ws-accent); }\n.ws-prod-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }\n.ws-prod-row { width: 100%; display: flex; align-items: center; gap: 14px; padding: 8px 14px 8px 8px; border-radius: 16px; border: 2px solid transparent; background: var(--ws-fill); color: var(--ws-ink); font: inherit; text-align: left; cursor: pointer; }\n.ws-prod-row[aria-pressed=\"true\"] { border-color: var(--ws-accent); background: var(--ws-solid); }\n.ws-prod-pic { flex: none; width: 72px; height: 72px; display: grid; place-items: center; font-size: 44px; line-height: 1; border-radius: 12px; background: var(--ws-glass-strong); transition: transform .3s cubic-bezier(.3,1.6,.4,1); }\n.ws-prod-row:hover .ws-prod-pic { transform: scale(1.06); }\n.ws-prod-text { display: grid; gap: 2px; min-width: 0; }\n.ws-prod-text b { font-size: 1.05em; }\n.ws-prod-text small { color: var(--ws-ink-soft); font-weight: 600; }\n.ws-prod-text em { font-style: normal; font-size: .85em; font-weight: 700; color: var(--ws-ink-soft); }\n.ws-prod-row[aria-pressed=\"true\"] .ws-prod-text em { color: var(--ws-ink); }\n.ws-photo { position: absolute; inset: 0; z-index: 30; display: grid; grid-template-rows: 1fr auto auto; justify-items: center; align-items: center; gap: 18px; padding: 70px 24px 36px;\n  background: var(--ws-solid); color: var(--ws-ink); animation: ws-photo-in .25s ease-out; }\n@keyframes ws-photo-in { from { opacity: 0; } to { opacity: 1; } }\n.ws-photo-pic { font-size: min(46vh, 60vw); line-height: 1; animation: ws-photo-pop .35s cubic-bezier(.3,1.4,.4,1); }\n@keyframes ws-photo-pop { from { transform: scale(.85); opacity: .3; } to { transform: none; opacity: 1; } }\n.ws-photo-text { display: grid; justify-items: center; gap: 6px; text-align: center; }\n.ws-photo-text b { font-size: 2em; }\n.ws-photo-text span { font-size: 1.2em; font-weight: 600; color: var(--ws-ink-soft); margin-bottom: 6px; }\n.ws-photo-nav { display: flex; align-items: center; gap: 22px; }\n.ws-photo-arrow, .ws-photo-x { display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--ws-line); background: var(--ws-fill); color: var(--ws-ink); cursor: pointer; }\n.ws-photo-arrow { width: 68px; height: 68px; }\n.ws-photo-arrow:hover, .ws-photo-x:hover { background: var(--ws-fill-hi); }\n.ws-photo-count { min-width: 90px; text-align: center; font-size: 1.25em; font-weight: 800; font-variant-numeric: tabular-nums; }\n.ws-photo-x { position: absolute; top: 18px; right: 18px; width: 56px; height: 56px; }\n.ws-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 20px; border-radius: 16px; border: 0; cursor: pointer;\n  font: inherit; font-weight: 800; font-size: 1em; background: var(--ws-accent); color: var(--ws-accent-ink); box-shadow: 0 10px 24px -12px var(--ws-accent); }\n.ws-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }\n.ws-btn:active { transform: translateY(1px); }\n.ws-btn:disabled { opacity: .45; cursor: default; transform: none; }\n.ws-btn[data-variant=\"soft\"] { background: var(--ws-fill-hi); color: var(--ws-ink); box-shadow: none; border: 1px solid var(--ws-line); }\n.ws-btn[data-variant=\"alt\"] { background: var(--ws-accent-2); color: white; box-shadow: 0 10px 24px -12px var(--ws-accent-2); }\n.ws-btn[data-variant=\"danger\"] { background: #d63c3c; color: white; box-shadow: 0 10px 24px -12px #d63c3c; }\n.ws-btn[data-size=\"sm\"] { min-height: 40px; padding: 0 14px; font-size: .86em; border-radius: 12px; }\n.ws-btn[data-block=\"true\"] { width: 100%; }\n.ws-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--ws-line); background: var(--ws-fill);\n  font: inherit; font-size: .86em; font-weight: 700; color: var(--ws-ink); cursor: pointer; }\n.ws-chip[aria-pressed=\"true\"] { background: var(--ws-ink); color: var(--ws-on-ink); border-color: var(--ws-ink); }\n.ws-muted { color: var(--ws-ink-soft); font-size: .86em; }\n.ws-sub { margin: 14px 0 8px; font-size: .8em; font-weight: 800; color: var(--ws-ink-soft); text-transform: uppercase; letter-spacing: .08em; }\n.ws-input { width: 100%; min-height: 52px; padding: 12px 16px; border-radius: 16px; border: 2px solid var(--ws-line); background: var(--ws-fill-hi); font: inherit; color: var(--ws-ink); outline: 0; }\n.ws-input:focus { border-color: var(--ws-accent); }\n.ws-items { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }\n.ws-item { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--ws-fill); font-size: .92em; }\n.ws-item small { display: block; color: var(--ws-ink-soft); font-size: .8em; }\n.ws-badge { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; font-size: .74em; font-weight: 800; background: var(--ws-chip); color: var(--ws-ink); white-space: nowrap; }\n.ws-badge[data-tone=\"good\"] { background: rgba(47,191,113,.18); color: var(--ws-good); }\n.ws-badge[data-tone=\"warn\"] { background: rgba(240,160,30,.2); color: var(--ws-warn); }\n.ws-badge[data-tone=\"bad\"] { background: rgba(214,60,60,.16); color: var(--ws-bad); }\n.ws-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 8px; }\n.ws-steps i { height: 6px; border-radius: 3px; background: var(--ws-line); }\n.ws-steps i[data-on=\"true\"] { background: var(--ws-accent); }\n.ws-steps i[data-now=\"true\"] { background: linear-gradient(90deg, var(--ws-accent), rgba(255,255,255,.7), var(--ws-accent)); background-size: 200% 100%; animation: ws-shimmer 1.1s linear infinite; }\n@keyframes ws-shimmer { to { background-position: -200% 0 } }\n.ws-empty { padding: 16px; text-align: center; color: var(--ws-ink-soft); font-size: .9em; border: 2px dashed var(--ws-line); border-radius: 16px; }\n.ws-split { display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: center; }\n.ws-big { font-size: 3em; font-weight: 800; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }\n.ws-switch { position: relative; width: 52px; height: 30px; border-radius: 999px; border: 0; background: var(--ws-line); cursor: pointer; flex: none; }\n.ws-switch::after { content: \"\"; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: white; box-shadow: 0 2px 6px rgba(0,0,0,.2); transition: transform .25s cubic-bezier(.3,1.5,.4,1); }\n.ws-switch[aria-checked=\"true\"] { background: var(--ws-accent-2); }\n.ws-switch[aria-checked=\"true\"]::after { transform: translateX(22px); }\n.ws-thread { display: grid; gap: 8px; max-height: 260px; overflow-y: auto; padding: 4px; }\n.ws-msg { max-width: 85%; padding: 10px 14px; border-radius: 18px; font-size: .92em; line-height: 1.35; background: var(--ws-solid); justify-self: start; border-bottom-left-radius: 6px; }\n.ws-msg[data-me=\"true\"] { justify-self: end; background: var(--ws-accent); color: var(--ws-accent-ink); border-bottom-left-radius: 18px; border-bottom-right-radius: 6px; }\n.ws-msg[data-kind=\"help\"] { background: #d63c3c; color: white; }\n.ws-msg[data-kind=\"approval\"] { background: var(--ws-fill-hi); border: 2px dashed var(--ws-accent); }\n.ws-msg img { display: block; width: 100%; border-radius: 12px; margin-bottom: 6px; }\n.ws-msg small { display: block; opacity: .7; font-size: .76em; margin-top: 3px; }\n.ws-care-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }\n.ws-care-actions .ws-btn { flex-direction: column; min-height: 84px; font-size: .86em; gap: 2px; }\n.ws-care-actions .ws-btn span { font-size: 28px; }\n.ws-avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 1.2em; color: white; background: linear-gradient(135deg, var(--ws-accent-2), var(--ws-accent)); flex: none; }\n.ws-cupviz svg { width: 110px; height: 170px; display: block; }\n.ws-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }\n.ws-gallery figure { margin: 0; position: relative; border-radius: 14px; overflow: hidden; background: var(--ws-fill); }\n.ws-gallery img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; }\n.ws-gallery figcaption { padding: 6px 8px; font-size: .78em; display: flex; justify-content: space-between; align-items: center; gap: 6px; }\n.ws-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }\n.ws-key { display: grid; justify-items: center; align-content: start; gap: 6px; text-align: center; padding: 10px; border-radius: 14px; background: var(--ws-fill); font-size: .8em; }\n.ws-key kbd { min-width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: var(--ws-solid); border: 1px solid var(--ws-line); box-shadow: 0 3px 0 var(--ws-line); font: 800 1.1em var(--ws-font); }\n.ws-key b { font-size: 1.05em; }\n.ws-key[data-hot=\"true\"] kbd { animation: ws-press .4s ease; }\n@keyframes ws-press { 40% { transform: translateY(3px); box-shadow: none; background: var(--ws-accent); color: white } }\n.ws-ring { width: 54px; height: 54px; flex: none; }\n.ws-task { display: flex; gap: 10px; align-items: center; padding: 8px 4px; font-size: .92em; }\n.ws-task i { width: 26px; height: 26px; flex: none; border-radius: 50%; border: 2.5px solid var(--ws-line); display: grid; place-items: center; font-style: normal; font-size: 14px; color: white; transition: all .3s cubic-bezier(.3,1.5,.4,1); }\n.ws-task[data-done=\"true\"] i { background: var(--ws-accent-2); border-color: var(--ws-accent-2); transform: scale(1.08); }\n.ws-task[data-done=\"true\"] span { color: var(--ws-ink-soft); text-decoration: line-through; text-decoration-thickness: 2px; }\n.ws-project { padding: 12px; border-radius: 16px; background: var(--ws-fill); margin-bottom: 10px; }\n.ws-project-head { display: flex; align-items: center; gap: 12px; }\n.ws-project-head b { font-size: 1.02em; }\n.ws-chart { width: 100%; height: auto; display: block; overflow: visible; }\n.ws-chart text { font: 600 11px var(--ws-font); fill: var(--ws-ink-soft); }\n.ws-chart .ws-mark { fill: var(--ws-accent); transition: opacity .2s; }\n.ws-chart .ws-mark:hover { opacity: .75; }\n.ws-chart .ws-line { fill: none; stroke: var(--ws-accent-2); stroke-width: 2; }\n.ws-chart .ws-pt { fill: var(--ws-accent-2); stroke: var(--ws-solid); stroke-width: 2; }\n.ws-chart .ws-grid-line { stroke: var(--ws-line); stroke-width: 1; }\n.ws-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }\n.ws-stat { padding: 10px 12px; border-radius: 14px; background: var(--ws-fill); }\n.ws-stat b { display: block; font-size: 1.6em; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }\n.ws-stat small { color: var(--ws-ink-soft); font-size: .78em; }\n.ws-drink { display: grid; grid-template-columns: 90px 1fr; gap: 14px; align-items: center; margin: 12px 0; padding: 12px; border-radius: 18px; background: var(--ws-fill); }\n.ws-drink svg { width: 90px; height: 140px; }\n.ws-opts { display: grid; gap: 8px; }\n.ws-sweet { display: flex; gap: 6px; }\n.ws-sweet button { width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid var(--ws-line); background: var(--ws-fill-hi); cursor: pointer; font-size: 16px; }\n.ws-sweet button[aria-pressed=\"true\"] { background: var(--ws-accent); border-color: var(--ws-accent); }\n.ws-tool { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 14px; background: var(--ws-fill); font-size: .88em; }\n.ws-tool code { font: 600 .78em ui-monospace, Menlo, monospace; color: var(--ws-ink-soft); }\n.ws-log { display: grid; gap: 6px; font-size: .82em; max-height: 220px; overflow-y: auto; }\n.ws-log div { padding: 8px 10px; border-radius: 12px; background: var(--ws-fill); border-left: 4px solid var(--ws-accent-2); }\n.ws-log div[data-ok=\"false\"] { border-left-color: #d63c3c; }\n.ws-market { display: grid; gap: 8px; }\n.ws-listing { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 10px; border-radius: 14px; background: var(--ws-fill); }\n.ws-listing-art { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: white; font-weight: 800; font-size: 1.2em; }\n.ws-listing b { display: block; font-size: .95em; }\n.ws-listing small { display: block; color: var(--ws-ink-soft); font-size: .78em; line-height: 1.3; }\n\n/* interaction ribbon and toasts */\n.ws-ribbon { position: absolute; z-index: 6; top: 92px; left: 50%; transform: translateX(-50%); display: grid; gap: 6px; justify-items: center; pointer-events: none; }\n.ws-link { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: .86em; font-weight: 700; animation: ws-link 6.4s ease forwards; }\n.ws-link .ws-flow { position: relative; width: 46px; height: 4px; border-radius: 2px; background: var(--ws-line); overflow: hidden; }\n.ws-link .ws-flow::after { content: \"\"; position: absolute; inset: 0; width: 40%; border-radius: 2px; background: var(--ws-accent); animation: ws-flow 1s ease-in-out infinite; }\n@keyframes ws-flow { from { transform: translateX(-100%) } to { transform: translateX(260%) } }\n@keyframes ws-link { 0% { opacity: 0; transform: translateY(-10px) scale(.9) } 8%, 85% { opacity: 1; transform: none } 100% { opacity: 0; transform: translateY(-6px) } }\n.ws-toasts { position: absolute; z-index: 7; left: 50%; bottom: calc(var(--ws-dock-h) + 30px); transform: translateX(-50%); display: grid; gap: 8px; justify-items: center; pointer-events: none; width: min(560px, 90%); }\n.ws-toast { display: flex; align-items: center; gap: 12px; padding: 12px 18px; font-weight: 700; font-size: .98em; animation: ws-toast 5.2s ease forwards; background: var(--ws-glass-strong); }\n.ws-toast span { font-size: 26px; }\n.ws-toast[data-tone=\"good\"] { box-shadow: 0 0 0 2px rgba(47,191,113,.5), 0 18px 50px -18px var(--ws-shadow); }\n.ws-toast[data-tone=\"warn\"] { box-shadow: 0 0 0 3px rgba(214,60,60,.6), 0 18px 50px -18px var(--ws-shadow); }\n@keyframes ws-toast { 0% { opacity: 0; transform: translateY(20px) scale(.95) } 6%, 90% { opacity: 1; transform: none } 100% { opacity: 0; transform: translateY(10px) } }\n\n/* dock */\n.ws-dock { position: absolute; z-index: 8; left: 16px; right: 16px; bottom: 16px; display: grid; grid-template-columns: 1fr clamp(280px, 100% - 568px, 440px); gap: 14px; align-items: end; pointer-events: none; }\n.ws-dock > * { pointer-events: auto; }\n.ws-mic { position: absolute; z-index: 8; left: 50%; top: 50%; margin: -156px 0 0 -156px; width: 312px; height: 312px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; font-size: 120px; color: white;\n  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, color-mix(in srgb, var(--ws-accent) 70%, white) 55%, transparent), color-mix(in srgb, var(--ws-accent) 55%, transparent) 60%, color-mix(in srgb, color-mix(in srgb, var(--ws-accent) 70%, black) 55%, transparent));\n  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);\n  box-shadow: 0 18px 40px -14px color-mix(in srgb, var(--ws-accent) 60%, transparent), 0 0 0 15px color-mix(in srgb, var(--ws-fill-hi) 45%, transparent); }\n.ws-mic::before, .ws-mic::after { content: \"\"; position: absolute; inset: -6px; border-radius: 50%; border: 3px solid var(--ws-accent); opacity: 0; }\n.ws-mic[data-on=\"true\"]::before { animation: ws-ripple 1.6s ease-out infinite; }\n.ws-mic[data-on=\"true\"]::after { animation: ws-ripple 1.6s ease-out .8s infinite; }\n@keyframes ws-ripple { from { transform: scale(1); opacity: .8 } to { transform: scale(1.7); opacity: 0 } }\n.ws-mic svg { width: 126px; height: 126px; }\n.ws-mic-face { position: relative; display: grid; place-items: center; width: 100%; height: 100%; font-size: 174px; line-height: 1; animation: ws-in .45s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-mic-face img { width: 252px; height: 252px; border-radius: 50%; object-fit: cover; }\n.ws-mic .ws-mic-face .ws-mic-badge { position: absolute; right: 0; bottom: 0; width: 90px; height: 90px; padding: 16px; border-radius: 50%; background: var(--ws-accent); box-shadow: 0 0 0 3px var(--ws-fill-hi); }\n.ws-mic-face { padding-bottom: 40px; }\n.ws-mic-time { position: absolute; left: 0; right: 0; bottom: 30px; display: grid; justify-items: center; gap: 1px; font-size: 20px; font-weight: 800; line-height: 1.1; color: #1d1d24; font-variant-numeric: tabular-nums; pointer-events: none; }\n.ws-mic-time span { font-size: 12px; font-weight: 700; opacity: .8; }\n.ws-mic .ws-mic-level { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; pointer-events: none; }\n.ws-mic .ws-mic-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }\n.ws-mic-arc text { font-size: 7.6px; font-weight: 800; letter-spacing: .04em; fill: var(--ws-ink); paint-order: stroke; stroke: var(--ws-halo); stroke-width: .9px; stroke-linejoin: round; }\n.ws-mic small { display: none; position: absolute; bottom: -48px; font-size: 24px; font-weight: 800; color: var(--ws-ink); white-space: nowrap; letter-spacing: .02em; text-shadow: 0 1px 2px var(--ws-halo); }\n.ws-talk { min-width: 0; padding: 10px; display: grid; gap: 10px; }\n.ws-agents { position: absolute; z-index: 4; top: 92px; left: 16px; width: 104px; max-height: calc(100% - 92px - var(--ws-dock-h) - 30px); display: flex; flex-direction: column; align-items: center; gap: 10px;\n  padding: 6px 0 12px; border-radius: 50px; overflow-y: auto; scrollbar-width: none; }\n.ws-agent { position: relative; display: grid; justify-items: center; gap: 5px; width: 96px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 700; font-size: .78em; color: var(--ws-ink); flex: none; }\n.ws-agent-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 5px; }\n.ws-agents .ws-agent-face { width: 88px; height: 88px; font-size: 62px; box-shadow: 0 0 0 3px var(--ws-fill-hi); transition: box-shadow .25s, transform .25s cubic-bezier(.3,1.5,.4,1); }\n.ws-me { cursor: default; }\n.ws-me .ws-agent-face { --a: var(--ws-accent-2); }\n.ws-agent.ws-me:hover .ws-agent-face { transform: none; }\n.ws-agent:hover .ws-agent-face { transform: scale(1.06); }\n.ws-agent[aria-pressed=\"true\"] .ws-agent-face { box-shadow: 0 0 0 3px var(--ws-solid), 0 0 0 6px var(--a, var(--ws-accent)); }\n.ws-agent[aria-pressed=\"true\"] .ws-agent-name { margin-top: 2px; color: var(--ws-ink); text-decoration: underline 3px var(--a, var(--ws-accent)); text-underline-offset: 4px; }\n.ws-agents .ws-think { position: absolute; top: 2px; right: 2px; margin: 0; padding: 3px 5px; border-radius: 999px; background: var(--ws-solid); }\n.ws-talk-head { display: flex; align-items: center; gap: 8px; font-size: .9em; color: var(--ws-ink-soft); }\n.ws-talk-head b { color: var(--ws-ink); }\n.ws-more-wrap { position: relative; margin-left: auto; flex: none; }\n.ws-more { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--ws-fill-hi); color: var(--ws-ink); display: grid; place-items: center; cursor: pointer; }\n.ws-more:hover, .ws-more[aria-expanded=\"true\"] { background: var(--ws-solid); }\n.ws-root[data-mode=\"dark\"] .ws-more { background: rgba(0,0,0,.45); }\n.ws-root[data-mode=\"dark\"] .ws-more:hover, .ws-root[data-mode=\"dark\"] .ws-more[aria-expanded=\"true\"] { background: #000; }\n.ws-more-menu { position: absolute; z-index: 12; right: 0; bottom: calc(100% + 8px); min-width: 200px; padding: 6px; background: var(--ws-solid); display: grid; gap: 2px; animation: ws-in .25s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-more-menu button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: none; font: inherit; font-size: .95em; font-weight: 700; color: var(--ws-ink); text-align: left; cursor: pointer; }\n.ws-more-menu button:hover { background: var(--ws-fill-hi); }\n.ws-more-on { margin-left: auto; font-size: .75em; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--ws-accent); color: var(--ws-accent-ink); }\n.ws-talk-to { font-size: 1.25em; }\n.ws-talk-to small { font-size: .9em; font-weight: 600; color: var(--ws-ink-soft); }\n.ws-agent-face { position: relative; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; background: var(--a, var(--ws-accent)); color: white; overflow: hidden; }\n.ws-agent-face img { width: 100%; height: 100%; object-fit: cover; }\n.ws-agent[data-speaking=\"true\"] .ws-agent-face { animation: ws-speak .5s ease-in-out infinite alternate; box-shadow: 0 0 0 3px var(--ws-solid), 0 0 0 8px color-mix(in srgb, var(--a) 45%, transparent); }\n@keyframes ws-speak { to { transform: scale(1.1) } }\n.ws-agent small { display: block; font-size: .72em; font-weight: 600; color: var(--ws-ink-soft); }\n.ws-think { display: inline-flex; gap: 3px; margin-left: 2px; }\n.ws-think i { width: 6px; height: 6px; border-radius: 50%; background: var(--a, var(--ws-accent)); animation: ws-bounce 1s ease-in-out infinite; }\n.ws-think i:nth-child(2) { animation-delay: .15s } .ws-think i:nth-child(3) { animation-delay: .3s }\n@keyframes ws-bounce { 0%, 80%, 100% { transform: translateY(0); opacity: .4 } 40% { transform: translateY(-5px); opacity: 1 } }\n.ws-compose { display: flex; gap: 8px; align-items: center; }\n.ws-compose .ws-input { flex: 1; min-height: 58px; font-size: 1.05em; border-radius: 18px; }\n.ws-send { width: 58px; height: 58px; border-radius: 18px; border: 0; background: var(--ws-ink); color: var(--ws-on-ink); cursor: pointer; display: grid; place-items: center; flex: none; }\n.ws-send svg { width: 24px; height: 24px; }\n.ws-suggest { grid-column: 1; margin-bottom: 40px; display: flex; flex-wrap: wrap; align-content: flex-end; gap: 8px; min-width: 0; }\n.ws-talk { grid-column: 2; }\n.ws-suggest button { flex: none; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px dashed var(--ws-line); background: var(--ws-fill-hi); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 6px 18px -12px var(--ws-shadow); font: inherit; font-size: .82em; font-weight: 600; color: var(--ws-ink); cursor: pointer; }\n.ws-suggest button:hover { background: var(--ws-solid); border-style: solid; }\n/* Change Seasons only while the greeting (and the season button in it) is hidden: closed with its X, or in the narrow layout. */\n.ws-suggest .ws-suggest-season { display: none; }\n.ws-root[data-hello=\"hidden\"] .ws-hello { display: none; }\n.ws-root[data-hello=\"hidden\"] .ws-suggest .ws-suggest-season { display: inline-flex; }\n@media (max-width: 820px) { .ws-suggest .ws-suggest-season { display: inline-flex; } }\n.ws-hello[data-open=\"true\"] { padding-right: 10px; }\n.ws-suggest .ws-suggest-season { align-items: center; gap: 6px; border-style: solid; font-weight: 700; }\n.ws-suggest-season span { font-size: 1.25em; line-height: 1; }\n.ws-hello-x { align-self: center; width: 30px; height: 30px; margin-left: 2px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--ws-line); background: var(--ws-fill); color: var(--ws-ink); cursor: pointer; }\n.ws-hello-x:hover { background: var(--ws-solid); }\n.ws-chat { position: absolute; z-index: 7; top: 144px; right: 16px; bottom: calc(var(--ws-dock-h) + 30px); width: min(440px, calc(100% - 600px)); min-width: 280px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; overflow: hidden; pointer-events: none; }\n.ws-chat > * { flex: none; }\n.ws-chat-head { position: absolute; z-index: 8; top: 92px; right: 16px; width: min(440px, calc(100% - 600px)); min-width: 280px; height: 40px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; pointer-events: none; }\n.ws-chat-head > * { pointer-events: auto; }\n.ws-chat-head .ws-more-wrap { margin-left: 0; }\n.ws-chat-brand { margin-left: auto; margin-right: 4px; font-size: 1.5em; line-height: 1; color: #fff; text-shadow: 0 1px 10px rgba(0,0,0,.55); pointer-events: none; white-space: nowrap; }\n/* In light mode a deeper shadow keeps the white name readable over the bright garden. */\n.ws-root[data-mode=\"light\"] .ws-chat-brand { text-shadow: 0 1px 2px rgba(10,25,60,.7), 0 2px 12px rgba(10,25,60,.65); }\n.ws-chat-brand b { font-weight: 800; }\n.ws-chat-brand i { font-weight: 500; font-style: italic; }\n.ws-root[data-mode] .ws-chat-head .ws-more { width: 40px; height: 40px; border: 1px solid var(--ws-line); background: var(--ws-glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 8px 24px -14px var(--ws-shadow); }\n.ws-root[data-mode] .ws-chat-head .ws-more:hover, .ws-root[data-mode] .ws-chat-head .ws-more[aria-expanded=\"true\"] { background: var(--ws-glass-strong); }\n.ws-chat-head .ws-more-menu { right: 0; left: auto; top: calc(100% + 8px); bottom: auto; }\n.ws-chat-head[data-at=\"bottom\"] .ws-more-menu { top: auto; bottom: calc(100% + 8px); }\n.ws-chat-head[data-hidden=\"true\"] { visibility: hidden; }\n.ws-chat-x, .ws-chat-show { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; border-radius: 999px; border: 1px solid var(--ws-line); background: var(--ws-glass); color: var(--ws-ink); cursor: pointer; font: inherit; font-size: .86em; font-weight: 700; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 8px 24px -14px var(--ws-shadow); }\n.ws-chat-x { width: 40px; padding: 0; }\n.ws-chat-show { padding: 0 16px 0 12px; }\n.ws-chat-x:hover, .ws-chat-show:hover { background: var(--ws-glass-strong); }\n.ws-chat[data-hidden=\"true\"] { visibility: hidden; }\n.ws-chat > [data-cut=\"true\"] { visibility: hidden; }\n.ws-chat[data-open=\"true\"] { justify-content: flex-start; pointer-events: auto; overflow-y: auto; padding: 12px; scrollbar-width: thin; }\n.ws-chat[data-open=\"true\"] > :first-child { margin-top: auto; }\n.ws-bubble { display: flex; gap: 10px; align-items: flex-end; animation: ws-in .45s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-bubble .ws-agent-face { width: 36px; height: 36px; font-size: 18px; flex: none; }\n.ws-bubble p { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 10px 16px 10px 10px; border-radius: 20px; background: var(--ws-glass-strong); box-shadow: 0 10px 30px -16px var(--ws-shadow); font-size: 1em; line-height: 1.38; }\n.ws-bubble p b { display: block; font-size: .74em; color: var(--a); letter-spacing: .02em; margin-bottom: 1px; }\n.ws-bubble[data-me=\"true\"] { flex-direction: row-reverse; }\n.ws-bubble[data-me=\"true\"] p { padding: 12px 16px; background: #dedee4; color: #1d1d24; border-radius: 20px 20px 6px 20px; }\n.ws-root[data-mode=\"dark\"] .ws-bubble[data-me=\"true\"] p { background: #000; color: #fff; box-shadow: 0 10px 30px -16px var(--ws-shadow), inset 0 0 0 1px #000; }\n.ws-bubble[data-old=\"true\"] { opacity: .55; }\n.ws-interim { font-style: italic; color: var(--ws-ink-soft); }\n.ws-input[data-dictating=\"true\"] { border-color: var(--ws-accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--ws-accent) 30%, transparent); }\n.ws-dictate { position: absolute; z-index: 9; left: 50%; top: calc(50% + 190px); transform: translateX(-50%); width: min(520px, 90%); padding: 16px 22px; border-radius: 22px; display: grid; gap: 6px; text-align: center; color: var(--ws-ink); }\n.ws-dictate b { font-size: 1.5em; color: var(--ws-accent); }\n.ws-dictate .ws-card-x { top: 8px; right: 8px; }\n.ws-dictate span { font-size: 1.15em; line-height: 1.45; }\n.ws-dictate small { color: var(--ws-ink-soft); }\n.ws-dictate kbd { display: inline-block; padding: 1px 8px; margin: 0 2px; border-radius: 8px; border: 2px solid var(--ws-line); border-bottom-width: 4px; background: var(--ws-fill-hi); font: inherit; font-weight: 800; }\n\n@media (max-height: 860px) {\n  .ws-mic { width: 250px; height: 250px; margin: -125px 0 0 -125px; }\n  .ws-mic svg { width: 100px; height: 100px; }\n  .ws-mic-face { font-size: 130px; padding-bottom: 34px; }\n  .ws-mic-face img { width: 190px; height: 190px; }\n  .ws-mic .ws-mic-face .ws-mic-badge { width: 70px; height: 70px; padding: 12px; }\n  .ws-mic-time { bottom: 24px; font-size: 17px; }\n  .ws-mic-time span { font-size: 11px; }\n  .ws-mic small { bottom: -40px; font-size: 20px; }\n  .ws-hello, .ws-dictate { top: calc(50% + 158px); }\n  .ws-mic-arc text { font-size: 8px; }\n  .ws-mic-arc path { d: path(\"M -9.2 50 A 59.2 59.2 0 0 1 109.2 50\"); }\n}\n@media (max-width: 1100px) {\n  .ws-hello small { display: none; }\n  .ws-hello b span { display: block; font-size: .8em; }\n}\n@media (max-width: 1100px) {\n  .ws-panel { width: min(480px, calc(100% - 142px)); }\n  .ws-chat, .ws-chat-head { width: min(360px, calc(100% - 540px)); }\n  .ws-dock { grid-template-columns: 1fr clamp(280px, 100% - 508px, 360px); }\n}\n@media (max-width: 820px) {\n  .ws-panel { left: 96px; width: calc(100% - 112px); z-index: 9; }\n  .ws-chat { top: 128px; left: 96px; width: auto; }\n  .ws-chat-head { top: 80px; left: 96px; width: auto; min-width: 0; }\n  /* The agents column at 60% of its size, so the panel and conversation get the room. */\n  /* The tabs row keeps only My Desktop, Caregiver and More; the More menu drops down on the left, clear of the buttons on the right. */\n  .ws-tabs { right: auto; overflow: visible; gap: 6px; }\n  .ws-tabs .ws-tab-extra { display: none; }\n  .ws-tab-narrow, .ws-tabs-more { display: block; }\n  .ws-tab-narrow { display: inline-flex; }\n  .ws-agents { width: 70px; gap: 6px; padding: 8px 0 10px; border-radius: 35px; }\n  .ws-agent { width: 58px; gap: 3px; font-size: .62em; }\n  .ws-agent-name { margin-bottom: 3px; }\n  .ws-agents .ws-agent-face { width: 53px; height: 53px; font-size: 37px; }\n  .ws-agents .ws-think { top: 0; right: 0; padding: 2px 3px; }\n  .ws-hello { display: none; }\n  /* The greeting is hidden here, but the seasons it holds open over the dock from the Change Seasons button. */\n  .ws-hello[data-open=\"true\"] { display: flex; top: auto; bottom: calc(var(--ws-dock-h) + 30px); }\n  .ws-mic-time { display: none; }\n  .ws-mic-face { padding-bottom: 0; }\n  .ws-clock, .ws-hello small { display: none; }\n  .ws-hello b span { display: block; font-size: .8em; }\n  .ws-root { --ws-dock-h: calc(170px + 26px * var(--ws-scale)); }\n  .ws-dock { padding-left: 100px; grid-template-columns: 1fr; }\n  .ws-talk { grid-column: 1; }\n  .ws-suggest { grid-column: 1; grid-row: 2; margin-bottom: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }\n  .ws-dictate { top: auto; bottom: calc(var(--ws-dock-h) + 30px); }\n  .ws-mic { left: 22px; top: auto; bottom: 50px; margin: 0; width: 80px; height: 80px; font-size: 40px; box-shadow: 0 18px 40px -14px var(--ws-accent), 0 0 0 6px var(--ws-fill-hi); }\n  .ws-mic svg { width: 42px; height: 42px; }\n  .ws-mic-face { font-size: 44px; }\n  .ws-mic-face img { width: 64px; height: 64px; }\n  .ws-mic .ws-mic-face .ws-mic-badge { width: 30px; height: 30px; padding: 5px; }\n  .ws-mic small { display: block; bottom: -24px; font-size: 12px; }\n  .ws-mic .ws-mic-arc { display: none; }\n}\n/* The talk circle's close X, up and to the right of the circle, and the expand button on the small corner button it closes to. */\n.ws-mic-x { position: absolute; z-index: 9; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--ws-line); background: var(--ws-glass-strong); color: var(--ws-ink); cursor: pointer; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 16px -8px var(--ws-shadow); }\n.ws-mic-x:hover { background: var(--ws-solid); }\n.ws-mic-x { width: 38px; height: 38px; left: calc(50% + 100px); top: calc(50% - 138px); }\n/* The talk circle closed: no circle and no corner button; the microphone moves into the talk box, before \"Talk to\". */\n.ws-root[data-mic=\"small\"] .ws-mic { display: none; }\n.ws-root[data-mic=\"small\"] .ws-dock { padding-left: 0; }\n.ws-root[data-mic=\"small\"] .ws-dictate { top: auto; bottom: calc(var(--ws-dock-h) + 30px); }\n.ws-talk-mic { position: relative; flex: none; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--ws-accent); color: var(--ws-accent-ink); cursor: pointer; box-shadow: 0 6px 16px -8px var(--ws-accent); }\n.ws-talk-mic:hover { filter: brightness(1.08); }\n.ws-talk-mic:disabled { opacity: .5; cursor: default; }\n.ws-talk-mic[data-on=\"true\"]::after { content: \"\"; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--ws-accent); animation: ws-ripple 1.6s ease-out infinite; }\n@media (max-height: 860px) {\n  .ws-mic-x { left: calc(50% + 80px); top: calc(50% - 116px); }\n}\n@media (max-width: 820px) {\n  .ws-mic-x { display: none; }\n}\n@media (max-width: 480px) {\n  .ws-top { gap: 8px; }\n  .ws-tabs .ws-tab-care { width: 40px; padding: 0; justify-content: center; }\n  .ws-tabs .ws-tab-care .ws-tab-name { display: none; }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ws-root *, .ws-root *::before, .ws-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }\n  .ws-drift { display: none; }\n}\n", rf = [
+var nf = "\n.ws-root { --ws-scale: 1; --ws-r: 22px; --ws-dock-h: calc(125px + 26px * var(--ws-scale)); --ws-font: ui-rounded, \"SF Pro Rounded\", \"Nunito\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  position: relative; height: 100%; min-height: 560px; font-family: var(--ws-font); color: var(--ws-ink); font-size: calc(17px * var(--ws-scale));\n  -webkit-font-smoothing: antialiased; }\n.ws-root { --ws-fill: rgba(255,255,255,.6); --ws-fill-hi: rgba(255,255,255,.85); --ws-solid: #ffffff; --ws-on-ink: #ffffff; --ws-edge: rgba(255,255,255,.55);\n  --ws-halo: rgba(255,255,255,.8); --ws-shadow: rgba(20,20,40,.35); --ws-good: #17794a; --ws-warn: #8a5200; --ws-bad: #a32626; }\n.ws-root[data-mode=\"dark\"] { color-scheme: dark; --ws-fill: rgba(255,255,255,.07); --ws-fill-hi: rgba(255,255,255,.13); --ws-on-ink: #15151c; --ws-edge: rgba(255,255,255,.1);\n  --ws-halo: rgba(0,0,0,.7); --ws-shadow: rgba(0,0,0,.6); --ws-good: #7fe0a8; --ws-warn: #ffc46b; --ws-bad: #ff9a9a; }\n/* In dark mode a chosen tab, chip or pill, and the send button, stay dark: the season's color marks them instead of a white fill. */\n.ws-root[data-mode=\"dark\"] .ws-tab[aria-selected=\"true\"], .ws-root[data-mode=\"dark\"] .ws-chip[aria-pressed=\"true\"], .ws-root[data-mode=\"dark\"] .ws-pill[aria-pressed=\"true\"] { background: var(--ws-glass-strong); color: var(--ws-ink); border-color: var(--ws-accent); box-shadow: inset 0 0 0 1px var(--ws-accent); }\n.ws-root[data-mode=\"dark\"] .ws-send { background: var(--ws-glass-strong); color: var(--ws-ink); box-shadow: inset 0 0 0 1.5px var(--ws-accent); }\n.ws-root *, .ws-root *::before, .ws-root *::after { box-sizing: border-box; }\n.ws-root, .ws-root * { transition-property: background-color, border-color, color, box-shadow; transition-duration: .6s; transition-timing-function: ease; }\n#fullscreen.ws-stage { position: absolute; inset: 0; overflow: hidden; isolation: isolate;\n  background: radial-gradient(120% 90% at 20% 0%, var(--ws-sky-1), transparent 60%), radial-gradient(110% 80% at 100% 100%, var(--ws-sky-3), transparent 55%), linear-gradient(160deg, var(--ws-sky-1), var(--ws-sky-2)); }\n#fullscreen.ws-stage.ws-kiosk { position: fixed; inset: 0; z-index: 2147483000; }\n.ws-world { position: absolute; inset: 0; z-index: 0; }\n.ws-world-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }\n.ws-world-canvas:active { cursor: grabbing; }\n.ws-move-bar { position: absolute; z-index: 12; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 76px; display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 16px; border-radius: 999px; max-width: calc(100% - 32px); animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-asset-pop { position: absolute; z-index: 12; left: 0; right: 0; margin: 0 auto; top: 76px; width: min(600px, calc(100% - 32px)); max-height: calc(100% - 96px); overflow-y: auto; scrollbar-width: thin; padding: 18px 22px 18px; border-radius: 24px; color: var(--ws-ink); animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-asset-pop-head { display: flex; align-items: center; gap: 12px; padding-right: 36px; }\n.ws-asset-pop-head > span { font-size: 38px; line-height: 1; }\n.ws-asset-pop-head b { display: block; font-size: 1.2em; }\n.ws-asset-pop-head small { display: block; font-size: .85em; font-weight: 700; color: var(--ws-ink-soft); }\n.ws-asset-pop p { margin: 10px 0 0; font-size: .95em; line-height: 1.45; }\n.ws-asset-pop-shot { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-top: 14px; border-radius: 16px; box-shadow: 0 10px 28px -16px var(--ws-shadow); }\n.ws-asset-pop a.ws-chip { text-decoration: none; color: var(--ws-ink); }\n/* Get Involved sits in the middle of the screen, top to bottom (auto margins, since the ws-in animation owns transform). */\n.ws-asset-pop.ws-involved { top: 0; bottom: 0; margin: auto; height: fit-content; }\n.ws-move-what { display: flex; align-items: center; gap: 10px; margin-right: 6px; min-width: 0; }\n.ws-move-what > span:first-child { font-size: 28px; line-height: 1; }\n.ws-move-what b { display: block; font-size: 1em; color: var(--ws-ink); }\n.ws-move-what small { display: block; font-size: .78em; font-weight: 600; color: var(--ws-ink-soft); white-space: nowrap; }\n.ws-move-turn { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--ws-line); background: var(--ws-fill); color: var(--ws-ink); cursor: pointer; }\n.ws-move-turn:hover { background: var(--ws-fill-hi); }\n.ws-move-delete { white-space: nowrap; }\n.ws-move-delete:not([data-variant]) { background: var(--ws-fill); color: var(--ws-bad); border: 1px solid var(--ws-line); box-shadow: none; }\n.ws-drift { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }\n.ws-drift span { position: absolute; top: -8%; font-size: 26px; opacity: .8; animation: ws-fall linear infinite; filter: drop-shadow(0 4px 6px rgba(0,0,0,.12)); }\n@keyframes ws-fall { 0% { transform: translate3d(0,-10vh,0) rotate(0) } 100% { transform: translate3d(var(--dx, 40px), 115vh, 0) rotate(var(--rot, 360deg)) } }\n.ws-wipe { position: absolute; z-index: 1; width: 40px; height: 40px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, var(--ws-glow), transparent 70%);\n  animation: ws-wipe 1.4s cubic-bezier(.2,.7,.2,1) forwards; }\n@keyframes ws-wipe { from { transform: translate(-50%,-50%) scale(0); opacity: 1 } to { transform: translate(-50%,-50%) scale(80); opacity: 0 } }\n\n.ws-glass { background: var(--ws-glass); backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5);\n  border: 0; box-shadow: 0 18px 50px -18px var(--ws-shadow); border-radius: var(--ws-r); }\n\n/* top bar */\n.ws-top { position: absolute; z-index: 10; top: 16px; left: 16px; right: 16px; display: flex; align-items: center; gap: 12px; pointer-events: none; }\n.ws-top > * { pointer-events: auto; }\n/* Lower left, just above the idea buttons; app.tsx measures --ws-hello-bottom and --ws-lower-shift (room for the agents column). */\n.ws-hello { position: absolute; z-index: 6; left: calc(16px + var(--ws-lower-shift, 0px)); bottom: var(--ws-hello-bottom, calc(var(--ws-dock-h) - 40px)); display: flex; align-items: center; gap: 14px; padding: 10px 18px 10px 12px; }\n.ws-hello-icon { flex: none; border: 0; padding: 0; cursor: pointer; width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; font-size: 28px; background: linear-gradient(135deg, var(--ws-accent), var(--ws-accent-2)); box-shadow: 0 6px 18px -6px var(--ws-accent); }\n.ws-hello-seasons { display: flex; gap: 10px; }\n.ws-hello-season { width: 48px; height: 48px; border-radius: 16px; border: 0; padding: 0; display: grid; place-items: center; font-size: 28px; background: var(--ws-fill-hi); cursor: pointer; animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-hello-season:nth-child(2) { animation-delay: .04s; }\n.ws-hello-season:nth-child(3) { animation-delay: .08s; }\n.ws-hello-season:nth-child(4) { animation-delay: .12s; }\n.ws-hello-season[aria-pressed=\"true\"] { background: linear-gradient(135deg, var(--ws-accent), var(--ws-accent-2)); box-shadow: 0 6px 18px -6px var(--ws-accent); }\n.ws-hello-season:hover { background: var(--ws-solid); }\n.ws-hello b { display: block; font-size: 1.2em; letter-spacing: -.01em; white-space: nowrap; }\n.ws-hello b span { font-weight: 600; color: var(--ws-ink-soft); }\n.ws-hello small { color: var(--ws-ink-soft); font-size: .85em; }\n.ws-clock { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.5em; padding: 10px 18px; letter-spacing: -.02em; }\n.ws-spacer { flex: 1; }\n.ws-pill { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: .9em; font-weight: 600; color: var(--ws-ink);\n  border: 1px solid var(--ws-line); background: var(--ws-glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); cursor: pointer; }\n.ws-pill:hover { background: var(--ws-glass-strong); }\n.ws-settings-wrap { position: relative; }\n.ws-settings { position: absolute; top: calc(100% + 10px); right: 0; width: min(340px, calc(100vw - 32px)); padding: 16px 18px 18px; display: grid; gap: 16px; animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-settings { max-height: calc(100vh - 110px); overflow-y: auto; scrollbar-width: thin; }\n.ws-settings[data-wide=\"true\"] { width: min(440px, calc(100vw - 32px)); }\n.ws-settings .ws-h { margin: 0; font-size: 1.25em; letter-spacing: .02em; text-transform: none; color: var(--ws-ink); }\n.ws-set-row { display: grid; gap: 6px; }\n.ws-set-row > b { font-size: .8em; text-transform: uppercase; letter-spacing: .06em; color: var(--ws-ink-soft); }\n.ws-set-status { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }\n.ws-set-row small { font-size: .82em; line-height: 1.4; }\n.ws-set-choices { display: flex; gap: 8px; flex-wrap: wrap; }\n.ws-pill-icon { width: 44px; padding: 0; justify-content: center; }\n.ws-pill.ws-pill-icon[aria-pressed=\"true\"] { background: var(--ws-glass); color: var(--ws-ink); border-color: var(--ws-line); }\n.ws-pill[aria-pressed=\"true\"] { background: var(--ws-ink); color: var(--ws-on-ink); border-color: transparent; }\n.ws-dot { width: 10px; height: 10px; border-radius: 50%; background: #9aa; box-shadow: 0 0 0 3px rgba(150,170,170,.2); }\n.ws-dot[data-on=\"true\"] { background: #2fbf71; box-shadow: 0 0 0 3px rgba(47,191,113,.22); }\n\n/* left panel */\n/* The panel is as tall as what it holds, up to the space above the dock, where it starts to scroll. */\n.ws-panel { position: absolute; z-index: 9; top: 92px; left: 126px; max-height: calc(100% - 92px - var(--ws-dock-h) - 30px); width: min(540px, calc(100% - 142px)); display: flex; flex-direction: column; overflow: hidden;\n  transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; }\n.ws-panel[data-open=\"false\"] { transform: translateX(calc(-100% - 134px)); opacity: 0; pointer-events: none; }\n.ws-panel-scroll { overflow-y: auto; padding: 16px; display: grid; align-content: start; gap: 18px; scrollbar-width: thin; flex: 0 1 auto; min-height: 0; }\n.ws-tabs { position: absolute; z-index: 11; top: 18px; left: 16px; right: 260px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; }\n.ws-tab { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ws-fill); font: inherit; font-size: .86em; font-weight: 700; color: var(--ws-ink); cursor: pointer; flex: none; white-space: nowrap; background: var(--ws-glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 8px 24px -14px var(--ws-shadow); }\n.ws-tabs .ws-tab { border: 1px solid var(--ws-line); }\n.ws-tab span { font-size: 1.2em; }\n.ws-tab-name { font-weight: inherit; }\n.ws-tab-narrow, .ws-tabs-more { display: none; }\n.ws-tabs-menu { position: absolute; z-index: 12; top: calc(100% + 8px); left: 2px; min-width: 230px; max-height: calc(100vh - 120px); overflow-y: auto; padding: 6px; border-radius: 18px; background: var(--ws-solid); box-shadow: 0 18px 40px -16px var(--ws-shadow); display: grid; gap: 2px; animation: ws-in .25s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-tabs-menu button { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border: 0; border-radius: 12px; background: none; font: inherit; font-size: .95em; font-weight: 700; color: var(--ws-ink); text-align: left; cursor: pointer; }\n.ws-tabs-menu button span { font-size: 1.3em; }\n.ws-tabs-menu button:hover { background: var(--ws-fill-hi); }\n.ws-tabs-menu button[aria-current=\"true\"] { background: var(--ws-fill-hi); box-shadow: inset 0 0 0 2px var(--ws-accent); }\n.ws-tabs-more .ws-tab-menu[data-active=\"true\"], .ws-tabs-more .ws-tab-menu[aria-expanded=\"true\"] { box-shadow: 0 0 0 1.5px var(--ws-accent); }\n.ws-tab:hover { background: var(--ws-glass-strong); }\n.ws-tab[aria-selected=\"true\"] { background: var(--ws-ink); color: var(--ws-on-ink); }\n.ws-tab.ws-tab-menu { width: 40px; min-height: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 50%; background: var(--ws-solid); color: var(--ws-ink); }\n.ws-tab.ws-tab-menu[aria-selected=\"true\"] { box-shadow: 0 0 0 1.5px var(--ws-accent); }\n.ws-root[data-mode=\"dark\"] .ws-tab.ws-tab-menu { background: var(--ws-glass); color: var(--ws-ink); }\n.ws-root[data-mode=\"dark\"] .ws-tab.ws-tab-menu:hover, .ws-root[data-mode=\"dark\"] .ws-tab.ws-tab-menu[aria-selected=\"true\"] { background: var(--ws-glass-strong); }\n.ws-panel .ws-card { padding: 0; background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; animation: none; }\n.ws-panel .ws-card-x { top: -8px; right: -8px; }\n.ws-panel .ws-card-x.ws-panel-x { top: 6px; right: 6px; z-index: 1; }\n.ws-panel-scroll.ws-panel-lists { padding-top: 14px; }\n.ws-panel-sub { margin: -10px 0 0 4px; }\n.ws-panel-sub .ws-chip { min-height: 32px; padding: 0 12px; font-size: .8em; }\n.ws-panel-title { margin: 0 44px 0 4px; font-size: 1.35em; font-weight: 800; letter-spacing: -.01em; color: var(--ws-ink); line-height: 34px; }\n.ws-h { margin: 0 0 8px; font-size: .78em; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--ws-ink-soft); display: flex; align-items: center; justify-content: space-between; }\n.ws-seasons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }\n.ws-diag-grid { display: grid; grid-template-columns: max-content 1fr; gap: 5px 12px; margin: 0 0 10px; font-size: .84em; }\n.ws-diag-grid dt { color: var(--ws-ink-soft); font-weight: 600; }\n.ws-diag-grid dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }\n.ws-diag-grid dd[data-tone=\"good\"] { color: var(--ws-good); }\n.ws-diag-grid dd[data-tone=\"warn\"] { color: var(--ws-warn); }\n.ws-diag-grid dd[data-tone=\"bad\"] { color: var(--ws-bad); }\n.ws-diag-tests { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }\n.ws-diag-level { height: 10px; border-radius: 5px; background: var(--ws-fill-hi); overflow: hidden; margin-bottom: 10px; }\n.ws-diag-level i { display: block; height: 100%; border-radius: 5px; background: var(--ws-accent); transition: width .08s linear; }\n.ws-diag-log { font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 300px; overflow: auto; padding: 8px 10px; border-radius: 12px; background: var(--ws-fill); }\n.ws-diag-log div { padding: 2px 0; border-bottom: 1px solid var(--ws-line); overflow-wrap: anywhere; }\n.ws-diag-log span { color: var(--ws-ink-soft); }\n.ws-diag-log div[data-level=\"good\"] { color: var(--ws-good); }\n.ws-diag-log div[data-level=\"warn\"] { color: var(--ws-warn); }\n.ws-diag-log div[data-level=\"error\"] { color: var(--ws-bad); font-weight: 700; }\n.ws-diag-details { margin-top: 10px; font-size: .85em; }\n.ws-diag-details summary { cursor: pointer; font-weight: 700; }\n.ws-diag-report { margin-top: 6px; min-height: 160px; font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }\n.ws-modes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }\n.ws-modes .ws-chip { min-height: 36px; padding: 0 12px; font-size: .8em; }\n.ws-season { display: grid; justify-items: center; gap: 2px; padding: 10px 0 8px; border-radius: 16px; border: 2px solid transparent; background: var(--ws-fill); cursor: pointer; font: inherit; font-size: .78em; font-weight: 700; color: var(--ws-ink); }\n.ws-season span { font-size: 26px; transition: transform .4s cubic-bezier(.3,1.6,.4,1); }\n.ws-season:hover span { transform: scale(1.18) rotate(-8deg); }\n.ws-season[aria-pressed=\"true\"] { border-color: var(--ws-accent); background: var(--ws-solid); box-shadow: 0 8px 20px -10px var(--ws-accent); }\n.ws-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }\n.ws-check { display: grid; grid-template-columns: 30px 40px 1fr auto; align-items: center; gap: 10px; min-height: 58px; padding: 6px 10px; border-radius: 16px; cursor: pointer; user-select: none; }\n.ws-check:hover { background: var(--ws-fill); }\n.ws-check-box { display: grid; place-items: center; cursor: pointer; align-self: stretch; }\n.ws-check-open { grid-column: 2 / -1; display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 10px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }\n.ws-check input { position: absolute; opacity: 0; pointer-events: none; }\n.ws-box { width: 30px; height: 30px; border-radius: 10px; border: 2.5px solid var(--ws-line); background: var(--ws-solid); display: grid; place-items: center; transition: all .25s cubic-bezier(.3,1.5,.4,1); }\n.ws-box svg { width: 18px; height: 18px; stroke: white; stroke-width: 3.4; fill: none; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .3s ease .05s; }\n.ws-check input:checked + .ws-box { background: var(--ws-accent); border-color: var(--ws-accent); transform: scale(1.06); }\n.ws-check input:checked + .ws-box svg { stroke-dashoffset: 0; }\n.ws-check input:focus-visible + .ws-box { outline: 3px solid var(--ws-accent-2); outline-offset: 2px; }\n.ws-check-icon { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; font-size: 22px; background: var(--ws-chip); }\n.ws-check-text b { display: block; font-size: .98em; line-height: 1.15; }\n.ws-check-text small { display: block; color: var(--ws-ink-soft); font-size: .78em; line-height: 1.25; margin-top: 2px; }\n.ws-kbd { font: 700 .72em/1 var(--ws-font); padding: 5px 7px; border-radius: 7px; border: 1px solid var(--ws-line); color: var(--ws-ink-soft); background: var(--ws-fill); }\n.ws-goal-group { font-size: .8em; font-weight: 700; color: var(--ws-ink-soft); margin: 8px 0 2px 4px; }\n\n/* cards */\n.ws-card { position: relative; padding: 16px 18px 18px; animation: ws-in .5s cubic-bezier(.2,.9,.25,1.15) both; flex: none; }\n.ws-card[data-focus=\"true\"] { box-shadow: 0 0 0 3px var(--ws-accent), 0 18px 50px -18px var(--ws-shadow); }\n@keyframes ws-in { from { opacity: 0; transform: translateY(18px) scale(.96) } to { opacity: 1; transform: none } }\n.ws-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-right: 30px; }\n.ws-card-head h3 { margin: 0; font-size: 1.12em; letter-spacing: -.01em; }\n.ws-card-head .ws-check-icon { width: 38px; height: 38px; }\n.ws-card-head small { display: block; font-size: .72em; color: var(--ws-ink-soft); font-weight: 500; }\n.ws-x { margin-left: auto; width: 38px; height: 38px; border-radius: 12px; border: 0; background: transparent; color: var(--ws-ink-soft); font-size: 22px; cursor: pointer; }\n.ws-x:hover { background: var(--ws-fill-hi); color: var(--ws-ink); }\n.ws-card-x { position: absolute; top: 3px; right: 3px; width: 40px; height: 40px; margin: 0; border-radius: 50%; display: grid; place-items: center; }\n.ws-card-x svg { width: 24px; height: 24px; }\n.ws-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }\n.ws-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }\n.ws-tile { display: grid; justify-items: center; gap: 4px; padding: 12px 6px 10px; min-height: 92px; border-radius: 16px; border: 2px solid transparent; background: var(--ws-fill); cursor: pointer;\n  font: inherit; font-size: .82em; font-weight: 700; color: var(--ws-ink); text-align: center; line-height: 1.15; }\n.ws-tile span { font-size: 30px; line-height: 1; transition: transform .3s cubic-bezier(.3,1.6,.4,1); }\n.ws-tile:hover span { transform: scale(1.15) translateY(-2px); }\n.ws-tile[aria-pressed=\"true\"] { border-color: var(--ws-accent); background: var(--ws-solid); }\n.ws-tile em { font-style: normal; font-weight: 600; color: var(--ws-ink-soft); font-size: .9em; }\n.ws-views { display: flex; justify-content: flex-end; gap: 4px; margin: -4px 0 10px; }\n.ws-views button { width: 44px; height: 40px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--ws-line); background: transparent; color: var(--ws-ink-soft); cursor: pointer; }\n.ws-views button:hover { background: var(--ws-fill); color: var(--ws-ink); }\n.ws-views button[aria-pressed=\"true\"] { background: var(--ws-fill-hi); color: var(--ws-ink); box-shadow: inset 0 0 0 2px var(--ws-accent); }\n.ws-prod-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }\n.ws-prod-row { width: 100%; display: flex; align-items: center; gap: 14px; padding: 8px 14px 8px 8px; border-radius: 16px; border: 2px solid transparent; background: var(--ws-fill); color: var(--ws-ink); font: inherit; text-align: left; cursor: pointer; }\n.ws-prod-row[aria-pressed=\"true\"] { border-color: var(--ws-accent); background: var(--ws-solid); }\n.ws-prod-pic { flex: none; width: 72px; height: 72px; display: grid; place-items: center; font-size: 44px; line-height: 1; border-radius: 12px; background: var(--ws-glass-strong); transition: transform .3s cubic-bezier(.3,1.6,.4,1); }\n.ws-prod-row:hover .ws-prod-pic { transform: scale(1.06); }\n.ws-prod-text { display: grid; gap: 2px; min-width: 0; }\n.ws-prod-text b { font-size: 1.05em; }\n.ws-prod-text small { color: var(--ws-ink-soft); font-weight: 600; }\n.ws-prod-text em { font-style: normal; font-size: .85em; font-weight: 700; color: var(--ws-ink-soft); }\n.ws-prod-row[aria-pressed=\"true\"] .ws-prod-text em { color: var(--ws-ink); }\n.ws-photo { position: absolute; inset: 0; z-index: 30; display: grid; grid-template-rows: 1fr auto auto; justify-items: center; align-items: center; gap: 18px; padding: 70px 24px 36px;\n  background: var(--ws-solid); color: var(--ws-ink); animation: ws-photo-in .25s ease-out; }\n@keyframes ws-photo-in { from { opacity: 0; } to { opacity: 1; } }\n.ws-photo-pic { font-size: min(46vh, 60vw); line-height: 1; animation: ws-photo-pop .35s cubic-bezier(.3,1.4,.4,1); }\n@keyframes ws-photo-pop { from { transform: scale(.85); opacity: .3; } to { transform: none; opacity: 1; } }\n.ws-photo-text { display: grid; justify-items: center; gap: 6px; text-align: center; }\n.ws-photo-text b { font-size: 2em; }\n.ws-photo-text span { font-size: 1.2em; font-weight: 600; color: var(--ws-ink-soft); margin-bottom: 6px; }\n.ws-photo-nav { display: flex; align-items: center; gap: 22px; }\n.ws-photo-arrow, .ws-photo-x { display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--ws-line); background: var(--ws-fill); color: var(--ws-ink); cursor: pointer; }\n.ws-photo-arrow { width: 68px; height: 68px; }\n.ws-photo-arrow:hover, .ws-photo-x:hover { background: var(--ws-fill-hi); }\n.ws-photo-count { min-width: 90px; text-align: center; font-size: 1.25em; font-weight: 800; font-variant-numeric: tabular-nums; }\n.ws-photo-x { position: absolute; top: 18px; right: 18px; width: 56px; height: 56px; }\n.ws-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 20px; border-radius: 16px; border: 0; cursor: pointer;\n  font: inherit; font-weight: 800; font-size: 1em; background: var(--ws-accent); color: var(--ws-accent-ink); box-shadow: 0 10px 24px -12px var(--ws-accent); }\n.ws-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }\n.ws-btn:active { transform: translateY(1px); }\n.ws-btn:disabled { opacity: .45; cursor: default; transform: none; }\n.ws-btn[data-variant=\"soft\"] { background: var(--ws-fill-hi); color: var(--ws-ink); box-shadow: none; border: 1px solid var(--ws-line); }\n.ws-btn[data-variant=\"alt\"] { background: var(--ws-accent-2); color: white; box-shadow: 0 10px 24px -12px var(--ws-accent-2); }\n.ws-btn[data-variant=\"danger\"] { background: #d63c3c; color: white; box-shadow: 0 10px 24px -12px #d63c3c; }\n.ws-btn[data-size=\"sm\"] { min-height: 40px; padding: 0 14px; font-size: .86em; border-radius: 12px; }\n.ws-btn[data-block=\"true\"] { width: 100%; }\n.ws-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--ws-line); background: var(--ws-fill);\n  font: inherit; font-size: .86em; font-weight: 700; color: var(--ws-ink); cursor: pointer; }\n.ws-chip[aria-pressed=\"true\"] { background: var(--ws-ink); color: var(--ws-on-ink); border-color: var(--ws-ink); }\n.ws-muted { color: var(--ws-ink-soft); font-size: .86em; }\n.ws-sub { margin: 14px 0 8px; font-size: .8em; font-weight: 800; color: var(--ws-ink-soft); text-transform: uppercase; letter-spacing: .08em; }\n.ws-input { width: 100%; min-height: 52px; padding: 12px 16px; border-radius: 16px; border: 2px solid var(--ws-line); background: var(--ws-fill-hi); font: inherit; color: var(--ws-ink); outline: 0; }\n.ws-input:focus { border-color: var(--ws-accent); }\n.ws-items { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }\n.ws-item { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--ws-fill); font-size: .92em; }\n.ws-item small { display: block; color: var(--ws-ink-soft); font-size: .8em; }\n.ws-badge { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; font-size: .74em; font-weight: 800; background: var(--ws-chip); color: var(--ws-ink); white-space: nowrap; }\n.ws-badge[data-tone=\"good\"] { background: rgba(47,191,113,.18); color: var(--ws-good); }\n.ws-badge[data-tone=\"warn\"] { background: rgba(240,160,30,.2); color: var(--ws-warn); }\n.ws-badge[data-tone=\"bad\"] { background: rgba(214,60,60,.16); color: var(--ws-bad); }\n.ws-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 8px; }\n.ws-steps i { height: 6px; border-radius: 3px; background: var(--ws-line); }\n.ws-steps i[data-on=\"true\"] { background: var(--ws-accent); }\n.ws-steps i[data-now=\"true\"] { background: linear-gradient(90deg, var(--ws-accent), rgba(255,255,255,.7), var(--ws-accent)); background-size: 200% 100%; animation: ws-shimmer 1.1s linear infinite; }\n@keyframes ws-shimmer { to { background-position: -200% 0 } }\n.ws-empty { padding: 16px; text-align: center; color: var(--ws-ink-soft); font-size: .9em; border: 2px dashed var(--ws-line); border-radius: 16px; }\n.ws-split { display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: center; }\n.ws-big { font-size: 3em; font-weight: 800; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }\n.ws-switch { position: relative; width: 52px; height: 30px; border-radius: 999px; border: 0; background: var(--ws-line); cursor: pointer; flex: none; }\n.ws-switch::after { content: \"\"; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: white; box-shadow: 0 2px 6px rgba(0,0,0,.2); transition: transform .25s cubic-bezier(.3,1.5,.4,1); }\n.ws-switch[aria-checked=\"true\"] { background: var(--ws-accent-2); }\n.ws-switch[aria-checked=\"true\"]::after { transform: translateX(22px); }\n.ws-thread { display: grid; gap: 8px; max-height: 260px; overflow-y: auto; padding: 4px; }\n.ws-msg { max-width: 85%; padding: 10px 14px; border-radius: 18px; font-size: .92em; line-height: 1.35; background: var(--ws-solid); justify-self: start; border-bottom-left-radius: 6px; }\n.ws-msg[data-me=\"true\"] { justify-self: end; background: var(--ws-accent); color: var(--ws-accent-ink); border-bottom-left-radius: 18px; border-bottom-right-radius: 6px; }\n.ws-msg[data-kind=\"help\"] { background: #d63c3c; color: white; }\n.ws-msg[data-kind=\"approval\"] { background: var(--ws-fill-hi); border: 2px dashed var(--ws-accent); }\n.ws-msg img { display: block; width: 100%; border-radius: 12px; margin-bottom: 6px; }\n.ws-msg small { display: block; opacity: .7; font-size: .76em; margin-top: 3px; }\n.ws-care-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }\n.ws-care-actions .ws-btn { flex-direction: column; min-height: 84px; font-size: .86em; gap: 2px; }\n.ws-care-actions .ws-btn span { font-size: 28px; }\n.ws-avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 1.2em; color: white; background: linear-gradient(135deg, var(--ws-accent-2), var(--ws-accent)); flex: none; }\n.ws-cupviz svg { width: 110px; height: 170px; display: block; }\n.ws-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }\n.ws-gallery figure { margin: 0; position: relative; border-radius: 14px; overflow: hidden; background: var(--ws-fill); }\n.ws-gallery img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; }\n.ws-gallery figcaption { padding: 6px 8px; font-size: .78em; display: flex; justify-content: space-between; align-items: center; gap: 6px; }\n.ws-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }\n.ws-key { display: grid; justify-items: center; align-content: start; gap: 6px; text-align: center; padding: 10px; border-radius: 14px; background: var(--ws-fill); font-size: .8em; }\n.ws-key kbd { min-width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: var(--ws-solid); border: 1px solid var(--ws-line); box-shadow: 0 3px 0 var(--ws-line); font: 800 1.1em var(--ws-font); }\n.ws-key b { font-size: 1.05em; }\n.ws-key[data-hot=\"true\"] kbd { animation: ws-press .4s ease; }\n@keyframes ws-press { 40% { transform: translateY(3px); box-shadow: none; background: var(--ws-accent); color: white } }\n.ws-ring { width: 54px; height: 54px; flex: none; }\n.ws-task { display: flex; gap: 10px; align-items: center; padding: 8px 4px; font-size: .92em; }\n.ws-task i { width: 26px; height: 26px; flex: none; border-radius: 50%; border: 2.5px solid var(--ws-line); display: grid; place-items: center; font-style: normal; font-size: 14px; color: white; transition: all .3s cubic-bezier(.3,1.5,.4,1); }\n.ws-task[data-done=\"true\"] i { background: var(--ws-accent-2); border-color: var(--ws-accent-2); transform: scale(1.08); }\n.ws-task[data-done=\"true\"] span { color: var(--ws-ink-soft); text-decoration: line-through; text-decoration-thickness: 2px; }\n.ws-project { padding: 12px; border-radius: 16px; background: var(--ws-fill); margin-bottom: 10px; }\n.ws-project-head { display: flex; align-items: center; gap: 12px; }\n.ws-project-head b { font-size: 1.02em; }\n.ws-chart { width: 100%; height: auto; display: block; overflow: visible; }\n.ws-chart text { font: 600 11px var(--ws-font); fill: var(--ws-ink-soft); }\n.ws-chart .ws-mark { fill: var(--ws-accent); transition: opacity .2s; }\n.ws-chart .ws-mark:hover { opacity: .75; }\n.ws-chart .ws-line { fill: none; stroke: var(--ws-accent-2); stroke-width: 2; }\n.ws-chart .ws-pt { fill: var(--ws-accent-2); stroke: var(--ws-solid); stroke-width: 2; }\n.ws-chart .ws-grid-line { stroke: var(--ws-line); stroke-width: 1; }\n.ws-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }\n.ws-stat { padding: 10px 12px; border-radius: 14px; background: var(--ws-fill); }\n.ws-stat b { display: block; font-size: 1.6em; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }\n.ws-stat small { color: var(--ws-ink-soft); font-size: .78em; }\n.ws-drink { display: grid; grid-template-columns: 90px 1fr; gap: 14px; align-items: center; margin: 12px 0; padding: 12px; border-radius: 18px; background: var(--ws-fill); }\n.ws-drink svg { width: 90px; height: 140px; }\n.ws-opts { display: grid; gap: 8px; }\n.ws-sweet { display: flex; gap: 6px; }\n.ws-sweet button { width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid var(--ws-line); background: var(--ws-fill-hi); cursor: pointer; font-size: 16px; }\n.ws-sweet button[aria-pressed=\"true\"] { background: var(--ws-accent); border-color: var(--ws-accent); }\n.ws-tool { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 14px; background: var(--ws-fill); font-size: .88em; }\n.ws-tool code { font: 600 .78em ui-monospace, Menlo, monospace; color: var(--ws-ink-soft); }\n.ws-log { display: grid; gap: 6px; font-size: .82em; max-height: 220px; overflow-y: auto; }\n.ws-log div { padding: 8px 10px; border-radius: 12px; background: var(--ws-fill); border-left: 4px solid var(--ws-accent-2); }\n.ws-log div[data-ok=\"false\"] { border-left-color: #d63c3c; }\n.ws-market { display: grid; gap: 8px; }\n.ws-listing { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 10px; border-radius: 14px; background: var(--ws-fill); }\n.ws-listing-art { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: white; font-weight: 800; font-size: 1.2em; }\n.ws-listing b { display: block; font-size: .95em; }\n.ws-listing small { display: block; color: var(--ws-ink-soft); font-size: .78em; line-height: 1.3; }\n\n/* interaction ribbon and toasts */\n.ws-ribbon { position: absolute; z-index: 6; top: 92px; left: 50%; transform: translateX(-50%); display: grid; gap: 6px; justify-items: center; pointer-events: none; }\n.ws-link { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: .86em; font-weight: 700; animation: ws-link 6.4s ease forwards; }\n.ws-link .ws-flow { position: relative; width: 46px; height: 4px; border-radius: 2px; background: var(--ws-line); overflow: hidden; }\n.ws-link .ws-flow::after { content: \"\"; position: absolute; inset: 0; width: 40%; border-radius: 2px; background: var(--ws-accent); animation: ws-flow 1s ease-in-out infinite; }\n@keyframes ws-flow { from { transform: translateX(-100%) } to { transform: translateX(260%) } }\n@keyframes ws-link { 0% { opacity: 0; transform: translateY(-10px) scale(.9) } 8%, 85% { opacity: 1; transform: none } 100% { opacity: 0; transform: translateY(-6px) } }\n.ws-toasts { position: absolute; z-index: 7; left: 50%; bottom: calc(var(--ws-dock-h) + 30px); transform: translateX(-50%); display: grid; gap: 8px; justify-items: center; pointer-events: none; width: min(560px, 90%); }\n.ws-toast { display: flex; align-items: center; gap: 12px; padding: 12px 18px; font-weight: 700; font-size: .98em; animation: ws-toast 5.2s ease forwards; background: var(--ws-glass-strong); }\n.ws-toast span { font-size: 26px; }\n.ws-toast[data-tone=\"good\"] { box-shadow: 0 0 0 2px rgba(47,191,113,.5), 0 18px 50px -18px var(--ws-shadow); }\n.ws-toast[data-tone=\"warn\"] { box-shadow: 0 0 0 3px rgba(214,60,60,.6), 0 18px 50px -18px var(--ws-shadow); }\n@keyframes ws-toast { 0% { opacity: 0; transform: translateY(20px) scale(.95) } 6%, 90% { opacity: 1; transform: none } 100% { opacity: 0; transform: translateY(10px) } }\n\n/* dock */\n.ws-dock { position: absolute; z-index: 8; left: 16px; right: 16px; bottom: 16px; display: grid; grid-template-columns: 1fr clamp(280px, 100% - 568px, 440px); gap: 14px; align-items: end; pointer-events: none; }\n.ws-dock > * { pointer-events: auto; }\n.ws-mic { position: absolute; z-index: 8; left: 50%; top: 50%; margin: -156px 0 0 -156px; width: 312px; height: 312px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; font-size: 120px; color: white;\n  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, color-mix(in srgb, var(--ws-accent) 70%, white) 55%, transparent), color-mix(in srgb, var(--ws-accent) 55%, transparent) 60%, color-mix(in srgb, color-mix(in srgb, var(--ws-accent) 70%, black) 55%, transparent));\n  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);\n  box-shadow: 0 18px 40px -14px color-mix(in srgb, var(--ws-accent) 60%, transparent), 0 0 0 15px color-mix(in srgb, var(--ws-fill-hi) 45%, transparent); }\n.ws-mic::before, .ws-mic::after { content: \"\"; position: absolute; inset: -6px; border-radius: 50%; border: 3px solid var(--ws-accent); opacity: 0; }\n.ws-mic[data-on=\"true\"]::before { animation: ws-ripple 1.6s ease-out infinite; }\n.ws-mic[data-on=\"true\"]::after { animation: ws-ripple 1.6s ease-out .8s infinite; }\n@keyframes ws-ripple { from { transform: scale(1); opacity: .8 } to { transform: scale(1.7); opacity: 0 } }\n.ws-mic svg { width: 126px; height: 126px; }\n.ws-mic-face { position: relative; display: grid; place-items: center; width: 100%; height: 100%; font-size: 174px; line-height: 1; animation: ws-in .45s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-mic-face img { width: 252px; height: 252px; border-radius: 50%; object-fit: cover; }\n.ws-mic .ws-mic-face .ws-mic-badge { position: absolute; right: 0; bottom: 0; width: 90px; height: 90px; padding: 16px; border-radius: 50%; background: var(--ws-accent); box-shadow: 0 0 0 3px var(--ws-fill-hi); }\n.ws-mic-face { padding-bottom: 40px; }\n.ws-mic-time { position: absolute; left: 0; right: 0; bottom: 30px; display: grid; justify-items: center; gap: 1px; font-size: 20px; font-weight: 800; line-height: 1.1; color: #1d1d24; font-variant-numeric: tabular-nums; pointer-events: none; }\n.ws-mic-time span { font-size: 12px; font-weight: 700; opacity: .8; }\n.ws-mic .ws-mic-level { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; pointer-events: none; }\n.ws-mic .ws-mic-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }\n.ws-mic-arc text { font-size: 7.6px; font-weight: 800; letter-spacing: .04em; fill: var(--ws-ink); paint-order: stroke; stroke: var(--ws-halo); stroke-width: .9px; stroke-linejoin: round; }\n.ws-mic small { display: none; position: absolute; bottom: -48px; font-size: 24px; font-weight: 800; color: var(--ws-ink); white-space: nowrap; letter-spacing: .02em; text-shadow: 0 1px 2px var(--ws-halo); }\n.ws-talk { min-width: 0; padding: 10px; display: grid; gap: 10px; }\n.ws-agents { position: absolute; z-index: 4; top: 92px; left: 16px; width: 104px; max-height: calc(100% - 92px - var(--ws-dock-h) - 30px); display: flex; flex-direction: column; align-items: center; gap: 10px;\n  padding: 6px 0 12px; border-radius: 50px; overflow-y: auto; scrollbar-width: none; }\n.ws-agent { position: relative; display: grid; justify-items: center; gap: 5px; width: 96px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 700; font-size: .78em; color: var(--ws-ink); flex: none; }\n.ws-agent-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 5px; }\n.ws-agents .ws-agent-face { width: 88px; height: 88px; font-size: 62px; box-shadow: 0 0 0 3px var(--ws-fill-hi); transition: box-shadow .25s, transform .25s cubic-bezier(.3,1.5,.4,1); }\n.ws-me { cursor: default; }\n.ws-me .ws-agent-face { --a: var(--ws-accent-2); }\n.ws-agent.ws-me:hover .ws-agent-face { transform: none; }\n.ws-agent:hover .ws-agent-face { transform: scale(1.06); }\n.ws-agent[aria-pressed=\"true\"] .ws-agent-face { box-shadow: 0 0 0 3px var(--ws-solid), 0 0 0 6px var(--a, var(--ws-accent)); }\n.ws-agent[aria-pressed=\"true\"] .ws-agent-name { margin-top: 2px; color: var(--ws-ink); text-decoration: underline 3px var(--a, var(--ws-accent)); text-underline-offset: 4px; }\n.ws-agents .ws-think { position: absolute; top: 2px; right: 2px; margin: 0; padding: 3px 5px; border-radius: 999px; background: var(--ws-solid); }\n.ws-talk-head { display: flex; align-items: center; gap: 8px; font-size: .9em; color: var(--ws-ink-soft); }\n.ws-talk-head b { color: var(--ws-ink); }\n.ws-more-wrap { position: relative; margin-left: auto; flex: none; }\n.ws-more { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--ws-fill-hi); color: var(--ws-ink); display: grid; place-items: center; cursor: pointer; }\n.ws-more:hover, .ws-more[aria-expanded=\"true\"] { background: var(--ws-solid); }\n.ws-root[data-mode=\"dark\"] .ws-more { background: rgba(0,0,0,.45); }\n.ws-root[data-mode=\"dark\"] .ws-more:hover, .ws-root[data-mode=\"dark\"] .ws-more[aria-expanded=\"true\"] { background: #000; }\n.ws-more-menu { position: absolute; z-index: 12; right: 0; bottom: calc(100% + 8px); min-width: 200px; padding: 6px; background: var(--ws-solid); display: grid; gap: 2px; animation: ws-in .25s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-more-menu button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: none; font: inherit; font-size: .95em; font-weight: 700; color: var(--ws-ink); text-align: left; cursor: pointer; }\n.ws-more-menu button:hover { background: var(--ws-fill-hi); }\n.ws-more-on { margin-left: auto; font-size: .75em; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--ws-accent); color: var(--ws-accent-ink); }\n.ws-talk-to { font-size: 1.25em; }\n.ws-talk-to small { font-size: .9em; font-weight: 600; color: var(--ws-ink-soft); }\n.ws-agent-face { position: relative; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; background: var(--a, var(--ws-accent)); color: white; overflow: hidden; }\n.ws-agent-face img { width: 100%; height: 100%; object-fit: cover; }\n.ws-agent[data-speaking=\"true\"] .ws-agent-face { animation: ws-speak .5s ease-in-out infinite alternate; box-shadow: 0 0 0 3px var(--ws-solid), 0 0 0 8px color-mix(in srgb, var(--a) 45%, transparent); }\n@keyframes ws-speak { to { transform: scale(1.1) } }\n.ws-agent small { display: block; font-size: .72em; font-weight: 600; color: var(--ws-ink-soft); }\n.ws-think { display: inline-flex; gap: 3px; margin-left: 2px; }\n.ws-think i { width: 6px; height: 6px; border-radius: 50%; background: var(--a, var(--ws-accent)); animation: ws-bounce 1s ease-in-out infinite; }\n.ws-think i:nth-child(2) { animation-delay: .15s } .ws-think i:nth-child(3) { animation-delay: .3s }\n@keyframes ws-bounce { 0%, 80%, 100% { transform: translateY(0); opacity: .4 } 40% { transform: translateY(-5px); opacity: 1 } }\n.ws-compose { display: flex; gap: 8px; align-items: center; }\n.ws-compose .ws-input { flex: 1; min-height: 58px; font-size: 1.05em; border-radius: 18px; }\n.ws-send { width: 58px; height: 58px; border-radius: 18px; border: 0; background: var(--ws-ink); color: var(--ws-on-ink); cursor: pointer; display: grid; place-items: center; flex: none; }\n.ws-send svg { width: 24px; height: 24px; }\n.ws-suggest { grid-column: 1; margin-left: var(--ws-lower-shift, 0px); margin-bottom: 40px; display: flex; flex-wrap: wrap; align-content: flex-end; gap: 8px; min-width: 0; }\n.ws-talk { grid-column: 2; }\n.ws-suggest button { flex: none; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px dashed var(--ws-line); background: var(--ws-fill-hi); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 6px 18px -12px var(--ws-shadow); font: inherit; font-size: .82em; font-weight: 600; color: var(--ws-ink); cursor: pointer; }\n.ws-suggest button:hover { background: var(--ws-solid); border-style: solid; }\n.ws-suggest .ws-suggest-help { width: 38px; height: 38px; padding: 0; display: grid; place-items: center; border-radius: 50%; border-style: solid; font-size: 1.05em; font-weight: 800; }\n.ws-suggest .ws-suggest-help[aria-pressed=\"false\"] { background: var(--ws-glass-strong); }\n/* Change Seasons only while the greeting (and the season button in it) is hidden: closed with its X, or in the narrow layout. */\n.ws-suggest .ws-suggest-season { display: none; }\n.ws-root[data-hello=\"hidden\"] .ws-hello { display: none; }\n.ws-root[data-hello=\"hidden\"] .ws-suggest .ws-suggest-season { display: inline-flex; }\n@media (max-width: 820px) { .ws-suggest .ws-suggest-season { display: inline-flex; } }\n.ws-hello[data-open=\"true\"] { padding-right: 10px; }\n.ws-suggest .ws-suggest-season { align-items: center; gap: 6px; border-style: solid; font-weight: 700; }\n.ws-suggest-season span { font-size: 1.25em; line-height: 1; }\n.ws-hello-x { align-self: center; width: 30px; height: 30px; margin-left: 2px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--ws-line); background: var(--ws-fill); color: var(--ws-ink); cursor: pointer; }\n.ws-hello-x:hover { background: var(--ws-solid); }\n.ws-chat { position: absolute; z-index: 7; top: 144px; right: 16px; bottom: calc(var(--ws-dock-h) + 30px); width: min(440px, calc(100% - 600px)); min-width: 280px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; overflow: hidden; pointer-events: none; }\n.ws-chat > * { flex: none; }\n.ws-chat-head { position: absolute; z-index: 8; top: 92px; right: 16px; width: min(440px, calc(100% - 600px)); min-width: 280px; height: 40px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; pointer-events: none; }\n.ws-chat-head > * { pointer-events: auto; }\n/* While its ⋯ menu is open, the row sits above the Talk to panel and the left panel, so the menu is never covered. */\n.ws-chat-head[data-menu-open=\"true\"] { z-index: 12; }\n.ws-chat-head .ws-more-wrap { margin-left: 0; }\n.ws-chat-brand { margin-left: auto; margin-right: 4px; font-size: 1.5em; line-height: 1; color: #fff; text-shadow: 0 1px 10px rgba(0,0,0,.55); pointer-events: none; white-space: nowrap; }\n/* In light mode a deeper shadow keeps the white name readable over the bright garden. */\n.ws-root[data-mode=\"light\"] .ws-chat-brand { text-shadow: 0 1px 2px rgba(10,25,60,.7), 0 2px 12px rgba(10,25,60,.65); }\n.ws-chat-brand b { font-weight: 800; }\n.ws-chat-brand i { font-weight: 500; font-style: italic; }\n.ws-root[data-mode] .ws-chat-head .ws-more { width: 40px; height: 40px; border: 1px solid var(--ws-line); background: var(--ws-glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 8px 24px -14px var(--ws-shadow); }\n.ws-root[data-mode] .ws-chat-head .ws-more:hover, .ws-root[data-mode] .ws-chat-head .ws-more[aria-expanded=\"true\"] { background: var(--ws-glass-strong); }\n.ws-chat-head .ws-more-menu { right: 0; left: auto; top: calc(100% + 8px); bottom: auto; }\n.ws-chat-head[data-menu=\"up\"] .ws-more-menu { top: auto; bottom: calc(100% + 8px); }\n.ws-chat-head[data-hidden=\"true\"] { visibility: hidden; }\n.ws-chat-x, .ws-chat-show { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; border-radius: 999px; border: 1px solid var(--ws-line); background: var(--ws-glass); color: var(--ws-ink); cursor: pointer; font: inherit; font-size: .86em; font-weight: 700; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 8px 24px -14px var(--ws-shadow); }\n.ws-chat-x { width: 40px; padding: 0; }\n.ws-chat-show { padding: 0 16px 0 12px; }\n.ws-chat-x:hover, .ws-chat-show:hover { background: var(--ws-glass-strong); }\n.ws-chat[data-hidden=\"true\"] { visibility: hidden; }\n.ws-chat > [data-cut=\"true\"] { visibility: hidden; }\n.ws-chat[data-open=\"true\"] { justify-content: flex-start; pointer-events: auto; overflow-y: auto; padding: 12px; scrollbar-width: thin; }\n.ws-chat[data-open=\"true\"] > :first-child { margin-top: auto; }\n.ws-bubble { display: flex; gap: 10px; align-items: flex-end; animation: ws-in .45s cubic-bezier(.2,.9,.25,1.15) both; }\n.ws-bubble .ws-agent-face { width: 36px; height: 36px; font-size: 18px; flex: none; }\n.ws-bubble p { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 10px 16px 10px 10px; border-radius: 20px; background: var(--ws-glass-strong); box-shadow: 0 10px 30px -16px var(--ws-shadow); font-size: 1em; line-height: 1.38; }\n.ws-bubble p b { display: block; font-size: .74em; color: var(--a); letter-spacing: .02em; margin-bottom: 1px; }\n.ws-bubble[data-me=\"true\"] { flex-direction: row-reverse; }\n.ws-bubble[data-me=\"true\"] p { padding: 12px 16px; background: #dedee4; color: #1d1d24; border-radius: 20px 20px 6px 20px; }\n.ws-root[data-mode=\"dark\"] .ws-bubble[data-me=\"true\"] p { background: #000; color: #fff; box-shadow: 0 10px 30px -16px var(--ws-shadow), inset 0 0 0 1px #000; }\n.ws-bubble[data-old=\"true\"] { opacity: .55; }\n.ws-interim { font-style: italic; color: var(--ws-ink-soft); }\n.ws-input[data-dictating=\"true\"] { border-color: var(--ws-accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--ws-accent) 30%, transparent); }\n.ws-dictate { position: absolute; z-index: 9; left: 50%; top: calc(50% + 190px); transform: translateX(-50%); width: min(520px, 90%); padding: 16px 22px; border-radius: 22px; display: grid; gap: 6px; text-align: center; color: var(--ws-ink); }\n.ws-dictate b { font-size: 1.5em; color: var(--ws-accent); }\n.ws-dictate .ws-card-x { top: 8px; right: 8px; }\n.ws-dictate span { font-size: 1.15em; line-height: 1.45; }\n.ws-dictate small { color: var(--ws-ink-soft); }\n.ws-dictate kbd { display: inline-block; padding: 1px 8px; margin: 0 2px; border-radius: 8px; border: 2px solid var(--ws-line); border-bottom-width: 4px; background: var(--ws-fill-hi); font: inherit; font-weight: 800; }\n\n@media (max-height: 860px) {\n  .ws-mic { width: 250px; height: 250px; margin: -125px 0 0 -125px; }\n  .ws-mic svg { width: 100px; height: 100px; }\n  .ws-mic-face { font-size: 130px; padding-bottom: 34px; }\n  .ws-mic-face img { width: 190px; height: 190px; }\n  .ws-mic .ws-mic-face .ws-mic-badge { width: 70px; height: 70px; padding: 12px; }\n  .ws-mic-time { bottom: 24px; font-size: 17px; }\n  .ws-mic-time span { font-size: 11px; }\n  .ws-mic small { bottom: -40px; font-size: 20px; }\n  .ws-dictate { top: calc(50% + 158px); }\n  .ws-mic-arc text { font-size: 8px; }\n  .ws-mic-arc path { d: path(\"M -9.2 50 A 59.2 59.2 0 0 1 109.2 50\"); }\n}\n@media (max-width: 1100px) {\n  .ws-hello small { display: none; }\n  .ws-hello b span { display: block; font-size: .8em; }\n}\n@media (max-width: 1100px) {\n  .ws-panel { width: min(480px, calc(100% - 142px)); }\n  .ws-chat, .ws-chat-head { width: min(360px, calc(100% - 540px)); }\n  .ws-dock { grid-template-columns: 1fr clamp(280px, 100% - 508px, 360px); }\n}\n@media (max-width: 820px) {\n  .ws-panel { left: 96px; width: calc(100% - 112px); z-index: 9; }\n  .ws-chat { top: 128px; left: 96px; width: auto; }\n  .ws-chat-head { top: 80px; left: 96px; width: auto; min-width: 0; }\n  /* The agents column at 60% of its size, so the panel and conversation get the room. */\n  /* The tabs row keeps only My Desktop, Caregiver and More; the More menu drops down on the left, clear of the buttons on the right. */\n  .ws-tabs { right: auto; overflow: visible; gap: 6px; }\n  .ws-tabs .ws-tab-extra { display: none; }\n  .ws-tab-narrow, .ws-tabs-more { display: block; }\n  .ws-tab-narrow { display: inline-flex; }\n  .ws-agents { width: 70px; gap: 6px; padding: 8px 0 10px; border-radius: 35px; }\n  .ws-agent { width: 58px; gap: 3px; font-size: .62em; }\n  .ws-agent-name { margin-bottom: 3px; }\n  .ws-agents .ws-agent-face { width: 53px; height: 53px; font-size: 37px; }\n  .ws-agents .ws-think { top: 0; right: 0; padding: 2px 3px; }\n  .ws-hello { display: none; }\n  /* The greeting is hidden here, but the seasons it holds open over the dock from the Change Seasons button. */\n  .ws-hello[data-open=\"true\"] { display: flex; left: 50%; transform: translateX(-50%); bottom: calc(var(--ws-dock-h) + 30px); }\n  .ws-mic-time { display: none; }\n  .ws-mic-face { padding-bottom: 0; }\n  .ws-clock, .ws-hello small { display: none; }\n  .ws-hello b span { display: block; font-size: .8em; }\n  .ws-root { --ws-dock-h: calc(170px + 26px * var(--ws-scale)); }\n  .ws-dock { padding-left: 100px; grid-template-columns: 1fr; }\n  .ws-talk { grid-column: 1; }\n  .ws-suggest { grid-column: 1; grid-row: 2; margin-bottom: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }\n  .ws-dictate { top: auto; bottom: calc(var(--ws-dock-h) + 30px); }\n  .ws-mic { left: 22px; top: auto; bottom: 50px; margin: 0; width: 80px; height: 80px; font-size: 40px; box-shadow: 0 18px 40px -14px var(--ws-accent), 0 0 0 6px var(--ws-fill-hi); }\n  .ws-mic svg { width: 42px; height: 42px; }\n  .ws-mic-face { font-size: 44px; }\n  .ws-mic-face img { width: 64px; height: 64px; }\n  .ws-mic .ws-mic-face .ws-mic-badge { width: 30px; height: 30px; padding: 5px; }\n  .ws-mic small { display: block; bottom: -24px; font-size: 12px; }\n  .ws-mic .ws-mic-arc { display: none; }\n}\n/* The talk circle's close X, up and to the right of the circle, and the expand button on the small corner button it closes to. */\n.ws-mic-x { position: absolute; z-index: 9; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--ws-line); background: var(--ws-glass-strong); color: var(--ws-ink); cursor: pointer; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 16px -8px var(--ws-shadow); }\n.ws-mic-x:hover { background: var(--ws-solid); }\n.ws-mic-x { width: 38px; height: 38px; left: calc(50% + 100px); top: calc(50% - 138px); }\n/* The talk circle closed: no circle and no corner button; the microphone moves into the talk box, before \"Talk to\". */\n.ws-root[data-mic=\"small\"] .ws-mic { display: none; }\n.ws-root[data-mic=\"small\"] .ws-dock { padding-left: 0; }\n.ws-root[data-mic=\"small\"] .ws-dictate { top: auto; bottom: calc(var(--ws-dock-h) + 30px); }\n.ws-talk-mic { position: relative; flex: none; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--ws-accent); color: var(--ws-accent-ink); cursor: pointer; box-shadow: 0 6px 16px -8px var(--ws-accent); }\n.ws-talk-mic:hover { filter: brightness(1.08); }\n.ws-talk-mic:disabled { opacity: .5; cursor: default; }\n.ws-talk-mic[data-on=\"true\"]::after { content: \"\"; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--ws-accent); animation: ws-ripple 1.6s ease-out infinite; }\n@media (max-height: 860px) {\n  .ws-mic-x { left: calc(50% + 80px); top: calc(50% - 116px); }\n}\n@media (max-width: 820px) {\n  .ws-mic-x { display: none; }\n}\n@media (max-width: 480px) {\n  .ws-top { gap: 8px; }\n  .ws-tabs .ws-tab-care { width: 40px; padding: 0; justify-content: center; }\n  .ws-tabs .ws-tab-care .ws-tab-name { display: none; }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ws-root *, .ws-root *::before, .ws-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }\n  .ws-drift { display: none; }\n}\n", rf = [
 	"react",
 	"pages",
 	"host"
@@ -17710,7 +17758,7 @@ function of(e) {
 	let r = (e) => V.log("page", `error: ${e.message}${e.filename ? ` (${e.filename.split("/").pop()}:${e.lineno})` : ""}`, "error"), i = (e) => V.log("page", `unhandled rejection: ${me(e.reason)}`, "error");
 	window.addEventListener("error", r), window.addEventListener("unhandledrejection", i), e.effect?.(() => () => {
 		window.removeEventListener("error", r), window.removeEventListener("unhandledrejection", i);
-	}), V.log("start", `WorldSeasons 1.154 started at ${location.protocol}//${location.host}`);
+	}), V.log("start", `WorldSeasons 1.158 started at ${location.protocol}//${location.host}`);
 	let a = E(), o = { current: null }, s = te(a, o), c = async (t) => {
 		let n = await e.host.request({
 			url: t.url,
@@ -17733,7 +17781,7 @@ function of(e) {
 	};
 	e.pages.register({
 		id: "main",
-		title: "WorldSeasons 1.154",
+		title: "WorldSeasons 1.158",
 		layout: "workspace",
 		primary: !0,
 		icon: af,

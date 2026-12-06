@@ -36,6 +36,8 @@ export const styles = `
 .ws-move-what small { display: block; font-size: .78em; font-weight: 600; color: var(--ws-ink-soft); white-space: nowrap; }
 .ws-move-turn { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--ws-line); background: var(--ws-fill); color: var(--ws-ink); cursor: pointer; }
 .ws-move-turn:hover { background: var(--ws-fill-hi); }
+.ws-move-delete { white-space: nowrap; }
+.ws-move-delete:not([data-variant]) { background: var(--ws-fill); color: var(--ws-bad); border: 1px solid var(--ws-line); box-shadow: none; }
 .ws-drift { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .ws-drift span { position: absolute; top: -8%; font-size: 26px; opacity: .8; animation: ws-fall linear infinite; filter: drop-shadow(0 4px 6px rgba(0,0,0,.12)); }
 @keyframes ws-fall { 0% { transform: translate3d(0,-10vh,0) rotate(0) } 100% { transform: translate3d(var(--dx, 40px), 115vh, 0) rotate(var(--rot, 360deg)) } }
@@ -49,7 +51,8 @@ export const styles = `
 /* top bar */
 .ws-top { position: absolute; z-index: 10; top: 16px; left: 16px; right: 16px; display: flex; align-items: center; gap: 12px; pointer-events: none; }
 .ws-top > * { pointer-events: auto; }
-.ws-hello { position: absolute; z-index: 6; left: 50%; top: calc(50% + 190px); transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 10px 18px 10px 12px; }
+/* Lower left, just above the idea buttons; app.tsx measures --ws-hello-bottom and --ws-lower-shift (room for the agents column). */
+.ws-hello { position: absolute; z-index: 6; left: calc(16px + var(--ws-lower-shift, 0px)); bottom: var(--ws-hello-bottom, calc(var(--ws-dock-h) - 40px)); display: flex; align-items: center; gap: 14px; padding: 10px 18px 10px 12px; }
 .ws-hello-icon { flex: none; border: 0; padding: 0; cursor: pointer; width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; font-size: 28px; background: linear-gradient(135deg, var(--ws-accent), var(--ws-accent-2)); box-shadow: 0 6px 18px -6px var(--ws-accent); }
 .ws-hello-seasons { display: flex; gap: 10px; }
 .ws-hello-season { width: 48px; height: 48px; border-radius: 16px; border: 0; padding: 0; display: grid; place-items: center; font-size: 28px; background: var(--ws-fill-hi); cursor: pointer; animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }
@@ -373,10 +376,12 @@ export const styles = `
 .ws-compose .ws-input { flex: 1; min-height: 58px; font-size: 1.05em; border-radius: 18px; }
 .ws-send { width: 58px; height: 58px; border-radius: 18px; border: 0; background: var(--ws-ink); color: var(--ws-on-ink); cursor: pointer; display: grid; place-items: center; flex: none; }
 .ws-send svg { width: 24px; height: 24px; }
-.ws-suggest { grid-column: 1; margin-bottom: 40px; display: flex; flex-wrap: wrap; align-content: flex-end; gap: 8px; min-width: 0; }
+.ws-suggest { grid-column: 1; margin-left: var(--ws-lower-shift, 0px); margin-bottom: 40px; display: flex; flex-wrap: wrap; align-content: flex-end; gap: 8px; min-width: 0; }
 .ws-talk { grid-column: 2; }
 .ws-suggest button { flex: none; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px dashed var(--ws-line); background: var(--ws-fill-hi); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 6px 18px -12px var(--ws-shadow); font: inherit; font-size: .82em; font-weight: 600; color: var(--ws-ink); cursor: pointer; }
 .ws-suggest button:hover { background: var(--ws-solid); border-style: solid; }
+.ws-suggest .ws-suggest-help { width: 38px; height: 38px; padding: 0; display: grid; place-items: center; border-radius: 50%; border-style: solid; font-size: 1.05em; font-weight: 800; }
+.ws-suggest .ws-suggest-help[aria-pressed="false"] { background: var(--ws-glass-strong); }
 /* Change Seasons only while the greeting (and the season button in it) is hidden: closed with its X, or in the narrow layout. */
 .ws-suggest .ws-suggest-season { display: none; }
 .ws-root[data-hello="hidden"] .ws-hello { display: none; }
@@ -391,6 +396,8 @@ export const styles = `
 .ws-chat > * { flex: none; }
 .ws-chat-head { position: absolute; z-index: 8; top: 92px; right: 16px; width: min(440px, calc(100% - 600px)); min-width: 280px; height: 40px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; pointer-events: none; }
 .ws-chat-head > * { pointer-events: auto; }
+/* While its ⋯ menu is open, the row sits above the Talk to panel and the left panel, so the menu is never covered. */
+.ws-chat-head[data-menu-open="true"] { z-index: 12; }
 .ws-chat-head .ws-more-wrap { margin-left: 0; }
 .ws-chat-brand { margin-left: auto; margin-right: 4px; font-size: 1.5em; line-height: 1; color: #fff; text-shadow: 0 1px 10px rgba(0,0,0,.55); pointer-events: none; white-space: nowrap; }
 /* In light mode a deeper shadow keeps the white name readable over the bright garden. */
@@ -400,7 +407,7 @@ export const styles = `
 .ws-root[data-mode] .ws-chat-head .ws-more { width: 40px; height: 40px; border: 1px solid var(--ws-line); background: var(--ws-glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 8px 24px -14px var(--ws-shadow); }
 .ws-root[data-mode] .ws-chat-head .ws-more:hover, .ws-root[data-mode] .ws-chat-head .ws-more[aria-expanded="true"] { background: var(--ws-glass-strong); }
 .ws-chat-head .ws-more-menu { right: 0; left: auto; top: calc(100% + 8px); bottom: auto; }
-.ws-chat-head[data-at="bottom"] .ws-more-menu { top: auto; bottom: calc(100% + 8px); }
+.ws-chat-head[data-menu="up"] .ws-more-menu { top: auto; bottom: calc(100% + 8px); }
 .ws-chat-head[data-hidden="true"] { visibility: hidden; }
 .ws-chat-x, .ws-chat-show { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; border-radius: 999px; border: 1px solid var(--ws-line); background: var(--ws-glass); color: var(--ws-ink); cursor: pointer; font: inherit; font-size: .86em; font-weight: 700; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 8px 24px -14px var(--ws-shadow); }
 .ws-chat-x { width: 40px; padding: 0; }
@@ -436,7 +443,7 @@ export const styles = `
   .ws-mic-time { bottom: 24px; font-size: 17px; }
   .ws-mic-time span { font-size: 11px; }
   .ws-mic small { bottom: -40px; font-size: 20px; }
-  .ws-hello, .ws-dictate { top: calc(50% + 158px); }
+  .ws-dictate { top: calc(50% + 158px); }
   .ws-mic-arc text { font-size: 8px; }
   .ws-mic-arc path { d: path("M -9.2 50 A 59.2 59.2 0 0 1 109.2 50"); }
 }
@@ -466,7 +473,7 @@ export const styles = `
   .ws-agents .ws-think { top: 0; right: 0; padding: 2px 3px; }
   .ws-hello { display: none; }
   /* The greeting is hidden here, but the seasons it holds open over the dock from the Change Seasons button. */
-  .ws-hello[data-open="true"] { display: flex; top: auto; bottom: calc(var(--ws-dock-h) + 30px); }
+  .ws-hello[data-open="true"] { display: flex; left: 50%; transform: translateX(-50%); bottom: calc(var(--ws-dock-h) + 30px); }
   .ws-mic-time { display: none; }
   .ws-mic-face { padding-bottom: 0; }
   .ws-clock, .ws-hello small { display: none; }
