@@ -159,14 +159,15 @@ export const styles = `
 .ws-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .ws-check { display: grid; grid-template-columns: 30px 40px 1fr auto; align-items: center; gap: 10px; min-height: 58px; padding: 6px 10px; border-radius: 16px; cursor: pointer; user-select: none; }
 .ws-check:hover { background: var(--ws-fill); }
-.ws-check-box { display: grid; place-items: center; cursor: pointer; align-self: stretch; }
+.ws-check-box { display: grid; place-items: center; cursor: pointer; align-self: stretch; padding: 0; border: 0; background: none; color: inherit; }
+button.ws-check { width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; }
 .ws-check-open { grid-column: 2 / -1; display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 10px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
-.ws-check input { position: absolute; opacity: 0; pointer-events: none; }
 .ws-box { width: 30px; height: 30px; border-radius: 10px; border: 2.5px solid var(--ws-line); background: var(--ws-solid); display: grid; place-items: center; transition: all .25s cubic-bezier(.3,1.5,.4,1); }
 .ws-box svg { width: 18px; height: 18px; stroke: white; stroke-width: 3.4; fill: none; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .3s ease .05s; }
-.ws-check input:checked + .ws-box { background: var(--ws-accent); border-color: var(--ws-accent); transform: scale(1.06); }
-.ws-check input:checked + .ws-box svg { stroke-dashoffset: 0; }
-.ws-check input:focus-visible + .ws-box { outline: 3px solid var(--ws-accent-2); outline-offset: 2px; }
+.ws-check [aria-checked="true"] > .ws-box, .ws-check[aria-checked="true"] > .ws-box { background: var(--ws-accent); border-color: var(--ws-accent); transform: scale(1.06); }
+.ws-check [aria-checked="true"] > .ws-box svg, .ws-check[aria-checked="true"] > .ws-box svg { stroke-dashoffset: 0; }
+.ws-check-box:focus-visible, button.ws-check:focus-visible { outline: none; }
+.ws-check-box:focus-visible > .ws-box, button.ws-check:focus-visible > .ws-box { outline: 3px solid var(--ws-accent-2); outline-offset: 2px; }
 .ws-check-icon { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; font-size: 22px; background: var(--ws-chip); }
 .ws-check-text b { display: block; font-size: .98em; line-height: 1.15; }
 .ws-check-text small { display: block; color: var(--ws-ink-soft); font-size: .78em; line-height: 1.25; margin-top: 2px; }

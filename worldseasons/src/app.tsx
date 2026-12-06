@@ -32,10 +32,10 @@ function Check(props: { checked: boolean; onChange(): void; onOpen?(): void; ico
     return (
       <li>
         <div className="ws-check">
-          <label className="ws-check-box" aria-label={`${props.title} on`}>
-            <input type="checkbox" checked={props.checked} onChange={props.onChange} />
+          {/* A button, not a label around a hidden input: a label's click reached the input but React's change was lost */}
+          <button type="button" role="checkbox" aria-checked={props.checked} className="ws-check-box" aria-label={`${props.title} on`} onClick={props.onChange}>
             <span className="ws-box"><Tick /></span>
-          </label>
+          </button>
           <button type="button" className="ws-check-open" onClick={props.onOpen} aria-label={`Open ${props.title}`}>
             <span className="ws-check-icon" aria-hidden="true">{props.icon}</span>
             <span className="ws-check-text"><b>{props.title}</b>{props.detail && <small>{props.detail}</small>}</span>
@@ -47,13 +47,12 @@ function Check(props: { checked: boolean; onChange(): void; onOpen?(): void; ico
   }
   return (
     <li>
-      <label className="ws-check">
-        <input type="checkbox" checked={props.checked} onChange={props.onChange} />
+      <button type="button" role="checkbox" aria-checked={props.checked} className="ws-check" onClick={props.onChange}>
         <span className="ws-box"><Tick /></span>
         <span className="ws-check-icon" aria-hidden="true">{props.icon}</span>
         <span className="ws-check-text"><b>{props.title}</b>{props.detail && <small>{props.detail}</small>}</span>
         {props.kbd ? <span className="ws-kbd" aria-hidden="true">{props.kbd}</span> : <span />}
-      </label>
+      </button>
     </li>
   );
 }
@@ -479,6 +478,8 @@ export function createApp(d: Deps) {
       void check();
       // Each page load starts with the My Desktop panel closed; a tab or the ☰ button opens it.
       if (d.store.get().settings.panel) d.store.update((st) => ({ settings: { ...st.settings, panel: false } }));
+      // In Spring, each page load starts with Garden Layout Planning on, so the 3D garden is what's behind the controls.
+      if (d.spring && !d.store.get().active.includes("world")) d.store.update((st) => ({ active: ["world", ...st.active] }));
       const b = setInterval(() => { if (d.store.live().bridge !== "online") void check(); }, 45000);
       if (!d.store.get().chat.length) {
         d.store.update((st) => ({ chat: [{ id: uid("a"), from: "sage", text: `${greeting()}! It's ${THEMES[st.season].name.toLowerCase()} in your garden. Tap the microphone or type, and the crew will help.`, at: Date.now() }] }));
@@ -573,11 +574,12 @@ export function createApp(d: Deps) {
 
     // ---------- plugins, goals, seasons ----------
 
-    const toggleModule = (id: ModuleId) => {
+    /** open: show what's turned on in the panel. My Desktop's boxes turn things on and off without leaving the list. */
+    const toggleModule = (id: ModuleId, open = true) => {
       if (id === "shortcuts") return showKeys();
       const on = !d.store.get().active.includes(id);
       d.store.update((st) => ({ active: on ? [...st.active, id] : st.active.filter((x) => x !== id) }));
-      if (on) { d.store.setLive(() => ({ focus: id })); showTab(id); }
+      if (on && open) { d.store.setLive(() => ({ focus: id })); showTab(id); }
     };
     const toggleGoal = (id: string) => void d.tools.run("select_goal", { goal: id, on: !d.store.get().goals.includes(id) }, "me");
     const setSeason = (season: Season, e?: { clientX: number; clientY: number }) => {
@@ -634,6 +636,17 @@ export function createApp(d: Deps) {
       if (id === tabNow && s.settings.panel) d.store.update((st) => ({ settings: { ...st.settings, panel: false } }));
       else showTab(id);
     };
+    // My Desktop's list closes with a click or tap anywhere off it (the tabs row has its own: a tap on its tab closes it).
+    React.useEffect(() => {
+      if (!(s.settings.panel && tabNow === "lists")) return;
+      const away = (e: PointerEvent) => {
+        const t = e.target as Element;
+        if (t.closest?.(".ws-panel, .ws-tabs, [role=dialog]")) return;
+        d.store.update((st) => ({ settings: { ...st.settings, panel: false } }));
+      };
+      document.addEventListener("pointerdown", away);
+      return () => document.removeEventListener("pointerdown", away);
+    }, [s.settings.panel, tabNow]);
     const suggestions = [...new Set(GOALS.filter((g) => s.goals.includes(g.id)).flatMap((g) => g.prompts))].slice(0, 6);
     const chat = s.chat.slice(chatOpen ? -40 : -8);
     // Your own circle ("me") shows your picture in the talk circle; you then talk to the whole crew, as with Everyone.
@@ -650,7 +663,7 @@ export function createApp(d: Deps) {
     return (
       <div ref={rootBox} className={`ws-root ws-${s.season}`} data-mode={dark ? "dark" : "light"} data-mic={s.settings.micSmall ? "small" : "big"} data-hello={s.settings.helloHidden && !seasonsOpen ? "hidden" : "shown"} data-fly={trip ? fly : undefined} data-episode-panel={trip && epPanel ? "open" : undefined} style={{ ...theme.css, ...(dark ? theme.cssDark : null), ["--ws-scale" as string]: String(s.settings.textScale) } as React.CSSProperties}>
         <div id="fullscreen" ref={stage} className={`ws-stage${kiosk ? " ws-kiosk" : ""}`}>
-          {d.spring && trip ? <EpisodeLayer spring={d.spring} trip={trip} onTrip={setTrip} onFly={setFly} onPanel={setEpPanel} flyAsk={flyAsk} />
+          {d.spring && trip ? <EpisodeLayer spring={d.spring} trip={trip} onTrip={setTrip} onHome={viewGarden} onFly={setFly} onPanel={setEpPanel} flyAsk={flyAsk} />
             : s.active.includes("world") ? <WorldLayer d={d} s={s} live={live} dark={dark} panelPing={panelPing} /> : <Drift season={s.season} />}
           {wipe && <div key={wipe.key} className="ws-wipe" style={{ left: wipe.x, top: wipe.y }} onAnimationEnd={() => setWipe(null)} />}
 
@@ -835,8 +848,9 @@ export function createApp(d: Deps) {
               <div className="ws-panel-scroll" role="tabpanel">
                 {(() => {
                   const Body = CARDS[tabNow];
+                  // A card's X turns its plugin off, but Garden Layout Planning's only closes the panel: the garden stays.
                   return (
-                    <Card key={tabNow} id={tabNow} focus={false} onClose={() => toggleModule(tabNow)}>
+                    <Card key={tabNow} id={tabNow} focus={false} onClose={() => (tabNow === "world" ? settings({ panel: false }) : toggleModule(tabNow))}>
                       <Body s={s} live={live} d={d} />
                     </Card>
                   );
@@ -869,7 +883,7 @@ export function createApp(d: Deps) {
               )}
               <section>
                 <ul className="ws-list">
-                  {MODULES.filter((m) => m.id !== "shortcuts").map((m) => <Check key={m.id} checked={s.active.includes(m.id)} onChange={() => toggleModule(m.id)} onOpen={() => (s.active.includes(m.id) ? showTab(m.id) : toggleModule(m.id))} icon={m.icon} title={m.title ?? m.name} detail={m.blurb} kbd={m.key} />)}
+                  {MODULES.filter((m) => m.id !== "shortcuts").map((m) => <Check key={m.id} checked={s.active.includes(m.id)} onChange={() => toggleModule(m.id, false)} onOpen={() => (s.active.includes(m.id) ? showTab(m.id) : toggleModule(m.id))} icon={m.icon} title={m.title ?? m.name} detail={m.blurb} kbd={m.key} />)}
                 </ul>
               </section>
               <section className="ws-muted" style={{ fontSize: ".78em" }}>

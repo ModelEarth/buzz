@@ -91,9 +91,11 @@ function measure(frame: HTMLElement): Record<string, number> | null {
 }
 
 /** The open episode, in an iframe filling the stage. */
-/** onFly and onPanel hear what spring/bridge.js tells: whether the fly-through controls show, and whether its panel is open. */
-export function EpisodeLayer({ spring, trip, onTrip, onFly, onPanel, flyAsk }: { spring: Spring; trip: Trip; onTrip(t: Trip): void; onFly(f: Fly): void; onPanel(open: boolean): void; flyAsk: number }) {
+/** onHome hears the Home row bridge.js adds to the episode's Episodes tab. onFly and onPanel hear what spring/bridge.js tells: whether the fly-through controls show, and whether its panel is open. */
+export function EpisodeLayer({ spring, trip, onTrip, onHome, onFly, onPanel, flyAsk }: { spring: Spring; trip: Trip; onTrip(t: Trip): void; onHome(): void; onFly(f: Fly): void; onPanel(open: boolean): void; flyAsk: number }) {
   const frame = React.useRef<HTMLIFrameElement>(null);
+  const home = React.useRef(onHome);
+  home.current = onHome;
   const [src, setSrc] = React.useState<{ world: string; html: string } | null>(null);
   React.useEffect(() => {
     const urls: string[] = [];
@@ -138,8 +140,9 @@ export function EpisodeLayer({ spring, trip, onTrip, onFly, onPanel, flyAsk }: {
   React.useEffect(() => {
     const on = (e: MessageEvent) => {
       if (!frame.current || e.source !== frame.current.contentWindow) return;
-      const d = (e.data ?? {}) as { buzzWorld?: string; goalsFrom?: string; goalsTour?: boolean; wsFly?: Fly; wsPanel?: boolean; wsReady?: boolean };
+      const d = (e.data ?? {}) as { buzzWorld?: string; goalsFrom?: string; goalsTour?: boolean; wsFly?: Fly; wsPanel?: boolean; wsReady?: boolean; wsHome?: boolean };
       if (d.wsReady) post(true);
+      if (d.wsHome) { home.current(); return; }
       if (d.wsFly) onFly(d.wsFly);
       if (typeof d.wsPanel === "boolean") onPanel(d.wsPanel);
       if (d.buzzWorld && spring.worlds[d.buzzWorld]) onTrip({ world: d.buzzWorld, from: d.goalsFrom && spring.worlds[d.goalsFrom] ? d.goalsFrom : null, tour: !!d.goalsTour });
