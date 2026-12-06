@@ -1,6 +1,6 @@
 // A small stand-in for Buzz's host, with only what WorldSeasons uses: React, a page, host.request (as fetch, so the
 // local bridge on port 3703 answers when it runs), and, with ?buzz=1, one pretend Buzz agent ("Honey") that is woken in a
-// direct conversation, uses a WorldSeasons tool the way a real agent would, and answers.
+// direct conversation, uses a WorldSeasons tool the way a real agent would, and answers; plus a pretend signed-in "Loren".
 import * as React from "react";
 import { createRoot } from "react-dom/client";
 // @ts-expect-error the built module has no types
@@ -27,10 +27,32 @@ const agents = {
     }, 1200);
   },
 };
+// A pretend signed-in person, "Loren", whose picture comes only through session.media (the authenticated path Buzz
+// uses): the raw URL never loads, as in Buzz.
+const mePicture = (() => {
+  const c = document.createElement("canvas");
+  c.width = c.height = 96;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#7a5cff";
+  g.fillRect(0, 0, 96, 96);
+  g.fillStyle = "#fff";
+  g.font = "bold 56px system-ui";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText("L", 48, 52);
+  return c.toDataURL("image/png");
+})();
 const relay = {
   snapshot: () => ({
     status: "ready",
+    viewer: "me-pub",
     session: {
+      profiles: {
+        ensure: async () => {},
+        subscribe: () => () => {},
+        snapshot: () => new Map([["me-pub", { name: "Loren Heyns", picture: "https://relay.invalid/media/loren.png" }]]),
+      },
+      media: (url: string) => (url === "https://relay.invalid/media/loren.png" ? mePicture : undefined),
       directMessages: { available: true, open: async () => "dm-honey" },
       subscribeIncoming: (l: (m: unknown[]) => void) => (incoming.add(l), () => incoming.delete(l)),
     },

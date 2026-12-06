@@ -273,8 +273,8 @@ export function createApp(d: Deps) {
       return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", esc); };
     }, [tabsMore]);
     const seasonBox = React.useRef<HTMLDivElement>(null);
-    // The greeting sits at the lower left, just above the idea buttons. When the agents column reaches down to them,
-    // both move right, clear of it. The agents column's face size is set here too. Measured after each render and on resize; the narrow layout keeps its own places.
+    // Lays out the lower left: the greeting in the corner, the agents column and the idea buttons above it, the ideas
+    // moved right of the column when it reaches them. Measured after each render and on resize; the narrow layout keeps its own places.
     const rootBox = React.useRef<HTMLDivElement>(null);
     React.useLayoutEffect(() => {
       const root = rootBox.current;
@@ -283,32 +283,39 @@ export function createApp(d: Deps) {
         const sug = root.querySelector<HTMLElement>(".ws-suggest");
         const hello = root.querySelector<HTMLElement>(".ws-hello");
         const agents = root.querySelector<HTMLElement>(".ws-agents");
+        const set = (name: string, px: number) => { if (root.style.getPropertyValue(name) !== `${px}px`) root.style.setProperty(name, `${px}px`); };
+        // The conversation ends 12px above the Talk to panel, measured rather than estimated, at every width.
+        const talk = root.querySelector<HTMLElement>(".ws-talk");
+        if (talk && talk.getClientRects().length) set("--ws-chat-b", Math.round(root.getBoundingClientRect().bottom - talk.getBoundingClientRect().top + 12));
         if (!sug || window.innerWidth <= 820) {
-          root.style.removeProperty("--ws-lower-shift");
-          root.style.removeProperty("--ws-hello-bottom");
-          root.style.removeProperty("--ws-face");
+          for (const v of ["--ws-lower-shift", "--ws-face", "--ws-corner", "--ws-suggest-mb"]) root.style.removeProperty(v);
           return;
         }
         const box = root.getBoundingClientRect();
-        // The agents column runs down to the bottom edge; its faces get as large as fits (56 to 88px) so every circle shows.
+        // The greeting (or, closed, its season icon) holds the lower-left corner, 10px in. Above it: the agents column,
+        // ending 10px over it, and the idea buttons, 10px over it.
+        const helloH = hello && hello.getClientRects().length ? hello.offsetHeight : 0;
+        const corner = helloH ? 10 + helloH + 10 : 16;
+        set("--ws-corner", corner);
+        set("--ws-suggest-mb", Math.max(40, corner - 16));
+        // The agents column's faces get as large as fits above the corner (56 to 88px), so every circle shows.
         const faces = agents?.querySelectorAll<HTMLElement>(".ws-agent-face");
         if (agents && faces?.length) {
           const other = agents.scrollHeight - faces[0].offsetHeight * faces.length;
-          const face = Math.max(56, Math.min(88, Math.floor((box.height - 92 - 16 - other) / faces.length)));
-          if (root.style.getPropertyValue("--ws-face") !== `${face}px`) root.style.setProperty("--ws-face", `${face}px`);
+          set("--ws-face", Math.max(56, Math.min(88, Math.floor((box.height - 92 - corner - other) / faces.length))));
         }
+        // The ideas move right of the agents column when it reaches down to them.
         const top = sug.getBoundingClientRect().top;
-        root.style.setProperty("--ws-hello-bottom", `${Math.round(box.bottom - top + 10)}px`);
-        const reach = hello && hello.getClientRects().length ? top - 10 - hello.offsetHeight : top;
         const a = agents?.getBoundingClientRect();
-        const shift = a && a.height && a.bottom + 10 > reach ? Math.round(a.right - box.left + 12 - 16) : 0;
-        root.style.setProperty("--ws-lower-shift", `${shift}px`);
+        set("--ws-lower-shift", a && a.height && a.bottom + 10 > top ? Math.round(a.right - box.left + 12 - 16) : 0);
       };
       place();
       const ro = new ResizeObserver(place);
       ro.observe(root);
       const sug = root.querySelector(".ws-suggest");
       if (sug) ro.observe(sug);
+      const talk = root.querySelector(".ws-talk");
+      if (talk) ro.observe(talk);
       return () => ro.disconnect();
     });
     React.useEffect(() => {
@@ -413,7 +420,9 @@ export function createApp(d: Deps) {
       diag.log("talk", `sending by ${via} to ${d.store.get().settings.target}: "${said.slice(0, 80)}"`);
       setText("");
       voiceTurn.current = via === "voice";
-      const target = d.store.get().settings.target;
+      // With your own circle picked, what you say goes to the whole crew.
+      const picked = d.store.get().settings.target;
+      const target = picked === "me" ? "all" : picked;
       push({ from: "me", text: said, to: target, via });
       if (target.startsWith("buzz:")) {
         d.store.setLive(() => ({ thinking: [target] }));
@@ -547,10 +556,13 @@ export function createApp(d: Deps) {
     };
     const suggestions = [...new Set(GOALS.filter((g) => s.goals.includes(g.id)).flatMap((g) => g.prompts))].slice(0, 6);
     const chat = s.chat.slice(chatOpen ? -40 : -8);
-    const targetName = s.settings.target === "all" ? "the crew" : agentById(s.settings.target)?.name ?? live.buzzAgents.find((a) => `buzz:${a.key}` === s.settings.target)?.name ?? "the crew";
-    const targetBuzz = live.buzzAgents.find((a) => `buzz:${a.key}` === s.settings.target);
-    const targetIcon = s.settings.target === "all" ? null : agentById(s.settings.target)?.icon ?? (targetBuzz ? (targetBuzz.picture ? <img src={targetBuzz.picture} alt="" /> : "🐝") : null);
-    const targetRole = s.settings.target === "all" ? "The whole crew" : agentById(s.settings.target)?.role ?? (live.buzzAgents.some((a) => `buzz:${a.key}` === s.settings.target) ? "Buzz agent" : "The whole crew");
+    // Your own circle ("me") shows your picture in the talk circle; you then talk to the whole crew, as with Everyone.
+    const meShown = s.settings.target === "me" && !!live.me;
+    const routed = s.settings.target === "me" ? "all" : s.settings.target;
+    const targetName = routed === "all" ? "the crew" : agentById(routed)?.name ?? live.buzzAgents.find((a) => `buzz:${a.key}` === routed)?.name ?? "the crew";
+    const targetBuzz = live.buzzAgents.find((a) => `buzz:${a.key}` === routed);
+    const targetIcon = meShown ? (live.me?.picture ? <FaceImg src={live.me.picture} fallback="🙂" /> : "🙂") : routed === "all" ? null : agentById(routed)?.icon ?? (targetBuzz ? (targetBuzz.picture ? <FaceImg src={targetBuzz.picture} fallback="🐝" /> : "🐝") : null);
+    const targetRole = routed === "all" ? "The whole crew" : agentById(routed)?.role ?? (live.buzzAgents.some((a) => `buzz:${a.key}` === routed) ? "Buzz agent" : "The whole crew");
     /** Picking someone in the agents column talks to them, and brings back the big talk circle if it was closed. */
     const setTarget = (target: string) => d.store.update((st) => ({ settings: { ...st.settings, target, micSmall: false } }));
     const settings = (patch: Partial<State["settings"]>) => d.store.update((st) => ({ settings: { ...st.settings, ...patch } }));
@@ -561,21 +573,28 @@ export function createApp(d: Deps) {
           {s.active.includes("world") ? <WorldLayer d={d} s={s} live={live} dark={dark} /> : <Drift season={s.season} />}
           {wipe && <div key={wipe.key} className="ws-wipe" style={{ left: wipe.x, top: wipe.y }} onAnimationEnd={() => setWipe(null)} />}
 
-          <div ref={seasonBox} className="ws-hello ws-glass" data-open={seasonsOpen}>
+          {/* The greeting, in the lower-left corner: X (upper right) closes it to just its season icon, ? (lower right) hides the ideas. */}
+          <div ref={seasonBox} className="ws-hello ws-glass" data-open={seasonsOpen} data-closed={s.settings.helloHidden && !seasonsOpen}>
             {seasonsOpen ? (
               // All four seasons, always spring, summer, fall, winter; the current one is marked, and tapping it just closes.
               <div className="ws-hello-seasons" role="group" aria-label="Choose a season">
                 {SEASONS.map((id) => (
-                  <button key={id} type="button" className="ws-hello-season" aria-pressed={id === s.season} onClick={(e) => { if (id !== s.season) setSeason(id, e); setSeasonsOpen(false); }} aria-label={THEMES[id].name} title={THEMES[id].name}>{THEMES[id].icon}</button>
+                  <button key={id} type="button" className="ws-hello-season" aria-pressed={id === s.season} onClick={(e) => { if (id !== s.season) setSeason(id, e); setSeasonsOpen(false); if (s.settings.helloHidden) settings({ helloHidden: false }); }} aria-label={THEMES[id].name} title={THEMES[id].name}>{THEMES[id].icon}</button>
                 ))}
                 <button type="button" className="ws-hello-x" onClick={() => { setSeasonsOpen(false); settings({ helloHidden: true }); }} aria-label="Close the greeting" title="Close">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
                 </button>
               </div>
+            ) : s.settings.helloHidden ? (
+              // Closed, the season icon opens the season picker first; choosing a season brings the greeting back.
+              <button type="button" className="ws-hello-icon" aria-expanded={false} onClick={() => setSeasonsOpen(true)} aria-label={`${theme.name}: choose a season`} title="Choose a season">{theme.icon}</button>
             ) : (
               <>
                 <button type="button" className="ws-hello-icon" aria-expanded={false} onClick={() => setSeasonsOpen(true)} aria-label={`${theme.name}: change season`} title="Change season">{theme.icon}</button>
                 <div><b>{greeting(now)}<span> – WorldSeasons {__WS_VERSION__}</span></b><small>{theme.name} · {theme.tagline}</small></div>
+                <button type="button" className="ws-hello-x ws-hello-corner-x" onClick={() => settings({ helloHidden: true })} aria-label="Close the greeting" title="Close">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                </button>
               </>
             )}
           </div>
@@ -643,10 +662,10 @@ export function createApp(d: Deps) {
 
           <nav className="ws-agents ws-glass" aria-label="Who you're talking to">
             {live.me && (
-              <div className="ws-agent ws-me" title="You" aria-label={`You, ${live.me.name}`}>
+              <button type="button" className="ws-agent ws-me" aria-pressed={s.settings.target === "me"} onClick={() => setTarget("me")} title="You: your picture in the talk circle, talking to the whole crew" aria-label={`You, ${live.me.name}`}>
                 <span className="ws-agent-face">{live.me.picture ? <FaceImg src={live.me.picture} fallback="🙂" /> : "🙂"}</span>
                 <span className="ws-agent-name">{live.me.name.split(/\s+/)[0]}</span>
-              </div>
+              </button>
             )}
             <button type="button" className="ws-agent" aria-pressed={s.settings.target === "all"} onClick={() => setTarget("all")} title="The whole crew" style={{ ["--a" as string]: "var(--ws-accent)" }}>
               <span className="ws-agent-face">👥</span><span className="ws-agent-name">Everyone</span>
@@ -827,6 +846,7 @@ export function createApp(d: Deps) {
               </div>
               <p>The CareCraft Buzz App is a talk-first world for older adults and the people who care for them. Volunteers help shape how its AI listens, answers and builds.</p>
               <p>No AI experience is needed. Caregivers, grandkids, designers, developers and neighbors are all welcome.</p>
+              <p>Join our senior interaction study using Senara World Builder</p>
               {/* Both links on one line; on a narrow screen the second moves down whole, never breaking inside a link. */}
               <div className="ws-row" style={{ marginTop: 14, flexWrap: "wrap" }}>
                 <a className="ws-chip" style={{ whiteSpace: "nowrap" }} href="https://neighborhood.org/project/goals/#tab=goals&display=grid" target="_blank" rel="noopener noreferrer">🏘️ Explore Neighborhood Goals ↗</a>
@@ -874,18 +894,21 @@ export function createApp(d: Deps) {
             </button>
           <footer className="ws-dock">
             <div className="ws-suggest" aria-label="Ideas" data-hidden={s.settings.ideasHidden}>
-              {/* The ? hides and shows the idea buttons, Change Seasons included. */}
-              <button type="button" className="ws-suggest-help" aria-pressed={!s.settings.ideasHidden} onClick={() => settings({ ideasHidden: !s.settings.ideasHidden })} aria-label={s.settings.ideasHidden ? "Show ideas" : "Hide ideas"} title={s.settings.ideasHidden ? "Show ideas" : "Hide ideas"}>?</button>
-              {!s.settings.ideasHidden && (
-                <>
+              {/* The arrow tucks the idea buttons, Change Seasons included, back into itself; it then turns into a ? that slides them out again. */}
+              <button type="button" className="ws-suggest-help" aria-pressed={!s.settings.ideasHidden} onClick={() => settings({ ideasHidden: !s.settings.ideasHidden })} aria-label={s.settings.ideasHidden ? "Show ideas" : "Hide ideas"} title={s.settings.ideasHidden ? "Show ideas" : "Hide ideas"}>
+                {s.settings.ideasHidden ? "?" : <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M16.5 5.5v13L6.5 12z" fill="currentColor" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>}
+              </button>
+              <div className="ws-suggest-items" data-hidden={s.settings.ideasHidden} aria-hidden={s.settings.ideasHidden || undefined}>
+                {/* The track slides out of the arrow button and back into it; the box around it hides what is tucked away. */}
+                <div className="ws-suggest-track">
                   {!seasonsOpen && (
-                    <button type="button" className="ws-suggest-season" onClick={() => { settings({ helloHidden: false }); setSeasonsOpen(true); }} aria-label={`Change Seasons (now ${theme.name})`}>
+                    <button type="button" className="ws-suggest-season" tabIndex={s.settings.ideasHidden ? -1 : undefined} onClick={() => setSeasonsOpen(true)} aria-label={`Change Seasons (now ${theme.name})`}>
                       <span aria-hidden="true">{theme.icon}</span>Change Seasons
                     </button>
                   )}
-                  {suggestions.map((p) => <button key={p} type="button" onClick={() => void send(p, "text")}>“{p}”</button>)}
-                </>
-              )}
+                  {suggestions.map((p) => <button key={p} type="button" tabIndex={s.settings.ideasHidden ? -1 : undefined} onClick={() => void send(p, "text")}>“{p}”</button>)}
+                </div>
+              </div>
             </div>
             <div className="ws-talk ws-glass">
               <div className="ws-talk-head">
@@ -899,7 +922,7 @@ export function createApp(d: Deps) {
                     )}
                   </button>
                 )}
-                <span className="ws-talk-to">Talk to <b>{s.settings.target === "all" ? "everyone" : targetName}</b><small> – {targetRole}</small></span>
+                <span className="ws-talk-to">Talk to <b>{routed === "all" ? "everyone" : targetName}</b><small> – {targetRole}</small></span>
               </div>
               <form className="ws-compose" onSubmit={(e) => { e.preventDefault(); void send(text, "text"); }}>
                 <input ref={input} data-dictating={dictating} className={`ws-input${live.listening ? " ws-interim" : ""}`} value={live.listening ? live.interim || "Listening…" : text} readOnly={live.listening}
