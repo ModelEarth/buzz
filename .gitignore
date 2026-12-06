@@ -3,3 +3,4 @@ dist/
 .data/
 demo/out/
 template/plugin.js
+.DS_Store
