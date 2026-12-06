@@ -4,7 +4,9 @@
 // keys and tools; the fly-through, hotspots and floorplan, and assets to add), go into WorldSeasons in place of its garden.
 //   pnpm build:world             ->  buzz-spring/manifest.json + buzz-spring/plugin.js, as WorldSeasons Spring 1.(n+1)
 //   pnpm build:world --same      ->  the same, keeping the version number
-// Then pnpm preview and open http://localhost:8766/spring.html, or in Buzz, load the buzz-spring folder.
+// and buzz/spring/index.html, a page that runs it outside Buzz (demo/spring.html built, as preview/ is for WorldSeasons), at
+// https://model.earth/buzz/worldseasons/buzz/spring/ once pushed. While working: pnpm preview and open
+// http://localhost:8766/spring.html. In Buzz, load the buzz-spring folder.
 //
 // Nothing it reads is changed. What it reads:
 //  * ../../worlds-plugin: City.html, jungle.html and Mars.html (the three scenes), goals/<story>/patches.js and their
@@ -13,7 +15,7 @@
 //  * here: src/ (the intro, built with vite as for WorldSeasons, from src/spring.tsx), spring/bridge.js and spring/episode.css
 // The readable copies of the scenes (worlds-plugin's unminified/) are written by build-goals.mjs, not here: a patch that no
 // longer applies is found by comparing those with the last ones.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, renameSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -249,3 +251,15 @@ writeFileSync(path.join(OUT, 'plugin.js'), pluginJs);
 writeFileSync(manifestFile, JSON.stringify(manifest, null, 2) + '\n');
 console.log(`buzz-spring/plugin.js: ${(pluginJs.length / 1024).toFixed(0)} kB (intro ${(intro.length / 1024).toFixed(0)} kB), ${Object.keys(rings).length} distinct ring bundle(s)`);
 console.log(`buzz-spring/manifest.json: ${manifest.name}`);
+
+// ---- The page that shows it outside Buzz: demo/spring.html (the demo's stand-in host running buzz-spring/plugin.js), built
+// with relative paths into buzz/spring/, its index.html
+const PAGE = path.join(here, 'buzz/spring');
+await viteBuild({
+  configFile: path.join(here, 'demo/vite.config.ts'),
+  root: path.join(here, 'demo'),
+  logLevel: 'warn',
+  build: { outDir: PAGE, emptyOutDir: true, chunkSizeWarningLimit: 6000, rolldownOptions: { input: path.join(here, 'demo/spring.html') } },
+});
+renameSync(path.join(PAGE, 'spring.html'), path.join(PAGE, 'index.html'));
+console.log(`buzz/spring/index.html: ${readdirSync(path.join(PAGE, 'assets')).length} asset file(s)`);
