@@ -330,7 +330,8 @@ export function createApp(d: Deps) {
         if (!stop) d.store.setLive(() => ({ bridge: on ? "online" : "offline" }));
       };
       void check();
-      if (window.innerWidth < 820 && d.store.get().settings.panel) d.store.update((st) => ({ settings: { ...st.settings, panel: false } }));
+      // Each page load starts with the My Desktop panel closed; a tab or the ☰ button opens it.
+      if (d.store.get().settings.panel) d.store.update((st) => ({ settings: { ...st.settings, panel: false } }));
       const b = setInterval(() => { if (d.store.live().bridge !== "online") void check(); }, 45000);
       if (!d.store.get().chat.length) {
         d.store.update((st) => ({ chat: [{ id: uid("a"), from: "sage", text: `${greeting()}! It's ${THEMES[st.season].name.toLowerCase()} in your garden. Tap the microphone or type, and the crew will help.`, at: Date.now() }] }));
@@ -772,6 +773,10 @@ export function createApp(d: Deps) {
 
             {dictating && (
               <div className="ws-dictate ws-glass" role="status">
+                {/* Closing stops dictation and clears the box, so nothing half-said is sent. */}
+                <button type="button" className="ws-x ws-card-x" onClick={() => { stopDictation(); setText(""); }} aria-label="Stop dictation and close" title="Close">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" /></svg>
+                </button>
                 <b>Speak now</b>
                 <span>Press the <kbd>🎤</kbd> dictation key, or <kbd>🌐 fn</kbd> twice, and talk. It sends when you pause.</span>
                 <small>Dictation is turned on in System Settings → Keyboard. Tap the microphone again to stop.</small>

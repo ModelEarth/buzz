@@ -65,7 +65,7 @@ export const DEFAULT: State = {
   keys: {},
   moments: [],
   tasks: [],
-  settings: { textScale: 1, speak: true, handsFree: false, rate: 1, panel: true, target: "all", tour: true, mode: "auto", micSmall: false, helloHidden: false, chatHidden: false },
+  settings: { textScale: 1, speak: true, handsFree: false, rate: 1, panel: false, target: "all", tour: true, mode: "auto", micSmall: false, helloHidden: false, chatHidden: false },
 };
 
 export type Toast = Readonly<{ id: string; icon: string; text: string; tone?: "good" | "warn" | "info"; at: number }>;

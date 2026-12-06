@@ -422,6 +422,7 @@ export const styles = `
 .ws-input[data-dictating="true"] { border-color: var(--ws-accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--ws-accent) 30%, transparent); }
 .ws-dictate { position: absolute; z-index: 9; left: 50%; top: calc(50% + 190px); transform: translateX(-50%); width: min(520px, 90%); padding: 16px 22px; border-radius: 22px; display: grid; gap: 6px; text-align: center; color: var(--ws-ink); }
 .ws-dictate b { font-size: 1.5em; color: var(--ws-accent); }
+.ws-dictate .ws-card-x { top: 8px; right: 8px; }
 .ws-dictate span { font-size: 1.15em; line-height: 1.45; }
 .ws-dictate small { color: var(--ws-ink-soft); }
 .ws-dictate kbd { display: inline-block; padding: 1px 8px; margin: 0 2px; border-radius: 8px; border: 2px solid var(--ws-line); border-bottom-width: 4px; background: var(--ws-fill-hi); font: inherit; font-weight: 800; }
