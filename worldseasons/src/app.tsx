@@ -393,7 +393,7 @@ export function createApp(d: Deps) {
     const [epPanel, setEpPanel] = React.useState(false);
     const [flyAsk, setFlyAsk] = React.useState(0);
     const episode = trip && d.spring ? d.spring.episodes[trip.world] : null;
-    // In the garden, the Episodes button (where an episode's own icons are) opens a menu of the five, below it.
+    // In the garden, the Episodes button (where an episode's own icons are) opens a menu of the six, below it.
     const [epMenu, setEpMenu] = React.useState<{ left: number; top: number } | null>(null);
     React.useEffect(() => { if (trip) setEpMenu(null); }, [trip]);
     // Garden Layout (My Desktop) and View Garden (the Garden panel): back to the garden, and the panel closes.
@@ -837,7 +837,7 @@ export function createApp(d: Deps) {
               );
             })()}
             {d.spring && !trip && (
-              <button type="button" className="ws-tab ws-tab-menu ws-episodes-btn" aria-expanded={!!epMenu} aria-controls="ws-episodes" onClick={toggleEpMenu} aria-label="Episodes: the five worlds" title="Episodes">
+              <button type="button" className="ws-tab ws-tab-menu ws-episodes-btn" aria-expanded={!!epMenu} aria-controls="ws-episodes" onClick={toggleEpMenu} aria-label="Episodes: the six worlds" title="Episodes">
                 <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M1.5 6.5h13M6 2.5v4M10.5 2.5v4" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
               </button>
             )}
@@ -1020,7 +1020,7 @@ export function createApp(d: Deps) {
               <div className="ws-suggest-items" data-hidden={s.settings.ideasHidden} aria-hidden={s.settings.ideasHidden || undefined}>
                 {/* The track slides out of the arrow button and back into it; the box around it hides what is tucked away. */}
                 <div className="ws-suggest-track">
-                  {/* WorldSeasons Spring: from the garden into the five worlds (the last one visited), and back. */}
+                  {/* WorldSeasons Spring: from the garden into the six worlds (the last one visited), and back. */}
                   {d.spring && (
                     <button type="button" className="ws-suggest-season ws-suggest-world" tabIndex={s.settings.ideasHidden ? -1 : undefined} onClick={() => setTrip(trip ? null : { world: lastEpisode(d.spring!), from: null, tour: false })}>
                       <span aria-hidden="true">{trip ? "🏡" : "🌍"}</span>{trip ? "Back to the garden" : "Explore 5 worlds"}

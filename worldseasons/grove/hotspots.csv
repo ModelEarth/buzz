@@ -1,0 +1,9 @@
+# Where the fly-through goes in Heritage Grove, and what's on its floorplan (worlds-plugin's goals/scene.js). view is one of its
+# viewpoints (its keys 1–6), flown to and pinned where it is. Other rows are as world/README.md in CloudRoot explains.
+name,short,view,says
+The porch,Porch,1,"the farmhouse porch, across the lawn"
+Into the sun,Sun,2,"the low sun through the pines"
+Bonsai terraces,Bonsai,3,"the bonsai terraces, tended by small robots"
+The lake,Lake,4,"the lake, looking back toward the house"
+Carriage house,Carriage,5,"the carriage house, with its living roof"
+Head of the stream,Stream,6,"the head of the stream: the water towers and the tea house"

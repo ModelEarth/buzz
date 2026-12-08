@@ -1,0 +1,6 @@
+# What can be added to Heritage Grove (worlds-plugin's goals/scene-assets.js draws them). The fields are explained in
+# world/README.md in CloudRoot. Trees from world/trees.csv can be added too.
+id,name,short,scale,max,keep,moves,distance,says
+sapling,Sapling,Sapling,1.4,6,ground,false,7,"a young tree, planted and staked, for the grove"
+planting-drone,Tree-planting drone,Drone,1.4,3,open,false,8,"a drone that drops seed pods along the edge of the woods"
+solar-array,Solar array,Solar,1,3,ground,false,12,"a solar array that powers the estate's robots"

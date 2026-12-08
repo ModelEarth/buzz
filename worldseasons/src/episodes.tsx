@@ -1,12 +1,12 @@
 import { React } from "./react";
 
-// WorldSeasons Spring's episodes: the five Project Goals worlds, built by build-world.mjs from worlds-plugin's build-goals.mjs
+// WorldSeasons Spring's episodes: the six Project Goals worlds (Heritage Grove first), built by build-world.mjs from worlds-plugin's build-goals.mjs
 // sources. Each is a page of its own in an iframe in place of the garden, under WorldSeasons' controls. In each page, before
 // the episode's own scripts, run spring/bridge.js (which moves the episode's controls clear of WorldSeasons') and goals/nav.js
 // (the Episodes tab, travel between them, the tour, keys and tools).
 
-/** icon: its goal's icon, an <svg> in white. */
-export type Episode = Readonly<{ title: string; goal: number; name: string; color: string; key: string; icon: string }>;
+/** icon: its goal's icon, an <svg> in white. line, where it has one, is its second line in the menu, in place of its goal. The menu shows each title in full. */
+export type Episode = Readonly<{ title: string; line?: string; goal: number; name: string; color: string; key: string; icon: string }>;
 export type Spring = Readonly<{
   /** The episodes' ids (their goal's story), in world/episodes.js's order. */
   order: readonly string[];
@@ -168,7 +168,7 @@ export function EpisodeLayer({ spring, trip, onTrip, onHome, onFly, onPanel, fly
   );
 }
 
-/** The garden's Episodes menu (WorldSeasons Spring): the five, as the Episodes tab in each episode lists them. Picking one
+/** The garden's Episodes menu (WorldSeasons Spring): the six, as the Episodes tab in each episode lists them. Picking one
  *  opens it in place of the garden; "Tour all episodes" starts at the first and goes on through them. */
 export function EpisodesMenu({ spring, at, onPick, onHome, onClose }: { spring: Spring; at: { left: number; top: number }; onPick(t: Trip): void; onHome(): void; onClose(): void }) {
   const box = React.useRef<HTMLDivElement>(null);
@@ -203,7 +203,7 @@ export function EpisodesMenu({ spring, at, onPick, onHome, onClose }: { spring: 
               <button type="button" className="ws-episode-pick" onClick={() => onPick({ world: id, from: null, tour: false })}>
                 <span className="ws-episode-num">{i + 1}</span>
                 <span className="ws-episode-icon" style={{ background: e.color }} aria-hidden="true" dangerouslySetInnerHTML={{ __html: e.icon }} />
-                <span><b>{e.title}</b><small>Goal {e.goal} · {e.name}</small></span>
+                <span><b>{e.title}</b><small>{e.line ?? `Goal ${e.goal} · ${e.name}`}</small></span>
               </button>
             </li>
           );

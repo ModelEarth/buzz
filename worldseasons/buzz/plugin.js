@@ -2211,7 +2211,7 @@ async function Ne(e) {
 		value: n,
 		tone: r
 	});
-	n("Version", "WorldSeasons 1.184"), n("Page", `${location.protocol}//${location.host}${isSecureContext ? " (secure)" : " (not secure: no microphone)"}`, isSecureContext ? void 0 : "bad"), n("Browser", navigator.userAgent);
+	n("Version", "WorldSeasons 1.185"), n("Page", `${location.protocol}//${location.host}${isSecureContext ? " (secure)" : " (not secure: no microphone)"}`, isSecureContext ? void 0 : "bad"), n("Browser", navigator.userAgent);
 	let r = e.net ? await ae(e.net).catch(() => !1) : !1;
 	n("Claude bridge", r ? "Answering (localhost:3703)" : "Not reachable from here", r ? "good" : "warn");
 	let i = be();
@@ -16450,7 +16450,7 @@ function Jd({ spring: t, at: n, onPick: r, onHome: i, onClose: a }) {
 			style: { background: a.color },
 			"aria-hidden": "true",
 			dangerouslySetInnerHTML: { __html: a.icon }
-		}), /* @__PURE__ */ e.createElement("span", null, /* @__PURE__ */ e.createElement("b", null, a.title), /* @__PURE__ */ e.createElement("small", null, "Goal ", a.goal, " · ", a.name))));
+		}), /* @__PURE__ */ e.createElement("span", null, /* @__PURE__ */ e.createElement("b", null, a.title), /* @__PURE__ */ e.createElement("small", null, a.line ?? `Goal ${a.goal} · ${a.name}`))));
 	})), /* @__PURE__ */ e.createElement("button", {
 		type: "button",
 		className: "ws-chip ws-episodes-tour",
@@ -17236,7 +17236,7 @@ function lf(t) {
 			onClick: () => E(!0),
 			"aria-label": `${He.name}: change season`,
 			title: "Change season"
-		}, He.icon), /* @__PURE__ */ e.createElement("div", null, /* @__PURE__ */ e.createElement("b", null, g(ie), /* @__PURE__ */ e.createElement("span", null, " – WorldSeasons ", "1.184")), /* @__PURE__ */ e.createElement("small", null, me ? `${me.title} · Goal ${me.goal}: ${me.name}` : `${He.name} · ${He.tagline}`)), /* @__PURE__ */ e.createElement("button", {
+		}, He.icon), /* @__PURE__ */ e.createElement("div", null, /* @__PURE__ */ e.createElement("b", null, g(ie), /* @__PURE__ */ e.createElement("span", null, " – WorldSeasons ", "1.185")), /* @__PURE__ */ e.createElement("small", null, me ? `${me.title} · Goal ${me.goal}: ${me.name}` : `${He.name} · ${He.tagline}`)), /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-hello-x ws-hello-corner-x",
 			onClick: () => ht({ helloHidden: !0 }),
@@ -17595,7 +17595,7 @@ function lf(t) {
 			"aria-expanded": !!he,
 			"aria-controls": "ws-episodes",
 			onClick: be,
-			"aria-label": "Episodes: the five worlds",
+			"aria-label": "Episodes: the six worlds",
 			title: "Episodes"
 		}, /* @__PURE__ */ e.createElement("svg", {
 			viewBox: "0 0 16 16",
@@ -18240,7 +18240,7 @@ function gf(e, n) {
 	let i = (e) => V.log("page", `error: ${e.message}${e.filename ? ` (${e.filename.split("/").pop()}:${e.lineno})` : ""}`, "error"), a = (e) => V.log("page", `unhandled rejection: ${me(e.reason)}`, "error");
 	window.addEventListener("error", i), window.addEventListener("unhandledrejection", a), e.effect?.(() => () => {
 		window.removeEventListener("error", i), window.removeEventListener("unhandledrejection", a);
-	}), V.log("start", `WorldSeasons 1.184 started at ${location.protocol}//${location.host}`);
+	}), V.log("start", `WorldSeasons 1.185 started at ${location.protocol}//${location.host}`);
 	let o = E(n ? "worldseasons-spring.v1" : void 0), s = { current: null }, c = te(o, s), l = async (t) => {
 		let n = await e.host.request({
 			url: t.url,
@@ -18265,7 +18265,7 @@ function gf(e, n) {
 	};
 	e.pages.register({
 		id: "main",
-		title: "WorldSeasons 1.184",
+		title: "WorldSeasons 1.185",
 		layout: "workspace",
 		primary: !0,
 		icon: mf,

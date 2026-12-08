@@ -1,4 +1,4 @@
-// The entry of WorldSeasons Spring: WorldSeasons as the intro, with the five Project Goals episodes. build-world.mjs builds it
+// The entry of WorldSeasons Spring: WorldSeasons as the intro, with the six Project Goals episodes. build-world.mjs builds it
 // into buzz-spring/plugin.js and declares the episodes (their pages, scripts and the navigation that runs in each) at the top
 // of that file as __WS_SPRING__, so the bundler never handles the megabytes they take.
 import type { Context } from "@buzz/author";
