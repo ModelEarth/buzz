@@ -18,6 +18,9 @@ const SDP = `window.SceneHook.sdp = (x, y, z) => {
     return clamp(d, -1, 1);
   };`;
 
+// The icon for its menu: a sun, half day and half night
+const MENU_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 7.8a4.2 4.2 0 0 0 0 8.4z" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+
 // Its insides, once it runs. Its camera is cam ({ x, y, z, yaw, pitch, vx, vy, vz, fov }), its viewpoints POSES (position, yaw
 // and pitch: here a point 10 m ahead is what each looks at), and U the view and projection (GF's first 16) and the eye, which
 // the draw patch fills. Its guided tour stands in for a scene's cinematic mode (cine, the C key).
@@ -32,13 +35,23 @@ const READY = `const TAN0 = tan(cam.fov / 2);
   // its sound starts with the visitor's first press or key (it was started for them, before they did anything)
   const wake = () => { if (AU.on && AU.ctx && AU.ctx.state !== 'running') AU.ctx.resume(); };
   addEventListener('pointerdown', wake, true); addEventListener('keydown', wake, true);
+  // its menu (seasons, night, A Christmas Carol, its guided tour, Rearrange, sound), from a fourth icon after the panel's
+  // (#worldIcons, which scene.js makes once its field is ready): it opens the menu, and closes it again (as Esc does)
+  const menuIcon = () => {
+    const icons = $('worldIcons'); if (!icons) { setTimeout(menuIcon, 250); return; }
+    const b = document.createElement('button'); b.type = 'button'; b.id = 'grove-menu'; b.className = 'world-icon';
+    b.title = 'Season, and day or night (Esc)'; b.setAttribute('aria-label', b.title); b.setAttribute('aria-expanded', String(menu));
+    b.innerHTML = ${JSON.stringify(MENU_ICON)};
+    b.addEventListener('click', () => { if (menu) closeMenu(false); else { const g = window.GoalsEpisodes; g?.panels?.hide(); g?.flight?.stop(); openMenu(); } });
+    icons.append(b);
+  };
+  menuIcon();
   `;
 
 export default [
   // ---- its markup
   patch('<body class="l m">', '<body class="l">',
     "no menu while it loads: nav.js presses its start (#d) when the menu shows, which is once it's ready", 'html'),
-  patch('#go{', '#d{', 'its start button is #d, which nav.js presses, as in the scenes', 'html'),
   patch('id="go"', 'id="d"', 'its start button is #d', 'html'),
   patch('<b>G</b><span>Rearrange and resize</span>', '<b>R</b><span>Rearrange and resize</span><b>F</b><span>Fly-through</span><b>[ ]</b><span>Other episodes</span><b>P</b><span>Episodes</span><b>G</b><span>Goals</span>',
     "Rearrange is R (G is Goals in every episode), and the episodes' keys", 'html'),
@@ -50,10 +63,10 @@ export default [
   patch('function closeMenu(lock) { menu = false;', "function closeMenu(lock) { menu = false; document.body.classList.add('on');",
     'body.on once it has started, as in the scenes'),
   patch("document.body.classList.toggle('m', menu); document.body.classList.toggle('e', !!S.edit);",
-    "document.body.classList.toggle('m', menu); document.body.classList.toggle('e', !!S.edit); document.body.classList.toggle('cine', touring);",
-    "body.cine while its guided tour has the camera, as a scene's cinematic mode"),
-  patch('else if (k === 84) { touring = !touring; if (touring) setEdit(0); syncUI(); }\n    else if (k === 71) setEdit(!S.edit);',
-    'else if (k === 84 || k === 67) { touring = !touring; if (touring) setEdit(0); syncUI(); }\n    else if (k === 82) setEdit(!S.edit);',
+    "document.body.classList.toggle('m', menu); document.body.classList.toggle('e', !!S.edit); document.body.classList.toggle('cine', touring); $('grove-menu')?.setAttribute('aria-expanded', String(menu));",
+    "body.cine while its guided tour has the camera, as a scene's cinematic mode, and its menu's icon pressed while it's open"),
+  patch('else if (k === 84) { touring = !touring; if (touring) setEdit(0); syncUI(); enter(); }\n    else if (k === 71) { setEdit(!S.edit); enter(); }',
+    'else if (k === 84 || k === 67) { touring = !touring; if (touring) setEdit(0); syncUI(); enter(); }\n    else if (k === 82) { setEdit(!S.edit); enter(); }',
     "C turns its guided tour on or off too (a scene's cinematic mode, which scene.js and nav.js press), and Rearrange is R"),
   patch('const k = e.keyCode; keys[k] = 1;', 'const k = keyOf(e); keys[k] = 1;',
     "keys pressed by nav.js and scene.js, which give only their code (KeyC, KeyM...), as the visitor's"),
