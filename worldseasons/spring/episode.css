@@ -20,9 +20,20 @@ html.ws-spring #gw-views { left: var(--ws-side-left, 76px); top: calc(var(--ws-i
 /* The lower left: right of the Good Evening panel, level with its bottom. */
 html.ws-spring .abyss-credit { left: var(--ws-bl-left, 12px); bottom: calc(var(--ws-bl-bottom, 0px) + 6px); }
 
-/* Canopy's guide, in its lower left (or upper right): too tall to fit right of the Good Evening panel without going behind
-   the idea buttons and the talk circle, so it stands right of the agents column, just above the idea buttons. */
-html.ws-spring #cg { top: auto; right: auto; left: var(--ws-side-left, 16px); bottom: var(--ws-dock-b, 16px); }
+/* A scene's creator (bridge.js): its logo is in the upper-right column (src/slots.ts, which bridge.js adds), and on the
+   right of each of its episodes in the Episodes tab, over the row, which makes room for it. */
+html.ws-spring #worldPanel .wp-episodes li { position: relative; }
+html.ws-spring #worldPanel .wp-episodes li:has(> .wsc-logo-btn) > .wp-episode { padding-right: 94px; }
+html.ws-spring #worldPanel .wp-episodes li > .wsc-logo-btn { position: absolute; right: 10px; top: 50%; translate: 0 -50%; }
+html.ws-spring #worldPanel .wp-episodes li > .wsc-logo-btn:hover { transform: none; }
+
+/* Canopy's guide, Claudia: its avatar, in the upper-right column under the logo (bridge.js places it), as wide as the column. Her speech bubble is
+   always beside her, on her left (on her right once she's dragged to the left edge, as Canopy does on its menu screens). */
+html.ws-spring #cg.ws-avatar { width: var(--ws-slot-w, 210px); }
+html.ws-spring #cg.ws-avatar .cg-say { position: absolute; right: calc(100% + 14px); left: auto; top: 22px; width: 220px; margin: 0; }
+html.ws-spring #cg.ws-avatar .cg-say:after { left: auto; right: -6px; top: 20px; bottom: auto; box-shadow: 2px -2px 0 0 #d5ff8a44; }
+html.ws-spring #cg.ws-avatar.lefty .cg-say { right: auto; left: calc(100% + 14px); }
+html.ws-spring #cg.ws-avatar.lefty .cg-say:after { right: auto; left: -6px; box-shadow: -2px 2px 0 0 #d5ff8a44; }
 
 /* Low in the middle (a scene's ring, a found thing's card): above WorldSeasons' idea buttons. */
 html.ws-spring #rw { bottom: var(--ws-dock-b, 1.2em); }

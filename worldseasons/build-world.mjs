@@ -15,7 +15,8 @@
 //  * ../../CloudRoot/project/goals: the episodes' order and goals, the cave and kelp worlds, Heritage Grove
 //    (world/biodiversity/index.html, and the src/ its tools/build.mjs builds it from), and the CSS the episodes share
 //  * here: src/ (the intro, built with vite as for WorldSeasons, from src/spring.tsx), spring/bridge.js and spring/episode.css,
-//    and grove/ (Heritage Grove's patches.js, hotspots.csv, assets.csv and floorplan.svg, as a scene's in worlds-plugin)
+//    grove/ (Heritage Grove's patches.js, hotspots.csv, assets.csv and floorplan.svg, as a scene's in worlds-plugin), and
+//    creators/ (the scene creators' logos, CREATORS below; src/creators.ts shows them, bundled into the bridge too)
 // The readable copies of the scenes (worlds-plugin's unminified/) are written by build-goals.mjs, not here: a patch that no
 // longer applies is found by comparing those with the last ones.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, renameSync, rmSync } from 'node:fs';
@@ -44,9 +45,23 @@ const SOURCES = {
   biodiversity: { page: 'world/biodiversity', dir: 'grove', title: 'Heritage Grove', label: 'Grove', line: 'Goal 11 - Biodiverse Dev', goal: 11, before: 'cave', ownTour: true, flyKey: true, plan: [1, 6], light: { dir: [-.8, .45, .36], sun: [1.15, 1, .85], sky: [.32, .36, .42], fog: [.55, .58, .62, .004] } },
   cave: { world: 'world/groundwater', api: 'GroundwaterWorld', ownTour: true },
   kelp: { world: 'world/aquatic', api: 'AbyssWorld', license: 'abyssal-garden-license.md' },
-  canopy: { file: 'jungle.html', plan: [-38, -28], light: { dir: [.3, .9, .25], sun: [1.1, 1, .8], sky: [.25, .35, .2], fog: [.32, .42, .3, .006] } },
-  meridian: { file: 'City.html', flyKey: true, plan: [4, 40], light: { dir: [.2, .7, .4], sun: [.35, .4, .6], sky: [.25, .25, .4], fog: [.06, .07, .14, .004] } },
-  mars: { file: 'Mars.html', flyKey: true, plan: [-38, -20], light: { dir: [.5, .6, -.3], sun: [.62, .46, .34], sky: [.3, .2, .15], fog: [.5, .32, .22, .006] } },
+  canopy: { file: 'jungle.html', creator: 'senara', avatar: '#cg', plan: [-38, -28], light: { dir: [.3, .9, .25], sun: [1.1, 1, .8], sky: [.25, .35, .2], fog: [.32, .42, .3, .006] } },
+  meridian: { file: 'City.html', creator: 'senara', flyKey: true, plan: [4, 40], light: { dir: [.2, .7, .4], sun: [.35, .4, .6], sky: [.25, .25, .4], fog: [.06, .07, .14, .004] } },
+  mars: { file: 'Mars.html', creator: 'senara', flyKey: true, plan: [-38, -20], light: { dir: [.5, .6, -.3], sun: [.62, .46, .34], sky: [.3, .2, .15], fog: [.5, .32, .22, .006] } },
+};
+// The scenes' creators, which an episode names in SOURCES (creator). The logo (a file in creators/ here) is on the right of each
+// of its episodes in both Episodes lists, and larger in the upper right of its episodes; pressed, it opens a card (src/creators.ts):
+// the logo large, linked to the creator's site (link), then its lines, each where it's given: intro, person and role, email,
+// phone and site (as shown), and motto. An episode's avatar (a selector, such as Canopy's guide, #cg) is put in the same
+// upper-right column, under the logo (src/slots.ts), as the home page's avatar is.
+const CREATORS = {
+  senara: {
+    name: 'Senara', logo: 'senara-logo.png', link: 'https://senaraworld.com',
+    intro: 'Contact Senara at Tech Square for scene crafting.',
+    person: 'Dorian White', role: 'Founder & Chief AI Officer',
+    email: 'dorian@senaraworld.com', phone: '(404) 771-8248', site: 'senaraworld.com',
+    motto: 'Technology for the Human Spirit.',
+  },
 };
 for (const dir of [WP, GOALS]) if (!existsSync(dir)) throw new Error('Not found: ' + dir);
 const read = (...p) => readFileSync(path.join(...p), 'utf8');
@@ -87,6 +102,20 @@ for (const e of EPISODES) {
   console.log(`${e.story}: ${e.title}, goal ${g.Number}, ${g.Goal} (${ART[g.Number].key})`);
 }
 for (const s of Object.keys(SOURCES)) if (!EP[s]) throw new Error(`${s}: in SOURCES but not in episodes.js`);
+// The creators the episodes name, each logo as a data: URL
+const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
+const creators = { creators: {}, by: {} };
+for (const id of ORDER.filter((id) => EP[id].creator)) {
+  const key = EP[id].creator, c = CREATORS[key];
+  if (!c) throw new Error(`${id}: its creator ${key} isn't in CREATORS`);
+  if (!creators.creators[key]) {
+    const file = path.join(here, 'creators', c.logo), type = MIME[path.extname(file).toLowerCase()];
+    if (!existsSync(file) || !type) throw new Error(`${key}: its logo creators/${c.logo} isn't there, or isn't an image`);
+    creators.creators[key] = { ...c, logo: `data:${type};base64,${readFileSync(file).toString('base64')}` };
+  }
+  creators.by[id] = key;
+}
+for (const key of Object.keys(creators.creators)) console.log(`${key}: the creator of ${ORDER.filter((id) => creators.by[id] === key).join(', ')}`);
 
 // ---- Files nav.js answers fetch() with
 const FILES = { '/project/goals/world.csv': csv, '/project/goals/world/plan.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"></svg>', '/project/goals/world/trees.csv': read(GOALS, 'world/trees.csv') };
@@ -101,7 +130,7 @@ for (const id of ORDER) {
 }
 
 // ---- The site's modules, bundled: import.meta.url becomes a URL under BASE, so what they fetch comes from FILES
-const config = { base: BASE, site: SITE, tourSeconds: TOUR_SECONDS, order: ORDER, files: FILES, episodes: Object.fromEntries(ORDER.map((id) => { const { file, world, license, page, dir, before, ...e } = EP[id]; return [id, e]; })) };
+const config = { base: BASE, site: SITE, tourSeconds: TOUR_SECONDS, order: ORDER, files: FILES, episodes: Object.fromEntries(ORDER.map((id) => { const { file, world, license, page, dir, before, creator, avatar, ...e } = EP[id]; return [id, e]; })) };
 const goalsPlugin = {
   name: 'goals',
   setup(b) {
@@ -128,7 +157,8 @@ const goalsPlugin = {
 };
 const bundle = async (entry, banner = '') => (await build({ entryPoints: [entry], bundle: true, minify: true, format: 'iife', target: 'es2022', write: false, legalComments: 'none', banner: { js: banner }, plugins: [goalsPlugin], logLevel: 'warning' })).outputFiles[0].text;
 const NAV = await bundle(path.join(WP, 'goals/nav.js'));
-const BRIDGE = (await transform(read(here, 'spring/bridge.js'), { loader: 'js', minify: true, target: 'es2022', legalComments: 'none' })).code;
+// the bridge, with src/creators.ts (the creators' logos and card) bundled in
+const BRIDGE = (await build({ entryPoints: [path.join(here, 'spring/bridge.js')], bundle: true, minify: true, format: 'iife', target: 'es2022', write: false, legalComments: 'none', logLevel: 'warning' })).outputFiles[0].text;
 const springCss = read(here, 'spring/episode.css'); // last, so its places win over the Goals plugin's
 const sharedCss = [read(GOALS, 'css/world-goals.css'), read(GOALS, 'world/flythru.css'), read(GOALS, 'world/panels.css'), read(WP, 'goals/nav.css'), springCss];
 const style = (parts) => {
@@ -282,8 +312,10 @@ const q = (x) => JSON.stringify(x).replace(/\u2028/g, '\\u2028').replace(/\u2029
 const spring = {
   order: ORDER,
   // with its goal's icon (an .svg, white on the goal's color), for the garden's Episodes menu
-  episodes: Object.fromEntries(ORDER.map((id) => [id, { title: EP[id].title, ...(EP[id].line ? { line: EP[id].line } : {}), goal: EP[id].goal, name: EP[id].name, color: EP[id].color, key: EP[id].key, icon: FILES[EP[id].icon].replace(/<!--[^]*?-->/g, '').trim() }])),
+  episodes: Object.fromEntries(ORDER.map((id) => [id, { title: EP[id].title, ...(EP[id].line ? { line: EP[id].line } : {}), ...(EP[id].avatar ? { avatar: EP[id].avatar } : {}), goal: EP[id].goal, name: EP[id].name, color: EP[id].color, key: EP[id].key, icon: FILES[EP[id].icon].replace(/<!--[^]*?-->/g, '').trim() }])),
   worlds, rings, nav: NAV, bridge: BRIDGE,
+  // the scenes' creators (CREATORS), and which is each episode's
+  creators,
 };
 const kelp = EP.kelp?.license ? `// Abyssal Garden (the kelp episode) is MIT licensed: its notice is at the top of its script in __WS_SPRING__.worlds.kelp.\n` : '';
 const pages = ORDER.filter((id) => EP[id].page).map((id) => `// ${EP[id].title} (the ${id} episode) is MIT licensed: its notice is at the top of its page in __WS_SPRING__.worlds.${id}.chunks[0].\n`).join('');

@@ -1,4 +1,5 @@
 import { React } from "./react";
+import { addCreatorStyle, showCreator, type Creators } from "./creators";
 
 // WorldSeasons Spring's episodes: the six Project Goals worlds (Heritage Grove first), built by build-world.mjs from worlds-plugin's build-goals.mjs
 // sources. Each is a page of its own in an iframe in place of the garden, under WorldSeasons' controls. In each page, before
@@ -6,7 +7,7 @@ import { React } from "./react";
 // (the Episodes tab, travel between them, the tour, keys and tools).
 
 /** icon: its goal's icon, an <svg> in white. line, where it has one, is its second line in the menu, in place of its goal. The menu shows each title in full. */
-export type Episode = Readonly<{ title: string; line?: string; goal: number; name: string; color: string; key: string; icon: string }>;
+export type Episode = Readonly<{ title: string; line?: string; /** Its avatar's selector, put in the upper-right column (src/slots.ts). */ avatar?: string; goal: number; name: string; color: string; key: string; icon: string }>;
 export type Spring = Readonly<{
   /** The episodes' ids (their goal's story), in world/episodes.js's order. */
   order: readonly string[];
@@ -16,6 +17,8 @@ export type Spring = Readonly<{
   rings: Readonly<Record<string, string>>;
   nav: string;
   bridge: string;
+  /** The scenes' creators (build-world.mjs's CREATORS), and which is each episode's: their logos and cards. */
+  creators?: Creators;
 }>;
 /** Which episode is open, the one before it (for the iris and card on arriving), and whether the tour goes on there. */
 export type Trip = Readonly<{ world: string; from: string | null; tour: boolean }>;
@@ -70,7 +73,7 @@ function measure(frame: HTMLElement): Record<string, number> | null {
   // The tabs row is as wide as the stage: its buttons end where the last one does.
   const tabEls = [...root.querySelectorAll<HTMLElement>(".ws-tabs > *")].filter((el) => el.getClientRects().length);
   const tabs = tabEls.length ? tabEls.map((el) => el.getBoundingClientRect()).reduce((u, r) => new DOMRect(u.left, Math.min(u.top, r.top), Math.max(u.right, r.right) - u.left, Math.max(u.bottom, r.bottom) - Math.min(u.top, r.top))) : null;
-  const agents = box(".ws-agents"), hello = box(".ws-hello"), talk = box(".ws-talk"), sug = box(".ws-suggest"), top = box(".ws-top"), chat = box(".ws-chat");
+  const agents = box(".ws-agents"), hello = box(".ws-hello"), talk = box(".ws-talk"), top = box(".ws-top"), chat = box(".ws-chat");
   const v: Record<string, number> = {};
   // Its Episodes, Hotspots and Assets icons: just right of the tabs row, centered on it. Its panel opens below them.
   if (tabs) { v["icons-left"] = tabs.right - f.left + 10; v["icons-top"] = tabs.top - f.top + (tabs.height - 40) / 2; }
@@ -80,8 +83,13 @@ function measure(frame: HTMLElement): Record<string, number> | null {
   v["side-left"] = agents ? agents.right - f.left + 16 : 16;
   // What's in its lower left: right of the Good Evening panel, level with its bottom.
   if (hello) { v["bl-left"] = hello.right - f.left + 12; v["bl-bottom"] = f.bottom - hello.bottom; }
-  // Its ring and found card, low in the middle: above the idea buttons.
-  if (sug || talk) v["dock-b"] = f.bottom - Math.min(sug?.top ?? Infinity, talk?.top ?? Infinity) + 10;
+  // Its ring and found card, low in the middle: at the bottom of the scene, or above what's showing there (the idea buttons,
+  // which are put away at first, and the Talk to panel, where they reach within 110px of its middle: the ring's half width,
+  // and a little)
+  const shown = (el: Element) => el.getClientRects().length > 0 && el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  const mid = f.left + f.width / 2, middle = (r: DOMRect) => r.width > 0 && r.left < mid + 110 && r.right > mid - 110;
+  const low = [...root.querySelectorAll(".ws-suggest button, .ws-talk")].filter(shown).map((el) => el.getBoundingClientRect()).filter(middle);
+  v["dock-b"] = low.length ? f.bottom - Math.min(...low.map((r) => r.top)) + 10 : 12;
   // The fly-through: where the conversation is, just above the Talk to panel, at its right edge.
   if (talk) { v["fly-b"] = f.bottom - talk.top + 12; v["fly-r"] = f.right - talk.right; }
   // Its upper right: under the header's buttons.
@@ -103,7 +111,7 @@ export function EpisodeLayer({ spring, trip, onTrip, onHome, onFly, onPanel, fly
     const tag = (u: string) => `<script src="${u}"></script>`;
     const w = spring.worlds[trip.world];
     // First in the page: where its ring script is and which episode this is (for nav.js), then the bridge and nav.js.
-    const boot = (w.ring ? `window.RING_URL=${JSON.stringify(url(spring.rings[w.ring]))};` : "") + `window.GOALS_BOOT=${JSON.stringify(trip)};`;
+    const boot = (w.ring ? `window.RING_URL=${JSON.stringify(url(spring.rings[w.ring]))};` : "") + `window.GOALS_BOOT=${JSON.stringify(trip)};` + (spring.creators ? `window.WS_CREATORS=${JSON.stringify(spring.creators)};` : "") + (spring.episodes[trip.world]?.avatar ? `window.WS_AVATAR=${JSON.stringify(spring.episodes[trip.world].avatar)};` : "");
     let html = w.chunks[0] + tag(url(boot)) + tag(url(spring.bridge)) + tag(url(spring.nav));
     w.scripts.forEach((s, i) => { html += tag(url(s)) + w.chunks[i + 1]; });
     setSrc({ world: trip.world, html });
@@ -140,8 +148,11 @@ export function EpisodeLayer({ spring, trip, onTrip, onHome, onFly, onPanel, fly
   React.useEffect(() => {
     const on = (e: MessageEvent) => {
       if (!frame.current || e.source !== frame.current.contentWindow) return;
-      const d = (e.data ?? {}) as { buzzWorld?: string; goalsFrom?: string; goalsTour?: boolean; wsFly?: Fly; wsPanel?: boolean; wsReady?: boolean; wsHome?: boolean };
+      const d = (e.data ?? {}) as { buzzWorld?: string; goalsFrom?: string; goalsTour?: boolean; wsFly?: Fly; wsPanel?: boolean; wsReady?: boolean; wsHome?: boolean; wsCreator?: string };
       if (d.wsReady) post(true);
+      // a creator's logo, pressed in the episode: its card, here, over everything (src/creators.ts)
+      const maker = d.wsCreator ? spring.creators?.creators[d.wsCreator] : undefined;
+      if (maker && frame.current) { showCreator(maker, frame.current.closest<HTMLElement>(".ws-root") ?? document.body, frame.current); return; }
       if (d.wsHome) { home.current(); return; }
       if (d.wsFly) onFly(d.wsFly);
       if (typeof d.wsPanel === "boolean") onPanel(d.wsPanel);
@@ -178,6 +189,7 @@ export function EpisodesMenu({ spring, at, onPick, onHome, onClose }: { spring: 
     document.addEventListener("pointerdown", away);
     document.addEventListener("keydown", esc);
     box.current?.querySelector<HTMLElement>("button")?.focus();
+    if (box.current) addCreatorStyle(box.current);
     return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", esc); };
   }, []);
   return (
@@ -197,7 +209,7 @@ export function EpisodesMenu({ spring, at, onPick, onHome, onClose }: { spring: 
           </button>
         </li>
         {spring.order.map((id, i) => {
-          const e = spring.episodes[id];
+          const e = spring.episodes[id], maker = spring.creators?.creators[spring.creators.by[id]];
           return (
             <li key={id}>
               <button type="button" className="ws-episode-pick" onClick={() => onPick({ world: id, from: null, tour: false })}>
@@ -205,6 +217,12 @@ export function EpisodesMenu({ spring, at, onPick, onHome, onClose }: { spring: 
                 <span className="ws-episode-icon" style={{ background: e.color }} aria-hidden="true" dangerouslySetInnerHTML={{ __html: e.icon }} />
                 <span><b>{e.title}</b><small>{e.line ?? `Goal ${e.goal} · ${e.name}`}</small></span>
               </button>
+              {maker && (
+                <button type="button" className="wsc-logo-btn wsc-small" title={`${maker.name}: who made this scene`} aria-label={`${maker.name}: who made this scene`}
+                  onClick={(ev) => showCreator(maker, box.current?.closest<HTMLElement>(".ws-root") ?? document.body, ev.currentTarget)}>
+                  <img src={maker.logo} alt="" />
+                </button>
+              )}
             </li>
           );
         })}

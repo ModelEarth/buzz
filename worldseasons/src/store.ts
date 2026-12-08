@@ -120,8 +120,14 @@ function load(key: string): State {
 
 export type Store = ReturnType<typeof createStore>;
 
+/** How every visit starts, whatever was left open last time: the agents column minimized to the one you're talking to, the
+ *  greeting closed to its season icon, the idea buttons put away behind their ? button, and the talk circle in the middle
+ *  closed down to the small talk button. Each opens again as before. */
+const ON_LOAD = { agentsHidden: true, helloHidden: true, ideasHidden: true, micSmall: true } as const;
+
 export function createStore(key = KEY) {
   let state = load(key);
+  state = { ...state, settings: { ...state.settings, ...ON_LOAD } };
   let live = LIVE;
   const listeners = new Set<() => void>();
   let saveTimer: ReturnType<typeof setTimeout> | undefined;

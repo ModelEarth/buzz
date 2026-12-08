@@ -1,6 +1,8 @@
 // One module per plugin, so the styles are embedded and scoped by the `ws-` prefix. The kiosk keeps its own seasonal
 // palette rather than Buzz's tokens: it is meant to be the whole screen, with large type and large targets.
-export const styles = `
+import { SLOT_CSS } from "./slots";
+
+export const styles = `${SLOT_CSS}
 .ws-root { --ws-scale: 1; --ws-r: 22px; --ws-dock-h: calc(125px + 26px * var(--ws-scale)); --ws-font: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
   position: relative; height: 100%; min-height: 560px; font-family: var(--ws-font); color: var(--ws-ink); font-size: calc(17px * var(--ws-scale));
   -webkit-font-smoothing: antialiased; }
@@ -441,6 +443,8 @@ button.ws-check { width: 100%; border: 0; background: none; font: inherit; color
 .ws-episodes h2 { margin: 0 10px 2px; font-size: 1.05em; }
 .ws-episodes > p { margin: 0 10px 10px; font-size: .8em; opacity: .75; }
 .ws-episodes ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.ws-episodes li { display: flex; align-items: center; gap: 4px; }
+.ws-episodes li > .wsc-logo-btn { margin-right: 8px; }
 .ws-episode-pick { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 6px 10px; border: 0; border-radius: 12px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .ws-episode-pick:hover, .ws-episode-pick:focus-visible { background: var(--ws-fill-hi); }
 .ws-episode-num { width: 1em; flex: none; font-size: .85em; font-weight: 700; opacity: .55; }
@@ -467,6 +471,8 @@ button.ws-check { width: 100%; border: 0; background: none; font: inherit; color
 .ws-chat-brand { margin-left: auto; margin-right: 4px; font-size: 1.5em; line-height: 1; color: #fff; text-shadow: 0 1px 10px rgba(0,0,0,.55); pointer-events: none; white-space: nowrap; }
 /* In light mode a deeper shadow keeps the white name readable over the bright garden. */
 .ws-root[data-mode="light"] .ws-chat-brand { text-shadow: 0 1px 2px rgba(10,25,60,.7), 0 2px 12px rgba(10,25,60,.65); }
+/* The CareCraft name shows only while the ⋯ menu beside it is open (it keeps its place, so the buttons don't move). */
+.ws-chat-head:not([data-menu-open="true"]) .ws-chat-brand { visibility: hidden; }
 .ws-chat-brand b { font-weight: 800; }
 .ws-chat-brand i { font-weight: 500; font-style: italic; }
 .ws-root[data-mode] .ws-chat-head .ws-more { width: 40px; height: 40px; border: 1px solid var(--ws-line); background: var(--ws-glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 8px 24px -14px var(--ws-shadow); }

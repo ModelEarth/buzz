@@ -400,7 +400,7 @@ export function createApp(d: Deps) {
     const viewGarden = () => { setTrip(null); setEpMenu(null); d.store.update((st) => ({ settings: { ...st.settings, panel: false } })); };
     d.garden.current = viewGarden;
     // Going into an episode (or on to another) clears the left side for it: My Desktop and any panel in its place, and the
-    // tabs' More menu, close; the conversation is put away to its Show conversation button, and History closes.
+    // tabs' More menu, close; the conversation is put away to its My Chats button, and History closes.
     React.useEffect(() => {
       if (!trip) return;
       setTabsMore(false);
@@ -908,7 +908,7 @@ export function createApp(d: Deps) {
             })}
           </div>
 
-          {/* Above the conversation, at the right: the CareCraft name, the ⋯ talk options, then its close X, or, once closed, a button to bring it back. */}
+          {/* Above the conversation, at the right: the CareCraft name (shown only while the ⋯ menu is open), the ⋯ talk options, then its close X, or, once closed, a button to bring it back. */}
           <div ref={chatHead} className="ws-chat-head" data-hidden={setOpen} data-menu-open={moreOpen}>
             <span className="ws-chat-brand"><b>Care</b><i>Craft</i></span>
             {trip && fly === "closed" && (
@@ -930,9 +930,9 @@ export function createApp(d: Deps) {
               )}
             </div>
             {s.settings.chatHidden ? (
-              <button type="button" className="ws-chat-show" onClick={() => settings({ chatHidden: false })}>
+              <button type="button" className="ws-chat-show" onClick={() => settings({ chatHidden: false })} title="Show the conversation">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z" /></svg>
-                Show conversation
+                My Chats
               </button>
             ) : (
               <button type="button" className="ws-chat-x" onClick={() => { setChatOpen(false); settings({ chatHidden: true }); }} aria-label="Close the conversation" title="Close the conversation">
