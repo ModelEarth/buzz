@@ -1,8 +1,9 @@
-// The scenes' creators (build-world.mjs's CREATORS; an episode names its creator in SOURCES): a creator's logo, small, on the
-// right of each of its episodes in the Episodes lists (the garden's menu, src/episodes.tsx, and each episode's Episodes tab,
-// spring/bridge.js), and in the upper right of its episodes. Pressing the logo opens its card: the logo large, linked to the
-// creator's site, then its lines. The card is always opened by the page around the episodes (src/episodes.tsx), over
-// everything; the bridge, which build-world.mjs bundles this into, makes the logos in the episode and asks it.
+// The scenes' creators (creators/creators.mjs, for build-world.mjs and worlds-plugin's build-goals.mjs; an episode names its
+// creator in SOURCES): a creator's logo, small, on the right of each of its episodes in the Episodes lists (the garden's menu,
+// src/episodes.tsx, and each episode's Episodes tab: spring/bridge.js here, goals/nav.js in the Goals plugin), and in the upper
+// right of its episodes. Pressing the logo opens its card: the logo large, linked to the creator's site, then its lines. Here
+// the card is always opened by the page around the episodes (src/episodes.tsx), over everything; the bridge, which
+// build-world.mjs bundles this into, makes the logos in the episode and asks it. In the Goals plugin it opens in the episode.
 
 /** A creator: the logo (a data: URL, made from creators/<file> by build-world.mjs), the site the logo links to, and the card's
  *  lines: intro (what to contact them for), person and role, email, phone, site (as shown) and motto. */

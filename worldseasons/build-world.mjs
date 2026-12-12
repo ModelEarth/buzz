@@ -16,7 +16,7 @@
 //    (world/biodiversity/scene.html, and the src/ its tools/build.mjs builds it from), and the CSS the episodes share
 //  * here: src/ (the intro, built with vite as for WorldSeasons, from src/spring.tsx), spring/bridge.js and spring/episode.css,
 //    grove/ (Heritage Grove's patches.js, hotspots.csv, assets.csv and floorplan.svg, as a scene's in worlds-plugin), and
-//    creators/ (the scene creators' logos, CREATORS below; src/creators.ts shows them, bundled into the bridge too)
+//    creators/ (the scene creators and their logos, creators.mjs, shared with build-goals.mjs; src/creators.ts shows them, bundled into the bridge too)
 // The readable copies of the scenes (worlds-plugin's unminified/) are written by build-goals.mjs, not here: a patch that no
 // longer applies is found by comparing those with the last ones.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, renameSync, rmSync } from 'node:fs';
@@ -25,6 +25,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build, transform } from 'esbuild';
 import { build as viteBuild } from 'vite';
+import { creatorsFor, CREATORS_TS } from './creators/creators.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 // From ~/GitHub/buzz, beside worlds-plugin and CloudRoot, or from CloudRoot's buzz submodule (CloudRoot/buzz), a folder deeper
@@ -39,32 +40,22 @@ const TOUR_SECONDS = 60;
 // .html file in worlds-plugin. A scene's light is for what's added to it (goals/scene.js), plan the heights of its
 // floorplan's two cuts, and flyKey says F starts the fly-through (canopy's F is its own).
 // A page is a scene that's a finished page of the site's (Heritage Grove: one file, its MIT notice at the top), with its own
-// folder here (dir) for its patches, hotspots, assets and floorplan, as a scene's are in worlds-plugin's goals/<story>/. It
-// isn't in world/episodes.js, and its goal has no story in world.csv, so it gives its title, its goal's number and the
-// episode it goes before. ownTour: its T is its own guided tour. label and line are its two lines in the Episodes tab, in
-// place of its story's name and "Goal n · goal's name"; the garden's Episodes menu shows its title in full, and its line.
+// folder here (dir) for its patches, hotspots, assets and floorplan, as a scene's are in worlds-plugin's goals/<story>/. Its
+// place, title and goal's number are in world/episodes.js, as every episode's are. ownTour: its T is its own guided tour.
+// label and line are its two lines in the Episodes tab here, in place of episodes.js's (or its story's name and "Goal n ·
+// goal's name"); the garden's Episodes menu shows its title in full, and its line. An episode episodes.js lists that has no
+// source here (such as economy, whose patches are worlds-plugin's) is left out of WorldSeasons Spring.
 const SOURCES = {
-  biodiversity: { page: 'world/biodiversity', dir: 'grove', title: 'Heritage Grove', label: 'Grove', line: 'Goal 11 - Biodiverse Dev', goal: 11, before: 'cave', ownTour: true, flyKey: true, plan: [1, 6], light: { dir: [-.8, .45, .36], sun: [1.15, 1, .85], sky: [.32, .36, .42], fog: [.55, .58, .62, .004] } },
+  biodiversity: { page: 'world/biodiversity', dir: 'grove', label: 'Grove', line: 'Goal 11 - Biodiverse Dev', ownTour: true, flyKey: true, plan: [1, 6], light: { dir: [-.8, .45, .36], sun: [1.15, 1, .85], sky: [.32, .36, .42], fog: [.55, .58, .62, .004] } },
   cave: { world: 'world/groundwater', api: 'GroundwaterWorld', ownTour: true },
   kelp: { world: 'world/aquatic', api: 'AbyssWorld', license: 'abyssal-garden-license.md' },
   canopy: { file: 'jungle.html', creator: 'senara', avatar: '#cg', plan: [-38, -28], light: { dir: [.3, .9, .25], sun: [1.1, 1, .8], sky: [.25, .35, .2], fog: [.32, .42, .3, .006] } },
   meridian: { file: 'City.html', creator: 'senara', flyKey: true, plan: [4, 40], light: { dir: [.2, .7, .4], sun: [.35, .4, .6], sky: [.25, .25, .4], fog: [.06, .07, .14, .004] } },
   mars: { file: 'Mars.html', creator: 'senara', flyKey: true, plan: [-38, -20], light: { dir: [.5, .6, -.3], sun: [.62, .46, .34], sky: [.3, .2, .15], fog: [.5, .32, .22, .006] } },
 };
-// The scenes' creators, which an episode names in SOURCES (creator). The logo (a file in creators/ here) is on the right of each
-// of its episodes in both Episodes lists, and larger in the upper right of its episodes; pressed, it opens a card (src/creators.ts):
-// the logo large, linked to the creator's site (link), then its lines, each where it's given: intro, person and role, email,
-// phone and site (as shown), and motto. An episode's avatar (a selector, such as Canopy's guide, #cg) is put in the same
-// upper-right column, under the logo (src/slots.ts), as the home page's avatar is.
-const CREATORS = {
-  senara: {
-    name: 'Senara', logo: 'senara-logo.png', link: 'https://senaraworld.com',
-    intro: 'Contact Senara at Tech Square for scene crafting.',
-    person: 'Dorian White', role: 'Founder & Chief AI Officer',
-    email: 'dorian@senaraworld.com', phone: '(404) 771-8248', site: 'senaraworld.com',
-    motto: 'Technology for the Human Spirit.',
-  },
-};
+// The scenes' creators (creators/creators.mjs, shared with worlds-plugin's build-goals.mjs), which an episode names in SOURCES
+// (creator). An episode's avatar (a selector, such as Canopy's guide, #cg) is put in the upper-right column, under the logo
+// (src/slots.ts), as the home page's avatar is.
 for (const dir of [WP, GOALS]) if (!existsSync(dir)) throw new Error('Not found: ' + dir);
 const read = (...p) => readFileSync(path.join(...p), 'utf8');
 const count = (text, re) => (text.match(new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g')) || []).length;
@@ -77,18 +68,13 @@ const same = process.argv.includes('--same');
 const version = was ? `${was[1]}.${Number(was[2]) + (same ? 0 : 1)}` : '1.1';
 console.log(`WorldSeasons Spring ${version}${was ? ` (was ${was[1]}.${was[2]})` : ''}`);
 
-// ---- The episodes: their order and titles from world/episodes.js, their goals from world.csv's Story column, and the goals'
-// folder names and colors from world-goals.js (WORLD_ART), so they stay in step with the site
+// ---- The episodes: their order and titles from world/episodes.js (the one list of them), their goals from world.csv's Story
+// column or the number episodes.js gives, and the goals' folder names and colors from world-goals.js (WORLD_ART), so they
+// stay in step with the site
 const episodesJs = read(GOALS, 'world/episodes.js'), list = /export const EPISODES = (\[[^]*?\]);/.exec(episodesJs);
 if (!list) throw new Error('EPISODES not found in world/episodes.js');
-const EPISODES = new Function('return ' + list[1])();
-// and the pages, each before the episode it names
-for (const [story, s] of Object.entries(SOURCES)) {
-  if (!s.page || EPISODES.some((e) => e.story === story)) continue;
-  const at = EPISODES.findIndex((e) => e.story === s.before);
-  if (at < 0) throw new Error(`${story}: goes before ${s.before}, which isn't in episodes.js`);
-  EPISODES.splice(at, 0, { story, title: s.title });
-}
+// those with a source here
+const EPISODES = new Function('return ' + list[1])().filter((e) => SOURCES[e.story] || void console.log(`${e.story}: in episodes.js, with no source here, so left out`));
 const worldGoalsJs = read(GOALS, 'js/world-goals.js'), csv = read(GOALS, 'world.csv');
 const parseCsv = (text) => { const [names, ...rows] = text.trim().split(/\r?\n/).map((l) => l.split(',')); return rows.map((r) => Object.fromEntries(names.map((n, i) => [n, r[i] || '']))); }; // world.csv has no quotes
 const ART = Object.fromEntries([...worldGoalsJs.matchAll(/(\d+): \{ name: "([\w-]+)", color: "(#[0-9a-fA-F]{3,8})"(?:, short: "([^"]+)")?/g)].map((m) => [m[1], { key: m[2], color: m[3], ...(m[4] ? { short: m[4] } : {}) }]));
@@ -97,27 +83,15 @@ const ORDER = EPISODES.map((e) => e.story);
 const EP = {};
 for (const e of EPISODES) {
   const src = SOURCES[e.story];
-  if (!src) throw new Error(`${e.story}: an episode in episodes.js without a source in SOURCES`);
-  const g = src.goal != null ? GOAL_ROWS.find((r) => Number(r.Number) === src.goal) : GOAL_ROWS.find((r) => r.Story === e.story);
-  if (!g || !ART[g.Number]) throw new Error(`${e.story}: no goal in world.csv ${src.goal != null ? 'numbered ' + src.goal : 'with this story'}`);
-  EP[e.story] = { ...src, title: e.title, goal: Number(g.Number), name: e.name || g.Goal, ...ART[g.Number], icon: `/project/goals/world/img/icons/${ART[g.Number].key}.svg`, kind: src.file || src.page ? 'scene' : 'world' };
+  const g = e.goal != null ? GOAL_ROWS.find((r) => Number(r.Number) === e.goal) : GOAL_ROWS.find((r) => r.Story === e.story);
+  if (!g || !ART[g.Number]) throw new Error(`${e.story}: no goal in world.csv ${e.goal != null ? 'numbered ' + e.goal : 'with this story'}`);
+  const label = src.label ?? e.label, line = src.line ?? e.line;
+  EP[e.story] = { ...src, title: e.title, ...(label ? { label } : {}), ...(line ? { line } : {}), goal: Number(g.Number), name: e.name || g.Goal, ...ART[g.Number], icon: `/project/goals/world/img/icons/${ART[g.Number].key}.svg`, kind: src.file || src.page ? 'scene' : 'world' };
   console.log(`${e.story}: ${e.title}, goal ${g.Number}, ${g.Goal} (${ART[g.Number].key})`);
 }
 for (const s of Object.keys(SOURCES)) if (!EP[s]) throw new Error(`${s}: in SOURCES but not in episodes.js`);
 // The creators the episodes name, each logo as a data: URL
-const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
-const creators = { creators: {}, by: {} };
-for (const id of ORDER.filter((id) => EP[id].creator)) {
-  const key = EP[id].creator, c = CREATORS[key];
-  if (!c) throw new Error(`${id}: its creator ${key} isn't in CREATORS`);
-  if (!creators.creators[key]) {
-    const file = path.join(here, 'creators', c.logo), type = MIME[path.extname(file).toLowerCase()];
-    if (!existsSync(file) || !type) throw new Error(`${key}: its logo creators/${c.logo} isn't there, or isn't an image`);
-    creators.creators[key] = { ...c, logo: `data:${type};base64,${readFileSync(file).toString('base64')}` };
-  }
-  creators.by[id] = key;
-}
-for (const key of Object.keys(creators.creators)) console.log(`${key}: the creator of ${ORDER.filter((id) => creators.by[id] === key).join(', ')}`);
+const creators = creatorsFor(ORDER, (id) => EP[id].creator);
 
 // ---- Files nav.js answers fetch() with
 const FILES = { '/project/goals/world.csv': csv, '/project/goals/world/plan.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"></svg>', '/project/goals/world/trees.csv': read(GOALS, 'world/trees.csv') };
@@ -132,26 +106,19 @@ for (const id of ORDER) {
 }
 
 // ---- The site's modules, bundled: import.meta.url becomes a URL under BASE, so what they fetch comes from FILES
-const config = { base: BASE, site: SITE, tourSeconds: TOUR_SECONDS, order: ORDER, files: FILES, episodes: Object.fromEntries(ORDER.map((id) => { const { file, world, license, page, dir, before, creator, avatar, ...e } = EP[id]; return [id, e]; })) };
+const config = { base: BASE, site: SITE, tourSeconds: TOUR_SECONDS, order: ORDER, files: FILES, episodes: Object.fromEntries(ORDER.map((id) => { const { file, world, license, page, dir, creator, avatar, ...e } = EP[id]; return [id, e]; })) };
 const goalsPlugin = {
   name: 'goals',
   setup(b) {
     b.onResolve({ filter: /^goals-config$/ }, () => ({ path: 'goals-config', namespace: 'goals-config' }));
     b.onLoad({ filter: /.*/, namespace: 'goals-config' }, () => ({ contents: 'export default ' + JSON.stringify(config), loader: 'js' }));
     b.onResolve({ filter: /^@goals\// }, (a) => ({ path: path.join(GOALS, a.path.slice(7)) }));
+    b.onResolve({ filter: /^ws-creators$/ }, () => ({ path: CREATORS_TS })); // nav.js's logos (none here: the bridge adds them)
     b.onLoad({ filter: /\.js$/ }, (a) => {
       if (!a.path.startsWith(GOALS + path.sep)) return undefined;
       const rel = path.relative(GOALS, a.path).split(path.sep).join('/');
       let code = readFileSync(a.path, 'utf8').replaceAll('import.meta.url', JSON.stringify(`${BASE}/project/goals/${rel}`));
-      // the Episodes tab: an episode's label and line (SOURCES), where it gives them, in place of its story's name and goal
-      if (rel === 'world/panels.js') {
-        for (const [find, put] of [['${esc(cap(e.story))}</b><span>Goal ${e.goal} · ${esc(e.name)}</span>', '${esc(epLabel(e))}</b><span>${esc(epLine(e))}</span>'], ["`You're in ${cap(e.story)}: ${e.title}` : `Go to ${cap(e.story)}: ${e.title}`", "`You're in ${epName(e)}` : `Go to ${epName(e)}`"]]) {
-          if (code.split(find).length !== 2) throw new Error('world/panels.js: the Episodes tab\'s rows have changed (' + find.slice(0, 40) + '...)');
-          code = code.replace(find, () => put);
-        }
-        const own = JSON.stringify(Object.fromEntries(ORDER.filter((id) => EP[id].label || EP[id].line).map((id) => [id, { label: EP[id].label, line: EP[id].line }])));
-        code += `\nconst EP_OWN = ${own}, epLabel = (e) => EP_OWN[e.story]?.label || cap(e.story), epName = (e) => (epLabel(e) === e.title ? e.title : \`\${epLabel(e)}: \${e.title}\`),epLine = (e) => EP_OWN[e.story]?.line || \`Goal \${e.goal} · \${e.name}\`;\n`;
-      }
+      // (the Episodes tab shows an episode's label and line, where it has them, as world/panels.js does itself)
       if (rel === 'js/world-goals.js') { once(code, /let sheet = false;/, 'world-goals.js sheet'); code = code.replace('let sheet = false;', 'let sheet = true; // its CSS is in the page'); }
       return { contents: code, loader: 'js' };
     });
@@ -316,7 +283,7 @@ const spring = {
   // with its goal's icon (an .svg, white on the goal's color), for the garden's Episodes menu
   episodes: Object.fromEntries(ORDER.map((id) => [id, { title: EP[id].title, ...(EP[id].line ? { line: EP[id].line } : {}), ...(EP[id].avatar ? { avatar: EP[id].avatar } : {}), goal: EP[id].goal, name: EP[id].name, color: EP[id].color, key: EP[id].key, icon: FILES[EP[id].icon].replace(/<!--[^]*?-->/g, '').trim() }])),
   worlds, rings, nav: NAV, bridge: BRIDGE,
-  // the scenes' creators (CREATORS), and which is each episode's
+  // the scenes' creators (creators/creators.mjs), and which is each episode's
   creators,
   // For the garden's Goals tab, as world-goals.js draws them in each episode's: every goal in world.csv's order, with its
   // icon, and world-goals.css; a goal without an episode opens on the site

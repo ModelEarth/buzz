@@ -21,11 +21,7 @@ html.ws-spring #gw-views { left: var(--ws-side-left, 76px); top: calc(var(--ws-i
 html.ws-spring .abyss-credit { left: var(--ws-bl-left, 12px); bottom: calc(var(--ws-bl-bottom, 0px) + 6px); }
 
 /* A scene's creator (bridge.js): its logo is in the upper-right column (src/slots.ts, which bridge.js adds), and on the
-   right of each of its episodes in the Episodes tab, over the row, which makes room for it. */
-html.ws-spring #worldPanel .wp-episodes li { position: relative; }
-html.ws-spring #worldPanel .wp-episodes li:has(> .wsc-logo-btn) > .wp-episode { padding-right: 94px; }
-html.ws-spring #worldPanel .wp-episodes li > .wsc-logo-btn { position: absolute; right: 10px; top: 50%; translate: 0 -50%; }
-html.ws-spring #worldPanel .wp-episodes li > .wsc-logo-btn:hover { transform: none; }
+   right of each of its episodes in the Episodes tab, placed there by worlds-plugin's goals/nav.css, as in the Goals plugin. */
 
 /* Canopy's guide, Claudia: its avatar, in the upper-right column under the logo (bridge.js places it), as wide as the column. Her speech bubble is
    always beside her, on her left (on her right once she's dragged to the left edge, as Canopy does on its menu screens). */
