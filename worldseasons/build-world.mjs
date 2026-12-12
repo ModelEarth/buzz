@@ -13,7 +13,7 @@
 //  * ../../worlds-plugin (../../../worlds-plugin from CloudRoot/buzz): City.html, jungle.html and Mars.html (the three scenes), goals/<story>/patches.js and their
 //    hotspots, assets and floorplans, goals/nav.js and nav.css, and its node_modules/three for the scenes' ring
 //  * ../../CloudRoot/project/goals: the episodes' order and goals, the cave and kelp worlds, Heritage Grove
-//    (world/biodiversity/index.html, and the src/ its tools/build.mjs builds it from), and the CSS the episodes share
+//    (world/biodiversity/scene.html, and the src/ its tools/build.mjs builds it from), and the CSS the episodes share
 //  * here: src/ (the intro, built with vite as for WorldSeasons, from src/spring.tsx), spring/bridge.js and spring/episode.css,
 //    grove/ (Heritage Grove's patches.js, hotspots.csv, assets.csv and floorplan.svg, as a scene's in worlds-plugin), and
 //    creators/ (the scene creators' logos, CREATORS below; src/creators.ts shows them, bundled into the bridge too)
@@ -195,22 +195,22 @@ for (const id of ORDER.filter((id) => EP[id].kind === 'world')) {
 }
 
 // ---- Pages (Heritage Grove): a scene of the site's, which its tools/build.mjs joins from src/ (page.html, *.wgsl, *.js) into
-// index.html. Its script is joined here the same way, with each .js file as it's written (what <dir>/patches.js is written
-// against), after checking that minified as there it's index.html's own, so what's built is index.html. Then <dir>/patches.js
-// (script "html": in index.html's markup), the CSS the scenes share before its </head>, and minified again. Its MIT notice
+// scene.html. Its script is joined here the same way, with each .js file as it's written (what <dir>/patches.js is written
+// against), after checking that minified as there it's scene.html's own, so what's built is scene.html. Then <dir>/patches.js
+// (script "html": in scene.html's markup), the CSS the scenes share before its </head>, and minified again. Its MIT notice
 // stays at the top of its markup.
 const minWgsl = (s) => s.replace(/\/\/[^\n]*/g, '').replace(/\s+/g, ' ').replace(/\s*([{}();,:=])\s*/g, '$1').trim(); // as tools/build.mjs
 for (const id of ORDER.filter((id) => EP[id].page)) {
-  const { page, dir } = EP[id], srcDir = path.join(GOALS, page, 'src'), html = read(GOALS, page, 'index.html');
+  const { page, dir } = EP[id], srcDir = path.join(GOALS, page, 'src'), html = read(GOALS, page, 'scene.html');
   const doctype = html.search(/<!doctype/i);
-  if (doctype < 0 || !/MIT License/.test(html.slice(0, doctype))) throw new Error(`${id}: ${page}/index.html has no MIT License above its <!doctype>`);
+  if (doctype < 0 || !/MIT License/.test(html.slice(0, doctype))) throw new Error(`${id}: ${page}/scene.html has no MIT License above its <!doctype>`);
   const o = html.indexOf('<script>'), c = html.indexOf('</script>', o);
-  if (o < 0 || c < 0 || html.indexOf('<script', c) >= 0) throw new Error(`${id}: ${page}/index.html should have one inline <script>, at the end of its body`);
+  if (o < 0 || c < 0 || html.indexOf('<script', c) >= 0) throw new Error(`${id}: ${page}/scene.html should have one inline <script>, at the end of its body`);
   const files = readdirSync(srcDir).sort(), wgsl = {};
   for (const f of files) if (f.endsWith('.wgsl')) wgsl[f.replace('.wgsl', '')] = minWgsl(read(srcDir, f));
   let js = `(()=>{"use strict";\nconst WGSL=${JSON.stringify(wgsl)};\n${files.filter((f) => f.endsWith('.js')).map((f) => `// ---- ${f}\n` + read(srcDir, f)).join('\n')}\n})();`;
   const minify = async (code) => (await transform(code, { loader: 'js', minify: true, target: 'es2022', legalComments: 'none' })).code.trim();
-  if (await minify(js) !== html.slice(o + 8, c)) throw new Error(`${id}: ${page}/src isn't what ${page}/index.html was built from. Run node tools/build.mjs in ${page}, or change src back.`);
+  if (await minify(js) !== html.slice(o + 8, c)) throw new Error(`${id}: ${page}/src isn't what ${page}/scene.html was built from. Run node tools/build.mjs in ${page}, or change src back.`);
   let before = html.slice(0, o);
   const { default: patches } = await import(pathToFileURL(path.join(here, dir, 'patches.js')).href);
   for (const p of patches) {
@@ -219,11 +219,11 @@ for (const id of ORDER.filter((id) => EP[id].page)) {
     if (p.script === 'html') before = before.replace(p.find, p.replace); else js = js.replace(p.find, p.replace);
   }
   const head = before.indexOf('</head>');
-  if (head < 0) throw new Error(`${id}: </head> not found in ${page}/index.html`);
+  if (head < 0) throw new Error(`${id}: </head> not found in ${page}/scene.html`);
   before = before.slice(0, head) + sceneCss + before.slice(head);
   const code = (await minify(js)).replace(/<\/script/gi, '<\\/script');
   worlds[id] = { chunks: [before, html.slice(c + 9)], scripts: [code] };
-  console.log(`${id}: ${page}/index.html, ${patches.length} patch(es), ${(code.length / 1024).toFixed(0)} kB js`);
+  console.log(`${id}: ${page}/scene.html, ${patches.length} patch(es), ${(code.length / 1024).toFixed(0)} kB js`);
 }
 
 // ---- The three scenes: printed readably, then the changes, then minified again
