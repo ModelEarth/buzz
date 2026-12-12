@@ -43,7 +43,7 @@ export type State = Readonly<{
   moments: readonly Moment[];
   tasks: readonly Task[];
   /** `mode`: "auto" follows the system's light or dark appearance until the person picks Day or Night. */
-  settings: Readonly<{ textScale: number; speak: boolean; handsFree: boolean; rate: number; panel: boolean; target: string; tour: boolean; mode: "auto" | "light" | "dark"; /** The talk circle closed down to the small talk button in the corner. */ micSmall: boolean; /** The Good Evening greeting closed; Change Seasons by the idea chips brings it back. */ helloHidden: boolean; /** The conversation in the right column closed with its X. */ chatHidden: boolean; /** The idea buttons (and Change Seasons) put away with the ? button. */ ideasHidden: boolean; /** The agents column minimized to one circle, the one you're talking to. */ agentsHidden: boolean }>;
+  settings: Readonly<{ textScale: number; speak: boolean; handsFree: boolean; rate: number; panel: boolean; target: string; tour: boolean; mode: "auto" | "light" | "dark"; /** The talk circle closed down to the small talk button in the corner. */ micSmall: boolean; /** The Good Evening greeting closed; Change Seasons by the idea chips brings it back. */ helloHidden: boolean; /** The conversation in the right column closed with its X. */ chatHidden: boolean; /** The idea buttons (and Change Seasons) put away with the info button. Always put away at each load. */ ideasHidden: boolean; /** The agents column minimized to one circle, the one you're talking to. */ agentsHidden: boolean }>;
 }>;
 
 /** Where the state is saved. WorldSeasons Spring (build-world.mjs) saves its own, under "worldseasons-spring.v1". */
@@ -66,7 +66,7 @@ export const DEFAULT: State = {
   keys: {},
   moments: [],
   tasks: [],
-  settings: { textScale: 1, speak: true, handsFree: false, rate: 1, panel: false, target: "all", tour: true, mode: "auto", micSmall: false, helloHidden: false, chatHidden: false, ideasHidden: false, agentsHidden: false },
+  settings: { textScale: 1, speak: true, handsFree: false, rate: 1, panel: false, target: "all", tour: true, mode: "auto", micSmall: false, helloHidden: false, chatHidden: false, ideasHidden: true, agentsHidden: false },
 };
 
 export type Toast = Readonly<{ id: string; icon: string; text: string; tone?: "good" | "warn" | "info"; at: number }>;
@@ -111,7 +111,7 @@ function load(key: string): State {
       ...saved,
       care: { ...DEFAULT.care, ...saved.care, ...(saved.care?.name === "Maria" && saved.care.relation === "daughter" ? { name: "James", relation: "son" } : null) },
       cups: { ...DEFAULT.cups, ...saved.cups },
-      settings: { ...DEFAULT.settings, ...saved.settings },
+      settings: { ...DEFAULT.settings, ...saved.settings, ideasHidden: true },
     } as State;
   } catch {
     return DEFAULT;

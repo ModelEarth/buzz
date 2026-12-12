@@ -58,7 +58,11 @@ export const styles = `${SLOT_CSS}
 .ws-top { position: absolute; z-index: 10; top: 16px; left: 16px; right: 16px; display: flex; align-items: center; gap: 12px; pointer-events: none; }
 .ws-top > * { pointer-events: auto; }
 /* The lower-left corner, 10px in; the X (upper right) and ? (lower right) sit in its right edge. Closed, only the season icon shows. */
-.ws-hello { position: absolute; z-index: 9; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 14px; padding: 10px 44px 10px 12px; }
+/* The info button holds the lower-left corner, centered beside the greeting, which sits right of it. */
+.ws-info { position: absolute; z-index: 9; left: 10px; bottom: calc(10px + (var(--ws-hello-h, 60px) - 44px) / 2); width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--ws-line); color: var(--ws-ink); cursor: pointer; box-shadow: 0 6px 18px -12px var(--ws-shadow); }
+.ws-info:hover { background: var(--ws-solid); }
+.ws-info[aria-pressed="true"] { background: linear-gradient(135deg, var(--ws-accent), var(--ws-accent-2)); border-color: transparent; color: var(--ws-accent-ink); box-shadow: 0 6px 18px -6px var(--ws-accent); }
+.ws-hello { position: absolute; z-index: 9; left: 62px; bottom: 10px; display: flex; align-items: center; gap: 14px; padding: 10px 44px 10px 12px; }
 .ws-hello[data-closed="true"] { padding: 6px; border-radius: 22px; }
 .ws-hello .ws-hello-corner-x { position: absolute; top: 5px; right: 5px; width: 30px; height: 30px; margin: 0; }
 /* The greeting's close X is a bare X, with no circle around it. */
@@ -420,6 +424,8 @@ button.ws-check { width: 100%; border: 0; background: none; font: inherit; color
 .ws-suggest .ws-suggest-help { position: relative; z-index: 1; align-self: flex-end; }
 .ws-suggest .ws-suggest-help svg { position: absolute; inset: 0; margin: auto; }
 .ws-root[data-mode="light"] .ws-suggest .ws-suggest-help svg { color: #8a8a90; }
+/* Wide, the info button is in the corner beside the greeting (.ws-info); narrow, it is here, before the ideas. */
+.ws-suggest .ws-suggest-help { display: none; }
 .ws-suggest-items { flex: 1 1 auto; min-width: 0; clip-path: inset(-40px -40px -40px 0); }
 .ws-suggest-track { display: flex; flex-wrap: wrap; align-content: flex-end; gap: 8px; transform-origin: left center; transition: transform .45s cubic-bezier(.5,0,.2,1), opacity .3s ease, visibility 0s 0s; }
 .ws-suggest-items[data-hidden="true"] .ws-suggest-track { transform: translateX(calc(-100% - 8px)) scale(.6); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .45s cubic-bezier(.5,0,.2,1), opacity .3s ease .15s, visibility 0s .45s; }
@@ -437,11 +443,36 @@ button.ws-check { width: 100%; border: 0; background: none; font: inherit; color
 .ws-episode { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; border: 0; background: #000; }
 .ws-root[data-fly="shown"] :is(.ws-chat, .ws-chat-head) { visibility: hidden; }
 .ws-root[data-episode-panel="open"] :is(.ws-mic, .ws-mic-x) { visibility: hidden; }
-/* The garden's Episodes button (in the tabs row, where an episode's own icons go) and its menu of the five. */
+/* The garden's Episodes button (in the tabs row, where an episode's own icons go) and its menu of the six. */
 .ws-tab.ws-episodes-btn[aria-expanded="true"] { box-shadow: 0 0 0 1.5px var(--ws-accent); }
 .ws-episodes { position: absolute; z-index: 12; width: min(380px, calc(100% - 32px)); max-height: calc(100% - 120px); overflow-y: auto; box-sizing: border-box; padding: 12px 10px 10px; border-radius: 18px; background: var(--ws-solid); color: var(--ws-ink); box-shadow: 0 18px 40px -16px var(--ws-shadow); }
-.ws-episodes h2 { margin: 0 10px 2px; font-size: 1.05em; }
-.ws-episodes > p { margin: 0 10px 10px; font-size: .8em; opacity: .75; }
+/* Its tabs, as each episode's panel has them (project/goals/world/panels.css): Episodes, Interaction and Goals, drawn by
+   world-goals.css (with spring) in the menu's colors, their line running under the X. */
+.ws-episodes { --ink: var(--ws-ink); --ink-2: var(--ws-ink-soft); --grid: var(--ws-line); --border: var(--ws-line); --accent: var(--ws-accent); --tab-hover: var(--ws-ink); display: flex; flex-direction: column; padding: 4px 0 0; overflow: hidden; }
+.ws-episodes[data-tab="goals"] { width: min(660px, calc(100% - 32px)); }
+.ws-episodes-head { position: relative; flex: none; padding: 0 16px; }
+.ws-episodes .ws-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ws-episodes .goals-tabs { margin: 0; padding-right: 30px; }
+.ws-episodes .goals-tabs button { padding: 10px 12px; font-size: .85em; }
+.ws-episodes-x { position: absolute; top: 7px; right: 10px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; opacity: .7; cursor: pointer; }
+.ws-episodes-x:hover { opacity: 1; background: var(--ws-fill-hi); }
+.ws-episodes-side { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 10px 10px; }
+.ws-episodes-hint { margin: 0 10px 10px; font-size: .8em; opacity: .75; }
+.ws-episodes[data-tab="goals"] .ws-episodes-side { padding: 12px 16px 14px; }
+.ws-episodes .goals-world { font-size: 13px; }
+/* Interaction: each of the garden's tools, with its controls */
+.ws-command { margin: 0 6px 8px; padding: 8px 10px 10px; border: 1px solid var(--ws-line); border-radius: 12px; font-size: .8em; }
+.ws-command h3 { margin: 0 0 6px; font-size: 1em; }
+.ws-command code { margin-left: 4px; font-size: .78em; font-weight: 400; opacity: .6; }
+.ws-command-run { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ws-command-run button { min-height: 28px; padding: 0 12px; border: 1px solid var(--ws-line); border-radius: 999px; background: var(--ws-fill); color: var(--ws-ink); font: inherit; cursor: pointer; }
+.ws-command-run button:hover { background: var(--ws-fill-hi); border-color: var(--ws-accent); }
+.ws-command-run label { display: inline-flex; align-items: center; gap: 4px; }
+.ws-command-run :is(input:not([type=range]), select) { min-width: 0; max-width: 150px; padding: 3px 6px; border: 1px solid var(--ws-line); border-radius: 8px; background: var(--ws-fill); color: var(--ws-ink); font: inherit; }
+.ws-command-out { margin: 6px 0 0; color: var(--ws-good); }
+.ws-command-out.bad { color: var(--ws-bad); }
+.ws-command details { margin-top: 6px; opacity: .8; }
+.ws-command details p { margin: 4px 0 0; }
 .ws-episodes ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .ws-episodes li { display: flex; align-items: center; gap: 4px; }
 .ws-episodes li > .wsc-logo-btn { margin-right: 8px; }
@@ -545,7 +576,8 @@ button.ws-check { width: 100%; border: 0; background: none; font: inherit; color
   .ws-agent-name { margin-bottom: 3px; }
   .ws-agents .ws-agent-face { width: 53px; height: 53px; font-size: 37px; }
   .ws-agents .ws-think { top: 0; right: 0; padding: 2px 3px; }
-  .ws-hello { display: none; }
+  .ws-hello, .ws-info { display: none; }
+  .ws-suggest .ws-suggest-help { display: grid; }
   /* The greeting is hidden here, but the seasons it holds open over the dock from the Change Seasons button. */
   .ws-hello[data-open="true"] { display: flex; left: 50%; transform: translateX(-50%); bottom: calc(var(--ws-dock-h) + 30px); }
   .ws-mic-time { display: none; }

@@ -10,7 +10,7 @@
 // http://localhost:8766/spring.html. In Buzz, load the buzz-spring folder.
 //
 // Nothing it reads is changed. What it reads:
-//  * ../../worlds-plugin: City.html, jungle.html and Mars.html (the three scenes), goals/<story>/patches.js and their
+//  * ../../worlds-plugin (../../../worlds-plugin from CloudRoot/buzz): City.html, jungle.html and Mars.html (the three scenes), goals/<story>/patches.js and their
 //    hotspots, assets and floorplans, goals/nav.js and nav.css, and its node_modules/three for the scenes' ring
 //  * ../../CloudRoot/project/goals: the episodes' order and goals, the cave and kelp worlds, Heritage Grove
 //    (world/biodiversity/index.html, and the src/ its tools/build.mjs builds it from), and the CSS the episodes share
@@ -27,8 +27,10 @@ import { build, transform } from 'esbuild';
 import { build as viteBuild } from 'vite';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const WP = path.resolve(here, '../../worlds-plugin'); // the scenes, their patches, and the navigation every episode has
-const GOALS = path.resolve(here, '../../CloudRoot/project/goals'); // the Project Goals folder
+// From ~/GitHub/buzz, beside worlds-plugin and CloudRoot, or from CloudRoot's buzz submodule (CloudRoot/buzz), a folder deeper
+const first = (...dirs) => dirs.map((d) => path.resolve(here, d)).find((d) => existsSync(d)) ?? path.resolve(here, dirs[0]);
+const WP = first('../../worlds-plugin', '../../../worlds-plugin'); // the scenes, their patches, and the navigation every episode has
+const GOALS = first('../../CloudRoot/project/goals', '../../project/goals'); // the Project Goals folder
 const OUT = path.join(here, 'buzz-spring');
 const BASE = 'https://goals.buzz.invalid'; // the goals' files are fetched from here, and answered from the bundle (nav.js)
 const SITE = 'https://cloud.model.earth'; // where a goal without an episode opens, in a new tab
@@ -89,7 +91,7 @@ for (const [story, s] of Object.entries(SOURCES)) {
 }
 const worldGoalsJs = read(GOALS, 'js/world-goals.js'), csv = read(GOALS, 'world.csv');
 const parseCsv = (text) => { const [names, ...rows] = text.trim().split(/\r?\n/).map((l) => l.split(',')); return rows.map((r) => Object.fromEntries(names.map((n, i) => [n, r[i] || '']))); }; // world.csv has no quotes
-const ART = Object.fromEntries([...worldGoalsJs.matchAll(/(\d+): \{ name: "([\w-]+)", color: "(#[0-9a-fA-F]{3,8})"/g)].map((m) => [m[1], { key: m[2], color: m[3] }]));
+const ART = Object.fromEntries([...worldGoalsJs.matchAll(/(\d+): \{ name: "([\w-]+)", color: "(#[0-9a-fA-F]{3,8})"(?:, short: "([^"]+)")?/g)].map((m) => [m[1], { key: m[2], color: m[3], ...(m[4] ? { short: m[4] } : {}) }]));
 const GOAL_ROWS = parseCsv(csv);
 const ORDER = EPISODES.map((e) => e.story);
 const EP = {};
@@ -98,7 +100,7 @@ for (const e of EPISODES) {
   if (!src) throw new Error(`${e.story}: an episode in episodes.js without a source in SOURCES`);
   const g = src.goal != null ? GOAL_ROWS.find((r) => Number(r.Number) === src.goal) : GOAL_ROWS.find((r) => r.Story === e.story);
   if (!g || !ART[g.Number]) throw new Error(`${e.story}: no goal in world.csv ${src.goal != null ? 'numbered ' + src.goal : 'with this story'}`);
-  EP[e.story] = { ...src, title: e.title, goal: Number(g.Number), name: g.Goal, ...ART[g.Number], icon: `/project/goals/world/img/icons/${ART[g.Number].key}.svg`, kind: src.file || src.page ? 'scene' : 'world' };
+  EP[e.story] = { ...src, title: e.title, goal: Number(g.Number), name: e.name || g.Goal, ...ART[g.Number], icon: `/project/goals/world/img/icons/${ART[g.Number].key}.svg`, kind: src.file || src.page ? 'scene' : 'world' };
   console.log(`${e.story}: ${e.title}, goal ${g.Number}, ${g.Goal} (${ART[g.Number].key})`);
 }
 for (const s of Object.keys(SOURCES)) if (!EP[s]) throw new Error(`${s}: in SOURCES but not in episodes.js`);
@@ -316,6 +318,15 @@ const spring = {
   worlds, rings, nav: NAV, bridge: BRIDGE,
   // the scenes' creators (CREATORS), and which is each episode's
   creators,
+  // For the garden's Goals tab, as world-goals.js draws them in each episode's: every goal in world.csv's order, with its
+  // icon, and world-goals.css; a goal without an episode opens on the site
+  goals: GOAL_ROWS.filter((g) => ART[g.Number]).map((g) => {
+    const { key, color, short } = ART[g.Number], icon = FILES[`/project/goals/world/img/icons/${key}.svg`];
+    if (!icon) throw new Error('No icon: ' + key);
+    return { num: Number(g.Number), goal: g.Goal, key, color, ...(short ? { short } : {}), ...(g.Story && EP[g.Story] ? { story: g.Story } : {}), icon: icon.replace(/<!--[^]*?-->/g, '').trim() };
+  }),
+  goalsCss: read(GOALS, 'css/world-goals.css'),
+  site: SITE,
 };
 const kelp = EP.kelp?.license ? `// Abyssal Garden (the kelp episode) is MIT licensed: its notice is at the top of its script in __WS_SPRING__.worlds.kelp.\n` : '';
 const pages = ORDER.filter((id) => EP[id].page).map((id) => `// ${EP[id].title} (the ${id} episode) is MIT licensed: its notice is at the top of its page in __WS_SPRING__.worlds.${id}.chunks[0].\n`).join('');

@@ -1,5 +1,6 @@
 import { React } from "./react";
 import { addCreatorStyle, showCreator, type Creators } from "./creators";
+import type { Tools } from "./tools";
 
 // WorldSeasons Spring's episodes: the six Project Goals worlds (Heritage Grove first), built by build-world.mjs from worlds-plugin's build-goals.mjs
 // sources. Each is a page of its own in an iframe in place of the garden, under WorldSeasons' controls. In each page, before
@@ -19,6 +20,13 @@ export type Spring = Readonly<{
   bridge: string;
   /** The scenes' creators (build-world.mjs's CREATORS), and which is each episode's: their logos and cards. */
   creators?: Creators;
+  /** Every goal in world.csv's order, for the garden's Goals tab: its number, name, folder (key), color, a shorter name to
+   *  show where its own is long, its episode if it has one, and its icon (an <svg> in currentColor). */
+  goals: readonly Readonly<{ num: number; goal: string; key: string; color: string; short?: string; story?: string; icon: string }>[];
+  /** world-goals.css, which draws the goals' squares and the tabs */
+  goalsCss: string;
+  /** Where a goal without an episode opens, in a new tab */
+  site: string;
 }>;
 /** Which episode is open, the one before it (for the iris and card on arriving), and whether the tour goes on there. */
 export type Trip = Readonly<{ world: string; from: string | null; tour: boolean }>;
@@ -179,23 +187,67 @@ export function EpisodeLayer({ spring, trip, onTrip, onHome, onFly, onPanel, fly
   );
 }
 
-/** The garden's Episodes menu (WorldSeasons Spring): the six, as the Episodes tab in each episode lists them. Picking one
- *  opens it in place of the garden; "Tour all episodes" starts at the first and goes on through them. */
-export function EpisodesMenu({ spring, at, onPick, onHome, onClose }: { spring: Spring; at: { left: number; top: number }; onPick(t: Trip): void; onHome(): void; onClose(): void }) {
+/** The garden's Episodes menu (WorldSeasons Spring), with the tabs each episode's panel has (project/goals/world/panels.js):
+ *  Episodes, the six as the Episodes tab in each episode lists them (picking one opens it in place of the garden, and "Tour
+ *  all episodes" starts at the first and goes on through them); Interaction, the garden's own tools, which Claude and the
+ *  crew run too; and Goals, every goal's square as js/world-goals.js draws them in the episodes. */
+const TABS = { episodes: "Episodes", interaction: "Interaction", goals: "Goals" } as const;
+type Tab = keyof typeof TABS;
+const TAB_SAVED = "worldseasons-spring.episodes-tab";
+
+export function EpisodesMenu({ spring, tools, at, onPick, onHome, onClose }: { spring: Spring; tools: Tools; at: { left: number; top: number }; onPick(t: Trip): void; onHome(): void; onClose(): void }) {
   const box = React.useRef<HTMLDivElement>(null);
+  const [tab, setTabState] = React.useState<Tab>(() => {
+    try { const t = sessionStorage.getItem(TAB_SAVED); if (t && t in TABS) return t as Tab; } catch { /* no storage */ }
+    return "episodes";
+  });
+  const setTab = (t: Tab) => { setTabState(t); try { sessionStorage.setItem(TAB_SAVED, t); } catch { /* no storage */ } };
   React.useEffect(() => {
     const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node) && !(e.target as Element).closest?.(".ws-episodes-btn")) onClose(); };
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     document.addEventListener("pointerdown", away);
     document.addEventListener("keydown", esc);
-    box.current?.querySelector<HTMLElement>("button")?.focus();
+    box.current?.querySelector<HTMLElement>("[role=tab][aria-selected=true]")?.focus();
     if (box.current) addCreatorStyle(box.current);
     return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", esc); };
   }, []);
+  // The tabs as a tablist: the arrow keys, Home and End move between them
+  const keys = (e: React.KeyboardEvent) => {
+    const ids = Object.keys(TABS) as Tab[], i = ids.indexOf(tab);
+    const to = e.key === "ArrowRight" ? ids[(i + 1) % ids.length] : e.key === "ArrowLeft" ? ids[(i + ids.length - 1) % ids.length] : e.key === "Home" ? ids[0] : e.key === "End" ? ids[ids.length - 1] : null;
+    if (!to) return;
+    e.preventDefault();
+    setTab(to);
+    box.current?.querySelector<HTMLElement>(`#ws-tab-${to}`)?.focus();
+  };
   return (
-    <div ref={box} id="ws-episodes" className="ws-episodes" role="dialog" aria-label="Episodes" style={{ left: at.left, top: at.top }}>
-      <h2>Episodes</h2>
-      <p>Each episode is a world for one of the goals. Pick one to go there.</p>
+    <div ref={box} id="ws-episodes" className="ws-episodes" data-tab={tab} role="dialog" aria-labelledby="ws-episodes-title" style={{ left: at.left, top: at.top }}>
+      <header className="ws-episodes-head">
+        <h2 id="ws-episodes-title" className="ws-sr">Episodes, interaction and goals</h2>
+        <div className="goals-tabs">
+          <div className="goals-tabs-list" role="tablist" aria-label="Episodes, interaction and goals" onKeyDown={keys}>
+            {(Object.entries(TABS) as [Tab, string][]).map(([id, label]) => (
+              <button key={id} type="button" role="tab" id={`ws-tab-${id}`} data-tab={id} aria-controls="ws-episodes-side" aria-selected={tab === id} tabIndex={tab === id ? 0 : -1} onClick={() => setTab(id)}>{label}</button>
+            ))}
+          </div>
+        </div>
+        <button type="button" className="ws-episodes-x" title="Close" aria-label="Close" onClick={onClose}>
+          <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" /></svg>
+        </button>
+      </header>
+      <div id="ws-episodes-side" className="ws-episodes-side" role="tabpanel" aria-labelledby={`ws-tab-${tab}`}>
+        {tab === "episodes" && <EpisodeList spring={spring} onPick={onPick} onHome={onHome} />}
+        {tab === "interaction" && <Commands tools={tools} />}
+        {tab === "goals" && <Goals spring={spring} onPick={onPick} />}
+      </div>
+    </div>
+  );
+}
+
+function EpisodeList({ spring, onPick, onHome }: { spring: Spring; onPick(t: Trip): void; onHome(): void }) {
+  return (
+    <>
+      <p className="ws-episodes-hint">Each episode is a world for one of the goals. Pick one to go there.</p>
       <ol>
         {/* Home first: the garden, where this menu is (so it just closes the menu) */}
         <li>
@@ -219,7 +271,7 @@ export function EpisodesMenu({ spring, at, onPick, onHome, onClose }: { spring: 
               </button>
               {maker && (
                 <button type="button" className="wsc-logo-btn wsc-small" title={`${maker.name}: who made this scene`} aria-label={`${maker.name}: who made this scene`}
-                  onClick={(ev) => showCreator(maker, box.current?.closest<HTMLElement>(".ws-root") ?? document.body, ev.currentTarget)}>
+                  onClick={(ev) => showCreator(maker, ev.currentTarget.closest<HTMLElement>(".ws-root") ?? document.body, ev.currentTarget)}>
                   <img src={maker.logo} alt="" />
                 </button>
               )}
@@ -228,6 +280,162 @@ export function EpisodesMenu({ spring, at, onPick, onHome, onClose }: { spring: 
         })}
       </ol>
       <button type="button" className="ws-chip ws-episodes-tour" onClick={() => onPick({ world: spring.order[0], from: null, tour: true })}>▶ Tour all episodes</button>
-    </div>
+    </>
+  );
+}
+
+// ---- Interaction: the garden's tools, each with controls from its inputSchema, as panels.js shows an episode's
+type Prop = { type?: string; enum?: readonly unknown[]; minimum?: number; maximum?: number; default?: number };
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const nice = (v: unknown) => cap(String(v).replace(/[-_]/g, " "));
+
+function Commands({ tools }: { tools: Tools }) {
+  return (
+    <>
+      <p className="ws-episodes-hint">Claude and the crew can run these too: ask by voice, or type it to the crew.</p>
+      {tools.defs.map((t) => <Command key={t.name} tools={tools} def={t} />)}
+    </>
+  );
+}
+
+function Command({ tools, def }: { tools: Tools; def: Tools["defs"][number] }) {
+  const [out, setOut] = React.useState<{ text: string; bad: boolean } | null>(null);
+  const run = async (input: Record<string, unknown>) => {
+    try { setOut({ text: await tools.run(def.name, input, "me"), bad: false }); } catch (e) { setOut({ text: e instanceof Error ? e.message : String(e), bad: true }); }
+  };
+  const schema = def.inputSchema as { properties?: Record<string, Prop>; required?: readonly string[] };
+  return (
+    <article className="ws-command">
+      <h3><span aria-hidden="true">{def.icon}</span> {def.title} <code>{def.name}</code></h3>
+      <div className="ws-command-run"><Controls schema={schema} run={run} /></div>
+      {out && <p className={out.bad ? "ws-command-out bad" : "ws-command-out"} role="status">{out.text}</p>}
+      <details><summary>About</summary><p>{def.description}</p></details>
+    </article>
+  );
+}
+
+/** One choice, a switch or a number runs as it's changed; anything else is fields and Run. */
+function Controls({ schema, run }: { schema: { properties?: Record<string, Prop>; required?: readonly string[] }; run(input: Record<string, unknown>): void }) {
+  const props = Object.entries(schema.properties ?? {}), need = schema.required ?? [];
+  const [vals, setVals] = React.useState<Record<string, string>>({});
+  const [range, setRange] = React.useState<string>(() => {
+    const p = props[0]?.[1];
+    return p && p.type === "number" && p.minimum != null && p.maximum != null ? String(p.default ?? (p.minimum + p.maximum) / 2) : "";
+  });
+  if (props.length === 1) {
+    const [k, p] = props[0];
+    if (p.enum && p.enum.length <= 12) return <>{p.enum.map((x) => <button key={String(x)} type="button" onClick={() => run({ [k]: x })}>{nice(x)}</button>)}</>;
+    if (p.type === "boolean") return <><button type="button" onClick={() => run({ [k]: true })}>On</button><button type="button" onClick={() => run({ [k]: false })}>Off</button></>;
+    if (p.type === "number" && p.minimum != null && p.maximum != null) {
+      return (
+        <>
+          <input type="range" aria-label={k} min={p.minimum} max={p.maximum} step={p.maximum - p.minimum > 20 ? 1 : 0.1} value={range} onChange={(e) => { setRange(e.target.value); run({ [k]: Number(e.target.value) }); }} />
+          <output>{range}</output>
+        </>
+      );
+    }
+  }
+  // a required choice starts at its first
+  const first = (k: string, p: Prop) => { const c = p.enum ?? (p.type === "boolean" ? ["On", "Off"] : null); return c && need.includes(k) ? String(c[0]) : ""; };
+  const go = () => {
+    const input: Record<string, unknown> = {};
+    for (const [k, p] of props) { const v = vals[k] ?? first(k, p); if (v !== "") input[k] = p.type === "number" ? Number(v) : p.type === "boolean" ? v === "On" : v; }
+    run(input);
+  };
+  return (
+    <>
+      {props.map(([k, p]) => {
+        const choices = p.enum ?? (p.type === "boolean" ? ["On", "Off"] : null);
+        const set = (v: string) => setVals((o) => ({ ...o, [k]: v }));
+        return (
+          <label key={k}>
+            {nice(k)}{" "}
+            {choices ? (
+              <select value={vals[k] ?? first(k, p)} onChange={(e) => set(e.target.value)}>
+                {!need.includes(k) && <option value="" />}
+                {choices.map((x) => <option key={String(x)} value={String(x)}>{String(x)}</option>)}
+              </select>
+            ) : (
+              <input type={p.type === "number" ? "number" : "text"} min={p.minimum} max={p.maximum} step={p.type === "number" ? "any" : undefined} value={vals[k] ?? ""} onChange={(e) => set(e.target.value)} />
+            )}
+          </label>
+        );
+      })}
+      <button type="button" onClick={go}>Run</button>
+    </>
+  );
+}
+
+// ---- Goals: world-goals.js's squares, in its markup so world-goals.css (in the page with spring) draws them, and kept
+// under its names in this browser, so the style, the numbers and the checked goals are the episodes' too
+const STYLES = { bladerunner: "Blade Runner", primaries: "Primaries", utopia: "Utopia", wilderness: "Wilderness", blueprint: "Blueprint", goldenhour: "Golden Hour", letterpress: "Letterpress" } as const;
+const STYLE_KEY = "goals.world_style", NUMBERS_KEY = "goals.world_numbers", CHECKED_KEY = "goals.world_checked";
+type Display = "" | "grid" | "row";
+const DISPLAY: Record<Display, { label: string; title: string; next: Display }> = {
+  "": { label: "All Goals", title: "Show all the goals", next: "grid" },
+  grid: { label: "Grid", title: "Show all the goals in a row", next: "row" },
+  row: { label: "Row", title: "Show only the goals you've checked", next: "" },
+};
+function stored<T>(key: string, fallback: T): T {
+  try { const v = JSON.parse(localStorage.getItem(key) || "null"); return v ?? fallback; } catch { return fallback; }
+}
+function store(key: string, value: unknown) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage blocked */ }
+  document.dispatchEvent(new CustomEvent("goals-world:changed"));
+}
+const checkedGoals = (): string[] => { const list = stored<unknown>(CHECKED_KEY, []); return Array.isArray(list) ? list.filter((x): x is string => typeof x === "string") : []; };
+
+function Goals({ spring, onPick }: { spring: Spring; onPick(t: Trip): void }) {
+  const [display, setDisplay] = React.useState<Display>("grid"); // as an episode's Goals tab starts
+  const [, redraw] = React.useState(0);
+  React.useEffect(() => {
+    const again = () => redraw((n) => n + 1);
+    const other = (e: StorageEvent) => { if (e.key === null || [STYLE_KEY, NUMBERS_KEY, CHECKED_KEY].includes(e.key)) again(); };
+    document.addEventListener("goals-world:changed", again);
+    window.addEventListener("storage", other); // in an episode, or another tab of this browser
+    return () => { document.removeEventListener("goals-world:changed", again); window.removeEventListener("storage", other); };
+  }, []);
+  const checked = checkedGoals(), drawn = stored<string>(STYLE_KEY, ""), num = !!stored(NUMBERS_KEY, false);
+  const look = Object.hasOwn(STYLES, drawn) ? drawn : Object.keys(STYLES)[0];
+  const shown = spring.goals.filter((g) => display || checked.includes(g.key));
+  // "Visualize": the episode of the first checked goal with one, or else the first episode
+  const visual = spring.goals.find((g) => g.story && checked.includes(g.key))?.story ?? spring.order[0];
+  const open = (g: Spring["goals"][number]) => {
+    if (g.story) onPick({ world: g.story, from: null, tour: false });
+    else window.open(`${spring.site}/project/goals/world/${g.key}/`, "_blank", "noopener");
+  };
+  const check = (key: string, on: boolean) => { const others = checked.filter((n) => n !== key); store(CHECKED_KEY, on ? [...others, key] : others); };
+  const cls = ["goals-world", display === "grid" && "goals-world-rows", !display && "goals-world-picked", num && "goals-world-numbers"].filter(Boolean).join(" ");
+  return (
+    <section className={cls} data-style={look} aria-label="World goals">
+      <div className="goals-world-head">
+        <label className="goals-world-style">
+          <span className="goals-sr">Style</span>
+          <select value={checked.length ? look : ""} onChange={(e) => { store(STYLE_KEY, e.target.value); if (!checked.length && !display) setDisplay("grid"); }}>
+            <option value="" hidden>Choose your goals...</option>
+            {Object.entries(STYLES).map(([v, t]) => <option key={v} value={v}>{t}</option>)}
+          </select>
+        </label>
+        <button type="button" className="goals-view" aria-pressed={!!display} title={DISPLAY[display].title} onClick={() => setDisplay(DISPLAY[display].next)}>{DISPLAY[display].label}</button>
+        <button type="button" className="goals-view" aria-pressed={num} onClick={() => store(NUMBERS_KEY, !num)}>Numbers</button>
+        {checked.length > 0 && <a className="goals-view goals-world-go" href="#" onClick={(e) => { e.preventDefault(); onPick({ world: visual, from: null, tour: false }); }}>Visualize</a>}
+      </div>
+      {shown.length > 0 && (
+        <div className="goals-world-tiles">
+          {shown.map((g) => (
+            <div key={g.key} className={g.story ? "goals-world-tile gn-tile" : "goals-world-tile"} data-story={g.story} style={{ "--goal-color": g.color } as React.CSSProperties}>
+              <a className="goals-world-link" href={`${spring.site}/project/goals/world/${g.key}/`} target={g.story ? undefined : "_blank"} rel="noopener" title={g.story ? `Fly to ${spring.episodes[g.story]?.title ?? g.goal}` : g.goal} onClick={(e) => { e.preventDefault(); open(g); }}>
+                <div className="goals-world-art" role="img" aria-label={g.goal} dangerouslySetInnerHTML={{ __html: g.icon }} />
+                <span className="goals-world-name"><span className="goals-world-num">{g.num}. </span>{g.short ?? g.goal}</span>
+              </a>
+              <label className="goals-world-style goals-world-check" title={g.goal}>
+                <span className="goals-sr">{g.goal}</span>
+                <input type="checkbox" data-goal={g.key} checked={checked.includes(g.key)} onChange={(e) => check(g.key, e.target.checked)} />
+              </label>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
   );
 }

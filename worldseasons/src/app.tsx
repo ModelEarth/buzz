@@ -326,7 +326,7 @@ export function createApp(d: Deps) {
         const talk = root.querySelector<HTMLElement>(".ws-talk");
         if (talk && talk.getClientRects().length) set("--ws-chat-b", Math.round(root.getBoundingClientRect().bottom - talk.getBoundingClientRect().top + 12));
         if (!sug || window.innerWidth <= 820) {
-          for (const v of ["--ws-lower-shift", "--ws-face", "--ws-corner", "--ws-suggest-mb"]) root.style.removeProperty(v);
+          for (const v of ["--ws-lower-shift", "--ws-face", "--ws-corner", "--ws-suggest-mb", "--ws-hello-h"]) root.style.removeProperty(v);
           return;
         }
         const box = root.getBoundingClientRect();
@@ -335,6 +335,7 @@ export function createApp(d: Deps) {
         const helloH = hello && hello.getClientRects().length ? hello.offsetHeight : 0;
         const corner = helloH ? 10 + helloH + 10 : 16;
         set("--ws-corner", corner);
+        set("--ws-hello-h", helloH || 60); // the info button is centered beside the greeting
         set("--ws-suggest-mb", Math.max(40, corner - 16));
         // The agents column's faces get as large as fits above the corner (56 to 88px), so every circle shows. Minimized to
         // one circle, the column keeps the size they had.
@@ -659,6 +660,9 @@ export function createApp(d: Deps) {
     /** Picking someone in the agents column talks to them, and brings back the big talk circle if it was closed. */
     const setTarget = (target: string) => d.store.update((st) => ({ settings: { ...st.settings, target, micSmall: false } }));
     const settings = (patch: Partial<State["settings"]>) => d.store.update((st) => ({ settings: { ...st.settings, ...patch } }));
+    // While the idea buttons are out, the greeting closes down to its season icon.
+    const ideasOut = !s.settings.ideasHidden, helloSmall = s.settings.helloHidden || ideasOut;
+    const toggleIdeas = () => settings({ ideasHidden: ideasOut });
 
     return (
       <div ref={rootBox} className={`ws-root ws-${s.season}`} data-mode={dark ? "dark" : "light"} data-mic={s.settings.micSmall ? "small" : "big"} data-hello={s.settings.helloHidden && !seasonsOpen ? "hidden" : "shown"} data-fly={trip ? fly : undefined} data-episode-panel={trip && epPanel ? "open" : undefined} style={{ ...theme.css, ...(dark ? theme.cssDark : null), ["--ws-scale" as string]: String(s.settings.textScale) } as React.CSSProperties}>
@@ -667,8 +671,12 @@ export function createApp(d: Deps) {
             : s.active.includes("world") ? <WorldLayer d={d} s={s} live={live} dark={dark} panelPing={panelPing} /> : <Drift season={s.season} />}
           {wipe && <div key={wipe.key} className="ws-wipe" style={{ left: wipe.x, top: wipe.y }} onAnimationEnd={() => setWipe(null)} />}
 
-          {/* The greeting, in the lower-left corner: X (upper right) closes it to just its season icon, ? (lower right) hides the ideas. */}
-          <div ref={seasonBox} className="ws-hello ws-glass" data-open={seasonsOpen} data-closed={s.settings.helloHidden && !seasonsOpen}>
+          {/* The info button, in the lower-left corner: it shows and hides the idea buttons. */}
+          <button type="button" className="ws-info ws-glass" aria-pressed={ideasOut} onClick={toggleIdeas} aria-label={ideasOut ? "Hide ideas" : "Show ideas"} title={ideasOut ? "Hide ideas" : "Show ideas"}>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v6" /><circle cx="12" cy="7.6" r="1.1" fill="currentColor" stroke="none" /></svg>
+          </button>
+          {/* The greeting, right of the info button: X (upper right) closes it to just its season icon, as the idea buttons do while they're out. */}
+          <div ref={seasonBox} className="ws-hello ws-glass" data-open={seasonsOpen} data-closed={helloSmall && !seasonsOpen}>
             {seasonsOpen ? (
               // All four seasons, always spring, summer, fall, winter; the current one is marked, and tapping it just closes.
               <div className="ws-hello-seasons" role="group" aria-label="Choose a season">
@@ -679,8 +687,8 @@ export function createApp(d: Deps) {
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
                 </button>
               </div>
-            ) : s.settings.helloHidden ? (
-              // Closed, the season icon opens the season picker first; choosing a season brings the greeting back.
+            ) : helloSmall ? (
+              // Closed, the season icon opens the season picker first; choosing a season brings the greeting back (once the ideas are put away).
               <button type="button" className="ws-hello-icon" aria-expanded={false} onClick={() => setSeasonsOpen(true)} aria-label={`${theme.name}: choose a season`} title="Choose a season">{theme.icon}</button>
             ) : (
               <>
@@ -842,7 +850,7 @@ export function createApp(d: Deps) {
               </button>
             )}
           </div>
-          {d.spring && epMenu && !trip && <EpisodesMenu spring={d.spring} at={epMenu} onPick={(t) => { setEpMenu(null); setTrip(t); }} onHome={viewGarden} onClose={() => setEpMenu(null)} />}
+          {d.spring && epMenu && !trip && <EpisodesMenu spring={d.spring} tools={d.tools} at={epMenu} onPick={(t) => { setEpMenu(null); setTrip(t); }} onHome={viewGarden} onClose={() => setEpMenu(null)} />}
           <aside className="ws-panel ws-glass" data-open={s.settings.panel} aria-label="Lists and open plugins" onClickCapture={(e) => { if ((e.target as Element).closest("button, a, input, label")) setPanelPing((n) => n + 1); }}>
             {tabNow !== "lists" ? (
               <div className="ws-panel-scroll" role="tabpanel">
@@ -1013,9 +1021,9 @@ export function createApp(d: Deps) {
             </button>
           <footer className="ws-dock">
             <div className="ws-suggest" aria-label="Ideas" data-hidden={s.settings.ideasHidden}>
-              {/* The arrow tucks the idea buttons, Change Seasons included, back into itself; it then turns into a ? that slides them out again. */}
-              <button type="button" className="ws-suggest-help" aria-pressed={!s.settings.ideasHidden} onClick={() => settings({ ideasHidden: !s.settings.ideasHidden })} aria-label={s.settings.ideasHidden ? "Show ideas" : "Hide ideas"} title={s.settings.ideasHidden ? "Show ideas" : "Hide ideas"}>
-                {s.settings.ideasHidden ? "?" : <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M16.5 5.5v13L6.5 12z" fill="currentColor" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>}
+              {/* Narrow, where the greeting is hidden, the info button is here instead, and the ideas slide out of it. */}
+              <button type="button" className="ws-suggest-help" aria-pressed={ideasOut} onClick={toggleIdeas} aria-label={ideasOut ? "Hide ideas" : "Show ideas"} title={ideasOut ? "Hide ideas" : "Show ideas"}>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v6" /><circle cx="12" cy="7.6" r="1.1" fill="currentColor" stroke="none" /></svg>
               </button>
               <div className="ws-suggest-items" data-hidden={s.settings.ideasHidden} aria-hidden={s.settings.ideasHidden || undefined}>
                 {/* The track slides out of the arrow button and back into it; the box around it hides what is tucked away. */}

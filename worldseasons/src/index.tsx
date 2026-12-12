@@ -29,7 +29,7 @@ export function start(ctx: Context, spring: Spring | null) {
 
   const style = document.createElement("style");
   style.dataset.plugin = spring ? "earth.model.worldseasons.spring" : "earth.model.worldseasons";
-  style.textContent = styles;
+  style.textContent = spring ? styles + "\n" + spring.goalsCss : styles; // the Goals tab in the garden's Episodes menu draws as each episode's does
   document.head.append(style);
   (ctx as unknown as { effect?: (fn: () => () => void) => void }).effect?.(() => () => style.remove());
 

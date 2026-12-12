@@ -1031,7 +1031,7 @@ var b = "worldseasons.v1", x = {
 		micSmall: !1,
 		helloHidden: !1,
 		chatHidden: !1,
-		ideasHidden: !1,
+		ideasHidden: !0,
 		agentsHidden: !1
 	}
 }, S = {
@@ -1077,7 +1077,8 @@ function T(e) {
 			},
 			settings: {
 				...x.settings,
-				...n.settings
+				...n.settings,
+				ideasHidden: !0
 			}
 		} : x;
 	} catch {
@@ -2225,7 +2226,7 @@ async function Ne(e) {
 		value: n,
 		tone: r
 	});
-	n("Version", "WorldSeasons 1.186"), n("Page", `${location.protocol}//${location.host}${isSecureContext ? " (secure)" : " (not secure: no microphone)"}`, isSecureContext ? void 0 : "bad"), n("Browser", navigator.userAgent);
+	n("Version", "WorldSeasons 1.187"), n("Page", `${location.protocol}//${location.host}${isSecureContext ? " (secure)" : " (not secure: no microphone)"}`, isSecureContext ? void 0 : "bad"), n("Browser", navigator.userAgent);
 	let r = e.net ? await oe(e.net).catch(() => !1) : !1;
 	n("Claude bridge", r ? "Answering (localhost:3703)" : "Not reachable from here", r ? "good" : "warn");
 	let i = be();
@@ -16471,32 +16472,99 @@ function tf({ spring: t, trip: n, onTrip: r, onHome: i, onFly: a, onPanel: o, fl
 		}
 	}) : null;
 }
-function nf({ spring: t, at: n, onPick: r, onHome: i, onClose: a }) {
-	let o = e.useRef(null);
+var nf = {
+	episodes: "Episodes",
+	interaction: "Interaction",
+	goals: "Goals"
+}, rf = "worldseasons-spring.episodes-tab";
+function af({ spring: t, tools: n, at: r, onPick: i, onHome: a, onClose: o }) {
+	let s = e.useRef(null), [c, l] = e.useState(() => {
+		try {
+			let e = sessionStorage.getItem(rf);
+			if (e && e in nf) return e;
+		} catch {}
+		return "episodes";
+	}), u = (e) => {
+		l(e);
+		try {
+			sessionStorage.setItem(rf, e);
+		} catch {}
+	};
 	return e.useEffect(() => {
 		let e = (e) => {
-			!o.current?.contains(e.target) && !e.target.closest?.(".ws-episodes-btn") && a();
+			!s.current?.contains(e.target) && !e.target.closest?.(".ws-episodes-btn") && o();
 		}, t = (e) => {
-			e.key === "Escape" && a();
+			e.key === "Escape" && o();
 		};
-		return document.addEventListener("pointerdown", e), document.addEventListener("keydown", t), o.current?.querySelector("button")?.focus(), o.current && Jd(o.current), () => {
+		return document.addEventListener("pointerdown", e), document.addEventListener("keydown", t), s.current?.querySelector("[role=tab][aria-selected=true]")?.focus(), s.current && Jd(s.current), () => {
 			document.removeEventListener("pointerdown", e), document.removeEventListener("keydown", t);
 		};
 	}, []), /* @__PURE__ */ e.createElement("div", {
-		ref: o,
+		ref: s,
 		id: "ws-episodes",
 		className: "ws-episodes",
+		"data-tab": c,
 		role: "dialog",
-		"aria-label": "Episodes",
+		"aria-labelledby": "ws-episodes-title",
 		style: {
-			left: n.left,
-			top: n.top
+			left: r.left,
+			top: r.top
 		}
-	}, /* @__PURE__ */ e.createElement("h2", null, "Episodes"), /* @__PURE__ */ e.createElement("p", null, "Each episode is a world for one of the goals. Pick one to go there."), /* @__PURE__ */ e.createElement("ol", null, /* @__PURE__ */ e.createElement("li", null, /* @__PURE__ */ e.createElement("button", {
+	}, /* @__PURE__ */ e.createElement("header", { className: "ws-episodes-head" }, /* @__PURE__ */ e.createElement("h2", {
+		id: "ws-episodes-title",
+		className: "ws-sr"
+	}, "Episodes, interaction and goals"), /* @__PURE__ */ e.createElement("div", { className: "goals-tabs" }, /* @__PURE__ */ e.createElement("div", {
+		className: "goals-tabs-list",
+		role: "tablist",
+		"aria-label": "Episodes, interaction and goals",
+		onKeyDown: (e) => {
+			let t = Object.keys(nf), n = t.indexOf(c), r = e.key === "ArrowRight" ? t[(n + 1) % t.length] : e.key === "ArrowLeft" ? t[(n + t.length - 1) % t.length] : e.key === "Home" ? t[0] : e.key === "End" ? t[t.length - 1] : null;
+			r && (e.preventDefault(), u(r), s.current?.querySelector(`#ws-tab-${r}`)?.focus());
+		}
+	}, Object.entries(nf).map(([t, n]) => /* @__PURE__ */ e.createElement("button", {
+		key: t,
+		type: "button",
+		role: "tab",
+		id: `ws-tab-${t}`,
+		"data-tab": t,
+		"aria-controls": "ws-episodes-side",
+		"aria-selected": c === t,
+		tabIndex: c === t ? 0 : -1,
+		onClick: () => u(t)
+	}, n)))), /* @__PURE__ */ e.createElement("button", {
+		type: "button",
+		className: "ws-episodes-x",
+		title: "Close",
+		"aria-label": "Close",
+		onClick: o
+	}, /* @__PURE__ */ e.createElement("svg", {
+		viewBox: "0 0 12 12",
+		width: "11",
+		height: "11",
+		fill: "none",
+		stroke: "currentColor",
+		strokeWidth: "1.8",
+		strokeLinecap: "round"
+	}, /* @__PURE__ */ e.createElement("path", { d: "M1.5 1.5l9 9M10.5 1.5l-9 9" })))), /* @__PURE__ */ e.createElement("div", {
+		id: "ws-episodes-side",
+		className: "ws-episodes-side",
+		role: "tabpanel",
+		"aria-labelledby": `ws-tab-${c}`
+	}, c === "episodes" && /* @__PURE__ */ e.createElement(of, {
+		spring: t,
+		onPick: i,
+		onHome: a
+	}), c === "interaction" && /* @__PURE__ */ e.createElement(lf, { tools: n }), c === "goals" && /* @__PURE__ */ e.createElement(bf, {
+		spring: t,
+		onPick: i
+	})));
+}
+function of({ spring: t, onPick: n, onHome: r }) {
+	return /* @__PURE__ */ e.createElement(e.Fragment, null, /* @__PURE__ */ e.createElement("p", { className: "ws-episodes-hint" }, "Each episode is a world for one of the goals. Pick one to go there."), /* @__PURE__ */ e.createElement("ol", null, /* @__PURE__ */ e.createElement("li", null, /* @__PURE__ */ e.createElement("button", {
 		type: "button",
 		className: "ws-episode-pick",
 		"aria-current": "true",
-		onClick: i
+		onClick: r
 	}, /* @__PURE__ */ e.createElement("span", {
 		className: "ws-episode-num",
 		"aria-hidden": "true"
@@ -16512,13 +16580,13 @@ function nf({ spring: t, at: n, onPick: r, onHome: i, onClose: a }) {
 	}, /* @__PURE__ */ e.createElement("path", { d: "M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5" }))), /* @__PURE__ */ e.createElement("span", {
 		className: "ws-episode-icon ws-episode-home",
 		"aria-hidden": "true"
-	}, "🏡"), /* @__PURE__ */ e.createElement("span", null, /* @__PURE__ */ e.createElement("b", null, "Home"), /* @__PURE__ */ e.createElement("small", null, "Visit your virtual garden")), /* @__PURE__ */ e.createElement("em", { className: "ws-episode-here" }, "You're here"))), t.order.map((n, i) => {
-		let a = t.episodes[n], s = t.creators?.creators[t.creators.by[n]];
-		return /* @__PURE__ */ e.createElement("li", { key: n }, /* @__PURE__ */ e.createElement("button", {
+	}, "🏡"), /* @__PURE__ */ e.createElement("span", null, /* @__PURE__ */ e.createElement("b", null, "Home"), /* @__PURE__ */ e.createElement("small", null, "Visit your virtual garden")), /* @__PURE__ */ e.createElement("em", { className: "ws-episode-here" }, "You're here"))), t.order.map((r, i) => {
+		let a = t.episodes[r], o = t.creators?.creators[t.creators.by[r]];
+		return /* @__PURE__ */ e.createElement("li", { key: r }, /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-episode-pick",
-			onClick: () => r({
-				world: n,
+			onClick: () => n({
+				world: r,
 				from: null,
 				tour: !1
 			})
@@ -16527,28 +16595,260 @@ function nf({ spring: t, at: n, onPick: r, onHome: i, onClose: a }) {
 			style: { background: a.color },
 			"aria-hidden": "true",
 			dangerouslySetInnerHTML: { __html: a.icon }
-		}), /* @__PURE__ */ e.createElement("span", null, /* @__PURE__ */ e.createElement("b", null, a.title), /* @__PURE__ */ e.createElement("small", null, a.line ?? `Goal ${a.goal} · ${a.name}`))), s && /* @__PURE__ */ e.createElement("button", {
+		}), /* @__PURE__ */ e.createElement("span", null, /* @__PURE__ */ e.createElement("b", null, a.title), /* @__PURE__ */ e.createElement("small", null, a.line ?? `Goal ${a.goal} · ${a.name}`))), o && /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "wsc-logo-btn wsc-small",
-			title: `${s.name}: who made this scene`,
-			"aria-label": `${s.name}: who made this scene`,
-			onClick: (e) => Yd(s, o.current?.closest(".ws-root") ?? document.body, e.currentTarget)
+			title: `${o.name}: who made this scene`,
+			"aria-label": `${o.name}: who made this scene`,
+			onClick: (e) => Yd(o, e.currentTarget.closest(".ws-root") ?? document.body, e.currentTarget)
 		}, /* @__PURE__ */ e.createElement("img", {
-			src: s.logo,
+			src: o.logo,
 			alt: ""
 		})));
 	})), /* @__PURE__ */ e.createElement("button", {
 		type: "button",
 		className: "ws-chip ws-episodes-tour",
-		onClick: () => r({
+		onClick: () => n({
 			world: t.order[0],
 			from: null,
 			tour: !0
 		})
 	}, "▶ Tour all episodes"));
 }
+var sf = (e) => e.charAt(0).toUpperCase() + e.slice(1), cf = (e) => sf(String(e).replace(/[-_]/g, " "));
+function lf({ tools: t }) {
+	return /* @__PURE__ */ e.createElement(e.Fragment, null, /* @__PURE__ */ e.createElement("p", { className: "ws-episodes-hint" }, "Claude and the crew can run these too: ask by voice, or type it to the crew."), t.defs.map((n) => /* @__PURE__ */ e.createElement(uf, {
+		key: n.name,
+		tools: t,
+		def: n
+	})));
+}
+function uf({ tools: t, def: n }) {
+	let [r, i] = e.useState(null), a = async (e) => {
+		try {
+			i({
+				text: await t.run(n.name, e, "me"),
+				bad: !1
+			});
+		} catch (e) {
+			i({
+				text: e instanceof Error ? e.message : String(e),
+				bad: !0
+			});
+		}
+	}, o = n.inputSchema;
+	return /* @__PURE__ */ e.createElement("article", { className: "ws-command" }, /* @__PURE__ */ e.createElement("h3", null, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, n.icon), " ", n.title, " ", /* @__PURE__ */ e.createElement("code", null, n.name)), /* @__PURE__ */ e.createElement("div", { className: "ws-command-run" }, /* @__PURE__ */ e.createElement(df, {
+		schema: o,
+		run: a
+	})), r && /* @__PURE__ */ e.createElement("p", {
+		className: r.bad ? "ws-command-out bad" : "ws-command-out",
+		role: "status"
+	}, r.text), /* @__PURE__ */ e.createElement("details", null, /* @__PURE__ */ e.createElement("summary", null, "About"), /* @__PURE__ */ e.createElement("p", null, n.description)));
+}
+function df({ schema: t, run: n }) {
+	let r = Object.entries(t.properties ?? {}), i = t.required ?? [], [a, o] = e.useState({}), [s, c] = e.useState(() => {
+		let e = r[0]?.[1];
+		return e && e.type === "number" && e.minimum != null && e.maximum != null ? String(e.default ?? (e.minimum + e.maximum) / 2) : "";
+	});
+	if (r.length === 1) {
+		let [t, i] = r[0];
+		if (i.enum && i.enum.length <= 12) return /* @__PURE__ */ e.createElement(e.Fragment, null, i.enum.map((r) => /* @__PURE__ */ e.createElement("button", {
+			key: String(r),
+			type: "button",
+			onClick: () => n({ [t]: r })
+		}, cf(r))));
+		if (i.type === "boolean") return /* @__PURE__ */ e.createElement(e.Fragment, null, /* @__PURE__ */ e.createElement("button", {
+			type: "button",
+			onClick: () => n({ [t]: !0 })
+		}, "On"), /* @__PURE__ */ e.createElement("button", {
+			type: "button",
+			onClick: () => n({ [t]: !1 })
+		}, "Off"));
+		if (i.type === "number" && i.minimum != null && i.maximum != null) return /* @__PURE__ */ e.createElement(e.Fragment, null, /* @__PURE__ */ e.createElement("input", {
+			type: "range",
+			"aria-label": t,
+			min: i.minimum,
+			max: i.maximum,
+			step: i.maximum - i.minimum > 20 ? 1 : .1,
+			value: s,
+			onChange: (e) => {
+				c(e.target.value), n({ [t]: Number(e.target.value) });
+			}
+		}), /* @__PURE__ */ e.createElement("output", null, s));
+	}
+	let l = (e, t) => {
+		let n = t.enum ?? (t.type === "boolean" ? ["On", "Off"] : null);
+		return n && i.includes(e) ? String(n[0]) : "";
+	};
+	return /* @__PURE__ */ e.createElement(e.Fragment, null, r.map(([t, n]) => {
+		let r = n.enum ?? (n.type === "boolean" ? ["On", "Off"] : null), s = (e) => o((n) => ({
+			...n,
+			[t]: e
+		}));
+		return /* @__PURE__ */ e.createElement("label", { key: t }, cf(t), " ", r ? /* @__PURE__ */ e.createElement("select", {
+			value: a[t] ?? l(t, n),
+			onChange: (e) => s(e.target.value)
+		}, !i.includes(t) && /* @__PURE__ */ e.createElement("option", { value: "" }), r.map((t) => /* @__PURE__ */ e.createElement("option", {
+			key: String(t),
+			value: String(t)
+		}, String(t)))) : /* @__PURE__ */ e.createElement("input", {
+			type: n.type === "number" ? "number" : "text",
+			min: n.minimum,
+			max: n.maximum,
+			step: n.type === "number" ? "any" : void 0,
+			value: a[t] ?? "",
+			onChange: (e) => s(e.target.value)
+		}));
+	}), /* @__PURE__ */ e.createElement("button", {
+		type: "button",
+		onClick: () => {
+			let e = {};
+			for (let [t, n] of r) {
+				let r = a[t] ?? l(t, n);
+				r !== "" && (e[t] = n.type === "number" ? Number(r) : n.type === "boolean" ? r === "On" : r);
+			}
+			n(e);
+		}
+	}, "Run"));
+}
+var ff = {
+	bladerunner: "Blade Runner",
+	primaries: "Primaries",
+	utopia: "Utopia",
+	wilderness: "Wilderness",
+	blueprint: "Blueprint",
+	goldenhour: "Golden Hour",
+	letterpress: "Letterpress"
+}, pf = "goals.world_style", mf = "goals.world_numbers", hf = "goals.world_checked", gf = {
+	"": {
+		label: "All Goals",
+		title: "Show all the goals",
+		next: "grid"
+	},
+	grid: {
+		label: "Grid",
+		title: "Show all the goals in a row",
+		next: "row"
+	},
+	row: {
+		label: "Row",
+		title: "Show only the goals you've checked",
+		next: ""
+	}
+};
+function _f(e, t) {
+	try {
+		return JSON.parse(localStorage.getItem(e) || "null") ?? t;
+	} catch {
+		return t;
+	}
+}
+function vf(e, t) {
+	try {
+		localStorage.setItem(e, JSON.stringify(t));
+	} catch {}
+	document.dispatchEvent(new CustomEvent("goals-world:changed"));
+}
+var yf = () => {
+	let e = _f(hf, []);
+	return Array.isArray(e) ? e.filter((e) => typeof e == "string") : [];
+};
+function bf({ spring: t, onPick: n }) {
+	let [r, i] = e.useState("grid"), [, a] = e.useState(0);
+	e.useEffect(() => {
+		let e = () => a((e) => e + 1), t = (t) => {
+			(t.key === null || [
+				pf,
+				mf,
+				hf
+			].includes(t.key)) && e();
+		};
+		return document.addEventListener("goals-world:changed", e), window.addEventListener("storage", t), () => {
+			document.removeEventListener("goals-world:changed", e), window.removeEventListener("storage", t);
+		};
+	}, []);
+	let o = yf(), s = _f(pf, ""), c = !!_f(mf, !1), l = Object.hasOwn(ff, s) ? s : Object.keys(ff)[0], u = t.goals.filter((e) => r || o.includes(e.key)), d = t.goals.find((e) => e.story && o.includes(e.key))?.story ?? t.order[0], f = (e) => {
+		e.story ? n({
+			world: e.story,
+			from: null,
+			tour: !1
+		}) : window.open(`${t.site}/project/goals/world/${e.key}/`, "_blank", "noopener");
+	}, p = (e, t) => {
+		let n = o.filter((t) => t !== e);
+		vf(hf, t ? [...n, e] : n);
+	}, m = [
+		"goals-world",
+		r === "grid" && "goals-world-rows",
+		!r && "goals-world-picked",
+		c && "goals-world-numbers"
+	].filter(Boolean).join(" ");
+	return /* @__PURE__ */ e.createElement("section", {
+		className: m,
+		"data-style": l,
+		"aria-label": "World goals"
+	}, /* @__PURE__ */ e.createElement("div", { className: "goals-world-head" }, /* @__PURE__ */ e.createElement("label", { className: "goals-world-style" }, /* @__PURE__ */ e.createElement("span", { className: "goals-sr" }, "Style"), /* @__PURE__ */ e.createElement("select", {
+		value: o.length ? l : "",
+		onChange: (e) => {
+			vf(pf, e.target.value), !o.length && !r && i("grid");
+		}
+	}, /* @__PURE__ */ e.createElement("option", {
+		value: "",
+		hidden: !0
+	}, "Choose your goals..."), Object.entries(ff).map(([t, n]) => /* @__PURE__ */ e.createElement("option", {
+		key: t,
+		value: t
+	}, n)))), /* @__PURE__ */ e.createElement("button", {
+		type: "button",
+		className: "goals-view",
+		"aria-pressed": !!r,
+		title: gf[r].title,
+		onClick: () => i(gf[r].next)
+	}, gf[r].label), /* @__PURE__ */ e.createElement("button", {
+		type: "button",
+		className: "goals-view",
+		"aria-pressed": c,
+		onClick: () => vf(mf, !c)
+	}, "Numbers"), o.length > 0 && /* @__PURE__ */ e.createElement("a", {
+		className: "goals-view goals-world-go",
+		href: "#",
+		onClick: (e) => {
+			e.preventDefault(), n({
+				world: d,
+				from: null,
+				tour: !1
+			});
+		}
+	}, "Visualize")), u.length > 0 && /* @__PURE__ */ e.createElement("div", { className: "goals-world-tiles" }, u.map((n) => /* @__PURE__ */ e.createElement("div", {
+		key: n.key,
+		className: n.story ? "goals-world-tile gn-tile" : "goals-world-tile",
+		"data-story": n.story,
+		style: { "--goal-color": n.color }
+	}, /* @__PURE__ */ e.createElement("a", {
+		className: "goals-world-link",
+		href: `${t.site}/project/goals/world/${n.key}/`,
+		target: n.story ? void 0 : "_blank",
+		rel: "noopener",
+		title: n.story ? `Fly to ${t.episodes[n.story]?.title ?? n.goal}` : n.goal,
+		onClick: (e) => {
+			e.preventDefault(), f(n);
+		}
+	}, /* @__PURE__ */ e.createElement("div", {
+		className: "goals-world-art",
+		role: "img",
+		"aria-label": n.goal,
+		dangerouslySetInnerHTML: { __html: n.icon }
+	}), /* @__PURE__ */ e.createElement("span", { className: "goals-world-name" }, /* @__PURE__ */ e.createElement("span", { className: "goals-world-num" }, n.num, ". "), n.short ?? n.goal)), /* @__PURE__ */ e.createElement("label", {
+		className: "goals-world-style goals-world-check",
+		title: n.goal
+	}, /* @__PURE__ */ e.createElement("span", { className: "goals-sr" }, n.goal), /* @__PURE__ */ e.createElement("input", {
+		type: "checkbox",
+		"data-goal": n.key,
+		checked: o.includes(n.key),
+		onChange: (e) => p(n.key, e.target.checked)
+	}))))));
+}
 // src/app.tsx
-var rf = {
+var xf = {
 	spring: [
 		"🌸",
 		"🌷",
@@ -16578,13 +16878,13 @@ var rf = {
 		"✦"
 	]
 };
-function af(t) {
+function Sf(t) {
 	return {
 		s: e.useSyncExternalStore(t.store.subscribe, t.store.get, t.store.get),
 		live: e.useSyncExternalStore(t.store.subscribe, t.store.live, t.store.live)
 	};
 }
-var of = () => /* @__PURE__ */ e.createElement("svg", {
+var Cf = () => /* @__PURE__ */ e.createElement("svg", {
 	viewBox: "0 0 20 20",
 	"aria-hidden": "true"
 }, /* @__PURE__ */ e.createElement("path", {
@@ -16592,7 +16892,7 @@ var of = () => /* @__PURE__ */ e.createElement("svg", {
 	strokeLinecap: "round",
 	strokeLinejoin: "round"
 }));
-function sf(t) {
+function wf(t) {
 	return t.onOpen ? /* @__PURE__ */ e.createElement("li", null, /* @__PURE__ */ e.createElement("div", { className: "ws-check" }, /* @__PURE__ */ e.createElement("button", {
 		type: "button",
 		role: "checkbox",
@@ -16600,7 +16900,7 @@ function sf(t) {
 		className: "ws-check-box",
 		"aria-label": `${t.title} on`,
 		onClick: t.onChange
-	}, /* @__PURE__ */ e.createElement("span", { className: "ws-box" }, /* @__PURE__ */ e.createElement(of, null))), /* @__PURE__ */ e.createElement("button", {
+	}, /* @__PURE__ */ e.createElement("span", { className: "ws-box" }, /* @__PURE__ */ e.createElement(Cf, null))), /* @__PURE__ */ e.createElement("button", {
 		type: "button",
 		className: "ws-check-open",
 		onClick: t.onOpen,
@@ -16617,7 +16917,7 @@ function sf(t) {
 		"aria-checked": t.checked,
 		className: "ws-check",
 		onClick: t.onChange
-	}, /* @__PURE__ */ e.createElement("span", { className: "ws-box" }, /* @__PURE__ */ e.createElement(of, null)), /* @__PURE__ */ e.createElement("span", {
+	}, /* @__PURE__ */ e.createElement("span", { className: "ws-box" }, /* @__PURE__ */ e.createElement(Cf, null)), /* @__PURE__ */ e.createElement("span", {
 		className: "ws-check-icon",
 		"aria-hidden": "true"
 	}, t.icon), /* @__PURE__ */ e.createElement("span", { className: "ws-check-text" }, /* @__PURE__ */ e.createElement("b", null, t.title), t.detail && /* @__PURE__ */ e.createElement("small", null, t.detail)), t.kbd ? /* @__PURE__ */ e.createElement("span", {
@@ -16625,9 +16925,9 @@ function sf(t) {
 		"aria-hidden": "true"
 	}, t.kbd) : /* @__PURE__ */ e.createElement("span", null)));
 }
-var cf = () => !!globalThis.matchMedia?.("(prefers-color-scheme: dark)").matches, lf = (e) => e === "dark" || e === "auto" && cf();
-function uf(t) {
-	let [n, r] = e.useState(cf);
+var Tf = () => !!globalThis.matchMedia?.("(prefers-color-scheme: dark)").matches, Ef = (e) => e === "dark" || e === "auto" && Tf();
+function Df(t) {
+	let [n, r] = e.useState(Tf);
 	return e.useEffect(() => {
 		let e = globalThis.matchMedia?.("(prefers-color-scheme: dark)");
 		if (!e) return;
@@ -16635,7 +16935,7 @@ function uf(t) {
 		return e.addEventListener("change", t), () => e.removeEventListener("change", t);
 	}, []), t === "dark" || t === "auto" && n;
 }
-function df() {
+function Of() {
 	let [t, n] = e.useState(null);
 	return {
 		style: t ? {
@@ -16662,7 +16962,7 @@ function df() {
 		reset: () => n(null)
 	};
 }
-function ff({ d: t, s: n, live: r, dark: i, panelPing: a }) {
+function kf({ d: t, s: n, live: r, dark: i, panelPing: a }) {
 	let o = e.useRef(null), s = e.useRef(null), [c, l] = e.useState(null), [u, d] = e.useState(null), f = u ? p(u.kind)?.about : void 0;
 	e.useEffect(() => {
 		a && d(null);
@@ -16819,7 +17119,7 @@ function ff({ d: t, s: n, live: r, dark: i, panelPing: a }) {
 		onClick: () => s.current?.select(null)
 	}, "Done")));
 }
-function pf({ src: t, fallback: n }) {
+function Af({ src: t, fallback: n }) {
 	let [r, i] = e.useState(!1);
 	return e.useEffect(() => i(!1), [t]), r ? /* @__PURE__ */ e.createElement(e.Fragment, null, n) : /* @__PURE__ */ e.createElement("img", {
 		src: t,
@@ -16827,7 +17127,7 @@ function pf({ src: t, fallback: n }) {
 		onError: () => i(!0)
 	});
 }
-function mf({ season: t }) {
+function jf({ season: t }) {
 	let n = e.useMemo(() => Array.from({ length: 22 }, (e, t) => ({
 		i: t,
 		left: Math.random() * 100,
@@ -16850,9 +17150,9 @@ function mf({ season: t }) {
 			"--dx": `${n.dx}px`,
 			"--rot": `${n.rot}deg`
 		}
-	}, rf[t][n.i % rf[t].length])));
+	}, xf[t][n.i % xf[t].length])));
 }
-function hf({ id: t, size: n }) {
+function Mf({ id: t, size: n }) {
 	let r = s(t);
 	return /* @__PURE__ */ e.createElement("span", {
 		className: "ws-agent-face",
@@ -16864,18 +17164,18 @@ function hf({ id: t, size: n }) {
 		"aria-hidden": "true"
 	}, r?.icon ?? (t === "me" ? "🙂" : "🐝"));
 }
-function gf({ m: t, old: n }) {
+function Nf({ m: t, old: n }) {
 	let r = t.from === "me", i = s(t.from), a = r ? "You" : i ? `${i.name} · ${i.role}` : t.from.startsWith("buzz:") ? `${t.from.slice(5)} · Buzz agent` : t.from;
 	return /* @__PURE__ */ e.createElement("div", {
 		className: "ws-bubble",
 		"data-me": r,
 		"data-old": n,
 		style: { "--a": i?.color ?? "#b8860b" }
-	}, /* @__PURE__ */ e.createElement("p", null, !r && /* @__PURE__ */ e.createElement(hf, { id: t.from }), /* @__PURE__ */ e.createElement("span", null, /* @__PURE__ */ e.createElement("b", null, a), t.text)));
+	}, /* @__PURE__ */ e.createElement("p", null, !r && /* @__PURE__ */ e.createElement(Mf, { id: t.from }), /* @__PURE__ */ e.createElement("span", null, /* @__PURE__ */ e.createElement("b", null, a), t.text)));
 }
-function _f(t) {
+function Pf(t) {
 	return function() {
-		let { s: n, live: c } = af(t), l = e.useRef(null), [u, d] = e.useState(!1), [f, p] = e.useState(!1), [_, v] = e.useState(!1), [y, b] = e.useState(!1), x = () => {
+		let { s: n, live: c } = Sf(t), l = e.useRef(null), [u, d] = e.useState(!1), [f, p] = e.useState(!1), [_, v] = e.useState(!1), [y, b] = e.useState(!1), x = () => {
 			S.current && C.current ? p(!1) : (v(!0), p(!0));
 		}, S = e.useRef(!1), C = e.useRef(!1);
 		S.current = f, C.current = _;
@@ -16887,7 +17187,7 @@ function _f(t) {
 			};
 			return document.addEventListener("keydown", e), () => document.removeEventListener("keydown", e);
 		}, [k]);
-		let j = df();
+		let j = Of();
 		e.useEffect(() => {
 			k || j.reset();
 		}, [k]);
@@ -16928,12 +17228,13 @@ function _f(t) {
 						"--ws-lower-shift",
 						"--ws-face",
 						"--ws-corner",
-						"--ws-suggest-mb"
+						"--ws-suggest-mb",
+						"--ws-hello-h"
 					]) e.style.removeProperty(t);
 					return;
 				}
 				let o = e.getBoundingClientRect(), s = n && n.getClientRects().length ? n.offsetHeight : 0, c = s ? 10 + s + 10 : 16;
-				i("--ws-corner", c), i("--ws-suggest-mb", Math.max(40, c - 16));
+				i("--ws-corner", c), i("--ws-hello-h", s || 60), i("--ws-suggest-mb", Math.max(40, c - 16));
 				let l = r?.querySelectorAll(".ws-agent-face");
 				if (r && l?.length && r.dataset.min !== "true") {
 					let e = r.scrollHeight - l[0].offsetHeight * l.length;
@@ -17043,7 +17344,7 @@ function _f(t) {
 		}, [c.focus]);
 		let [Oe, ke] = e.useState(null), [Ae, je] = e.useState(null), Ne = e.useRef(null), Pe = e.useRef(null), [Fe, Ie] = e.useState(!1), Le = e.useRef(!1), Re = (e) => {
 			Le.current = e, Ie(e);
-		}, ze = e.useRef(!1), Be = e.useMemo(() => De((e) => t.store.setLive(() => ({ speaking: e }))), []), Ve = h[n.season], He = uf(n.settings.mode);
+		}, ze = e.useRef(!1), Be = e.useMemo(() => De((e) => t.store.setLive(() => ({ speaking: e }))), []), Ve = h[n.season], He = Df(n.settings.mode);
 		e.useEffect(() => {
 			let e = setInterval(() => ae(/* @__PURE__ */ new Date()), 15e3), n = !1, r = async () => {
 				if (!t.net || n) return;
@@ -17192,7 +17493,7 @@ function _f(t) {
 					panel: !e.settings.panel
 				} })), a(i)) : i === "F" ? ($e(), a(i)) : i === "N" ? (t.store.update((e) => ({ settings: {
 					...e.settings,
-					mode: lf(e.settings.mode) ? "light" : "dark"
+					mode: Ef(e.settings.mode) ? "light" : "dark"
 				} })), a(i)) : i === "Escape" && (t.store.setLive(() => ({ placing: null })), le(!1), Le.current && Je());
 			};
 			return window.addEventListener("keydown", e), () => window.removeEventListener("keydown", e);
@@ -17219,10 +17520,10 @@ function _f(t) {
 			};
 			return document.addEventListener("pointerdown", e), () => document.removeEventListener("pointerdown", e);
 		}, [n.settings.panel, et]);
-		let at = [...new Set(a.filter((e) => n.goals.includes(e.id)).flatMap((e) => e.prompts))].slice(0, 6), ot = n.chat.slice(F ? -40 : -8), st = n.settings.target === "me" && !!c.me, ct = n.settings.target === "me" ? "all" : n.settings.target, lt = ct === "all" ? "the crew" : s(ct)?.name ?? c.buzzAgents.find((e) => `buzz:${e.key}` === ct)?.name ?? "the crew", ut = c.buzzAgents.find((e) => `buzz:${e.key}` === ct), dt = st ? c.me?.picture ? /* @__PURE__ */ e.createElement(pf, {
+		let at = [...new Set(a.filter((e) => n.goals.includes(e.id)).flatMap((e) => e.prompts))].slice(0, 6), ot = n.chat.slice(F ? -40 : -8), st = n.settings.target === "me" && !!c.me, ct = n.settings.target === "me" ? "all" : n.settings.target, lt = ct === "all" ? "the crew" : s(ct)?.name ?? c.buzzAgents.find((e) => `buzz:${e.key}` === ct)?.name ?? "the crew", ut = c.buzzAgents.find((e) => `buzz:${e.key}` === ct), dt = st ? c.me?.picture ? /* @__PURE__ */ e.createElement(Af, {
 			src: c.me.picture,
 			fallback: "🙂"
-		}) : "🙂" : ct === "all" ? null : s(ct)?.icon ?? (ut ? ut.picture ? /* @__PURE__ */ e.createElement(pf, {
+		}) : "🙂" : ct === "all" ? null : s(ct)?.icon ?? (ut ? ut.picture ? /* @__PURE__ */ e.createElement(Af, {
 			src: ut.picture,
 			fallback: "🐝"
 		}) : "🐝" : null), ft = ct === "all" ? "The whole crew" : s(ct)?.role ?? (c.buzzAgents.some((e) => `buzz:${e.key}` === ct) ? "Buzz agent" : "The whole crew"), pt = (e) => t.store.update((t) => ({ settings: {
@@ -17232,7 +17533,7 @@ function _f(t) {
 		} })), mt = (e) => t.store.update((t) => ({ settings: {
 			...t.settings,
 			...e
-		} }));
+		} })), ht = !n.settings.ideasHidden, _t = n.settings.helloHidden || ht, vt = () => mt({ ideasHidden: ht });
 		return /* @__PURE__ */ e.createElement("div", {
 			ref: ne,
 			className: `ws-root ws-${n.season}`,
@@ -17258,13 +17559,13 @@ function _f(t) {
 			onFly: de,
 			onPanel: fe,
 			flyAsk: pe
-		}) : n.active.includes("world") ? /* @__PURE__ */ e.createElement(ff, {
+		}) : n.active.includes("world") ? /* @__PURE__ */ e.createElement(kf, {
 			d: t,
 			s: n,
 			live: c,
 			dark: He,
 			panelPing: tt
-		}) : /* @__PURE__ */ e.createElement(mf, { season: n.season }), Oe && /* @__PURE__ */ e.createElement("div", {
+		}) : /* @__PURE__ */ e.createElement(jf, { season: n.season }), Oe && /* @__PURE__ */ e.createElement("div", {
 			key: Oe.key,
 			className: "ws-wipe",
 			style: {
@@ -17272,11 +17573,37 @@ function _f(t) {
 				top: Oe.y
 			},
 			onAnimationEnd: () => ke(null)
-		}), /* @__PURE__ */ e.createElement("div", {
+		}), /* @__PURE__ */ e.createElement("button", {
+			type: "button",
+			className: "ws-info ws-glass",
+			"aria-pressed": ht,
+			onClick: vt,
+			"aria-label": ht ? "Hide ideas" : "Show ideas",
+			title: ht ? "Hide ideas" : "Show ideas"
+		}, /* @__PURE__ */ e.createElement("svg", {
+			viewBox: "0 0 24 24",
+			width: "22",
+			height: "22",
+			fill: "none",
+			stroke: "currentColor",
+			strokeWidth: "2.2",
+			strokeLinecap: "round",
+			"aria-hidden": "true"
+		}, /* @__PURE__ */ e.createElement("circle", {
+			cx: "12",
+			cy: "12",
+			r: "9"
+		}), /* @__PURE__ */ e.createElement("path", { d: "M12 11v6" }), /* @__PURE__ */ e.createElement("circle", {
+			cx: "12",
+			cy: "7.6",
+			r: "1.1",
+			fill: "currentColor",
+			stroke: "none"
+		}))), /* @__PURE__ */ e.createElement("div", {
 			ref: te,
 			className: "ws-hello ws-glass",
 			"data-open": T,
-			"data-closed": n.settings.helloHidden && !T
+			"data-closed": _t && !T
 		}, T ? /* @__PURE__ */ e.createElement("div", {
 			className: "ws-hello-seasons",
 			role: "group",
@@ -17308,7 +17635,7 @@ function _f(t) {
 			strokeWidth: "2.4",
 			strokeLinecap: "round",
 			"aria-hidden": "true"
-		}, /* @__PURE__ */ e.createElement("path", { d: "M6 6l12 12M18 6L6 18" })))) : n.settings.helloHidden ? /* @__PURE__ */ e.createElement("button", {
+		}, /* @__PURE__ */ e.createElement("path", { d: "M6 6l12 12M18 6L6 18" })))) : _t ? /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-hello-icon",
 			"aria-expanded": !1,
@@ -17322,7 +17649,7 @@ function _f(t) {
 			onClick: () => E(!0),
 			"aria-label": `${Ve.name}: change season`,
 			title: "Change season"
-		}, Ve.icon), /* @__PURE__ */ e.createElement("div", null, /* @__PURE__ */ e.createElement("b", null, g(ie), /* @__PURE__ */ e.createElement("span", null, " – WorldSeasons ", "1.186")), /* @__PURE__ */ e.createElement("small", null, V ? `${V.title} · Goal ${V.goal}: ${V.name}` : `${Ve.name} · ${Ve.tagline}`)), /* @__PURE__ */ e.createElement("button", {
+		}, Ve.icon), /* @__PURE__ */ e.createElement("div", null, /* @__PURE__ */ e.createElement("b", null, g(ie), /* @__PURE__ */ e.createElement("span", null, " – WorldSeasons ", "1.187")), /* @__PURE__ */ e.createElement("small", null, V ? `${V.title} · Goal ${V.goal}: ${V.name}` : `${Ve.name} · ${Ve.tagline}`)), /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-hello-x ws-hello-corner-x",
 			onClick: () => mt({ helloHidden: !0 }),
@@ -17486,7 +17813,7 @@ function _f(t) {
 			className: "ws-chip",
 			"aria-expanded": _,
 			onClick: () => v(!_)
-		}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, "⌨️"), " ", _ ? "Hide shortcut keys" : "Show shortcut keys")), _ && /* @__PURE__ */ e.createElement(vf, {
+		}, /* @__PURE__ */ e.createElement("span", { "aria-hidden": "true" }, "⌨️"), " ", _ ? "Hide shortcut keys" : "Show shortcut keys")), _ && /* @__PURE__ */ e.createElement(Ff, {
 			s: n,
 			hot: Ae
 		})))), /* @__PURE__ */ e.createElement("button", {
@@ -17538,7 +17865,7 @@ function _f(t) {
 			onClick: () => pt("me"),
 			title: "You: your picture in the talk circle, talking to the whole crew",
 			"aria-label": `You, ${c.me.name}`
-		}, /* @__PURE__ */ e.createElement("span", { className: "ws-agent-face" }, c.me.picture ? /* @__PURE__ */ e.createElement(pf, {
+		}, /* @__PURE__ */ e.createElement("span", { className: "ws-agent-face" }, c.me.picture ? /* @__PURE__ */ e.createElement(Af, {
 			src: c.me.picture,
 			fallback: "🙂"
 		}) : "🙂"), /* @__PURE__ */ e.createElement("span", { className: "ws-agent-name" }, c.me.name.split(/\s+/)[0])), /* @__PURE__ */ e.createElement("button", {
@@ -17567,7 +17894,7 @@ function _f(t) {
 			title: "Buzz agent",
 			"aria-label": `${t.name}, Buzz agent`,
 			style: { "--a": "#d9a514" }
-		}, /* @__PURE__ */ e.createElement("span", { className: "ws-agent-face" }, t.picture ? /* @__PURE__ */ e.createElement(pf, {
+		}, /* @__PURE__ */ e.createElement("span", { className: "ws-agent-face" }, t.picture ? /* @__PURE__ */ e.createElement(Af, {
 			src: t.picture,
 			fallback: "🐝"
 		}) : "🐝"), /* @__PURE__ */ e.createElement("span", { className: "ws-agent-name" }, t.name), c.thinking.includes(`buzz:${t.key}`) && /* @__PURE__ */ e.createElement("span", { className: "ws-think" }, /* @__PURE__ */ e.createElement("i", null), /* @__PURE__ */ e.createElement("i", null), /* @__PURE__ */ e.createElement("i", null)))), /* @__PURE__ */ e.createElement("button", {
@@ -17702,8 +18029,9 @@ function _f(t) {
 			fill: "none",
 			stroke: "currentColor",
 			strokeWidth: "1.4"
-		})))), t.spring && me && !I && /* @__PURE__ */ e.createElement(nf, {
+		})))), t.spring && me && !I && /* @__PURE__ */ e.createElement(af, {
 			spring: t.spring,
+			tools: t.tools,
 			at: me,
 			onPick: (e) => {
 				he(null), ue(e);
@@ -17745,14 +18073,14 @@ function _f(t) {
 		}, "🏡 Garden Layout")), y && /* @__PURE__ */ e.createElement("section", {
 			id: "ws-goals",
 			"aria-label": "My Goals"
-		}, ["production", "communication"].map((t) => /* @__PURE__ */ e.createElement("div", { key: t }, /* @__PURE__ */ e.createElement("div", { className: "ws-goal-group" }, t === "production" ? "What I'd like to make or get" : "How I'd like to stay in touch"), /* @__PURE__ */ e.createElement("ul", { className: "ws-list" }, a.filter((e) => e.group === t).map((t) => /* @__PURE__ */ e.createElement(sf, {
+		}, ["production", "communication"].map((t) => /* @__PURE__ */ e.createElement("div", { key: t }, /* @__PURE__ */ e.createElement("div", { className: "ws-goal-group" }, t === "production" ? "What I'd like to make or get" : "How I'd like to stay in touch"), /* @__PURE__ */ e.createElement("ul", { className: "ws-list" }, a.filter((e) => e.group === t).map((t) => /* @__PURE__ */ e.createElement(wf, {
 			key: t.id,
 			checked: n.goals.includes(t.id),
 			onChange: () => Ze(t.id),
 			icon: t.icon,
 			title: t.name,
 			detail: t.modules.length ? `Opens ${t.modules.map((e) => i(e).name).join(", ")} · ${s(t.lead).name} leads` : `${s(t.lead).name} leads`
-		})))))), /* @__PURE__ */ e.createElement("section", null, /* @__PURE__ */ e.createElement("ul", { className: "ws-list" }, r.filter((e) => e.id !== "shortcuts").map((t) => /* @__PURE__ */ e.createElement(sf, {
+		})))))), /* @__PURE__ */ e.createElement("section", null, /* @__PURE__ */ e.createElement("ul", { className: "ws-list" }, r.filter((e) => e.id !== "shortcuts").map((t) => /* @__PURE__ */ e.createElement(wf, {
 			key: t.id,
 			checked: n.active.includes(t.id),
 			onChange: () => Xe(t.id, !1),
@@ -17919,14 +18247,14 @@ function _f(t) {
 			"data-hidden": f || n.settings.chatHidden,
 			"aria-live": "polite",
 			"aria-label": "Conversation"
-		}, ot.map((t, n) => /* @__PURE__ */ e.createElement(gf, {
+		}, ot.map((t, n) => /* @__PURE__ */ e.createElement(Nf, {
 			key: t.id,
 			m: t,
 			old: !F && n < ot.length - 3
 		})), c.thinking.length > 0 && /* @__PURE__ */ e.createElement("div", {
 			className: "ws-bubble",
 			style: { "--a": s(c.thinking[0])?.color ?? "#b8860b" }
-		}, /* @__PURE__ */ e.createElement("p", null, /* @__PURE__ */ e.createElement(hf, { id: c.thinking[0] }), /* @__PURE__ */ e.createElement("span", { className: "ws-think" }, /* @__PURE__ */ e.createElement("i", null), /* @__PURE__ */ e.createElement("i", null), /* @__PURE__ */ e.createElement("i", null))))), /* @__PURE__ */ e.createElement("div", { className: "ws-toasts" }, c.toasts.map((t) => /* @__PURE__ */ e.createElement("div", {
+		}, /* @__PURE__ */ e.createElement("p", null, /* @__PURE__ */ e.createElement(Mf, { id: c.thinking[0] }), /* @__PURE__ */ e.createElement("span", { className: "ws-think" }, /* @__PURE__ */ e.createElement("i", null), /* @__PURE__ */ e.createElement("i", null), /* @__PURE__ */ e.createElement("i", null))))), /* @__PURE__ */ e.createElement("div", { className: "ws-toasts" }, c.toasts.map((t) => /* @__PURE__ */ e.createElement("div", {
 			key: t.id,
 			className: "ws-toast ws-glass",
 			"data-tone": t.tone
@@ -18097,21 +18425,29 @@ function _f(t) {
 		}, /* @__PURE__ */ e.createElement("button", {
 			type: "button",
 			className: "ws-suggest-help",
-			"aria-pressed": !n.settings.ideasHidden,
-			onClick: () => mt({ ideasHidden: !n.settings.ideasHidden }),
-			"aria-label": n.settings.ideasHidden ? "Show ideas" : "Hide ideas",
-			title: n.settings.ideasHidden ? "Show ideas" : "Hide ideas"
-		}, n.settings.ideasHidden ? "?" : /* @__PURE__ */ e.createElement("svg", {
+			"aria-pressed": ht,
+			onClick: vt,
+			"aria-label": ht ? "Hide ideas" : "Show ideas",
+			title: ht ? "Hide ideas" : "Show ideas"
+		}, /* @__PURE__ */ e.createElement("svg", {
 			viewBox: "0 0 24 24",
-			width: "21",
-			height: "21",
-			"aria-hidden": "true"
-		}, /* @__PURE__ */ e.createElement("path", {
-			d: "M16.5 5.5v13L6.5 12z",
-			fill: "currentColor",
+			width: "22",
+			height: "22",
+			fill: "none",
 			stroke: "currentColor",
-			strokeWidth: "1.5",
-			strokeLinejoin: "round"
+			strokeWidth: "2.2",
+			strokeLinecap: "round",
+			"aria-hidden": "true"
+		}, /* @__PURE__ */ e.createElement("circle", {
+			cx: "12",
+			cy: "12",
+			r: "9"
+		}), /* @__PURE__ */ e.createElement("path", { d: "M12 11v6" }), /* @__PURE__ */ e.createElement("circle", {
+			cx: "12",
+			cy: "7.6",
+			r: "1.1",
+			fill: "currentColor",
+			stroke: "none"
 		}))), /* @__PURE__ */ e.createElement("div", {
 			className: "ws-suggest-items",
 			"data-hidden": n.settings.ideasHidden,
@@ -18202,7 +18538,7 @@ function _f(t) {
 		}, /* @__PURE__ */ e.createElement("path", { d: "M5 12h14M13 6l6 6-6 6" }))))))));
 	};
 }
-function vf({ s: t, hot: n }) {
+function Ff({ s: t, hot: n }) {
 	let r = Object.values(t.keys).reduce((e, t) => e + t, 0);
 	return /* @__PURE__ */ e.createElement(e.Fragment, null, /* @__PURE__ */ e.createElement("p", {
 		className: "ws-muted",
@@ -18214,7 +18550,7 @@ function vf({ s: t, hot: n }) {
 	}, /* @__PURE__ */ e.createElement("kbd", null, r.key), /* @__PURE__ */ e.createElement("b", null, r.label), t.keys[r.key] ? /* @__PURE__ */ e.createElement("small", { className: "ws-muted" }, t.keys[r.key], "×") : null))));
 }
 // src/buzz.ts
-function yf(e, t, n) {
+function If(e, t, n) {
 	let r = null, i = null, a = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Set(), s = null, c = (e) => {
 		if (typeof e == "string" && e) {
 			if (e.startsWith("data:image/")) return e.startsWith("data:image/svg") ? void 0 : e;
@@ -18312,17 +18648,17 @@ function yf(e, t, n) {
 	} };
 }
 // src/slots.ts
-var bf = {
+var Lf = {
 	right: 56,
 	logo: 66,
 	gap: 12
-}, xf = () => ({
-	"--ws-slot-right": `${bf.right}px`,
-	"--ws-logo-h": `${bf.logo}px`,
-	"--ws-slot-gap": `${bf.gap}px`
-}), Sf = `${`
-html.ws-spring { ${Object.entries(xf()).map(([e, t]) => `${e}: ${t};`).join(" ")} }
-.ws-root { ${Object.entries(xf()).map(([e, t]) => `${e}: ${t};`).join(" ")} --ws-top-b: 68px; }
+}, Rf = () => ({
+	"--ws-slot-right": `${Lf.right}px`,
+	"--ws-logo-h": `${Lf.logo}px`,
+	"--ws-slot-gap": `${Lf.gap}px`
+}), zf = `${`
+html.ws-spring { ${Object.entries(Rf()).map(([e, t]) => `${e}: ${t};`).join(" ")} }
+.ws-root { ${Object.entries(Rf()).map(([e, t]) => `${e}: ${t};`).join(" ")} --ws-top-b: 68px; }
 html.ws-spring, .ws-root { --ws-avatar-top: var(--ws-top-b, 68px); --ws-slot-w: min(210px, 22vw, calc((100vh - var(--ws-top-b, 68px) - var(--ws-fly-b, 140px) - 230px) * .75)); }
 html.ws-spring.ws-has-logo { --ws-avatar-top: calc(var(--ws-top-b, 68px) + var(--ws-logo-h) + var(--ws-slot-gap)); }
 html.ws-spring .wsc-badge { top: var(--ws-top-b, 68px); right: calc(var(--ws-slot-right) - 2px); width: calc(var(--ws-slot-w) + 4px); }
@@ -18383,7 +18719,11 @@ html.ws-spring .wsc-badge { top: var(--ws-top-b, 68px); right: calc(var(--ws-slo
 .ws-top { position: absolute; z-index: 10; top: 16px; left: 16px; right: 16px; display: flex; align-items: center; gap: 12px; pointer-events: none; }
 .ws-top > * { pointer-events: auto; }
 /* The lower-left corner, 10px in; the X (upper right) and ? (lower right) sit in its right edge. Closed, only the season icon shows. */
-.ws-hello { position: absolute; z-index: 9; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 14px; padding: 10px 44px 10px 12px; }
+/* The info button holds the lower-left corner, centered beside the greeting, which sits right of it. */
+.ws-info { position: absolute; z-index: 9; left: 10px; bottom: calc(10px + (var(--ws-hello-h, 60px) - 44px) / 2); width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--ws-line); color: var(--ws-ink); cursor: pointer; box-shadow: 0 6px 18px -12px var(--ws-shadow); }
+.ws-info:hover { background: var(--ws-solid); }
+.ws-info[aria-pressed="true"] { background: linear-gradient(135deg, var(--ws-accent), var(--ws-accent-2)); border-color: transparent; color: var(--ws-accent-ink); box-shadow: 0 6px 18px -6px var(--ws-accent); }
+.ws-hello { position: absolute; z-index: 9; left: 62px; bottom: 10px; display: flex; align-items: center; gap: 14px; padding: 10px 44px 10px 12px; }
 .ws-hello[data-closed="true"] { padding: 6px; border-radius: 22px; }
 .ws-hello .ws-hello-corner-x { position: absolute; top: 5px; right: 5px; width: 30px; height: 30px; margin: 0; }
 /* The greeting's close X is a bare X, with no circle around it. */
@@ -18745,6 +19085,8 @@ button.ws-check { width: 100%; border: 0; background: none; font: inherit; color
 .ws-suggest .ws-suggest-help { position: relative; z-index: 1; align-self: flex-end; }
 .ws-suggest .ws-suggest-help svg { position: absolute; inset: 0; margin: auto; }
 .ws-root[data-mode="light"] .ws-suggest .ws-suggest-help svg { color: #8a8a90; }
+/* Wide, the info button is in the corner beside the greeting (.ws-info); narrow, it is here, before the ideas. */
+.ws-suggest .ws-suggest-help { display: none; }
 .ws-suggest-items { flex: 1 1 auto; min-width: 0; clip-path: inset(-40px -40px -40px 0); }
 .ws-suggest-track { display: flex; flex-wrap: wrap; align-content: flex-end; gap: 8px; transform-origin: left center; transition: transform .45s cubic-bezier(.5,0,.2,1), opacity .3s ease, visibility 0s 0s; }
 .ws-suggest-items[data-hidden="true"] .ws-suggest-track { transform: translateX(calc(-100% - 8px)) scale(.6); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .45s cubic-bezier(.5,0,.2,1), opacity .3s ease .15s, visibility 0s .45s; }
@@ -18762,11 +19104,36 @@ button.ws-check { width: 100%; border: 0; background: none; font: inherit; color
 .ws-episode { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; border: 0; background: #000; }
 .ws-root[data-fly="shown"] :is(.ws-chat, .ws-chat-head) { visibility: hidden; }
 .ws-root[data-episode-panel="open"] :is(.ws-mic, .ws-mic-x) { visibility: hidden; }
-/* The garden's Episodes button (in the tabs row, where an episode's own icons go) and its menu of the five. */
+/* The garden's Episodes button (in the tabs row, where an episode's own icons go) and its menu of the six. */
 .ws-tab.ws-episodes-btn[aria-expanded="true"] { box-shadow: 0 0 0 1.5px var(--ws-accent); }
 .ws-episodes { position: absolute; z-index: 12; width: min(380px, calc(100% - 32px)); max-height: calc(100% - 120px); overflow-y: auto; box-sizing: border-box; padding: 12px 10px 10px; border-radius: 18px; background: var(--ws-solid); color: var(--ws-ink); box-shadow: 0 18px 40px -16px var(--ws-shadow); }
-.ws-episodes h2 { margin: 0 10px 2px; font-size: 1.05em; }
-.ws-episodes > p { margin: 0 10px 10px; font-size: .8em; opacity: .75; }
+/* Its tabs, as each episode's panel has them (project/goals/world/panels.css): Episodes, Interaction and Goals, drawn by
+   world-goals.css (with spring) in the menu's colors, their line running under the X. */
+.ws-episodes { --ink: var(--ws-ink); --ink-2: var(--ws-ink-soft); --grid: var(--ws-line); --border: var(--ws-line); --accent: var(--ws-accent); --tab-hover: var(--ws-ink); display: flex; flex-direction: column; padding: 4px 0 0; overflow: hidden; }
+.ws-episodes[data-tab="goals"] { width: min(660px, calc(100% - 32px)); }
+.ws-episodes-head { position: relative; flex: none; padding: 0 16px; }
+.ws-episodes .ws-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ws-episodes .goals-tabs { margin: 0; padding-right: 30px; }
+.ws-episodes .goals-tabs button { padding: 10px 12px; font-size: .85em; }
+.ws-episodes-x { position: absolute; top: 7px; right: 10px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; opacity: .7; cursor: pointer; }
+.ws-episodes-x:hover { opacity: 1; background: var(--ws-fill-hi); }
+.ws-episodes-side { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 10px 10px; }
+.ws-episodes-hint { margin: 0 10px 10px; font-size: .8em; opacity: .75; }
+.ws-episodes[data-tab="goals"] .ws-episodes-side { padding: 12px 16px 14px; }
+.ws-episodes .goals-world { font-size: 13px; }
+/* Interaction: each of the garden's tools, with its controls */
+.ws-command { margin: 0 6px 8px; padding: 8px 10px 10px; border: 1px solid var(--ws-line); border-radius: 12px; font-size: .8em; }
+.ws-command h3 { margin: 0 0 6px; font-size: 1em; }
+.ws-command code { margin-left: 4px; font-size: .78em; font-weight: 400; opacity: .6; }
+.ws-command-run { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ws-command-run button { min-height: 28px; padding: 0 12px; border: 1px solid var(--ws-line); border-radius: 999px; background: var(--ws-fill); color: var(--ws-ink); font: inherit; cursor: pointer; }
+.ws-command-run button:hover { background: var(--ws-fill-hi); border-color: var(--ws-accent); }
+.ws-command-run label { display: inline-flex; align-items: center; gap: 4px; }
+.ws-command-run :is(input:not([type=range]), select) { min-width: 0; max-width: 150px; padding: 3px 6px; border: 1px solid var(--ws-line); border-radius: 8px; background: var(--ws-fill); color: var(--ws-ink); font: inherit; }
+.ws-command-out { margin: 6px 0 0; color: var(--ws-good); }
+.ws-command-out.bad { color: var(--ws-bad); }
+.ws-command details { margin-top: 6px; opacity: .8; }
+.ws-command details p { margin: 4px 0 0; }
 .ws-episodes ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .ws-episodes li { display: flex; align-items: center; gap: 4px; }
 .ws-episodes li > .wsc-logo-btn { margin-right: 8px; }
@@ -18870,7 +19237,8 @@ button.ws-check { width: 100%; border: 0; background: none; font: inherit; color
   .ws-agent-name { margin-bottom: 3px; }
   .ws-agents .ws-agent-face { width: 53px; height: 53px; font-size: 37px; }
   .ws-agents .ws-think { top: 0; right: 0; padding: 2px 3px; }
-  .ws-hello { display: none; }
+  .ws-hello, .ws-info { display: none; }
+  .ws-suggest .ws-suggest-help { display: grid; }
   /* The greeting is hidden here, but the seasons it holds open over the dock from the Change Seasons button. */
   .ws-hello[data-open="true"] { display: flex; left: 50%; transform: translateX(-50%); bottom: calc(var(--ws-dock-h) + 30px); }
   .ws-mic-time { display: none; }
@@ -18919,22 +19287,22 @@ button.ws-check { width: 100%; border: 0; background: none; font: inherit; color
   .ws-root *, .ws-root *::before, .ws-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
   .ws-drift { display: none; }
 }
-`, Cf = [
+`, Bf = [
 	"react",
 	"pages",
 	"host"
-], wf = "data:image/svg+xml;base64," + btoa("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"><style>svg{color:#525252}@media (prefers-color-scheme:dark){svg{color:#c7c7c7}}</style><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3a9 9 0 0 1 0 18\"/><path d=\"M12 7.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3\"/></svg>");
-function Tf(e) {
-	Ef(e, null);
+], Vf = "data:image/svg+xml;base64," + btoa("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"><style>svg{color:#525252}@media (prefers-color-scheme:dark){svg{color:#c7c7c7}}</style><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3a9 9 0 0 1 0 18\"/><path d=\"M12 7.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3\"/></svg>");
+function Hf(e) {
+	Uf(e, null);
 }
-function Ef(e, n) {
+function Uf(e, n) {
 	t(e.react);
 	let r = document.createElement("style");
-	r.dataset.plugin = n ? "earth.model.worldseasons.spring" : "earth.model.worldseasons", r.textContent = Sf, document.head.append(r), e.effect?.(() => () => r.remove());
+	r.dataset.plugin = n ? "earth.model.worldseasons.spring" : "earth.model.worldseasons", r.textContent = n ? zf + "\n" + n.goalsCss : zf, document.head.append(r), e.effect?.(() => () => r.remove());
 	let i = (e) => H.log("page", `error: ${e.message}${e.filename ? ` (${e.filename.split("/").pop()}:${e.lineno})` : ""}`, "error"), a = (e) => H.log("page", `unhandled rejection: ${me(e.reason)}`, "error");
 	window.addEventListener("error", i), window.addEventListener("unhandledrejection", a), e.effect?.(() => () => {
 		window.removeEventListener("error", i), window.removeEventListener("unhandledrejection", a);
-	}), H.log("start", `WorldSeasons 1.186 started at ${location.protocol}//${location.host}`);
+	}), H.log("start", `WorldSeasons 1.187 started at ${location.protocol}//${location.host}`);
 	let o = D(n ? "worldseasons-spring.v1" : void 0), s = { current: null }, c = ne(o, s), l = async (t) => {
 		let n = await e.host.request({
 			url: t.url,
@@ -18951,7 +19319,7 @@ function Ef(e, n) {
 		store: o,
 		tools: c,
 		net: l,
-		buzz: yf(e, o, c),
+		buzz: If(e, o, c),
 		installer: typeof u?.requestInstall == "function" ? u : null,
 		scene: s,
 		spring: n,
@@ -18959,11 +19327,11 @@ function Ef(e, n) {
 	};
 	e.pages.register({
 		id: "main",
-		title: "WorldSeasons 1.186",
+		title: "WorldSeasons 1.187",
 		layout: "workspace",
 		primary: !0,
-		icon: wf,
-		component: _f(d)
+		icon: Vf,
+		component: Pf(d)
 	});
 }
-export { Tf as apply, Cf as inject, Ef as start };
+export { Hf as apply, Bf as inject, Uf as start };
