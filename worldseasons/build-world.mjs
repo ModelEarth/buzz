@@ -179,7 +179,9 @@ for (const id of ORDER.filter((id) => EP[id].page)) {
   const minify = async (code) => (await transform(code, { loader: 'js', minify: true, target: 'es2022', legalComments: 'none' })).code.trim();
   if (await minify(js) !== html.slice(o + 8, c)) throw new Error(`${id}: ${page}/src isn't what ${page}/scene.html was built from. Run node tools/build.mjs in ${page}, or change src back.`);
   let before = html.slice(0, o);
-  const { default: patches } = await import(pathToFileURL(path.join(here, dir, 'patches.js')).href);
+  // its patches.js imports worlds-plugin's goals/patch.js by a path from ~/GitHub/buzz: it's WP's, wherever this runs from
+  const text = read(here, dir, 'patches.js').replace(/(from\s*['"])[^'"]*\bpatch\.js(['"])/g, (_, a, b) => a + pathToFileURL(path.join(WP, 'goals', 'patch.js')).href + b);
+  const { default: patches } = await import('data:text/javascript,' + encodeURIComponent(text));
   for (const p of patches) {
     const n = count(p.script === 'html' ? before : js, p.find);
     if (n !== 1) throw new Error(`${id} patch "${p.why}": found ${n} times in its ${p.script === 'html' ? 'markup' : 'script'}, not once. See ${dir}/patches.js.`);
@@ -235,7 +237,10 @@ for (const id of ORDER.filter((id) => EP[id].file)) {
   chunks[0] = chunks[0].slice(0, head) + sceneCss + chunks[0].slice(head);
   const keyList = /(<div id=k>[^]*?)(<\/p>\s*<\/div>)/;
   once(chunks[0], keyList, id + ' key list');
-  chunks[0] = chunks[0].replace(keyList, `$1${EP[id].flyKey ? '<i><b>F</b></i>Fly-through ' : ''}<i><b>[</b><b>]</b></i>Other episodes <i><b>P</b></i>Episodes <i><b>G</b></i>Goals <i><b>T</b></i>Tour $2`);
+  chunks[0] = chunks[0].replace(keyList, `$1<i><b>←</b><b>↑</b><b>↓</b><b>→</b></i>As W A S D <i><b>Double-click</b></i>Stop all motion and sound <i><b>Shift</b></i>Faster tour and fly-through ${EP[id].flyKey ? '<i><b>F</b></i>Fly-through ' : ''}<i><b>[</b><b>]</b></i>Other episodes <i><b>P</b></i>Episodes <i><b>G</b></i>Goals <i><b>Shift</b><b>T</b></i>Tour all episodes $2`);
+  // its cinematic mode is T, as every scene's tour is (worlds-plugin's goals/nav.js presses its own C for it, which still works)
+  if (chunks[0].split('<i><b>C</b></i>Cinematic mode').length !== 2) throw new Error(id + ': its key list has no C for its cinematic mode');
+  chunks[0] = chunks[0].replace('<i><b>C</b></i>Cinematic mode', '<i><b>T</b></i>Cinematic tour');
   // 4. The ring page: NAME = `<!doctype ...` inside one of the scripts, its three.js bundled from worlds-plugin's node_modules
   let ring = null;
   for (let k = 0; k < scripts.length; k++) {
