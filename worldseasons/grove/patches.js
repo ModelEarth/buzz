@@ -53,7 +53,7 @@ export default [
   patch('<body class="l m">', '<body class="l">',
     "no menu while it loads: nav.js presses its start (#d) when the menu shows, which is once it's ready", 'html'),
   patch('id="go"', 'id="d"', 'its start button is #d', 'html'),
-  patch('<b>G</b><span>Rearrange and resize</span>', '<b>R</b><span>Rearrange and resize</span><b>F</b><span>Fly-through</span><b>[ ]</b><span>Other episodes</span><b>P</b><span>Episodes</span><b>G</b><span>Goals</span>',
+  patch('<b>G</b><span>Rearrange and resize</span>', '<b>R</b><span>Rearrange and resize</span><b>F</b><span>Fly-through</span><b>[ ]</b><span>Other episodes</span><b>P</b><span>Episodes</span><b>G</b><span>Goals</span><b>O</b><span>Overview: Map/Plans</span>',
     "Rearrange is R (G is Goals in every episode), and the episodes' keys", 'html'),
   patch('G leaves.', 'R leaves.', 'Rearrange is R', 'html'),
 
