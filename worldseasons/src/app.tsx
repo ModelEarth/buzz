@@ -8,6 +8,9 @@ import { uid, type ChatMsg, type Live, type State } from "./store";
 import { diag } from "./diag";
 import { canListen, canTranscribe, chime, createSpeaker, listen, talkPath } from "./voice";
 import { WorldScene } from "./world";
+import { PosDesk, moduleName, personaOf } from "./pos";
+import { goRoom, mountHomeNav } from "./home-nav";
+import { mountTalkCircle, talkReply, talkState } from "./talk-circle";
 import { EpisodeLayer, EpisodesMenu, hashTrip, lastEpisode, setHashTrip, type Fly, type Trip } from "./episodes";
 
 const DRIFT: Record<Season, string[]> = {
@@ -106,7 +109,9 @@ function useDrag() {
   return { style, onPointerDown, reset: () => setPos(null) };
 }
 
-function WorldLayer({ d, s, live, dark, panelPing }: { d: Deps; s: State; live: Live; dark: boolean; panelPing: number }) {
+function WorldLayer({ d, s, live, dark, panelPing, onTrip }: { d: Deps; s: State; live: Live; dark: boolean; panelPing: number; onTrip?(t: Trip): void }) {
+  const tripTo = React.useRef(onTrip);
+  tripTo.current = onTrip;
   const host = React.useRef<HTMLDivElement>(null);
   const scene = React.useRef<WorldScene | null>(null);
   const [sel, setSel] = React.useState<{ id: string; kind: WorldKind } | null>(null);
@@ -146,11 +151,18 @@ function WorldLayer({ d, s, live, dark, panelPing }: { d: Deps; s: State; live: 
     sc.onSelect = (x) => { setSel(x); if (x) setInfo(null); };
     sc.onInfo = setInfo;
     sc.onMove = (id, patch) => d.store.update((st) => ({ world: st.world.map((o) => (o.id === id ? { ...o, ...patch } : o)) }));
-    d.scene.current = { snapshot: () => sc.snapshot(), focus: (x, z) => sc.focus(x, z) };
+    d.scene.current = { snapshot: () => sc.snapshot(), focus: (x, z) => sc.focus(x, z), room: (k) => goRoom(sc, k)?.name ?? null };
     sc.setSeason(THEMES[d.store.get().season], true, dark);
     sc.sync(d.store.get().world);
     sc.tour = d.store.get().settings.tour;
+    // The episodes' own icons and panel, with the garden's hotspots and floorplan (WorldSeasons Spring).
+    const stageEl = host.current!.closest<HTMLElement>("#fullscreen");
+    let unmountNav = () => {};
+    if (d.spring?.shared && stageEl) {
+      try { unmountNav = mountHomeNav(stageEl, sc, d.spring, d.tools, (t) => tripTo.current?.(t)); } catch (e) { console.warn("WorldSeasons: the shared navigation couldn't start", e); }
+    }
     return () => {
+      unmountNav();
       sc.dispose();
       scene.current = null;
       d.scene.current = null;
@@ -267,6 +279,8 @@ export function createApp(d: Deps) {
     const [setOpen, setSetOpen] = React.useState(false);
     const [keysOpen, setKeysOpen] = React.useState(false);
     const [goalsOpen, setGoalsOpen] = React.useState(false);
+    /** My Desktop shows the plugin list; the Garden Store POS chip turns it into the register. */
+    const [posOpen, setPosOpen] = React.useState(false);
     /** Big Keys lives in Settings, not in the tabs: K (or an agent opening it) shows Settings with the keys, and K again closes it. */
     const showKeys = () => {
       if (setOpenRef.current && keysOpenRef.current) { setSetOpen(false); return; }
@@ -508,12 +522,14 @@ export function createApp(d: Deps) {
         d.store.setLive(() => ({ thinking: [] }));
         const name = d.store.live().buzzAgents.find((a) => a.key === target.slice(5))?.name ?? "Buzz agent";
         push({ from: `buzz:${name}`, text: r, buzz: true });
+        if (engineCircle) talkReply(r);
         return;
       }
       d.store.setLive(() => ({ thinking: target === "all" ? CREW.map((a) => a.id) : [target] }));
       const { replies } = await ask(d.net, d.store, d.tools, said, target);
       d.store.setLive(() => ({ thinking: [] }));
       const st = d.store.get();
+      if (engineCircle && replies.length) talkReply(replies[replies.length - 1].text);
       for (const [i, r] of replies.entries()) {
         setTimeout(() => push({ from: r.agent, text: r.text }), i * 420);
         if (st.settings.speak) speaker.say(r.agent, r.text, st.settings.rate);
@@ -566,6 +582,48 @@ export function createApp(d: Deps) {
       });
     };
 
+    // ---------- the site's talk circle (WorldSeasons Spring), in place of the large microphone circle ----------
+    const engineCircle = !!d.spring?.shared?.talkCss;
+    const micSmall = s.settings.micSmall || engineCircle;
+    const circleAsked = React.useRef(false);
+    const talkNow = React.useRef("idle");
+    const circleAsk = React.useRef((_q: string) => {});
+    circleAsk.current = (q: string) => {
+      // The question is the crew's, in the conversation, spoken by whoever you're talking to; then it listens for your answer.
+      listener.current?.stop();
+      speaker.stop();
+      const st = d.store.get();
+      const by = CREW.some((a) => a.id === st.settings.target) ? st.settings.target : CREW[0].id;
+      push({ from: by, text: q });
+      if (st.settings.speak) { circleAsked.current = true; speaker.say(by, q, st.settings.rate); }
+      else if (canListen()) startListen();
+      else input.current?.focus();
+    };
+    React.useEffect(() => {
+      if (!engineCircle || !stage.current) return;
+      return mountTalkCircle(stage.current, {
+        ask: (q) => circleAsk.current(q),
+        get canListen() { return canListen(); },
+        get state() { return talkNow.current; },
+        focusInput: () => input.current?.focus(),
+      });
+    }, []);
+    // Once the circle's question has been spoken, it listens.
+    React.useEffect(() => {
+      if (live.speaking !== null || !circleAsked.current) return;
+      circleAsked.current = false;
+      const t = setTimeout(() => { if (!listener.current && !speaker.busy) startListen(); }, 300);
+      return () => clearTimeout(t);
+    }, [live.speaking]);
+    // What the voice is doing, for the circle's color and words.
+    React.useEffect(() => {
+      if (!engineCircle) return;
+      const now = live.listening ? "listening" : live.thinking.length ? "thinking" : live.speaking ? "speaking" : "idle";
+      if (now === talkNow.current) return;
+      talkNow.current = now;
+      talkState(now);
+    }, [live.listening, live.thinking.length, live.speaking]);
+
     React.useEffect(() => {
       if (live.speaking === null && voiceTurn.current && s.settings.handsFree && !listener.current && !speaker.busy) {
         const t = setTimeout(() => { if (!listener.current && !speaker.busy) startListen(); }, 600);
@@ -614,6 +672,11 @@ export function createApp(d: Deps) {
         if (!stage.current?.isConnected) return;
         const key = e.key.length === 1 ? e.key.toUpperCase() : e.key;
         const count = (k: string) => { d.store.update((st) => ({ keys: { ...st.keys, [k]: (st.keys[k] ?? 0) + 1 } })); setHotKey(k); setTimeout(() => setHotKey(null), 450); };
+        // The number keys open their tabs only while My Desktop's menu is open; otherwise they fly into the bungalow's rooms.
+        if (/^[0-9]$/.test(key) && !s.settings.panel && !trip && d.scene.current?.room) {
+          const name = d.scene.current.room(key);
+          if (name) { d.store.toast("🏠", name); count(key); return; }
+        }
         const m = MODULES.find((x) => x.key === key);
         if (m) { toggleModule(m.id); count(key); return; }
         if (key === "M") { startListen(); count(key); return; }
@@ -663,19 +726,18 @@ export function createApp(d: Deps) {
     // While the idea buttons are out, the greeting closes down to its season icon.
     const ideasOut = !s.settings.ideasHidden, helloSmall = s.settings.helloHidden || ideasOut;
     const toggleIdeas = () => settings({ ideasHidden: ideasOut });
+    const listView = s.settings.listView ?? "rows";
+    const cornerIdeas = helloSmall && !seasonsOpen && !trip ? suggestions.slice(0, 2) : [];
 
     return (
-      <div ref={rootBox} className={`ws-root ws-${s.season}`} data-mode={dark ? "dark" : "light"} data-mic={s.settings.micSmall ? "small" : "big"} data-hello={s.settings.helloHidden && !seasonsOpen ? "hidden" : "shown"} data-fly={trip ? fly : undefined} data-episode-panel={trip && epPanel ? "open" : undefined} style={{ ...theme.css, ...(dark ? theme.cssDark : null), ["--ws-scale" as string]: String(s.settings.textScale) } as React.CSSProperties}>
+      <div ref={rootBox} className={`ws-root ws-${s.season}`} data-mode={dark ? "dark" : "light"} data-mic={micSmall ? "small" : "big"} data-hello={s.settings.helloHidden && !seasonsOpen ? "hidden" : "shown"} data-fly={trip ? fly : undefined} data-episode-panel={trip && epPanel ? "open" : undefined} style={{ ...theme.css, ...(dark ? theme.cssDark : null), ["--ws-scale" as string]: String(s.settings.textScale) } as React.CSSProperties}>
         <div id="fullscreen" ref={stage} className={`ws-stage${kiosk ? " ws-kiosk" : ""}`}>
           {d.spring && trip ? <EpisodeLayer spring={d.spring} trip={trip} onTrip={setTrip} onHome={viewGarden} onFly={setFly} onPanel={setEpPanel} flyAsk={flyAsk} />
-            : s.active.includes("world") ? <WorldLayer d={d} s={s} live={live} dark={dark} panelPing={panelPing} /> : <Drift season={s.season} />}
+            : s.active.includes("world") ? <WorldLayer d={d} s={s} live={live} dark={dark} panelPing={panelPing} onTrip={setTrip} /> : <Drift season={s.season} />}
           {wipe && <div key={wipe.key} className="ws-wipe" style={{ left: wipe.x, top: wipe.y }} onAnimationEnd={() => setWipe(null)} />}
 
-          {/* The info button, in the lower-left corner: it shows and hides the idea buttons. */}
-          <button type="button" className="ws-info ws-glass" aria-pressed={ideasOut} onClick={toggleIdeas} aria-label={ideasOut ? "Hide ideas" : "Show ideas"} title={ideasOut ? "Hide ideas" : "Show ideas"}>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v6" /><circle cx="12" cy="7.6" r="1.1" fill="currentColor" stroke="none" /></svg>
-          </button>
-          {/* The greeting, right of the info button: X (upper right) closes it to just its season icon, as the idea buttons do while they're out. */}
+          {/* The lower-left corner: the greeting, then the info button. X (upper right) closes the greeting to just its season icon, as the idea buttons do while they're out. */}
+          <div className="ws-corner">
           <div ref={seasonBox} className="ws-hello ws-glass" data-open={seasonsOpen} data-closed={helloSmall && !seasonsOpen}>
             {seasonsOpen ? (
               // All four seasons, always spring, summer, fall, winter; the current one is marked, and tapping it just closes.
@@ -699,6 +761,17 @@ export function createApp(d: Deps) {
                 </button>
               </>
             )}
+          </div>
+            {/* Closed to its season icon, the first two idea buttons sit beside it, before the info button. */}
+            {cornerIdeas.length > 0 && (
+              <div className="ws-corner-ideas" aria-label="Ideas">
+                {cornerIdeas.map((p) => <button key={p} type="button" onClick={() => void send(p, "text")}>“{p}”</button>)}
+              </div>
+            )}
+            {/* The info button, right of the season icon: it shows and hides the rest of the idea buttons. */}
+          <button type="button" className="ws-info ws-glass" aria-pressed={ideasOut} onClick={toggleIdeas} aria-label={ideasOut ? "Hide ideas" : "Show ideas"} title={ideasOut ? "Hide ideas" : "Show ideas"}>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v6" /><circle cx="12" cy="7.6" r="1.1" fill="currentColor" stroke="none" /></svg>
+            </button>
           </div>
           <header className="ws-top">
             <div className="ws-spacer" />
@@ -808,16 +881,16 @@ export function createApp(d: Deps) {
             {s.active.filter((id) => id !== "shortcuts").map((id) => {
               const m = moduleById(id)!;
               return (
-                <button key={id} type="button" role="tab" className={`ws-tab${id === "caregiver" ? " ws-tab-care" : " ws-tab-extra"}`} aria-selected={s.settings.panel && tabNow === id} onClick={() => pickTab(id)} title={m.name}>
-                  <span aria-hidden="true">{m.icon}</span><b className="ws-tab-name">{m.name}</b>
+                <button key={id} type="button" role="tab" className={`ws-tab${id === "caregiver" ? " ws-tab-care" : " ws-tab-extra"}`} aria-selected={s.settings.panel && tabNow === id} onClick={() => pickTab(id)} title={moduleName(m, personaOf(s))}>
+                  <span aria-hidden="true">{m.icon}</span><b className="ws-tab-name">{moduleName(m, personaOf(s))}</b>
                 </button>
               );
             })}
             {!s.active.includes("caregiver") && (() => {
               const m = moduleById("caregiver")!;
               return (
-                <button type="button" className="ws-tab ws-tab-care ws-tab-narrow" onClick={() => toggleModule("caregiver")} title={m.name}>
-                  <span aria-hidden="true">{m.icon}</span><b className="ws-tab-name">{m.name}</b>
+                <button type="button" className="ws-tab ws-tab-care ws-tab-narrow" onClick={() => toggleModule("caregiver")} title={moduleName(m, personaOf(s))}>
+                  <span aria-hidden="true">{m.icon}</span><b className="ws-tab-name">{moduleName(m, personaOf(s))}</b>
                 </button>
               );
             })()}
@@ -835,7 +908,7 @@ export function createApp(d: Deps) {
                         const m = moduleById(id)!;
                         return (
                           <button key={id} type="button" role="menuitem" aria-current={s.settings.panel && tabNow === id} onClick={() => { setTabsMore(false); pickTab(id); }}>
-                            <span aria-hidden="true">{m.icon}</span>{m.name}
+                            <span aria-hidden="true">{m.icon}</span>{moduleName(m, personaOf(s))}
                           </button>
                         );
                       })}
@@ -851,7 +924,7 @@ export function createApp(d: Deps) {
             )}
           </div>
           {d.spring && epMenu && !trip && <EpisodesMenu spring={d.spring} tools={d.tools} at={epMenu} onPick={(t) => { setEpMenu(null); setTrip(t); }} onHome={viewGarden} onClose={() => setEpMenu(null)} />}
-          <aside className="ws-panel ws-glass" data-open={s.settings.panel} aria-label="Lists and open plugins" onClickCapture={(e) => { if ((e.target as Element).closest("button, a, input, label")) setPanelPing((n) => n + 1); }}>
+          <aside className="ws-panel ws-glass" data-open={s.settings.panel} data-pos={tabNow === "lists" && posOpen} aria-label="Lists and open plugins" onClickCapture={(e) => { if ((e.target as Element).closest("button, a, input, label")) setPanelPing((n) => n + 1); }}>
             {tabNow !== "lists" ? (
               <div className="ws-panel-scroll" role="tabpanel">
                 {(() => {
@@ -865,6 +938,27 @@ export function createApp(d: Deps) {
                 })()}
               </div>
             ) : (
+            posOpen ? (
+            <div className="ws-panel-scroll ws-panel-lists ws-panel-pos" role="tabpanel">
+              <PosDesk s={s} live={live} d={d} goalsOpen={goalsOpen} onGoals={() => setGoalsOpen(!goalsOpen)} onGarden={viewGarden}
+                onTile={(id) => (s.active.includes(id) ? showTab(id) : toggleModule(id))} onToggle={(id) => toggleModule(id, false)} onClose={() => setPosOpen(false)}
+                goals={(
+              <section id="ws-goals" aria-label="My Goals">
+                {(["production", "communication"] as const).map((group) => (
+                  <div key={group}>
+                    <div className="ws-goal-group">{group === "production" ? "What I'd like to make or get" : "How I'd like to stay in touch"}</div>
+                    <ul className="ws-list">
+                      {GOALS.filter((g) => g.group === group).map((g) => (
+                        <Check key={g.id} checked={s.goals.includes(g.id)} onChange={() => toggleGoal(g.id)} icon={g.icon} title={g.name}
+                          detail={g.modules.length ? `Opens ${g.modules.map((m) => moduleById(m)!.name).join(", ")} · ${agentById(g.lead)!.name} leads` : `${agentById(g.lead)!.name} leads`} />
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </section>
+                )} />
+            </div>
+            ) : (
             <div className="ws-panel-scroll ws-panel-lists" role="tabpanel">
               <button className="ws-x ws-card-x ws-panel-x" type="button" aria-label="Close Lists" onClick={() => settings({ panel: false })}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" /></svg>
@@ -873,6 +967,15 @@ export function createApp(d: Deps) {
               <div className="ws-panel-sub">
                 <button type="button" className="ws-chip" aria-expanded={goalsOpen} aria-controls="ws-goals" onClick={() => setGoalsOpen(!goalsOpen)}>🎯 My Goals <span className="ws-muted">{GOALS.filter((g) => s.goals.includes(g.id)).length}</span></button>
                 {d.spring && <button type="button" className="ws-chip" onClick={viewGarden}>🏡 Garden Layout</button>}
+              </div>
+              {/* Ways to see the plugins: rows with their details, tiles, just icons, or the Garden Store's register (POS). */}
+              <div className="ws-views" role="group" aria-label="View the plugins as">
+                {([["rows", "☰", "Rows"], ["tiles", "▦", "Tiles"], ["icons", "⠿", "Icons"], ["register", "🧾", "Register"]] as const).map(([v, icon, label]) => (
+                  <button key={v} type="button" aria-pressed={v === "register" ? false : listView === v} onClick={() => (v === "register" ? setPosOpen(true) : settings({ listView: v }))} title={v === "register" ? "The Garden Store POS" : `Show the plugins as ${label.toLowerCase()}`}>
+                    <span aria-hidden="true">{icon}</span>{label}
+                  </button>
+                ))}
+                <button type="button" className="ws-views-sort" aria-pressed={!!s.settings.listOnFirst} onClick={() => settings({ listOnFirst: !s.settings.listOnFirst })} title="Show the plugins that are on first">On first</button>
               </div>
               {goalsOpen && (
               <section id="ws-goals" aria-label="My Goals">
@@ -890,14 +993,15 @@ export function createApp(d: Deps) {
               </section>
               )}
               <section>
-                <ul className="ws-list">
-                  {MODULES.filter((m) => m.id !== "shortcuts").map((m) => <Check key={m.id} checked={s.active.includes(m.id)} onChange={() => toggleModule(m.id, false)} onOpen={() => (s.active.includes(m.id) ? showTab(m.id) : toggleModule(m.id))} icon={m.icon} title={m.title ?? m.name} detail={m.blurb} kbd={m.key} />)}
+                <ul className="ws-list" data-view={listView}>
+                  {MODULES.filter((m) => m.id !== "shortcuts").sort((a, b) => (s.settings.listOnFirst ? +s.active.includes(b.id) - +s.active.includes(a.id) : 0)).map((m) => <Check key={m.id} checked={s.active.includes(m.id)} onChange={() => toggleModule(m.id, false)} onOpen={() => (s.active.includes(m.id) ? showTab(m.id) : toggleModule(m.id))} icon={m.icon} title={m.title ?? m.name} detail={m.blurb} kbd={m.key} />)}
                 </ul>
               </section>
               <section className="ws-muted" style={{ fontSize: ".78em" }}>
                 <button type="button" className="ws-chip" onClick={() => { if (confirm("Start over? This clears the world, notes, orders and messages on this device.")) d.store.reset(); }}>Start over</button>
               </section>
             </div>
+            )
             )}
           </aside>
 
@@ -932,7 +1036,7 @@ export function createApp(d: Deps) {
                 <div className="ws-more-menu ws-glass" role="menu">
                   <button type="button" role="menuitemcheckbox" aria-checked={s.settings.handsFree} onClick={() => { settings({ handsFree: !s.settings.handsFree }); setMoreOpen(false); }}><MicIcon size={18} /> Hands-free{s.settings.handsFree && <span className="ws-more-on">On</span>}</button>
                   <button type="button" role="menuitemcheckbox" aria-checked={chatOpen} onClick={() => { if (!chatOpen && s.settings.chatHidden) settings({ chatHidden: false }); setChatOpen(!chatOpen); setMoreOpen(false); }}><span aria-hidden="true">💬</span> History{chatOpen && <span className="ws-more-on">On</span>}</button>
-                  {s.settings.micSmall && <button type="button" role="menuitem" onClick={() => { settings({ micSmall: false }); setMoreOpen(false); }}><span aria-hidden="true">⭕</span> Show talk circle</button>}
+                  {s.settings.micSmall && !engineCircle && <button type="button" role="menuitem" onClick={() => { settings({ micSmall: false }); setMoreOpen(false); }}><span aria-hidden="true">⭕</span> Show talk circle</button>}
                   <button type="button" role="menuitem" onClick={() => { setInvolved(true); setMoreOpen(false); }}><span aria-hidden="true">🤝</span> Get Involved</button>
                 </div>
               )}
@@ -993,7 +1097,7 @@ export function createApp(d: Deps) {
                 <small>Dictation is turned on in System Settings → Keyboard. Tap the microphone again to stop.</small>
               </div>
             )}
-            {!s.settings.micSmall && (
+            {!micSmall && (
               <button type="button" className="ws-mic-x" onClick={() => settings({ micSmall: true })} aria-label="Close the talk circle" title="Close the talk circle (talk with the microphone by “Talk to”)">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
               </button>
@@ -1034,19 +1138,14 @@ export function createApp(d: Deps) {
                       <span aria-hidden="true">{trip ? "🏡" : "🌍"}</span>{trip ? "Back to the garden" : "Explore 5 worlds"}
                     </button>
                   )}
-                  {!seasonsOpen && (
-                    <button type="button" className="ws-suggest-season" tabIndex={s.settings.ideasHidden ? -1 : undefined} onClick={() => setSeasonsOpen(true)} aria-label={`Change Seasons (now ${theme.name})`}>
-                      <span aria-hidden="true">{theme.icon}</span>Change Seasons
-                    </button>
-                  )}
-                  {suggestions.map((p) => <button key={p} type="button" tabIndex={s.settings.ideasHidden ? -1 : undefined} onClick={() => void send(p, "text")}>“{p}”</button>)}
+                  {suggestions.slice(cornerIdeas.length).map((p) => <button key={p} type="button" tabIndex={s.settings.ideasHidden ? -1 : undefined} onClick={() => void send(p, "text")}>“{p}”</button>)}
                 </div>
               </div>
             </div>
             <div className="ws-talk ws-glass">
               <div className="ws-talk-head">
                 {/* With the talk circle closed, its microphone sits here, before "Talk to". */}
-                {s.settings.micSmall && (
+                {micSmall && (
                   <button type="button" className="ws-talk-mic" data-on={live.listening || dictating} onPointerDown={() => diag.log("talk", "talk button pressed")} onClick={() => { chime(live.listening || dictating ? "stop" : "start"); startListen(); }} disabled={!canListen() && !dictating} aria-label={live.listening ? "Stop listening" : dictating ? "Stop dictation" : `Talk to ${targetName}`} title={live.listening ? "Stop listening" : "Tap to talk"}>
                     {live.listening || dictating ? (
                       <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3" /></svg>
@@ -1074,7 +1173,7 @@ function ShortcutsLive({ s, hot }: { s: State; hot: string | null }) {
   const total = Object.values(s.keys).reduce((a, b) => a + b, 0);
   return (
     <>
-      <p className="ws-muted" style={{ marginTop: 0 }}>Press a key anywhere outside a text box.{total ? ` ${total} presses so far.` : ""}</p>
+      <p className="ws-muted" style={{ marginTop: 0 }}>Press a key anywhere outside a text box. In the garden, 1 to 9 and 0 fly into the bungalow's rooms; with My Desktop's menu open, they open these.{total ? ` ${total} presses so far.` : ""}</p>
       <div className="ws-keys">
         {SHORTCUTS.map((k) => (
           <div key={k.key} className="ws-key" data-hot={hot === k.key}>

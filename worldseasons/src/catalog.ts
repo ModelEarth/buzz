@@ -51,7 +51,7 @@ export type GoalDef = Readonly<{
 
 export const GOALS: readonly GoalDef[] = [
   { id: "build", group: "production", name: "Build a 3D world", icon: "🏡", modules: ["world", "projects"], lead: "juniper",
-    prompts: ["Plant three trees by the pond", "Add a bench and a lamp"] },
+    prompts: ["Plant trees by pond", "Add a bench"] },
   { id: "drink", group: "production", name: "Order a drink in a tall cup", icon: "🥤", modules: ["cafe", "counter"], lead: "bea",
     prompts: ["I'd like a tall hot cocoa", "Order an iced tea"] },
   { id: "shop", group: "production", name: "Order everyday products", icon: "🛍️", modules: ["shop", "caregiver"], lead: "bea",
@@ -126,7 +126,8 @@ export const DRINKS: readonly DrinkDef[] = [
 
 export const drinkById = (id: string) => DRINKS.find((d) => d.id === id);
 
-export type ProductDef = Readonly<{ id: string; name: string; icon: string; price: number; seasons?: readonly Season[]; words: readonly string[] }>;
+/** `bot`: a caretaker bot, which joins the garden when its order is filled. `garden`: sold at the Garden Store. */
+export type ProductDef = Readonly<{ id: string; name: string; icon: string; price: number; seasons?: readonly Season[]; words: readonly string[]; bot?: string; garden?: boolean; blurb?: string }>;
 
 export const PRODUCTS: readonly ProductDef[] = [
   { id: "socks", name: "Fuzzy socks", icon: "🧦", price: 9.99, seasons: ["winter", "fall"], words: ["sock"] },
@@ -141,13 +142,37 @@ export const PRODUCTS: readonly ProductDef[] = [
   { id: "fruit", name: "Fresh fruit box", icon: "🍑", price: 19.0, words: ["fruit", "apples", "oranges", "banana"] },
   { id: "tissues", name: "Soft tissues", icon: "🤧", price: 4.5, words: ["tissue", "kleenex"] },
   { id: "batteries", name: "AA batteries", icon: "🔋", price: 8.0, words: ["batter"] },
+  // The Garden Store's goods, and the caretaker bots (see BOT_KINDS in world-bots.ts), which join the garden when filled.
+  { id: "roses", name: "Climbing rose", icon: "🌹", price: 34.0, words: ["rose bush", "climbing rose"], garden: true },
+  { id: "lavender", name: "Lavender, 3 plants", icon: "🪻", price: 24.0, words: ["lavender"], garden: true },
+  { id: "wildseed", name: "Wildflower meadow seed", icon: "🌼", price: 18.0, words: ["wildflower", "meadow seed"], garden: true },
+  { id: "compost", name: "Leaf-mold compost", icon: "🪴", price: 15.0, words: ["compost", "mulch"], garden: true },
+  { id: "trowel", name: "Brass-collared trowel", icon: "🪏", price: 29.0, words: ["trowel", "spade"], garden: true },
+  // The bungalow's kitchen and laundry appliances (see world-home.ts): vintage colors and lines, with modern insides.
+  { id: "fridge-mint", name: "Retro fridge, mint", icon: "🧊", price: 1899, words: ["fridge", "refrigerator"], blurb: "Chrome-handled 1950s lines; inverter compressor, LED, Energy Star" },
+  { id: "range-cherry", name: "Retro range, cherry red", icon: "🍳", price: 2650, words: ["range", "stove", "oven"], blurb: "Five-burner induction top and a convection oven behind the enamel" },
+  { id: "dishwasher-sky", name: "Retro dishwasher, sky blue", icon: "🍽️", price: 1150, words: ["dishwasher"], blurb: "Whisper-quiet, with a third rack and a soil sensor" },
+  { id: "mixer-butter", name: "Stand mixer, butter yellow", icon: "🥣", price: 449, words: ["mixer", "stand mixer"], blurb: "Ten speeds and a 5-quart bowl, in a classic tilt-head body" },
+  { id: "toaster-coral", name: "Two-slice toaster, coral", icon: "🍞", price: 89, words: ["toaster"], blurb: "Wide slots, bagel and defrost settings" },
+  { id: "kettle-aqua", name: "Electric kettle, aqua", icon: "🫖", price: 79, words: ["kettle"], blurb: "Variable temperature with a keep-warm setting" },
+  { id: "washer-sky", name: "Front-load washer, sky blue", icon: "🫧", price: 1290, words: ["washer", "washing machine"], blurb: "A porthole door in rounded enamel; steam clean and a quiet direct drive" },
+  { id: "dryer-butter", name: "Heat-pump dryer, butter yellow", icon: "👕", price: 1340, words: ["dryer", "clothes dryer"], blurb: "Ventless and gentle, with a moisture sensor, to match the washer" },
+  { id: "bot-tortoise", name: "Tortoise Planter bot", icon: "🐢", price: 1450, words: ["tortoise", "planter bot"], bot: "tortoise", garden: true, blurb: "Plants seeds from a brass carousel on its back" },
+  { id: "bot-heron", name: "Heron Waterer bot", icon: "🪿", price: 1180, words: ["heron", "waterer"], bot: "heron", garden: true, blurb: "Mists plants from its beak, on stilt legs" },
+  { id: "bot-hummingbird", name: "Hummingbird Drone", icon: "🐦", price: 380, words: ["hummingbird", "drone"], bot: "hummingbird", garden: true, blurb: "Gives single drops of water to each plant" },
+  { id: "bot-rabbit", name: "Rabbit Pruner bot", icon: "🐇", price: 860, words: ["rabbit", "pruner"], bot: "rabbit", garden: true, blurb: "Hops through the beds, trimming and deadheading" },
+  { id: "bot-hedgehog", name: "Hedgehog Sweeper bot", icon: "🦔", price: 540, words: ["hedgehog", "sweeper"], bot: "hedgehog", garden: true, blurb: "Sweeps the gravel walks with wooden bristles" },
+  { id: "bot-beetle", name: "Beetle Feeder bot", icon: "🪲", price: 690, words: ["beetle", "feeder"], bot: "beetle", garden: true, blurb: "Hovers low, feeding plants from a glass hopper" },
+  { id: "bot-firefly", name: "Firefly Weeders (pair)", icon: "✨", price: 420, words: ["firefly", "weeder"], bot: "firefly", garden: true, blurb: "Palm-sized weeders with blinking lights" },
+  { id: "bot-owl", name: "Owl Night Watch bot", icon: "🦉", price: 610, words: ["owl", "night watch"], bot: "owl", garden: true, blurb: "Its eyes light the garden at night" },
+  { id: "bot-crane", name: "Crane Harvester bot", icon: "🧺", price: 2400, words: ["crane", "harvester"], bot: "crane", garden: true, blurb: "A tripod walker that picks fruit into baskets" },
 ];
 
 export const productById = (id: string) => PRODUCTS.find((p) => p.id === id);
 
 export type WorldKind =
   | "tree" | "pine" | "flowers" | "bench" | "lamp" | "birdbath" | "pond" | "sunflower"
-  | "snowman" | "pumpkin" | "cabin" | "fountain" | "cup" | "waterair";
+  | "snowman" | "pumpkin" | "cabin" | "fountain" | "cup" | "waterair" | "bot";
 
 /** What the pop-up says when someone taps a placed thing in the garden. */
 /** `picture`, when given, is shown in place of the live close-up of the thing in the garden. */
@@ -183,6 +208,10 @@ export const WORLD_KINDS: readonly Readonly<{ id: WorldKind; name: string; icon:
     ],
     link: { label: "Read about WattAir", url: "https://www.hypepotamus.com/atlanta-startup-wattair-clean-water-smarter-cooling/" },
     picture: waterFromAirPicture,
+  } },
+  { id: "bot", name: "Caretaker bot", icon: "🐢", words: ["bot", "robot", "caretaker", "tortoise", "heron", "hummingbird", "hedgehog", "rabbit", "owl", "beetle", "firefly", "crane"], about: {
+    heading: "A caretaker bot",
+    text: ["Every bot in the garden shares one finish: glossy white ceramic, warm wood panels and joints, and small brass details. Its thin ring glows green while it works and amber while it charges on its pad in the garage, where it is serviced."],
   } },
   { id: "pumpkin", name: "Pumpkins", icon: "🎃", words: ["pumpkin"], seasons: ["fall"] },
   { id: "snowman", name: "Snowman", icon: "⛄", words: ["snowman", "snow man"], seasons: ["winter"] },

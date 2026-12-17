@@ -59,10 +59,15 @@ export const styles = `${SLOT_CSS}
 .ws-top > * { pointer-events: auto; }
 /* The lower-left corner, 10px in; the X (upper right) and ? (lower right) sit in its right edge. Closed, only the season icon shows. */
 /* The info button holds the lower-left corner, centered beside the greeting, which sits right of it. */
-.ws-info { position: absolute; z-index: 9; left: 10px; bottom: calc(10px + (var(--ws-hello-h, 60px) - 44px) / 2); width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--ws-line); color: var(--ws-ink); cursor: pointer; box-shadow: 0 6px 18px -12px var(--ws-shadow); }
+.ws-corner { position: absolute; z-index: 9; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 8px; max-width: calc(100% - 480px); pointer-events: none; }
+.ws-corner > * { pointer-events: auto; }
+.ws-corner-ideas { display: flex; gap: 8px; min-width: 0; }
+.ws-corner-ideas button { flex: none; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px dashed var(--ws-line); background: var(--ws-fill-hi); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 6px 18px -12px var(--ws-shadow); font: inherit; font-size: .82em; font-weight: 600; color: var(--ws-ink); cursor: pointer; white-space: nowrap; animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }
+.ws-corner-ideas button:hover { background: var(--ws-solid); border-style: solid; }
+.ws-info { position: relative; flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--ws-line); color: var(--ws-ink); cursor: pointer; box-shadow: 0 6px 18px -12px var(--ws-shadow); }
 .ws-info:hover { background: var(--ws-solid); }
 .ws-info[aria-pressed="true"] { background: linear-gradient(135deg, var(--ws-accent), var(--ws-accent-2)); border-color: transparent; color: var(--ws-accent-ink); box-shadow: 0 6px 18px -6px var(--ws-accent); }
-.ws-hello { position: absolute; z-index: 9; left: 62px; bottom: 10px; display: flex; align-items: center; gap: 14px; padding: 10px 44px 10px 12px; }
+.ws-hello { position: relative; flex: none; display: flex; align-items: center; gap: 14px; padding: 10px 44px 10px 12px; }
 .ws-hello[data-closed="true"] { padding: 6px; border-radius: 22px; }
 .ws-hello .ws-hello-corner-x { position: absolute; top: 5px; right: 5px; width: 30px; height: 30px; margin: 0; }
 /* The greeting's close X is a bare X, with no circle around it. */
@@ -135,6 +140,72 @@ export const styles = `${SLOT_CSS}
 .ws-panel-sub { margin: -10px 0 0 4px; display: flex; flex-wrap: wrap; gap: 8px; }
 .ws-panel-sub .ws-chip { min-height: 32px; padding: 0 12px; font-size: .8em; }
 .ws-panel-title { margin: 0 44px 0 4px; font-size: 1.35em; font-weight: 800; letter-spacing: -.01em; color: var(--ws-ink); line-height: 34px; }
+/* My Desktop as a point-of-sale screen: clean white, plugin tiles left, the order right (Square's register style). */
+.ws-panel[data-pos="true"] { width: min(920px, calc(100% - 142px)); background: #fff; border: 1px solid rgba(0,0,0,.06); border-radius: 26px; box-shadow: 0 30px 70px -30px rgba(20,30,25,.45); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ws-panel-pos { padding: 14px 16px 16px; }
+.ws-pos { --pos-ink: #111; --pos-soft: #6b6f73; --pos-card: #f4f4f5; --pos-line: rgba(0,0,0,.08); color: var(--pos-ink); display: grid; gap: 14px; }
+.ws-pos-head { display: flex; align-items: center; gap: 10px; }
+.ws-pos-seg { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--pos-card); gap: 2px; flex: 0 1 auto; min-width: 0; }
+.ws-pos-seg button { border: 0; background: none; font: inherit; font-size: .84em; font-weight: 700; color: var(--pos-soft); padding: 8px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.ws-pos-seg button[aria-checked="true"] { background: #fff; color: var(--pos-ink); box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 4px 12px -6px rgba(0,0,0,.2); }
+.ws-pos-close { margin-left: auto; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--pos-card); color: var(--pos-ink); display: grid; place-items: center; cursor: pointer; flex: none; }
+.ws-pos-close svg { width: 20px; height: 20px; }
+.ws-pos-body { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; align-items: start; }
+.ws-pos-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ws-pos-tile { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+.ws-pos-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0) 48%); pointer-events: none; }
+.ws-pos-open { position: absolute; inset: 0; border: 0; padding: 0; background: none; cursor: pointer; font: inherit; color: #fff; text-align: left; }
+.ws-pos-art { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); font-size: clamp(30px, 4.4vw, 46px); filter: drop-shadow(0 8px 10px rgba(0,0,0,.35)); transition: transform .25s cubic-bezier(.2,.8,.2,1.2); }
+.ws-pos-open:hover .ws-pos-art { transform: translate(-50%, -54%) scale(1.06); }
+.ws-pos-label { position: absolute; z-index: 1; left: 10px; right: 8px; bottom: 9px; font-size: .78em; font-weight: 700; line-height: 1.15; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
+.ws-pos-check { position: absolute; z-index: 2; top: 7px; right: 7px; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.8); background: rgba(0,0,0,.18); color: transparent; display: grid; place-items: center; padding: 0; cursor: pointer; }
+.ws-pos-check svg { width: 15px; height: 15px; }
+.ws-pos-tile[data-on="true"] .ws-pos-check { background: #fff; border-color: #fff; color: #111; }
+.ws-pos-tile[data-on="false"] .ws-pos-art { opacity: .78; }
+.ws-pos-key { position: absolute; z-index: 1; top: 9px; left: 10px; font-size: .66em; font-weight: 800; color: rgba(255,255,255,.75); }
+.ws-pos-pastel { aspect-ratio: 1; border: 0; border-radius: 12px; font: inherit; font-size: .8em; font-weight: 700; color: #1d2320; text-align: left; padding: 10px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; cursor: pointer; position: relative; }
+.ws-pos-pastel span { font-size: 1.5em; position: absolute; top: 10px; left: 10px; }
+.ws-pos-pastel em { font-style: normal; color: rgba(0,0,0,.45); }
+.ws-pos-pastel[data-tone="cream"] { background: #f4ead2; }
+.ws-pos-pastel[data-tone="green"] { background: #d6ecd2; }
+.ws-pos-pastel[data-tone="blue"] { background: #d5e5f7; }
+.ws-pos-pastel[data-tone="mint"] { background: #d3f0e6; }
+.ws-pos-pastel:hover, .ws-pos-tile:hover { filter: brightness(1.04); }
+.ws-pos-tiles #ws-goals { margin-top: 14px; }
+.ws-pos-order { display: grid; gap: 10px; position: sticky; top: 0; }
+.ws-pos-order-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 2px 0 6px; }
+.ws-pos-order-head b { font-size: 1.25em; font-weight: 800; letter-spacing: -.01em; }
+.ws-pos-more { position: relative; }
+.ws-pos-more > button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--pos-line); background: #fff; display: grid; place-items: center; cursor: pointer; color: var(--pos-ink); }
+.ws-pos-more > button svg { width: 20px; height: 20px; fill: currentColor; }
+.ws-pos-menu { position: absolute; right: 0; top: 44px; z-index: 3; min-width: 190px; padding: 6px; background: #fff; border-radius: 14px; box-shadow: 0 16px 40px -14px rgba(0,0,0,.35), 0 0 0 1px var(--pos-line); display: grid; }
+.ws-pos-menu button { border: 0; background: none; font: inherit; font-size: .88em; font-weight: 600; text-align: left; padding: 10px 12px; border-radius: 9px; cursor: pointer; color: var(--pos-ink); }
+.ws-pos-menu button:hover:not(:disabled) { background: var(--pos-card); }
+.ws-pos-menu button:disabled { opacity: .4; cursor: default; }
+.ws-pos-card { background: var(--pos-card); border-radius: 16px; padding: 4px 14px; }
+.ws-pos-line { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: start; padding: 11px 0; border-bottom: 1px solid var(--pos-line); width: 100%; border-left: 0; border-right: 0; border-top: 0; background: none; font: inherit; color: inherit; text-align: left; }
+.ws-pos-line:last-child { border-bottom: 0; }
+.ws-pos-line b { display: block; font-size: .88em; font-weight: 700; }
+.ws-pos-line b span { font-weight: 600; color: var(--pos-soft); }
+.ws-pos-line small { display: block; font-size: .76em; color: var(--pos-soft); margin-top: 2px; line-height: 1.3; }
+.ws-pos-price { font-size: .88em; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ws-pos-minus, .ws-pos-plus { width: 22px; height: 22px; border-radius: 50%; border: 0; background: #fff; color: var(--pos-soft); font: inherit; font-weight: 700; line-height: 22px; text-align: center; cursor: pointer; padding: 0; }
+.ws-pos-suggest { cursor: pointer; }
+.ws-pos-suggest:hover b { text-decoration: underline; text-underline-offset: 2px; }
+.ws-pos-empty { padding: 12px 0 4px; font-size: .74em; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--pos-soft); }
+.ws-pos-totals { padding: 8px 14px; }
+.ws-pos-totals div { display: flex; justify-content: space-between; padding: 5px 0; font-size: .88em; font-variant-numeric: tabular-nums; color: var(--pos-soft); }
+.ws-pos-totals .ws-pos-total { color: var(--pos-ink); font-weight: 800; font-size: .98em; }
+.ws-pos-pay { min-height: 54px; border: 0; border-radius: 999px; background: #111; color: #fff; font: inherit; font-size: 1em; font-weight: 700; cursor: pointer; }
+.ws-pos-pay:disabled { background: #d9d9dc; color: #8a8d91; cursor: default; }
+.ws-pos-pay:not(:disabled):hover { background: #000; }
+.ws-root[data-mode="dark"] .ws-panel[data-pos="true"] { background: #161718; border-color: rgba(255,255,255,.08); }
+.ws-root[data-mode="dark"] .ws-pos { --pos-ink: #f2f2f3; --pos-soft: #a1a4a8; --pos-card: #232426; --pos-line: rgba(255,255,255,.08); }
+.ws-root[data-mode="dark"] .ws-pos-seg button[aria-checked="true"], .ws-root[data-mode="dark"] .ws-pos-more > button, .ws-root[data-mode="dark"] .ws-pos-menu, .ws-root[data-mode="dark"] .ws-pos-minus, .ws-root[data-mode="dark"] .ws-pos-plus { background: #333538; color: var(--pos-ink); }
+.ws-root[data-mode="dark"] .ws-pos-pay { background: #f2f2f3; color: #111; }
+.ws-root[data-mode="dark"] .ws-pos-pay:disabled { background: #2b2c2e; color: #6d7074; }
+@media (max-width: 860px) { .ws-pos-body { grid-template-columns: 1fr; } .ws-pos-order { position: static; } }
+@media (max-width: 520px) { .ws-pos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ws-pos-seg button { padding: 8px 10px; font-size: .76em; } }
 .ws-h { margin: 0 0 8px; font-size: .78em; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--ws-ink-soft); display: flex; align-items: center; justify-content: space-between; }
 .ws-seasons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .ws-diag-grid { display: grid; grid-template-columns: max-content 1fr; gap: 5px 12px; margin: 0 0 10px; font-size: .84em; }
@@ -178,6 +249,31 @@ button.ws-check { width: 100%; border: 0; background: none; font: inherit; color
 .ws-check-text b { display: block; font-size: .98em; line-height: 1.15; }
 .ws-check-text small { display: block; color: var(--ws-ink-soft); font-size: .78em; line-height: 1.25; margin-top: 2px; }
 .ws-kbd { font: 700 .72em/1 var(--ws-font); padding: 5px 7px; border-radius: 7px; border: 1px solid var(--ws-line); color: var(--ws-ink-soft); background: var(--ws-fill); }
+.ws-views { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 4px 0 10px; padding: 4px; border-radius: 14px; background: var(--ws-fill); width: fit-content; max-width: 100%; }
+.ws-views button, .ws-panel .ws-views button { display: inline-flex; flex: none; white-space: nowrap; width: auto; align-items: center; gap: 5px; min-height: 30px; padding: 0 10px; border: 0; border-radius: 10px; background: none; font: inherit; font-size: .78em; font-weight: 700; color: var(--ws-ink-soft); cursor: pointer; }
+.ws-views button span { font-size: 1.1em; line-height: 1; }
+.ws-views button:hover { color: var(--ws-ink); background: var(--ws-fill-hi); }
+.ws-views button[aria-pressed="true"] { color: var(--ws-ink); background: var(--ws-solid); box-shadow: 0 2px 8px -4px var(--ws-shadow); }
+.ws-views .ws-views-sort { margin-left: 4px; border: 1px dashed var(--ws-line); }
+.ws-views .ws-views-sort[aria-pressed="true"] { border-style: solid; border-color: var(--ws-accent); }
+/* Tiles: a card per plugin, its on box in the corner. */
+.ws-list[data-view="tiles"] { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.ws-list[data-view="tiles"] .ws-check, .ws-list[data-view="icons"] .ws-check { position: relative; display: block; padding: 0; background: var(--ws-fill); border: 1px solid var(--ws-line); }
+.ws-list[data-view="tiles"] .ws-check-box, .ws-list[data-view="icons"] .ws-check-box { position: absolute; z-index: 1; top: 6px; left: 6px; }
+.ws-list[data-view="tiles"] .ws-box, .ws-list[data-view="icons"] .ws-box { width: 24px; height: 24px; border-radius: 8px; }
+.ws-list[data-view="tiles"] .ws-box svg, .ws-list[data-view="icons"] .ws-box svg { width: 14px; height: 14px; }
+.ws-list[data-view="tiles"] .ws-check-open { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; min-height: 132px; padding: 16px 10px 12px; text-align: center; }
+.ws-list[data-view="tiles"] .ws-check-icon { width: 52px; height: 52px; font-size: 28px; border-radius: 16px; }
+.ws-list[data-view="tiles"] .ws-check-text small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ws-list[data-view="tiles"] .ws-kbd { position: absolute; top: 8px; right: 8px; }
+/* Icons: just each plugin's icon and name, many to a row; the ones that are off fade. */
+.ws-list[data-view="icons"] { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+.ws-list[data-view="icons"] .ws-check-open { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%; padding: 12px 4px 8px; text-align: center; }
+.ws-list[data-view="icons"] .ws-check-icon { width: 46px; height: 46px; font-size: 26px; border-radius: 15px; }
+.ws-list[data-view="icons"] .ws-check-text b { font-size: .74em; }
+.ws-list[data-view="icons"] .ws-check-text small, .ws-list[data-view="icons"] .ws-kbd { display: none; }
+.ws-list[data-view="icons"] .ws-check:has([aria-checked="false"]) .ws-check-open { opacity: .55; }
+.ws-list[data-view="icons"] .ws-check:hover .ws-check-open { opacity: 1; }
 .ws-goal-group { font-size: .8em; font-weight: 700; color: var(--ws-ink-soft); margin: 8px 0 2px 4px; }
 
 /* cards */
@@ -430,12 +526,8 @@ button.ws-check { width: 100%; border: 0; background: none; font: inherit; color
 .ws-suggest-track { display: flex; flex-wrap: wrap; align-content: flex-end; gap: 8px; transform-origin: left center; transition: transform .45s cubic-bezier(.5,0,.2,1), opacity .3s ease, visibility 0s 0s; }
 .ws-suggest-items[data-hidden="true"] .ws-suggest-track { transform: translateX(calc(-100% - 8px)) scale(.6); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .45s cubic-bezier(.5,0,.2,1), opacity .3s ease .15s, visibility 0s .45s; }
 @media (prefers-reduced-motion: reduce) { .ws-suggest-track, .ws-suggest-items[data-hidden="true"] .ws-suggest-track { transition: none; } }
-/* Change Seasons only while the greeting (and the season button in it) is hidden: closed with its X, or in the narrow layout. */
-.ws-suggest .ws-suggest-season { display: none; }
-.ws-root[data-hello="hidden"] .ws-suggest .ws-suggest-season { display: inline-flex; }
-@media (max-width: 820px) { .ws-suggest .ws-suggest-season { display: inline-flex; } }
 .ws-hello[data-open="true"] { padding-right: 10px; }
-.ws-suggest .ws-suggest-season { align-items: center; gap: 6px; border-style: solid; font-weight: 700; }
+.ws-suggest .ws-suggest-season { display: inline-flex; align-items: center; gap: 6px; border-style: solid; font-weight: 700; }
 .ws-suggest-season span { font-size: 1.25em; line-height: 1; }
 /* WorldSeasons Spring: Explore 5 worlds (or Back to the garden) always shows, first of the ideas. */
 .ws-suggest .ws-suggest-world { display: inline-flex; }
@@ -576,10 +668,8 @@ button.ws-check { width: 100%; border: 0; background: none; font: inherit; color
   .ws-agent-name { margin-bottom: 3px; }
   .ws-agents .ws-agent-face { width: 53px; height: 53px; font-size: 37px; }
   .ws-agents .ws-think { top: 0; right: 0; padding: 2px 3px; }
-  .ws-hello, .ws-info { display: none; }
+  .ws-hello, .ws-info, .ws-corner-ideas { display: none; }
   .ws-suggest .ws-suggest-help { display: grid; }
-  /* The greeting is hidden here, but the seasons it holds open over the dock from the Change Seasons button. */
-  .ws-hello[data-open="true"] { display: flex; left: 50%; transform: translateX(-50%); bottom: calc(var(--ws-dock-h) + 30px); }
   .ws-mic-time { display: none; }
   .ws-mic-face { padding-bottom: 0; }
   .ws-clock, .ws-hello small { display: none; }

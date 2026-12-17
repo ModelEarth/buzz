@@ -1,20 +1,75 @@
 # WorldSeasons
 
-A Buzz plugin for a full-screen kiosk, made for seniors and their caregivers. `#fullscreen` spans the window with a 3D
-garden whose sky, light, trees, ground and weather follow the season. A glass panel lists the plugins with checkboxes, and
-the ones that are checked open as cards over the world and work together. A second list holds goals, for what the person
-would like to make or order and how they'd like to stay in touch. A crew of agents answers by voice or text.
+A Buzz plugin of plugins for shoppers, gardeners and the merchant sellers and gardening crews, human and bot agents alike,
+who support them. It began as a full-screen kiosk for seniors and their caregivers, and that use is still here as
+**CareCraft for Seniors**. `#fullscreen` spans the window with a 3D garden whose sky, light, trees, ground and weather
+follow the season. The crew of agents answers by voice or text.
+
+## My Desktop: a garden store register
+
+The menu (☰) opens My Desktop as a point-of-sale screen in the clean style of a Square register, since Buzz comes from
+Block, the company behind Square. Plugins are photo-style tiles on the left, with a check in each corner to turn one on
+or off. A last row holds My Goals, Garden Layout, Caretaker Bots and Start over. On the right is the open order: its
+line items, Subtotal, Tax and Total, and a black **Pay** button. Nothing is charged: paying places the order in the
+kiosk, and a caretaker bot that's bought walks out into the garden.
+
+A switch at the top changes who the register is for:
+
+- **Garden Store POS** (the default): for shoppers, merchant sellers and gardening crews. The plugins take store names
+  (Garden Design, Café Counter, Customers, Shop & Bots, Crew Jobs, Sales Reports, Agents & Bots…), and the shop leads
+  with plants, tools and caretaker bots.
+- **CareCraft for Seniors**: for a senior and their caregiver. The plugins keep their care names, the shop leads with
+  everyday things, and an order can be sent to the caregiver for approval.
+
+## The garden
+
+The garden on the home page is a WebGPU scene (three.js `WebGPURenderer`, which falls back to WebGL 2 where WebGPU
+isn't there), made to match the realism of the Heritage Grove episode rather than a cartoon. A craftsman bungalow sits
+in a lawn that rolls out into wildflower meadows and woods, under a physical sky:
+
+- The bungalow: narrow and deep under a front gable, its ridge running front to back, with shingle siding, bargeboards
+  and knee braces. A deep porch across the front, set in under the gable's roofline, on stone piers with tapered
+  columns, under a lower, flatter roof of its own, with rockers and a swing; and a screened porch on the back. Two red
+  brick chimneys rise either side of the center hall, in the walls between the front rooms and the back ones, with a
+  fireplace into every room they stand between, upstairs and down: eight in all, and a door beside each chimney joins
+  its two rooms. Downstairs: a living room with a coffee table set for checkers and cards, and a bedroom, at the front;
+  at the back, a kitchen of vintage-colored appliances that are modern inside (each one is in the Shop), a bathroom with
+  the washer and dryer off the hall, and in the corner a second bathroom with a clawfoot tub, reached only from the
+  bedroom. Upstairs, four rooms (a children's room, a guest room, an art and sewing room, a reading and music room),
+  each opening out to a wide gabled dormer, two on each side of the ridge. Come in close, or pick a room from the
+  hotspots, and the roof lifts away to show them. With My Desktop's menu closed, the number keys fly into the rooms
+  (1 to 4 downstairs, 5 to 8 upstairs, 9 the screened porch, 0 the front porch); with it open, they open its tabs.
+- A long drive down to the road, which meets a crossroads, and a detached garage where the bots charge on their pads and
+  are serviced at a workbench and lift.
+- A kitchen garden in the middle of the front yard: 24 raised beds, six across and four deep either side of a middle path,
+  each its own crop (tomatoes, lettuces, sunflowers, carrots, peppers, cabbages, beans on poles, strawberries, marigolds,
+  kale, corn, chard, pumpkins, onions, lavender, eggplant, zinnias, herbs, squash and potatoes). A patio table under the
+  oak where café drinks appear, drifts of wildflowers (no long grass), and a pond and beds fed by two small, plain
+  air-to-water units. The **Water from Air** trailer, the air-to-water vehicle, is parked down the drive. The lake down
+  the valley is blue by day, and on summer nights the fireflies keep to the woods.
+- The same icons and panel as every episode (project/goals/world/panels.js): Episodes, Interaction (WorldSeasons' tools,
+  which the crew and Buzz agents run) and Goals, and the garden's hotspots beside a floorplan of the yard. And the talk
+  circle the site's scenes share (engine/js/talk-circle.js), in the season's colors with WorldSeasons' microphone: it asks
+  one question at a time, and your answer goes to the crew or the Buzz agent you're talking to.
+- About 12 caretaker bots at work at once, bought from the shop: a tortoise planter, heron waterer, beetle feeder,
+  firefly weeders, crane harvester, hummingbird drones, rabbit pruner, hedgehog sweeper and an owl on night watch.
+  Every bot shares the ceramic caretaker finish: softly glossy white ceramic shells with warm wood panels, joints and
+  trim, small brushed brass details, big expressive eyes and soft accent lights. Bots walk, glide on legs or hover,
+  never on wheels or tracks. Each has a thin status ring, green when active and amber while charging in the garage.
+
+The scene lowers its own quality (post effects, then pixel ratio, then shadows) on slower computers. The Garden theme of
+CloudRoot's project builder (`project/builder/`) carries the same choices, so future 3D garden generations reproduce it.
 
 ## Plugins it brings together
 
 | In WorldSeasons | From | What it does here |
 | --- | --- | --- |
-| World Builder | Goals worlds (`worlds-plugin`) | The 3D garden: place trees, flowers, benches, ponds… by tapping the ground, or ask Juniper |
+| World Builder | Goals worlds (`worlds-plugin`) | The 3D garden: place trees, flowers, benches, ponds and caretaker bots by tapping the ground, or ask Juniper |
 | Café | new | Drinks served in a tall cup, which appears on the garden's patio table |
-| Caregiver | new | "I'm doing well", "Please call me", "I need help", messages, pictures and order approvals |
+| Caregiver / Customers | new | "I'm doing well", "Please call me", "I need help", messages, pictures and order approvals |
 | Cup Counter | Counter (`block/buzz-app`) | Cups enjoyed today, filled by every drink that's delivered |
 | Care Notes | Notes (`block/buzz-app`) | Notes shared with the caregiver, written or spoken, and logged by the crew |
-| Shop | new | Everyday products, sent to the caregiver for approval |
+| Shop | new | Plants, garden tools and caretaker bots, and everyday products, which CareCraft sends to the caregiver for approval |
 | Projects | Projects (`nickhenggeler/buzz-projects-plugin`) | Steps for each goal that tick themselves off from what happens in the kiosk |
 | Vizz | Buzz Vizz (`block/buzz-vizz`) | Cups by hour, mood check-ins and the world as charts, with a table view |
 | Moments | new | Pictures of the world, to keep or send to the caregiver |
@@ -70,5 +125,5 @@ What Buzz installs is in [`buzz/`](./buzz): `manifest.json`, the built `plugin.j
 open **Settings → Plugins → Load from folder** in Buzz and choose the `buzz` folder itself (the picker selects folders,
 so the files in it are grayed out). To list it in the directory, use `worldseasons/buzz` as the folder.
 
-Orders are requests in the kiosk: nothing is charged. The caregiver's replies are demo replies until the caregiver joins
+Orders are requests in the kiosk: nothing is charged, at the register or in the Shop. The caregiver's replies are demo replies until the caregiver joins
 in Buzz (a switch in the Caregiver card turns them off).

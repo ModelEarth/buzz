@@ -1,7 +1,10 @@
-tagline: A seasonal kiosk where seniors build 3D worlds, order drinks and talk with their caregiver
+tagline: A garden store register and CareCraft kiosk, with a seasonal 3D craftsman bungalow and garden tended by caretaker bots
 description: |
-  WorldSeasons fills the screen with a 3D garden that changes with Spring, Summer, Fall and Winter, and gathers the
-  directory's plugins into one kiosk: a checkbox list turns each on, and they work together. A drink ordered in the
+  WorldSeasons serves shoppers, gardeners, merchant sellers and gardening crews (human and bot agents), and seniors
+  with their caregivers through CareCraft for Seniors. My Desktop is a clean point-of-sale screen: plugin tiles beside
+  the open order, with a switch between the Garden Store POS and CareCraft. Behind it a WebGPU Victorian estate garden
+  changes with Spring, Summer, Fall and Winter, cared for by ceramic caretaker bots bought in the Shop. The directory's
+  plugins work together. A drink ordered in the
   Café arrives in a tall cup on the garden's patio table and is counted by the Cup Counter; things built in the world
   tick off Projects and show in Vizz; a check-in reaches the caregiver and becomes a care note.
 

@@ -4,9 +4,11 @@ import {
 } from "./catalog";
 import { SEASONS, THEMES, type Season } from "./seasons";
 import { uid, type Order, type Store, type WorldObject } from "./store";
+import { PATIO } from "./world-land";
 
 /** What the 3D world lends the tools, once it is showing. */
-export type SceneApi = { snapshot(): string | null; focus(x: number, z: number): void };
+/** The 3D garden, as the tools and the app reach it. room flies to one of the bungalow's rooms by its number key. */
+export type SceneApi = { snapshot(): string | null; focus(x: number, z: number): void; room?(key: string): string | null };
 
 export type ToolDef = Readonly<{
   name: string;
@@ -18,11 +20,29 @@ export type ToolDef = Readonly<{
   run(args: Record<string, unknown>, by: string): string | Promise<string>;
 }>;
 
-export const TABLE = { x: 4.2, z: 3.2 };
+/** The patio table by the bungalow, as world-land.ts places it (PATIO). */
+export const TABLE = { x: PATIO.x, z: PATIO.z };
+/** The caretaker bots' animals, as world-bots.ts builds them. */
+const BOT_ANIMALS = ["tortoise", "heron", "beetle", "firefly", "crane", "hummingbird", "rabbit", "hedgehog", "owl"] as const;
 const RESERVED = [
-  { x: -6, z: -4, r: 4.2 }, // the cottage
-  { x: TABLE.x, z: TABLE.z, r: 2.6 }, // the patio
-  { x: 0, z: 0, r: 1.6 },
+  { x: TABLE.x, z: TABLE.z, r: 3 }, // the patio
+  { x: -3.2, z: -8, r: 6.4 }, // the bungalow, its porches front and back
+  { x: 3.2, z: -8, r: 6.4 },
+  { x: -3.2, z: -16, r: 6.4 },
+  { x: 3.2, z: -16, r: 6.4 },
+  { x: 0, z: -21.5, r: 3.8 },
+  { x: 15.5, z: -12.5, r: 5.4 }, // the garage
+  { x: 15.8, z: -3, r: 2.4 }, // the drive
+  { x: 18.4, z: 6, r: 2.4 },
+  { x: 24, z: 12.8, r: 2.6 },
+  { x: -3.2, z: 5.4, r: 3.4 }, // the kitchen garden's raised beds
+  { x: 3.2, z: 5.4, r: 3.4 },
+  { x: -3.2, z: 10.6, r: 3.4 },
+  { x: 3.2, z: 10.6, r: 3.4 },
+  { x: 0, z: 0.6, r: 1.6 }, // the front walk
+  { x: 8, z: 2.2, r: 1.4 },
+  { x: 10.2, z: 14.2, r: 1.4 }, // the air-to-water unit
+  { x: -15, z: 12.8, r: 2.8 }, // the pond
 ];
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
@@ -97,9 +117,9 @@ export function createTools(store: Store, scene: { current: SceneApi | null }) {
     return { x: Math.cos(a) * 15, z: Math.sin(a) * 15 };
   };
 
-  const addObject = (kind: WorldKind, by: string, at?: { x: number; z: number }, color?: string) => {
+  const addObject = (kind: WorldKind, by: string, at?: { x: number; z: number }, color?: string, variant?: string) => {
     const p = at ?? freeSpot(kind);
-    const o: WorldObject = { id: uid("w"), kind, x: p.x, z: p.z, r: Math.random() * Math.PI * 2, by, at: Date.now(), color };
+    const o: WorldObject = { id: uid("w"), kind, x: p.x, z: p.z, r: Math.random() * Math.PI * 2, by, at: Date.now(), color, ...(variant ? { variant } : {}) };
     store.update((s) => ({ world: [...s.world, o] }));
     return o;
   };
@@ -132,6 +152,18 @@ export function createTools(store: Store, scene: { current: SceneApi | null }) {
 
   const fulfil = (order: Order) => {
     if (order.kind === "drink") return brew(order);
+    const bot = productById(order.ref)?.bot;
+    if (bot) {
+      // A caretaker bot joins the garden right away, one for each bought, and goes to work where it's set down.
+      setOrder(order.id, { status: "delivered" });
+      let last: WorldObject | undefined;
+      for (let i = 0; i < order.qty; i++) last = addObject("bot", "bea", undefined, undefined, bot);
+      note(`${order.qty > 1 ? `${order.qty} × ` : ""}${order.title} joined the garden crew (${money(order.price * order.qty)}).`, "bea");
+      store.link("shop", "world", `${order.icon} Bot joined the garden`);
+      if (last && store.get().active.includes("world")) setTimeout(() => scene.current?.focus(last!.x, last!.z), 300);
+      store.toast(order.icon, `${order.title} is in the garden and at work.`, "good");
+      return;
+    }
     setOrder(order.id, { status: "ordered" });
     note(`Ordered ${order.qty} × ${order.title} (${money(order.price * order.qty)}).`, "bea");
     store.toast(order.icon, `${order.title} ordered. It should arrive in 2 days.`, "good");
@@ -240,7 +272,9 @@ export function createTools(store: Store, scene: { current: SceneApi | null }) {
         const n = Math.max(1, Math.min(6, Math.round(num(args.count, 1))));
         activate("world", by, "Building");
         let last: WorldObject | undefined;
-        for (let i = 0; i < n; i++) last = addObject(kind, by);
+        // A bot can be named by its animal ("add a heron bot"); a tortoise planter otherwise.
+        const animal = kind === "bot" ? BOT_ANIMALS.find((a) => str(args.kind).toLowerCase().includes(a)) ?? "tortoise" : undefined;
+        for (let i = 0; i < n; i++) last = addObject(kind, by, undefined, undefined, animal);
         if (last) setTimeout(() => scene.current?.focus(last!.x, last!.z), 120);
         const k = worldKind(kind)!;
         store.link("world", "projects", `${k.icon} +${n}`);

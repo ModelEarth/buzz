@@ -5,6 +5,11 @@
 /* The Episodes, Hotspots and Assets icons: right of WorldSeasons' tabs, in line with them. Their panel opens below them and
    stops short of the conversation column. */
 html.ws-spring #worldIcons { top: var(--ws-icons-top, 18px); left: var(--ws-icons-left, 16px); }
+/* panels.js puts them in the talk circle's upper-left row (.talk-circle-topleft, placed by engine/css/talk-circle.css, which the
+   episodes don't have): that row goes there instead, so they sit right of WorldSeasons' tabs rather than under them. */
+html.ws-spring .talk-circle-topleft:has(> #worldIcons) { position: absolute; z-index: 6; top: var(--ws-icons-top, 18px); left: var(--ws-icons-left, 16px); display: flex; align-items: flex-start; gap: 8px; pointer-events: none; }
+html.ws-spring .talk-circle-topleft > #worldIcons { position: static; }
+html.ws-spring .talk-circle-topleft > #worldIcons > * { pointer-events: auto; }
 html.ws-spring #worldPanel { top: calc(var(--ws-icons-top, 18px) + 52px); left: var(--ws-icons-left, 16px); width: min(var(--wp-max, 820px), max(360px, calc(var(--ws-right, 100vw) - var(--ws-icons-left, 16px)))); }
 html.ws-spring #worldPanel[data-section=commands] { --wp-max: 400px; }
 html.ws-spring #worldPanel[data-tab=goals] { --wp-max: 660px; }

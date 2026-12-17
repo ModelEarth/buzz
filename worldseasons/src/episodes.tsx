@@ -9,6 +9,7 @@ import type { Tools } from "./tools";
 
 /** icon: its goal's icon, an <svg> in white. line, where it has one, is its second line in the menu, in place of its goal. The menu shows each title in full. */
 export type Episode = Readonly<{ title: string; line?: string; /** Its avatar's selector, put in the upper-right column (src/slots.ts). */ avatar?: string; goal: number; name: string; color: string; key: string; icon: string }>;
+import type { WorldPanels } from "./home-nav";
 export type Spring = Readonly<{
   /** The episodes' ids (their goal's story), in world/episodes.js's order. */
   order: readonly string[];
@@ -27,6 +28,10 @@ export type Spring = Readonly<{
   goalsCss: string;
   /** Where a goal without an episode opens, in a new tab */
   site: string;
+  /** What the garden's shared panel fetches (src/home-nav.ts), by its path under the goals' BASE */
+  homeFiles?: Readonly<Record<string, string>>;
+  /** The episodes' shared navigation, bundled in by build-world.mjs for the garden (src/home-nav.ts) */
+  shared?: Readonly<{ worldPanels: WorldPanels; css: string; talkCss?: string }>;
 }>;
 /** Which episode is open, the one before it (for the iris and card on arriving), and whether the tour goes on there. */
 export type Trip = Readonly<{ world: string; from: string | null; tour: boolean }>;

@@ -1,7 +1,8 @@
 import type { ModuleId, WorldKind } from "./catalog";
 import { seasonOf, type Season } from "./seasons";
 
-export type WorldObject = Readonly<{ id: string; kind: WorldKind; x: number; z: number; r: number; by: string; at: number; color?: string }>;
+/** `variant`: which one of a kind, such as a bot's animal ("tortoise"). */
+export type WorldObject = Readonly<{ id: string; kind: WorldKind; x: number; z: number; r: number; by: string; at: number; color?: string; variant?: string }>;
 export type OrderStatus = "awaiting" | "preparing" | "ready" | "delivered" | "ordered" | "declined";
 export type Order = Readonly<{
   id: string;
@@ -43,7 +44,7 @@ export type State = Readonly<{
   moments: readonly Moment[];
   tasks: readonly Task[];
   /** `mode`: "auto" follows the system's light or dark appearance until the person picks Day or Night. */
-  settings: Readonly<{ textScale: number; speak: boolean; handsFree: boolean; rate: number; panel: boolean; target: string; tour: boolean; mode: "auto" | "light" | "dark"; /** The talk circle closed down to the small talk button in the corner. */ micSmall: boolean; /** The Good Evening greeting closed; Change Seasons by the idea chips brings it back. */ helloHidden: boolean; /** The conversation in the right column closed with its X. */ chatHidden: boolean; /** The idea buttons (and Change Seasons) put away with the info button. Always put away at each load. */ ideasHidden: boolean; /** The agents column minimized to one circle, the one you're talking to. */ agentsHidden: boolean }>;
+  settings: Readonly<{ textScale: number; speak: boolean; handsFree: boolean; rate: number; panel: boolean; target: string; tour: boolean; mode: "auto" | "light" | "dark"; /** The talk circle closed down to the small talk button in the corner. */ micSmall: boolean; /** The Good Evening greeting closed to its season icon, which brings it back. */ helloHidden: boolean; /** The conversation in the right column closed with its X. */ chatHidden: boolean; /** The idea buttons put away with the info button (the first two stay beside the season icon while the greeting is closed). Always put away at each load. */ ideasHidden: boolean; /** The agents column minimized to one circle, the one you're talking to. */ agentsHidden: boolean; /** My Desktop as the Garden Store POS (shoppers, merchants and crews) or CareCraft for Seniors. */ persona?: "store" | "care"; /** How My Desktop lists the plugins. */ listView?: "rows" | "tiles" | "icons"; /** Plugins that are on listed first. */ listOnFirst?: boolean }>;
 }>;
 
 /** Where the state is saved. WorldSeasons Spring (build-world.mjs) saves its own, under "worldseasons-spring.v1". */
@@ -66,7 +67,7 @@ export const DEFAULT: State = {
   keys: {},
   moments: [],
   tasks: [],
-  settings: { textScale: 1, speak: true, handsFree: false, rate: 1, panel: false, target: "all", tour: true, mode: "auto", micSmall: false, helloHidden: false, chatHidden: false, ideasHidden: true, agentsHidden: false },
+  settings: { textScale: 1, speak: true, handsFree: false, rate: 1, panel: false, target: "all", tour: true, mode: "auto", micSmall: false, helloHidden: false, chatHidden: false, ideasHidden: true, agentsHidden: false, persona: "store" },
 };
 
 export type Toast = Readonly<{ id: string; icon: string; text: string; tone?: "good" | "warn" | "info"; at: number }>;

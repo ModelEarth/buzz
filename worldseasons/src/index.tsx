@@ -1,3 +1,5 @@
+import { HOME_NAV_CSS } from "./home-nav";
+import { TALK_THEME_CSS } from "./talk-circle";
 import type { Context } from "@buzz/author";
 import { createApp } from "./app";
 import { describeError, diag } from "./diag";
@@ -29,7 +31,7 @@ export function start(ctx: Context, spring: Spring | null) {
 
   const style = document.createElement("style");
   style.dataset.plugin = spring ? "earth.model.worldseasons.spring" : "earth.model.worldseasons";
-  style.textContent = spring ? styles + "\n" + spring.goalsCss : styles; // the Goals tab in the garden's Episodes menu draws as each episode's does
+  style.textContent = spring ? [styles, spring.goalsCss, spring.shared?.css ?? "", spring.shared ? HOME_NAV_CSS : "", spring.shared?.talkCss ? spring.shared.talkCss + "\n" + TALK_THEME_CSS : ""].join("\n") : styles; // the Goals tab in the garden's Episodes menu draws as each episode's does
   document.head.append(style);
   (ctx as unknown as { effect?: (fn: () => () => void) => void }).effect?.(() => () => style.remove());
 

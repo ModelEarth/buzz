@@ -7,6 +7,7 @@ import { uid, type Live, type Order, type State } from "./store";
 import { todayCups } from "./tools";
 import { listen } from "./voice";
 import { VizzCard } from "./vizz";
+import { personaOf } from "./pos";
 
 export const time = (at: number) => new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 const money = (n: number) => (n === 0 ? "Free" : `$${n.toFixed(2)}`);
@@ -200,7 +201,11 @@ export function CafeCard({ s, d }: CardProps) {
 // ---------- Shop ----------
 
 /** Shop items, this season's first. */
-const shopList = (s: State) => [...PRODUCTS.filter((p) => p.seasons?.includes(s.season)), ...PRODUCTS.filter((p) => !p.seasons?.includes(s.season))];
+const shopList = (s: State) => {
+  const bySeason = [...PRODUCTS.filter((p) => p.seasons?.includes(s.season)), ...PRODUCTS.filter((p) => !p.seasons?.includes(s.season))];
+  // The Garden Store leads with plants, tools and caretaker bots; CareCraft with everyday things.
+  return personaOf(s) === "store" ? [...bySeason.filter((p) => p.garden), ...bySeason.filter((p) => !p.garden)] : [...bySeason.filter((p) => !p.bot), ...bySeason.filter((p) => p.bot)];
+};
 const inSeason = (p: (typeof PRODUCTS)[number], s: State) => (p.seasons?.includes(s.season) ? " · in season" : "");
 type ShopLive = Live["shop"];
 const setShop = (d: CardProps["d"], patch: Partial<ShopLive>) => d.store.setLive((l) => ({ shop: { ...l.shop, ...patch } }));

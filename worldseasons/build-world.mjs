@@ -274,10 +274,26 @@ for (const id of ORDER.filter((id) => EP[id].file)) {
 // ---- The intro: WorldSeasons, built by vite from src/spring.tsx into buzz-spring/plugin.js, titled "WorldSeasons Spring 1.n"
 // in Buzz's list and in its greeting. Its episodes are declared above its code as __WS_SPRING__ (src/spring.tsx).
 mkdirSync(OUT, { recursive: true });
+// The garden (src/home-nav.ts) has the episodes' own icons and panel too: world/panels.js, bundled into the intro, with
+// import.meta.url as BASE as in the episodes (its fetches are answered from __WS_SPRING__.homeFiles and the goals' icons).
+const goalsForVite = {
+  name: 'goals-shared',
+  enforce: 'pre',
+  transform(code, id) {
+    const file = id.split('?')[0];
+    if (!file.startsWith(GOALS + path.sep) || !file.endsWith('.js')) return null;
+    const rel = path.relative(GOALS, file).split(path.sep).join('/');
+    let out = code.replaceAll('import.meta.url', JSON.stringify(`${BASE}/project/goals/${rel}`));
+    if (rel === 'js/world-goals.js') out = out.replace('let sheet = false;', 'let sheet = true; // its CSS is in the page');
+    return { code: out, map: null };
+  },
+};
 await viteBuild({
   configFile: path.join(here, 'vite.config.ts'),
   logLevel: 'warn',
-  define: { __WS_VERSION__: JSON.stringify(`Spring ${version}`) },
+  resolve: { alias: { '@goals': GOALS, '@engine': path.resolve(GOALS, '../../engine') } },
+  plugins: [goalsForVite],
+  define: { __WS_VERSION__: JSON.stringify(`Spring ${version}`), __WS_GOALS_BASE__: JSON.stringify(BASE) },
   build: { outDir: OUT, lib: { entry: path.join(here, 'src/spring.tsx'), formats: ['es'], fileName: () => 'plugin.js' } },
 });
 const intro = readFileSync(path.join(OUT, 'plugin.js'), 'utf8');
@@ -298,6 +314,8 @@ const spring = {
     return { num: Number(g.Number), goal: g.Goal, key, color, ...(short ? { short } : {}), ...(g.Story && EP[g.Story] ? { story: g.Story } : {}), icon: icon.replace(/<!--[^]*?-->/g, '').trim() };
   }),
   goalsCss: read(GOALS, 'css/world-goals.css'),
+  // what the garden's shared panel (src/home-nav.ts) fetches from BASE, other than the goals' icons, above
+  homeFiles: { '/project/goals/world.csv': csv },
   site: SITE,
 };
 const kelp = EP.kelp?.license ? `// Abyssal Garden (the kelp episode) is MIT licensed: its notice is at the top of its script in __WS_SPRING__.worlds.kelp.\n` : '';
@@ -314,7 +332,7 @@ const manifest = {
   id: 'earth.model.worldseasons.spring',
   name: `WorldSeasons Spring ${version}`,
   apiVersion: 1,
-  description: `WorldSeasons' talk-first garden for seniors and caregivers, opening onto ${NUMBER} 3D worlds of Project Goals: ${titles.slice(0, -1).join(', ')} and ${titles.at(-1)}, with a fly-through, hotspots, things to add and a tour.`,
+  description: `WorldSeasons' garden store and CareCraft garden, tended by caretaker bots, opening onto ${NUMBER} 3D worlds of Project Goals: ${titles.slice(0, -1).join(', ')} and ${titles.at(-1)}, with a fly-through, hotspots, things to add and a tour.`,
   discovery: { category: ws.discovery?.category ?? 'productivity', tags: [...(ws.discovery?.tags ?? []), 'Goals', 'WebGPU'] },
   ...(ws.host ? { host: ws.host } : {}),
 };
