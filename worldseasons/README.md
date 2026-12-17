@@ -31,7 +31,8 @@ in a lawn that rolls out into wildflower meadows and woods, under a physical sky
   and knee braces, and clear windows that show the rooms inside. A deep porch across the front, set in under the
   gable's roofline, on stone piers with tapered columns, under a lower, flatter roof of its own, with rockers and a
   swing; and a screened porch on the back. The front door, beside a square of stained glass, opens into a red entrance
-  room as wide as the living room's fireplace allows, with a white-cased doorway back into the hall. Each side of the center hall has three rooms, front, center and back, on
+  room, with white-cased doorways back into the hall and into the dining room, where an open closet of wooden
+  shelves is set back into the kitchen wall. Each side of the center hall has three rooms, front, center and back, on
   both floors. Two red brick chimneys rise either side of the hall, in the walls between the front and center rooms,
   with a wide fireplace into each of those rooms, upstairs and down: eight in all; downstairs, a door beside each
   chimney joins its two rooms. Downstairs on the west: a living room with a coffee table set for checkers and cards, a
@@ -41,7 +42,8 @@ in a lawn that rolls out into wildflower meadows and woods, under a physical sky
   children's room, a sewing room and an art studio on the west; a guest room, a reading and music room and two bathrooms
   over the two below on the east, the corner one reached from the music room. Each room has its own color: downstairs a light blue living room, a tan dining
   room, a white kitchen, a study in purple and tan floral wallpaper, a yellow bedroom and a deep red hall; upstairs bright yellow,
-  coral, lime, lavender, teal and aqua off a tangerine hall. Each fireplace is centered on its chimney under a long mantel, faced below it in a mosaic of the room's color with
+  coral, lime, lavender, teal and aqua off a tangerine hall. Each fireplace sits under a long mantel (the living room's in a blue wall across the corner at 45°, hiding its
+  chimney), faced below it and on its hearth in a mosaic of the room's color with
   brighter colors and flecks of gold mixed in. The front and back rooms open out to wide gabled dormers, two on each side of the
   ridge; skylights light the center ones. Come in close, or pick a room from the hotspots, and the roof lifts away to
   show them. With My Desktop's menu closed, the number keys fly into the rooms (1 to 6 the rooms downstairs, 7 and 8

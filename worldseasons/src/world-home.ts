@@ -305,7 +305,26 @@ export type Home = {
   pads: { x: number; z: number }[];
   /** Where the owl watches from at night. */
   perch: THREE.Vector3;
+  /** Doors that now and then close and open again: each frame, tick them with the time passed. */
+  movers: { tick: (dt: number) => void }[];
 };
+
+/** A door that stands open most of the time (about 95%) and now and then closes, waits a moment, and opens again.
+ *  apply(t) shows it at t, 0 open and 1 closed; move is the seconds a close or an open takes, hold the seconds it
+ *  stays closed. */
+function mover(apply: (t: number) => void, move: number, hold: number) {
+  const away = move * 2 + hold, dwell = () => away * 19 * (0.5 + Math.random()); // open about 19 times as long as not
+  let state = 0, left = dwell() * Math.random(); // 0 open, 1 closing, 2 closed, 3 opening
+  apply(0);
+  return {
+    tick(dt: number) {
+      left -= dt;
+      if (left <= 0) { state = (state + 1) % 4; left = state === 0 ? dwell() : state === 2 ? hold : move; }
+      const k = state === 1 || state === 3 ? 1 - Math.max(0, left) / move : 0, e = k * k * (3 - 2 * k);
+      apply(state === 0 ? 0 : state === 1 ? e : state === 2 ? 1 : 1 - e);
+    },
+  };
+}
 
 /** The floor's height, inside the house. */
 export const FLOOR = () => heightAt(HOUSE.x, HOUSE.z + 2) + 0.62;
@@ -352,17 +371,17 @@ function bungalow(home: Home) {
   // The foundation of river stone, and the floor.
   shell.add(new THREE.BoxGeometry(HOUSE.w + 0.3, 1.5, HOUSE.d + 0.3), MAT.stone(), M(HOUSE.x, fl - 0.78, zc), 0.6);
   // Outside walls, their sills low (the kitchen's just above its counters). Back: the kitchen's three windows, the door to the screened porch, the laundry's and the bathroom's
-  // windows. West: the living room's window, the dining room's two set well apart and the kitchen's one; east: the study's, the
+  // windows. West: the living room's window, the dining room's two and the kitchen's one; east: the study's, the
   // bedroom's and the bathroom's.
   walled(shell, "x", zb, x0, x1, fl, top, [{ a: -4.8, b: -3.8, lo: fl + 0.95, hi: fl + 2.3 }, { a: -3.6, b: -2.8, lo: fl + 0.95, hi: fl + 2.3 }, { a: -2.5, b: -1.7, lo: fl + 0.95, hi: fl + 2.3 }, { a: -0.5, b: 0.5, lo: fl, hi: fl + 2.2 }, { a: 2.2, b: 3.2, lo: fl + 1.2, hi: fl + 2.3 }, { a: 4.6, b: 5.6, lo: fl + 1.1, hi: fl + 2.3 }], S);
-  walled(shell, "z", x0, zb, zf, fl, top, [{ a: -18.05, b: -16.85, lo: fl + 0.95, hi: fl + 2.3 }, { a: -14.85, b: -13.95, lo: fl + 0.7, hi: fl + 2.4 }, { a: -12.05, b: -11.15, lo: fl + 0.7, hi: fl + 2.4 }, { a: -8.8, b: -7.6, lo: fl + 0.7, hi: fl + 2.4 }], S);
+  walled(shell, "z", x0, zb, zf, fl, top, [{ a: -18.05, b: -16.85, lo: fl + 0.95, hi: fl + 2.3 }, { a: -14.45, b: -13.55, lo: fl + 0.7, hi: fl + 2.4 }, { a: -12.45, b: -11.55, lo: fl + 0.7, hi: fl + 2.4 }, { a: -8.8, b: -7.6, lo: fl + 0.7, hi: fl + 2.4 }], S);
   walled(shell, "z", x1, zb, zf, fl, top, [{ a: -17.1, b: -15.9, lo: fl + 1.2, hi: fl + 2.3 }, { a: -13.6, b: -12.4, lo: fl + 1, hi: fl + 2.4 }, { a: -9.8, b: -8.0, lo: fl + 0.9, hi: fl + 2.4 }], S);
   window3(shell, "x", zb - 0.12, -4.3, fl + 0.95, fl + 2.3, 1.0, -1);
   window3(shell, "x", zb - 0.12, -3.2, fl + 0.95, fl + 2.3, 0.8, -1);
   window3(shell, "x", zb - 0.12, -2.1, fl + 0.95, fl + 2.3, 0.8, -1);
   window3(shell, "z", x0 - 0.12, -17.45, fl + 0.95, fl + 2.3, 1.2, -1);
-  window3(shell, "z", x0 - 0.12, -14.4, fl + 0.7, fl + 2.4, 0.9, -1);
-  window3(shell, "z", x0 - 0.12, -11.6, fl + 0.7, fl + 2.4, 0.9, -1);
+  window3(shell, "z", x0 - 0.12, -14.0, fl + 0.7, fl + 2.4, 0.9, -1);
+  window3(shell, "z", x0 - 0.12, -12.0, fl + 0.7, fl + 2.4, 0.9, -1);
   window3(shell, "z", x1 + 0.12, -13.0, fl + 1, fl + 2.4, 1.2, 1);
   window3(shell, "x", zb - 0.12, 2.7, fl + 1.2, fl + 2.3, 1.0, -1);
   window3(shell, "x", zb - 0.12, 5.1, fl + 1.1, fl + 2.3, 1.0, -1);
@@ -380,8 +399,8 @@ function bungalow(home: Home) {
     shell.add(new THREE.BoxGeometry(0.12, 0.18, HOUSE.d + 0.34), T, M(HOUSE.x + s * (HOUSE.w / 2 + 0.11), fl + 0.09, zc));
   }
   // The front wall: the living room's window; the door, and to its left a square of stained glass as wide as the door,
-  // the pair centered under one head and sharing the post between them; the study's window. Both fit within the hall.
-  const DWD = 0.86, DPOST = 0.12, dcx = (DPOST + DWD) / 2, doorTop = fl + 2.2; // the door's width, the shared post's, the door's center
+  // the pair centered under one head and sharing the post between them; the study's window. Both fit within the entrance.
+  const DWD = 1.06, DPOST = 0.12, dcx = (DPOST + DWD) / 2, doorTop = fl + 2.2; // the door's width, the shared post's, the door's center
   walled(front, "x", zf, x0, x1, fl, top, [{ a: -4.35, b: -3.25, lo: fl + 0.6, hi: fl + 2.4 }, { a: -dcx - DWD / 2, b: -DPOST / 2, lo: doorTop - DWD, hi: doorTop }, { a: DPOST / 2, b: dcx + DWD / 2, lo: fl, hi: doorTop }, { a: 3.15, b: 4.25, lo: fl + 0.75, hi: fl + 2.4 }], S);
   window3(front, "x", zf + 0.12, -3.8, fl + 0.6, fl + 2.4, 1.1, 1);
   window3(front, "x", zf + 0.12, 3.7, fl + 0.75, fl + 2.4, 1.1, 1);
@@ -395,6 +414,13 @@ function bungalow(home: Home) {
   front.add(new THREE.BoxGeometry(0.14, DWD + 0.2, 0.1), T, M(-outer, doorTop - DWD / 2 + 0.1, zf + 0.12));
   front.add(new THREE.BoxGeometry(DWD + 0.3, 0.07, 0.18), T, M(-dcx, doorTop - DWD - 0.03, zf + 0.15)); // the glass's sill
   front.add(new THREE.BoxGeometry(2 * outer + 0.4, 0.22, 0.14), T, M(0, fl + 2.38, zf + 0.12)); // one head over both
+  // Inside, the pair is cased in white: a post between, jambs at either side, a head, and a stool under the glass.
+  const inZ = zf - 0.11 - 0.025, wood = std({ color: 0xf8f6f0, roughness: 0.5 }); // white, like every door's inside
+  front.add(new THREE.BoxGeometry(DPOST, doorTop - fl, 0.05), wood, M(0, (fl + doorTop) / 2, inZ));
+  front.add(new THREE.BoxGeometry(0.08, doorTop - fl, 0.05), wood, M(dcx + DWD / 2 + 0.04, (fl + doorTop) / 2, inZ));
+  front.add(new THREE.BoxGeometry(0.08, DWD + 0.04, 0.05), wood, M(-dcx - DWD / 2 - 0.04, doorTop - DWD / 2 - 0.02, inZ));
+  front.add(new THREE.BoxGeometry(2 * (dcx + DWD / 2) + 0.24, 0.12, 0.05), wood, M(0, doorTop + 0.06, inZ));
+  front.add(new THREE.BoxGeometry(DWD + 0.16, 0.04, 0.12), wood, M(-dcx, doorTop - DWD - 0.02, zf - 0.11 - 0.06));
 
   // The porch: deep, set in from the house's corners so it sits under the front gable's roofline, on stone piers with
   // tapered columns, a railing, and wide steps; under a shed roof of its own, lower and less steep than the house's.
@@ -480,20 +506,28 @@ function bungalow(home: Home) {
     home.chimneys.push([s * CH, stackTop + 0.15, cz0]);
   }
   const FW = 1.96;
-  /** A fireplace on one side of a chimney (facing +z from the wall when d is 1, on the hall's side s), centered on the
-   *  stack: a brick breast twice the stack's width built out from the wall, its whole face below the mantel in the
-   *  room's mosaic, the firebox with a fire, a long mantel, and a brick hearth. */
-  const fireplace = (b: Batch, s: number, y: number, d: number, tiled: THREE.Material, H: number) => {
-    // H is the mantel's height; the firebox grows with it.
-    const mx = s * CH, k = H / 1.12;
-    const face = XF + d * 0.5, at = (dx: number, dy: number, dz: number) => M(mx + dx, y + dy, face + d * dz);
-    b.add(new THREE.BoxGeometry(FW, H - 0.04, 0.44), MATS.brick(), M(mx, y + (H - 0.04) / 2, XF + d * 0.28), 0.6);
-    b.add(new THREE.BoxGeometry(FW - 0.12, H - 0.16, 0.03), tiled, at(0, 0.06 + (H - 0.16) / 2, 0.015), 1.5);
-    b.add(new THREE.BoxGeometry(1.05, 0.6 * k, 0.04), MATS.soot(), at(0, 0.06 + 0.3 * k, 0.04));
-    b.add(new THREE.BoxGeometry(0.6, 0.18, 0.06), MATS.fire(), at(0, 0.2, 0.07));
-    for (const k of [-1, 1]) b.add(new THREE.CylinderGeometry(0.045, 0.045, 0.72, 8), MAT.darkWood(), at(0, 0.14, 0.09 + k * 0.03).multiply(M(0, 0, 0, 0, k * 0.15, Math.PI / 2)));
-    b.add(new THREE.BoxGeometry(FW + 0.24, 0.09, 0.3), MAT.darkWood(), at(0, H, 0.1));
-    b.add(new THREE.BoxGeometry(FW, 0.06, 0.5), MATS.brick(), at(0, 0.03, 0.25), 0.6);
+  /** A fireplace built out from a wall's face. In the frame f, x runs along the wall and +z out into the room, from the
+   *  wall's face at the floor: a brick breast bw wide and depth deep (none if 0), its whole face below the mantel in
+   *  the room's mosaic, the firebox with a fire at fx along it, a long mantel from ma to mb, and a hearth in front
+   *  tiled in the same mosaic. H is the mantel's height; the firebox grows with it. */
+  const fireplaceAt = (b: Batch, f: THREE.Matrix4, bw: number, depth: number, fx: number, ma: number, mb: number, tiled: THREE.Material, H: number) => {
+    const k = H / 1.12, at = (x: number, y: number, z: number) => f.clone().multiply(M(x, y, z));
+    if (depth > 0) b.add(new THREE.BoxGeometry(bw, H - 0.04, depth), MATS.brick(), at(0, (H - 0.04) / 2, depth / 2), 0.6);
+    b.add(new THREE.BoxGeometry(bw - 0.12, H - 0.16, 0.03), tiled, at(0, 0.06 + (H - 0.16) / 2, depth + 0.015), 1.5);
+    b.add(new THREE.BoxGeometry(1.05, 0.6 * k, 0.04), MATS.soot(), at(fx, 0.06 + 0.3 * k, depth + 0.04));
+    b.add(new THREE.BoxGeometry(0.6, 0.18, 0.06), MATS.fire(), at(fx, 0.2, depth + 0.07));
+    for (const j of [-1, 1]) b.add(new THREE.CylinderGeometry(0.045, 0.045, 0.72, 8), MAT.darkWood(), at(fx, 0.14, depth + 0.09 + j * 0.03).multiply(M(0, 0, 0, 0, j * 0.15, Math.PI / 2)));
+    b.add(new THREE.BoxGeometry(mb - ma, 0.09, 0.3), MAT.darkWood(), at((ma + mb) / 2, H, depth + 0.1));
+    b.add(new THREE.BoxGeometry(bw, 0.06, 0.5), tiled, at(0, 0.03, depth + 0.25), 1.5);
+  };
+  /** A fireplace on one side of a chimney (facing +z from the wall when d is 1, on the hall's side s), its firebox
+   *  centered on the stack: a breast twice the stack's width, cut back to inner on the hall's side where a wall stands
+   *  there, the mantel then running to that wall. */
+  const fireplace = (b: Batch, s: number, y: number, d: number, tiled: THREE.Material, H: number, inner?: number) => {
+    const xa = inner ?? CH - FW / 2, xb = CH + FW / 2, bx = (s * (xa + xb)) / 2;
+    const loc = (wx: number) => (wx - bx) * d; // a world x to the frame's x (the frame turns round when d is -1)
+    const m1 = loc(s * (inner ?? xa - 0.12)), m2 = loc(s * (xb + 0.12));
+    fireplaceAt(b, M(bx, y, XF + d * 0.06, 0, d > 0 ? 0 : Math.PI, 0), xb - xa, 0.44, loc(s * CH), Math.min(m1, m2), Math.max(m1, m2), tiled, H);
   };
   // The dormers: wide, with a pair of windows each and a gable of their own, framing the upstairs rooms.
   const dormers = new Batch();
@@ -525,36 +559,53 @@ function bungalow(home: Home) {
   // beside it joins them.
   const P = MATS.plaster();
   inside.add(new THREE.BoxGeometry(HOUSE.w - 0.3, 0.05, HOUSE.d - 0.3), MATS.floor(), M(HOUSE.x, fl + 0.025, zc));
-  inside.add(new THREE.BoxGeometry(5.2, 0.052, XR - zb - 0.12), MATS.checker(), M(-3.7, fl + 0.03, (XR + zb) / 2), 1.2);
-  inside.add(new THREE.BoxGeometry(5.2, 0.052, XR - zb - 0.12), MATS.bathTile(), M(3.7, fl + 0.03, (XR + zb) / 2), 1.5);
-  // The living room's east wall stands at its fireplace's side, which leaves a wide entrance room inside the front door,
-  // in the hall's red; a cased doorway in white leads from it back into the hall.
-  const LW = -(CH - FW / 2) + 0.06; // the living room's east wall, its face at the fireplace's side
-  walled(inside, "z", -1, zb, XF, fl, top, [{ a: -18.4, b: -17.4, lo: fl, hi: fl + 2.1 }], P, 0.12, 0);
-  walled(inside, "z", LW, XF, zf, fl, top, [{ a: -7.4, b: -5.9, lo: fl, hi: fl + 2.3 }], P, 0.12, 0);
-  const HD = [-0.5, 0.7] as const, hdTop = fl + 2.2; // the doorway from the entrance room into the hall
-  walled(inside, "x", XF, -1, 1, fl, top, [{ a: HD[0], b: HD[1], lo: fl, hi: hdTop }], P, 0.12, 0);
-  walled(inside, "z", 1, zb, zf, fl, top, [{ a: -16.5, b: -15.6, lo: fl, hi: fl + 2.1 }, { a: -13.6, b: -12.7, lo: fl, hi: fl + 2.1 }, { a: -7.1, b: -6.2, lo: fl, hi: fl + 2.1 }], P, 0.12, 0);
-  walled(inside, "x", XF, x0, -1, fl, top, [{ a: -5.1, b: -4.3, lo: fl, hi: fl + 2.1 }], P, 0.12, 0); // living room to dining room
-  walled(inside, "x", XF, 1, x1, fl, top, [{ a: 4.3, b: 5.1, lo: fl, hi: fl + 2.1 }], P, 0.12, 0); // study to bedroom
-  walled(inside, "x", XR, x0, -1, fl, top, [{ a: -3.6, b: -2.4, lo: fl, hi: fl + 2.2 }], P, 0.12, 0); // dining room to kitchen
-  walled(inside, "x", XR, 1, x1, fl, top, [{ a: 4.2, b: 4.95, lo: fl, hi: fl + 2.1 }], P, 0.12, 0); // bedroom to its bathroom
+  inside.add(new THREE.BoxGeometry(5.4, 0.052, XR - zb - 0.12), MATS.checker(), M(-3.6, fl + 0.03, (XR + zb) / 2), 1.2);
+  inside.add(new THREE.BoxGeometry(5.0, 0.052, XR - zb - 0.12), MATS.bathTile(), M(3.85, fl + 0.03, (XR + zb) / 2), 1.5);
+  // A wide entrance room inside the front door, in the hall's red: the living room's east wall stands west of the hall,
+  // the fireplaces on either side of it cut back to its line; a cased doorway in white leads from it back into the hall,
+  // and a cased doorway at its west end into the dining room.
+  const LW = -2.06, HW = -0.8, HE = 1.3; // the living room's east wall; the hall's west and east walls
+  walled(inside, "z", HW, zb, XF, fl, top, [{ a: -18.4, b: -17.4, lo: fl, hi: fl + 2.1 }], P, 0.12, 0);
+  // The living room's east wall is thicker, into the room, to hold a pocket door: a wide, tall doorway, the door
+  // sliding out of the wall toward the front to close it.
+  const LW2 = LW - 0.05, PD = [-8.0, -5.9] as const, pdTop = fl + 2.5;
+  walled(inside, "z", LW2, XF, zf, fl, top, [{ a: PD[0], b: PD[1], lo: fl, hi: pdTop }], P, 0.22, 0);
+  const HD = [-0.4, 0.9] as const, hdTop = fl + 2.2; // the doorway from the entrance room into the hall
+  const ED = [-1.805, -1.055] as const, edTop = fl + 2.1; // the doorway from the entrance room into the dining room, room for its casing either side
+  walled(inside, "x", XF, HW, HE, fl, top, [{ a: HD[0], b: HD[1], lo: fl, hi: hdTop }], P, 0.12, 0);
+  walled(inside, "z", HE, zb, zf, fl, top, [{ a: -16.5, b: -15.6, lo: fl, hi: fl + 2.1 }, { a: -13.6, b: -12.7, lo: fl, hi: fl + 2.1 }, { a: -7.1, b: -6.2, lo: fl, hi: fl + 2.1 }], P, 0.12, 0);
+  walled(inside, "x", XF, x0, HW, fl, top, [{ a: -5.25, b: -4.45, lo: fl, hi: fl + 2.1 }, { a: ED[0], b: ED[1], lo: fl, hi: edTop }], P, 0.12, 0); // living room and entrance to dining room
+  walled(inside, "x", XF, HE, x1, fl, top, [{ a: 4.3, b: 5.1, lo: fl, hi: fl + 2.1 }], P, 0.12, 0); // study to bedroom
+  walled(inside, "x", XR, x0, HW, fl, top, [{ a: -6.05, b: -5.15, lo: fl, hi: fl + 2.2 }, { a: -2.17, b: -0.94, lo: fl, hi: fl + 2.2 }], P, 0.12, 0); // dining room to kitchen, at its west end; the closet's opening
+  walled(inside, "x", XR, HE, x1, fl, top, [{ a: 4.82, b: 5.58, lo: fl, hi: fl + 2.1 }], P, 0.12, 0); // bedroom to its bathroom, centered on the bath
   walled(inside, "z", 4.0, zb, XR, fl, top, [], P, 0.12, 0); // between the two bathrooms
-  for (let i = 0; i < 14; i++) inside.add(new THREE.BoxGeometry(0.95, 0.21, 0.28), MAT.wood(), M(-0.47, fl + 0.11 + i * 0.214, -11.33 - i * 0.26));
-  inside.add(new THREE.BoxGeometry(0.05, 0.9, 3.8), MAT.darkWood(), M(0.04, fl + 2.1, -13.0, Math.atan2(3.0, 3.64), 0, 0));
+  for (let i = 0; i < 14; i++) inside.add(new THREE.BoxGeometry(0.95, 0.21, 0.28), MAT.wood(), M(-0.27, fl + 0.11 + i * 0.214, -12.24 - i * 0.26));
+  inside.add(new THREE.BoxGeometry(0.05, 0.9, 3.8), MAT.darkWood(), M(0.24, fl + 2.1, -13.91, Math.atan2(3.0, 3.64), 0, 0));
   // The chimneys' lower stories and their four fireplaces.
   for (const s of [-1, 1]) {
     inside.add(new THREE.BoxGeometry(CW, top - fl, CD), MATS.brick(), M(s * CH, (fl + top) / 2, cz0), 0.6);
     // Each mosaic in its room's color with brighter ones mixed in: the living room's blues; the study's purples; the
     // dining room's tans with amber, rust and teal; the bedroom's yellows with marigold and blue.
-    fireplace(inside, s, fl, 1, s < 0 ? tile(0xbcd9ee, 0x2f6fe0, 0x17b3d6, 0xf2a93b) : tile(0xb59ad0, 0x7b3fb0, 0xc46ad6, 0xd8c29c), 1.6);
-    fireplace(inside, s, fl, -1, s < 0 ? tile(0xc29f6e, 0xd9822b, 0x9a4a2c, 0x2f8c7a) : tile(0xf0c94a, 0xf5a623, 0x3d6fd1, 0xffe58a), 1.6);
+    if (s > 0) fireplace(inside, s, fl, 1, tile(0xb59ad0, 0x7b3fb0, 0xc46ad6, 0xd8c29c), 1.6);
+    fireplace(inside, s, fl, -1, s < 0 ? tile(0xc29f6e, 0xd9822b, 0x9a4a2c, 0x2f8c7a) : tile(0xf0c94a, 0xf5a623, 0x3d6fd1, 0xffe58a), 1.6, s < 0 ? -LW + 0.06 : undefined);
+  }
+  // The living room's corner by the chimney is closed off by a wall at 45°, in the room's blue, just hiding the stack;
+  // its fireplace spans that wall.
+  {
+    const cx = LW2 - 0.11, cz = XF + 0.06, dd = 1.5, n = Math.SQRT1_2; // the corner's inside, and how far the wall runs along each side, just clear of the stack
+    const mxw = cx - dd / 2, mzw = cz + dd / 2; // the middle of the angled wall's face
+    inside.add(new THREE.BoxGeometry(dd * Math.SQRT2 + 0.1, top - fl, 0.1), paint(0xbcd9ee), M(mxw + n * 0.05, (fl + top) / 2, mzw - n * 0.05, 0, -Math.PI / 4, 0));
+    // A cap over the closed-off corner at the ceiling, so the stack stays hidden from above too.
+    const tri = new THREE.Shape([new THREE.Vector2(cx, -cz), new THREE.Vector2(cx - dd - 0.1, -cz), new THREE.Vector2(cx, -cz - dd - 0.1)]);
+    inside.add(new THREE.ShapeGeometry(tri).rotateX(-Math.PI / 2), P, M(0, top - 0.02, 0));
+    const fw = dd * Math.SQRT2; // the fireplace spans the whole wall
+    fireplaceAt(inside, M(mxw, fl, mzw, 0, -Math.PI / 4, 0), fw, 0.1, 0, -fw / 2, fw / 2, tile(0xbcd9ee, 0x2f6fe0, 0x17b3d6, 0xf2a93b), 1.6);
   }
   // Each room's own walls: paint, or the study's floral paper, on its side of every wall, the openings cut through.
   const ext = (along: "x" | "z", at: number) => (along === "x" ? at === zb || at === zf : at === x0 || at === x1);
   const skin = (b: Batch, rooms: [number, number, number, number, THREE.Material][], y0: number, y1: number) => {
     for (const [ax, bx, az, bz, mat] of rooms) {
-      const ht = (along: "x" | "z", at: number) => (ext(along, at) ? 0.11 : 0.06);
+      const ht = (along: "x" | "z", at: number) => (ext(along, at) || (along === "z" && Math.abs(at - LW2) < 0.01) ? 0.11 : 0.06);
       const sides: ["x" | "z", number, number, number, number][] = [["x", az, ax, bx, 1], ["x", bz, ax, bx, -1], ["z", ax, az, bz, 1], ["z", bx, az, bz, -1]];
       for (const [along, at, a, bb, dir] of sides) {
         const perp = along === "x" ? "z" : "x", lo = a + ht(perp, a), hi = bb - ht(perp, bb);
@@ -568,32 +619,55 @@ function bungalow(home: Home) {
     }
   };
   skin(inside, [
-    [x0, LW, XF, zf, paint(0xbcd9ee)], // the living room, light blue
-    [x0, -1, XR, XF, paint(0xc29f6e)], // the dining room, tan
-    [x0, -1, zb, XR, paint(0xf6f3ec)], // the kitchen, white
-    [1, x1, XF, zf, MATS.floral()], // the study, purple and tan floral paper
-    [1, x1, XR, XF, paint(0xf0c94a)], // the bedroom, yellow
-    [1, 4.0, zb, XR, paint(0xcfe7e2)], // the bathroom and laundry, pale aqua
+    [x0, LW2, XF, zf, paint(0xbcd9ee)], // the living room, light blue
+    [x0, HW, XR, XF, paint(0xc29f6e)], // the dining room, tan
+    [x0, HW, zb, XR, paint(0xf6f3ec)], // the kitchen, white
+    [HE, x1, XF, zf, MATS.floral()], // the study, purple and tan floral paper
+    [HE, x1, XR, XF, paint(0xf0c94a)], // the bedroom, yellow
+    [HE, 4.0, zb, XR, paint(0xcfe7e2)], // the bathroom and laundry, pale aqua
     [4.0, x1, zb, XR, paint(0xf2e6be)], // the corner bathroom, butter
-    [-1, 1, zb, XF, paint(0x5a1618)], // the hall, a deep dark red
-    [LW, 1, XF, zf, paint(0x5a1618)], // the entrance room, the same red
+    [HW, HE, zb, XF, paint(0x5a1618)], // the hall, a deep dark red
+    [LW2, HE, XF, zf, paint(0x5a1618)], // the entrance room, the same red
   ], fl, top);
-  // The doorway's white casing, both sides: jambs and a head standing proud of the wall.
+  // Every doorway off the hall and the entrance is cased in white, both faces: jambs and a head standing proud of the
+  // wall.
   const casing = std({ color: 0xf8f6f0, roughness: 0.5 });
-  for (const x of HD) inside.add(new THREE.BoxGeometry(0.1, hdTop - fl + 0.02, 0.22), casing, M(x + (x < 0 ? -0.05 : 0.05), fl + (hdTop - fl) / 2, XF));
-  inside.add(new THREE.BoxGeometry(HD[1] - HD[0] + 0.3, 0.14, 0.22), casing, M((HD[0] + HD[1]) / 2, hdTop + 0.07, XF));
+  const cased = (along: "x" | "z", w: number, a: number, b: number, hi: number, jw = 0.08, deep = 0.22) => {
+    const box = (len: number, h: number, c: number, y: number) =>
+      inside.add(along === "x" ? new THREE.BoxGeometry(len, h, deep) : new THREE.BoxGeometry(deep, h, len), casing, along === "x" ? M(c, y, w) : M(w, y, c));
+    for (const [c, k] of [[a, -1], [b, 1]]) box(jw, hi - fl + 0.02, c + (k * jw) / 2, fl + (hi - fl) / 2);
+    box(b - a + 2 * jw + 0.08, 0.12, (a + b) / 2, hi + 0.06);
+  };
+  cased("x", XF, HD[0], HD[1], hdTop, 0.1);
+  cased("x", XF, ED[0], ED[1], edTop);
+  cased("z", HW, -18.4, -17.4, fl + 2.1); // to the kitchen
+  cased("z", LW2, PD[0], PD[1], pdTop, 0.08, 0.32); // to the living room, its pocket door's opening
+  for (const [a, b] of [[-16.5, -15.6], [-13.6, -12.7], [-7.1, -6.2]]) cased("z", HE, a, b, fl + 2.1); // to the bath, the bedroom, the study
+  // An open closet in the dining room, on the east end of its back wall: no door, the opening cased in white, its back
+  // set into the kitchen (white on the kitchen's side, tan within), and wooden shelves across it.
+  {
+    const ca = -2.17, cb = -0.94, back = XR - 0.62, cTop = fl + 2.2, tan = paint(0xc29f6e), white = paint(0xf6f3ec);
+    inside.add(new THREE.BoxGeometry(cb - ca + 0.14, top - fl, 0.08), white, M((ca + cb) / 2, (fl + top) / 2, back - 0.04));
+    inside.add(new THREE.BoxGeometry(0.08, top - fl, XR - back), white, M(ca - 0.04, (fl + top) / 2, (XR + back) / 2));
+    inside.add(new THREE.BoxGeometry(cb - ca, top - fl, 0.01), tan, M((ca + cb) / 2, (fl + top) / 2, back + 0.006));
+    inside.add(new THREE.BoxGeometry(0.01, top - fl, XR - back), tan, M(ca + 0.006, (fl + top) / 2, (XR + back) / 2));
+    inside.add(new THREE.BoxGeometry(0.01, top - fl, XR - back), tan, M(cb - 0.006, (fl + top) / 2, (XR + back) / 2));
+    for (const y of [0.42, 0.86, 1.3, 1.74]) inside.add(new THREE.BoxGeometry(cb - ca - 0.02, 0.035, XR - back - 0.04), MAT.wood(), M((ca + cb) / 2, fl + y, (XR + back) / 2 + 0.02));
+    for (const x of [ca, cb]) inside.add(new THREE.BoxGeometry(0.08, cTop - fl + 0.02, 0.22), casing, M(x + (x === ca ? -0.04 : 0.04), fl + (cTop - fl) / 2, XR));
+    inside.add(new THREE.BoxGeometry(cb - ca + 0.24, 0.12, 0.22), casing, M((ca + cb) / 2, cTop + 0.06, XR));
+  }
   // Living room (front, west): a sofa under the front window facing the fire, an armchair, and the coffee table set for
   // a game between them.
-  const LX = -3.4, LZ = -8.0;
-  inside.add(new THREE.BoxGeometry(2.6, 0.02, 2.6), MATS.rug(), M(LX, fl + 0.06, LZ));
+  const LX = -4.5, LZ = -7.75;
+  inside.add(new THREE.BoxGeometry(2.0, 0.02, 2.2), MATS.rug(), M(LX, fl + 0.06, LZ));
   inside.add(new RoundedBoxGeometry(1.3, 0.12, 0.75, 2, 0.04), MAT.darkWood(), M(LX, fl + 0.46, LZ));
   for (const [dx, dz] of [[-0.55, -0.3], [0.55, -0.3], [-0.55, 0.3], [0.55, 0.3]]) inside.add(new THREE.BoxGeometry(0.07, 0.4, 0.07), MAT.darkWood(), M(LX + dx, fl + 0.2, LZ + dz));
   inside.add(new THREE.BoxGeometry(0.5, 0.012, 0.5), MATS.board(), M(LX - 0.15, fl + 0.53, LZ));
   for (let i = 0; i < 5; i++) inside.add(new THREE.BoxGeometry(0.07, 0.006, 0.1), MAT.paint(), M(LX + 0.4 + i * 0.012, fl + 0.535 + i * 0.006, LZ + 0.2 + i * 0.03, 0, i * 0.3));
   inside.add(new THREE.CylinderGeometry(0.04, 0.035, 0.1, 10), ENAMEL.coral, M(LX + 0.4, fl + 0.58, LZ - 0.25));
   sofa(inside, LX, fl, -6.45, Math.PI, 2.0);
-  sofa(inside, -5.05, fl, LZ - 0.2, Math.PI / 2, 0.95);
-  inside.add(lathe([[0.18, 0], [0.04, 0.05], [0.03, 1.5], [0.24, 1.5], [0.16, 1.8], [0.02, 1.8]], 10), MAT.brass(), M(-5.7, fl, -6.2));
+  sofa(inside, -5.75, fl, LZ - 0.2, Math.PI / 2, 0.95);
+  inside.add(lathe([[0.18, 0], [0.04, 0.05], [0.03, 1.5], [0.24, 1.5], [0.16, 1.8], [0.02, 1.8]], 10), MAT.brass(), M(-5.95, fl, -6.05));
   bookcase(inside, x0 + 0.3, fl, -9.85, Math.PI / 2, 1.2, 1.9);
   // Dining room (center, west): a table for six by the fire, a low sideboard under the two west windows, and a lamp over it.
   const DX = -3.4, DZ0 = -13.0;
@@ -623,8 +697,8 @@ function bungalow(home: Home) {
   const KB = zb + 0.45, KZ = -17.45, RZ = XR - 0.42; // the counters along the back wall; the island; the range
   counter(-2.55, KB, 2.9, 0.65);
   counter(-4.96, KB, 0.68, 0.65);
-  counter(-5.95, -17.0, 0.65, 2.9);
-  counter(-4.15, RZ + 0.03, 0.6, 0.65);
+  counter(-5.95, -17.4, 0.65, 2.1);
+  counter(-3.45, RZ + 0.03, 0.6, 0.65);
   counter(-3.3, KZ, 1.8, 0.9);
   inside.add(new THREE.BoxGeometry(0.4, 0.04, 0.8), MAT.chrome(), M(-5.95, fl + 0.9, -17.45));
   inside.add(lathe([[0.02, 0], [0.02, 0.28], [0.14, 0.32]], 8), MAT.chrome(), M(-6.15, fl + 0.9, -17.45, 0, Math.PI));
@@ -646,7 +720,7 @@ function bungalow(home: Home) {
   }));
   kitchen.add(appliance("range-cherry", (b) => {
     // Against the kitchen's front wall, facing back into the room.
-    const at = (dx: number, dy: number, dz: number) => M(-5.0, fl + dy, RZ, 0, Math.PI).multiply(M(dx, 0, dz));
+    const at = (dx: number, dy: number, dz: number) => M(-4.3, fl + dy, RZ, 0, Math.PI).multiply(M(dx, 0, dz));
     const flat = M(0, 0, 0, Math.PI / 2, 0, 0);
     b.add(new RoundedBoxGeometry(0.95, 0.9, 0.68, 3, 0.06), ENAMEL.cherry, at(0, 0.45, 0));
     b.add(new RoundedBoxGeometry(0.95, 0.24, 0.12, 2, 0.04), ENAMEL.cherry, at(0, 1.02, -0.3));
@@ -680,11 +754,11 @@ function bungalow(home: Home) {
   }
   // Study (front, east): a desk on the hall wall with the garden's dashboard on its screen, a reading chair by the fire,
   // and books.
-  inside.add(new THREE.BoxGeometry(0.7, 0.06, 1.6), MAT.darkWood(), M(1.45, fl + 0.76, -8.5));
-  for (const k of [-1, 1]) inside.add(new THREE.BoxGeometry(0.66, 0.74, 0.06), MAT.darkWood(), M(1.45, fl + 0.37, -8.5 + k * 0.76));
-  inside.add(new THREE.BoxGeometry(0.04, 0.5, 0.8), MATS.screen(), M(1.2, fl + 1.12, -8.5));
-  inside.add(new THREE.BoxGeometry(0.06, 0.2, 0.06), MAT.brass(), M(1.22, fl + 0.86, -8.5));
-  sofa(inside, 2.15, fl, -8.5, -Math.PI / 2, 0.6);
+  inside.add(new THREE.BoxGeometry(0.7, 0.06, 1.6), MAT.darkWood(), M(1.75, fl + 0.76, -8.5));
+  for (const k of [-1, 1]) inside.add(new THREE.BoxGeometry(0.66, 0.74, 0.06), MAT.darkWood(), M(1.75, fl + 0.37, -8.5 + k * 0.76));
+  inside.add(new THREE.BoxGeometry(0.04, 0.5, 0.8), MATS.screen(), M(1.5, fl + 1.12, -8.5));
+  inside.add(new THREE.BoxGeometry(0.06, 0.2, 0.06), MAT.brass(), M(1.52, fl + 0.86, -8.5));
+  sofa(inside, 2.45, fl, -8.5, -Math.PI / 2, 0.6);
   sofa(inside, 4.4, fl, -8.9, Math.PI + 0.97, 0.8);
   bookcase(inside, x1 - 0.3, fl, -6.6, -Math.PI / 2, 1.6, 1.9);
   inside.add(new THREE.BoxGeometry(1.8, 0.02, 2.0), MATS.rug(), M(3.8, fl + 0.06, -8.2));
@@ -695,7 +769,7 @@ function bungalow(home: Home) {
     inside.add(new THREE.BoxGeometry(0.4, 0.55, 0.5), MAT.darkWood(), M(6.05, fl + 0.28, -13.0 + s * 1.15));
     lampAt(inside, 6.05, fl + 0.55, -13.0 + s * 1.15);
   }
-  inside.add(new THREE.BoxGeometry(0.5, 0.95, 1.0), MAT.darkWood(), M(1.36, fl + 0.48, -12.15));
+  inside.add(new THREE.BoxGeometry(0.5, 0.95, 1.0), MAT.darkWood(), M(1.66, fl + 0.48, -12.05));
   inside.add(new THREE.BoxGeometry(1.6, 0.02, 1.8), MATS.rug(), M(3.9, fl + 0.06, -13.0));
   sofa(inside, 3.4, fl, -13.0, -0.38, 0.85);
   // Bathroom and laundry (back, east, off the hall): a pedestal sink and a toilet, a glass shower, and the washer and
@@ -725,7 +799,7 @@ function bungalow(home: Home) {
   inside.add(new THREE.BoxGeometry(0.98, 0.1, 0.98), MATS.porcelain(), M(3.45, fl + 0.05, -17.65));
   for (const [dx, dz, w, ry] of [[-0.49, 0, 0.98, Math.PI / 2], [0, 0.49, 0.98, 0]] as const) inside.add(new THREE.BoxGeometry(w, 1.9, 0.02), MATS.mesh(), M(3.45 + dx, fl + 1.05, -17.65 + dz, 0, ry));
   inside.add(lathe([[0.02, 0], [0.02, 0.3], [0.08, 0.34]], 8), MAT.chrome(), M(3.88, fl + 1.75, -17.65, 0, 0, Math.PI / 2));
-  inside.add(new THREE.BoxGeometry(0.7, 0.03, 0.45), MATS.fabric(), M(2.2, fl + 0.06, -16.4));
+  inside.add(new THREE.BoxGeometry(0.7, 0.03, 0.45), MATS.fabric(), M(2.5, fl + 0.06, -16.4));
   const machine = (id: string, x: number, m: THREE.Material) =>
     kitchen.add(appliance(id, (b) => {
       const z = zb + 0.48;
@@ -735,8 +809,8 @@ function bungalow(home: Home) {
       b.add(new THREE.BoxGeometry(0.6, 0.12, 0.04), MATS.trim(), M(x, fl + 0.8, z + 0.33));
       b.add(new THREE.CylinderGeometry(0.03, 0.03, 0.03, 10), MAT.chrome(), M(x + 0.2, fl + 0.8, z + 0.36, Math.PI / 2, 0, 0));
     }));
-  machine("washer-sky", 1.55, ENAMEL.sky);
-  machine("dryer-butter", 2.3, ENAMEL.butter);
+  machine("washer-sky", 1.85, ENAMEL.sky);
+  machine("dryer-butter", 2.6, ENAMEL.butter);
   // The corner bathroom (back, east, through the bedroom): a clawfoot tub under the back window, a vanity under the
   // east one, and a toilet.
   tub(inside, 5.3, fl, -18.65, 0);
@@ -752,7 +826,7 @@ function bungalow(home: Home) {
   // ---- Upstairs, under the roof: a hall over the stair, and three rooms each side behind knee walls, the front and back
   // ones opening out to the dormers, the center ones (one with each chimney's second fireplace) lit by skylights.
   const attic = new Batch(), au = top + 0.12;
-  const hole = { x0: -0.95, x1: 0.05, z0: -14.9, z1: -11.2 };
+  const hole = { x0: -0.75, x1: 0.25, z0: -15.81, z1: -12.11 };
   const slab = (ax: number, bx: number, az: number, bz: number) => attic.add(new THREE.BoxGeometry(bx - ax, 0.12, bz - az), MATS.floor(), M((ax + bx) / 2, top + 0.06, (az + bz) / 2));
   slab(x0 + 0.15, x1 - 0.15, hole.z1, zf - 0.15);
   slab(x0 + 0.15, x1 - 0.15, zb + 0.15, hole.z0);
@@ -943,6 +1017,19 @@ function bungalow(home: Home) {
   sofa(back, 1.6, fl, bz1 + 0.75, 0, 1.8);
 
   const shellG = shell.build(), frontG = front.build(), roofG = roofB.build(), insideG = inside.build(true, true), atticG = attic.build(), backG = back.build();
+  {
+    // The living room's pocket door: white, six panels a side, sliding toward the front out of the wall to close.
+    const pd = new Batch(), w = PD[1] - PD[0] + 0.02, h = pdTop - fl - 0.01, white = std({ color: 0xf8f6f0, roughness: 0.5 }), inset = std({ color: 0xe6e0d2, roughness: 0.5 });
+    pd.add(new THREE.BoxGeometry(0.04, h, w), white, M(0, h / 2, 0));
+    for (const side of [-1, 1]) for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++)
+      pd.add(new THREE.BoxGeometry(0.012, h * 0.36, w / 3 - 0.16), inset, M(side * 0.024, h * (0.27 + j * 0.46), -w / 3 + (i * w) / 3));
+    pd.add(new THREE.BoxGeometry(0.05, 0.16, 0.03), MAT.brass(), M(0, 1.0, w / 2 - 0.06)); // the pull at its leading edge
+    const door = pd.build();
+    door.name = "pocket-door";
+    insideG.add(door);
+    const shut = (PD[0] + PD[1]) / 2 + 0.01, away = shut - (PD[1] - PD[0]);
+    home.movers.push(mover((t) => door.position.set(LW2, fl, away + (shut - away) * t), 1.6, 3));
+  }
   frontG.name = "front";
   roofG.name = "roof";
   roofG.add(dormerG);
@@ -1009,6 +1096,18 @@ function garage(home: Home) {
   home.cutaway.push(rg);
   g.add(b.build(), rg);
   g.name = "garage";
+  {
+    // The rolling door: four cream sections with a row of glass in the top one, unrolling from the header.
+    const gd = new Batch(), gw = 5.6, gh = 2.6, cream = MATS.trim();
+    gd.add(new THREE.BoxGeometry(gw, gh, 0.05), cream, M(0, -gh / 2, 0));
+    for (let i = 1; i < 4; i++) gd.add(new THREE.BoxGeometry(gw, 0.03, 0.07), MATS.rubber(), M(0, -i * (gh / 4), 0));
+    for (let i = 0; i < 6; i++) gd.add(new THREE.BoxGeometry(0.7, 0.32, 0.06), windowMat(), M(-gw / 2 + 0.47 + i * 0.93, -gh / 8, 0.005));
+    const door = gd.build();
+    door.position.set(x, fl + gh, zf - 0.02);
+    door.name = "garage-door";
+    g.add(door);
+    home.movers.push(mover((t) => { door.visible = t > 0.01; door.scale.y = Math.max(0.01, t); }, 4, 3));
+  }
   home.perch.set(x, top + rise + 1.0, z + 0.5);
   return g;
 }
@@ -1040,15 +1139,20 @@ function ribbon(line: readonly (readonly [number, number])[], width: number, ste
 
 /** A lantern post, craftsman style: a square post in dark bronze with a lantern of amber glass. */
 export function lanternPost() {
-  const b = new Batch();
+  // A tall bronze post on a stone base, crossed below the lantern by two black bars with a black ball at each end.
+  const b = new Batch(), up = 0.8, black = std({ color: 0x151515, roughness: 0.35, metalness: 0.4 });
   b.add(new THREE.BoxGeometry(0.3, 0.2, 0.3), MAT.stone(), M(0, 0.1, 0));
-  b.add(new THREE.BoxGeometry(0.11, 1.7, 0.11), MATS.bronze(), M(0, 1.05, 0));
-  b.add(new THREE.BoxGeometry(0.3, 0.42, 0.3), MATS.amber(), M(0, 2.1, 0));
-  for (const [dx, dz] of [[-0.15, -0.15], [0.15, -0.15], [-0.15, 0.15], [0.15, 0.15]]) b.add(new THREE.BoxGeometry(0.03, 0.46, 0.03), MATS.bronze(), M(dx, 2.1, dz));
-  b.add(new THREE.ConeGeometry(0.3, 0.16, 4).rotateY(Math.PI / 4), MATS.bronze(), M(0, 2.4, 0));
-  b.add(new THREE.BoxGeometry(0.36, 0.04, 0.36), MATS.bronze(), M(0, 1.88, 0));
+  b.add(new THREE.BoxGeometry(0.11, 1.7 + up, 0.11), MATS.bronze(), M(0, 1.05 + up / 2, 0));
+  const by = 2.4;
+  b.add(new THREE.BoxGeometry(0.9, 0.045, 0.045), black, M(0, by, 0));
+  b.add(new THREE.BoxGeometry(0.045, 0.045, 0.9), black, M(0, by, 0));
+  for (const [dx, dz] of [[-0.45, 0], [0.45, 0], [0, -0.45], [0, 0.45]]) b.add(new THREE.SphereGeometry(0.06, 12, 8), black, M(dx, by, dz));
+  b.add(new THREE.BoxGeometry(0.3, 0.42, 0.3), MATS.amber(), M(0, 2.1 + up, 0));
+  for (const [dx, dz] of [[-0.15, -0.15], [0.15, -0.15], [-0.15, 0.15], [0.15, 0.15]]) b.add(new THREE.BoxGeometry(0.03, 0.46, 0.03), MATS.bronze(), M(dx, 2.1 + up, dz));
+  b.add(new THREE.ConeGeometry(0.3, 0.16, 4).rotateY(Math.PI / 4), MATS.bronze(), M(0, 2.4 + up, 0));
+  b.add(new THREE.BoxGeometry(0.36, 0.04, 0.36), MATS.bronze(), M(0, 1.88 + up, 0));
   const g = b.build();
-  g.userData.light = [0, 2.1, 0];
+  g.userData.light = [0, 2.1 + up, 0];
   return g;
 }
 
@@ -1132,13 +1236,13 @@ function roads() {
 
 /** The home, the garage, the patio, the beds, the roads, and the lantern posts along the walk and the drive. */
 export function buildHome(): Home {
-  const home: Home = { group: new THREE.Group(), cutaway: [], attic: [], lamps: [], roomLights: [], chimneys: [], appliances: [], umbrella: null, pads: [], perch: new THREE.Vector3() };
+  const home: Home = { group: new THREE.Group(), cutaway: [], attic: [], lamps: [], roomLights: [], chimneys: [], appliances: [], umbrella: null, pads: [], perch: new THREE.Vector3(), movers: [] };
   home.group.add(bungalow(home), garage(home), patio(home), raisedBeds(), roads());
   for (const [x, z] of [[-1.9, 0.9], [1.9, 0.9], [9.2, 3.6], [17.8, -0.8], [19.6, 8.6], [26.6, 15.6], [35.2, 21.6], [42.4, 23.8], [-9.6, 4.3], [0.9, 13.6]] as const) {
     const l = lanternPost();
     l.position.set(x, heightAt(x, z), z);
     home.group.add(l);
-    home.lamps.push(new THREE.Vector3(x, heightAt(x, z) + 2.1, z));
+    home.lamps.push(new THREE.Vector3(x, heightAt(x, z) + 2.9, z));
   }
   // Benches: at the far end of the kitchen garden's middle path, looking back up it to the house; by the pond; and by the drive.
   for (const [x, z, ry] of [[0, 14.4, Math.PI], [-12.6, 9.6, 0.9], [11.8, 6.2, -Math.PI / 2 + 0.2]] as const) {

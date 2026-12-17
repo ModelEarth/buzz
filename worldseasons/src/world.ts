@@ -875,6 +875,7 @@ export class WorldScene {
     this.sun.position.copy(this.sun.target.position).addScaledVector(this.lightDir, 70);
 
     for (const b of this.bots) b.update(dt, time, this.night);
+    for (const m of this.estate.home.movers) m.tick(dt);
     for (const f of this.estate.fins) f.rotation.y += dt * 0.35;
     for (const j of this.estate.jets) j.scale.y = 1 + Math.sin(time * 7 + j.id) * 0.06;
 
