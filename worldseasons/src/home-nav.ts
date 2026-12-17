@@ -13,22 +13,34 @@ declare const __WS_GOALS_BASE__: string;
 type View = { x: number; z: number; radius?: number; phi?: number; theta?: number; cut?: 0 | 1 | 2 | null };
 type Spot = { name: string; short: string; kind: "to"; at: [number, number, number]; says: string; view: View };
 
-/** The bungalow's rooms, in the order the number keys 1 to 9 and then 0 fly to them (when no menu is open). */
+/** What the number keys 1 to 9 and then 0 fly to (when no menu is open): the six rooms downstairs, each side of the
+ *  upstairs, and the porches. */
 export const ROOMS: Spot[] = [
-  spot("Living room", "Living", -3.7, -9, "the living room, a coffee table set for checkers by the brick chimney's fireplace", { x: -3.4, z: -9.2, radius: 13, phi: 0.5, theta: -0.6, cut: 2 }),
-  spot("Kitchen", "Kitchen", -3.7, -16, "the kitchen at the back, its vintage-colored appliances each in the Shop", { x: -3.7, z: -16, radius: 13, phi: 0.5, theta: -2.5, cut: 2 }),
-  spot("Bedroom", "Bedroom", 3.7, -9, "the downstairs bedroom, with a fireplace and its own bathroom", { x: 3.7, z: -9.2, radius: 13, phi: 0.5, theta: 0.6, cut: 2 }),
-  spot("Bathrooms and laundry", "Baths", 3.7, -16, "a bathroom with the washer and dryer off the hall, and the bedroom's clawfoot bath in the corner", { x: 3.6, z: -16.4, radius: 12, phi: 0.35, theta: 0.2, cut: 2 }),
-  spot("Children's room", "Kids", -3.5, -9.1, "upstairs at the front: two beds, and a desk in the dormer", { x: -3.5, z: -9.1, radius: 13, phi: 0.55, theta: -0.7, cut: 1 }),
-  spot("Guest room", "Guest", 3.5, -9.1, "upstairs at the front: a double bed, and an armchair in the dormer", { x: 3.5, z: -9.1, radius: 13, phi: 0.55, theta: 0.7, cut: 1 }),
-  spot("Art and sewing room", "Art", -3.5, -15.9, "upstairs at the back: an easel in the dormer's light and a sewing table", { x: -3.5, z: -15.9, radius: 13, phi: 0.55, theta: -2.3, cut: 1 }),
-  spot("Reading and music room", "Music", 3.5, -15.9, "upstairs at the back: a window seat, an upright piano and books", { x: 3.5, z: -15.9, radius: 13, phi: 0.55, theta: 2.3, cut: 1 }),
+  spot("Living room", "Living", -3.4, -8.2, "the living room, a coffee table set for checkers by the brick chimney's fireplace", { x: -3.2, z: -8.4, radius: 13, phi: 0.5, theta: -0.6, cut: 2 }),
+  spot("Dining room", "Dining", -3.4, -13, "the dining room, a table for six by the fire", { x: -3.4, z: -13, radius: 12, phi: 0.35, theta: -0.9, cut: 2 }),
+  spot("Kitchen", "Kitchen", -3.7, -17.4, "the kitchen at the back, its vintage-colored appliances each in the Shop", { x: -3.7, z: -17.4, radius: 13, phi: 0.5, theta: -2.5, cut: 2 }),
+  spot("Study", "Study", 3.7, -8.2, "the study, with the garden's dashboard on its screen and a chair by the fire", { x: 3.6, z: -8.4, radius: 13, phi: 0.5, theta: 0.6, cut: 2 }),
+  spot("Bedroom", "Bedroom", 3.7, -13, "the downstairs bedroom, with a fireplace and its own bathroom", { x: 3.7, z: -13, radius: 12, phi: 0.35, theta: 0.9, cut: 2 }),
+  spot("Bathrooms and laundry", "Baths", 3.7, -17.4, "a bathroom with the washer and dryer off the hall, and the bedroom's clawfoot bath in the corner", { x: 3.6, z: -17.5, radius: 12, phi: 0.3, theta: 0.2, cut: 2 }),
+  spot("Upstairs, west", "Up west", -3, -12.5, "the children's room, the sewing room and the art studio", { x: -3.2, z: -12.5, radius: 17, phi: 0.45, theta: -1.3, cut: 1 }),
+  spot("Upstairs, east", "Up east", 3, -12.5, "the guest room, the reading and music room, and the two upstairs bathrooms", { x: 3.2, z: -12.5, radius: 17, phi: 0.45, theta: 1.3, cut: 1 }),
   spot("Screened porch", "Back porch", 0, -21.2, "the screened porch off the back hall, with a table and a sofa", { x: 0.4, z: -21.4, radius: 12.5, phi: 0.4, theta: 0.3, cut: 1 }),
   spot("Front porch", "Porch", 0, -3.4, "the deep front porch, with its rockers and swing", { x: 0, z: -3.6, radius: 11, phi: 1.2, theta: 0.12, cut: 0 }),
 ];
+/** The upstairs rooms one by one, for the hotspots. */
+const UPSTAIRS: Spot[] = [
+  spot("Children's room", "Kids", -3.5, -8, "upstairs at the front: two beds, and a desk in the dormer", { x: -3.5, z: -8, radius: 12, phi: 0.5, theta: -0.7, cut: 1 }),
+  spot("Sewing room", "Sewing", -3.2, -13, "upstairs in the center, by the fire: a sewing machine and a dress form", { x: -3.2, z: -13, radius: 11, phi: 0.35, theta: -0.9, cut: 1 }),
+  spot("Art studio", "Art", -3.5, -17.4, "upstairs at the back: an easel in the dormer's light and a table of paints", { x: -3.5, z: -17.4, radius: 12, phi: 0.5, theta: -2.4, cut: 1 }),
+  spot("Guest room", "Guest", 3.5, -8, "upstairs at the front: a double bed, and an armchair in the dormer", { x: 3.5, z: -8, radius: 12, phi: 0.5, theta: 0.7, cut: 1 }),
+  spot("Reading and music room", "Music", 3.2, -13, "upstairs in the center, by the fire: an upright piano and books", { x: 3.2, z: -13, radius: 11, phi: 0.35, theta: 0.9, cut: 1 }),
+  spot("Upstairs bathrooms", "Baths up", 3.5, -17.4, "upstairs at the back, two over the two below: a shower bath off the hall, and a clawfoot tub in the dormer reached from the music room", { x: 3.5, z: -17.4, radius: 12, phi: 0.5, theta: 2.4, cut: 1 }),
+];
 /** The places in the garden, as the episodes' hotspots.csv gives theirs, with the view each one flies to. */
 const SPOTS: Spot[] = [
-  ...ROOMS,
+  ...ROOMS.slice(0, 6),
+  ...UPSTAIRS,
+  ...ROOMS.slice(8),
   spot("Garage and bot service", "Garage", GARAGE.x, GARAGE.z, "where the caretaker bots charge on their pads and are serviced", { x: GARAGE.x, z: GARAGE.z + 1, radius: 13, phi: 0.75, theta: 0.35, cut: 1 }),
   spot("Kitchen garden", "Beds", 0, 8.2, "24 raised beds of vegetables, flowers and herbs, either side of the middle path", { x: 0, z: 8.2, radius: 15, phi: 0.85, theta: 0.1 }),
   spot("Patio", "Patio", PATIO.x, PATIO.z, "the patio table under the oak, where the café's cups are set", { x: PATIO.x, z: PATIO.z, radius: 10, phi: 1.0, theta: 0.35 }),
@@ -68,8 +80,8 @@ ${BEDS.map(([x0, x1, z0, z1]) => rect(x0, z0, x1 - x0, z1 - z0, "#6b4a2e")).join
 ${rect(hx0, hz0, H.w, H.d, "#e9e2d2", 'stroke="#5c6b5a" stroke-width=".4"')}
 ${rect(-PORCH_W / 2, H.front, PORCH_W, PORCH, "#d5cbb6", wall)}
 ${rect(B.x0, hz0 - B.d, B.x1 - B.x0, B.d, "#cfd6cf", wall)}
-<path d="M-1 ${hz0}V${H.front}M1 ${hz0}V${H.front}M${hx0} -12.4H-1M1 -12.4H${hx0 + H.w}M3.8 ${hz0}V-12.4" ${wall}/>
-${[-1, 1].map((s) => rect(s > 0 ? 1.06 : -2.45, -13.05, 1.39, 1.2, "#b5523c")).join("")}
+<path d="M-1 ${hz0}V-10.6M-1.76 -10.6V${H.front}M1 ${hz0}V${H.front}M${hx0} -10.6H-0.5M0.7 -10.6H${hx0 + H.w}M${hx0} -15.4H-1M1 -15.4H${hx0 + H.w}M4 ${hz0}V-15.4" ${wall}/>
+${[-1, 1].map((s) => rect(s * 2.8 - 0.98, -11.1, 1.96, 1.0, "#b5523c")).join("")}
 ${rect(G.x - G.w / 2, G.z - G.d / 2, G.w, G.d, "#e2d8c4", 'stroke="#5c6b5a" stroke-width=".4"')}
 ${TOWERS.map((t) => rect(t.x - 0.6, t.z - 0.5, 1.2, 1, "#f2f0ea", 'stroke="#3f8fb8" stroke-width=".3"')).join("")}
 ${rect(36.6, 25.4, 3.8, 2.2, "#f2f0ea", 'stroke="#3f8fb8" stroke-width=".4" transform="rotate(-20 38.5 26.5)"')}

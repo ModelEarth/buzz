@@ -27,18 +27,25 @@ The garden on the home page is a WebGPU scene (three.js `WebGPURenderer`, which 
 isn't there), made to match the realism of the Heritage Grove episode rather than a cartoon. A craftsman bungalow sits
 in a lawn that rolls out into wildflower meadows and woods, under a physical sky:
 
-- The bungalow: narrow and deep under a front gable, its ridge running front to back, with shingle siding, bargeboards
-  and knee braces. A deep porch across the front, set in under the gable's roofline, on stone piers with tapered
-  columns, under a lower, flatter roof of its own, with rockers and a swing; and a screened porch on the back. Two red
-  brick chimneys rise either side of the center hall, in the walls between the front rooms and the back ones, with a
-  fireplace into every room they stand between, upstairs and down: eight in all, and a door beside each chimney joins
-  its two rooms. Downstairs: a living room with a coffee table set for checkers and cards, and a bedroom, at the front;
-  at the back, a kitchen of vintage-colored appliances that are modern inside (each one is in the Shop), a bathroom with
-  the washer and dryer off the hall, and in the corner a second bathroom with a clawfoot tub, reached only from the
-  bedroom. Upstairs, four rooms (a children's room, a guest room, an art and sewing room, a reading and music room),
-  each opening out to a wide gabled dormer, two on each side of the ridge. Come in close, or pick a room from the
-  hotspots, and the roof lifts away to show them. With My Desktop's menu closed, the number keys fly into the rooms
-  (1 to 4 downstairs, 5 to 8 upstairs, 9 the screened porch, 0 the front porch); with it open, they open its tabs.
+- The bungalow: narrow and deep under a front gable, its ridge running front to back, with horizontal lap siding in a darker tan, bargeboards
+  and knee braces, and clear windows that show the rooms inside. A deep porch across the front, set in under the
+  gable's roofline, on stone piers with tapered columns, under a lower, flatter roof of its own, with rockers and a
+  swing; and a screened porch on the back. The front door, beside a square of stained glass, opens into a red entrance
+  room as wide as the living room's fireplace allows, with a white-cased doorway back into the hall. Each side of the center hall has three rooms, front, center and back, on
+  both floors. Two red brick chimneys rise either side of the hall, in the walls between the front and center rooms,
+  with a wide fireplace into each of those rooms, upstairs and down: eight in all; downstairs, a door beside each
+  chimney joins its two rooms. Downstairs on the west: a living room with a coffee table set for checkers and cards, a
+  dining room with a table for six, and at the back a kitchen of vintage-colored appliances that are modern inside
+  (each one is in the Shop). On the east: a study, the bedroom, and at the back a bathroom with the washer and dryer
+  off the hall and, in the corner, a second bathroom with a clawfoot tub, reached only from the bedroom. Upstairs, a
+  children's room, a sewing room and an art studio on the west; a guest room, a reading and music room and two bathrooms
+  over the two below on the east, the corner one reached from the music room. Each room has its own color: downstairs a light blue living room, a tan dining
+  room, a white kitchen, a study in purple and tan floral wallpaper, a yellow bedroom and a deep red hall; upstairs bright yellow,
+  coral, lime, lavender, teal and aqua off a tangerine hall. Each fireplace is centered on its chimney under a long mantel, faced below it in a mosaic of the room's color with
+  brighter colors and flecks of gold mixed in. The front and back rooms open out to wide gabled dormers, two on each side of the
+  ridge; skylights light the center ones. Come in close, or pick a room from the hotspots, and the roof lifts away to
+  show them. With My Desktop's menu closed, the number keys fly into the rooms (1 to 6 the rooms downstairs, 7 and 8
+  the west and east sides upstairs, 9 the screened porch, 0 the front porch); with it open, they open its tabs.
 - A long drive down to the road, which meets a crossroads, and a detached garage where the bots charge on their pads and
   are serviced at a workbench and lift.
 - A kitchen garden in the middle of the front yard: 24 raised beds, six across and four deep either side of a middle path,

@@ -6,6 +6,7 @@ import type { WorldKind } from "./catalog";
 import type { SeasonTheme } from "./seasons";
 import type { WorldObject } from "./store";
 import { MAT, TEX, Batch, M, lathe, rng, windowMat, shadow } from "./world-kit";
+import { GLASS } from "./world-home";
 import { BACK_PORCH, DRIVE, GARAGE, HOUSE, PORCH, LAKE_Y, OUTFLOW, PATIO, POND, REACH, STREAM, TOWERS, BEDS, groundColors, heightAt, lineDist, makeGround, makeMountains, roadDist, waterMaterial } from "./world-land";
 import { FOLIAGE, FOLIAGE_SEASON, HEDGE, bedPlanting, broadleaf, conifer, farForest, farLeaf, meadow, treePlan, type TreeType } from "./world-nature";
 import { CONDENSE, GLOW, bench, birdbath, buildEstate, fountain, lamp, pond, summerhouse, waterStand, type Estate } from "./world-estate";
@@ -513,6 +514,7 @@ export class WorldScene {
     for (const b of this.estate.blooms) b.visible = blooming;
     if (this.estate.umbrella) this.estate.umbrella.visible = blooming;
     windowMat().emissiveIntensity = night ? 2.4 : theme.id === "winter" ? 0.5 : theme.id === "fall" ? 0.3 : 0.05;
+    GLASS().emissiveIntensity = night ? 0.5 : 0;
     GLOW.emissiveIntensity = night ? 3.2 : 0.15;
     CONDENSE.emissiveIntensity = night ? 2.6 : 1.2;
     MAT.accent().emissiveIntensity = night ? 2.4 : 1.2;
