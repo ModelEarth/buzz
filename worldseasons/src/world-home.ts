@@ -566,15 +566,16 @@ function bungalow(home: Home) {
   // and a cased doorway at its west end into the dining room.
   const LW = -2.06, HW = -0.8, HE = 1.3; // the living room's east wall; the hall's west and east walls
   walled(inside, "z", HW, zb, XF, fl, top, [{ a: -18.4, b: -17.4, lo: fl, hi: fl + 2.1 }], P, 0.12, 0);
-  // The living room's east wall is thicker, into the room, to hold a pocket door: a wide, tall doorway, the door
-  // sliding out of the wall toward the front to close it.
-  const LW2 = LW - 0.05, PD = [-8.0, -5.9] as const, pdTop = fl + 2.5;
-  walled(inside, "z", LW2, XF, zf, fl, top, [{ a: PD[0], b: PD[1], lo: fl, hi: pdTop }], P, 0.22, 0);
+  walled(inside, "z", LW, XF, zf, fl, top, [{ a: -7.4, b: -5.9, lo: fl, hi: fl + 2.3 }], P, 0.12, 0); // the living room's east wall, a doorway to the entrance
+  // The living room's far wall, to the dining room, is thicker, into the room, to hold a pocket door: a wide, tall
+  // doorway, the door sliding out of the wall from the left to close it, its pocket running into the outside wall.
+  const XF2 = XF + 0.05, PD = [-5.44, -4.45] as const, pdTop = fl + 2.5;
+  walled(inside, "x", XF2, x0, LW, fl, top, [{ a: PD[0], b: PD[1], lo: fl, hi: pdTop }], P, 0.22, 0);
   const HD = [-0.4, 0.9] as const, hdTop = fl + 2.2; // the doorway from the entrance room into the hall
   const ED = [-1.805, -1.055] as const, edTop = fl + 2.1; // the doorway from the entrance room into the dining room, room for its casing either side
   walled(inside, "x", XF, HW, HE, fl, top, [{ a: HD[0], b: HD[1], lo: fl, hi: hdTop }], P, 0.12, 0);
   walled(inside, "z", HE, zb, zf, fl, top, [{ a: -16.5, b: -15.6, lo: fl, hi: fl + 2.1 }, { a: -13.6, b: -12.7, lo: fl, hi: fl + 2.1 }, { a: -7.1, b: -6.2, lo: fl, hi: fl + 2.1 }], P, 0.12, 0);
-  walled(inside, "x", XF, x0, HW, fl, top, [{ a: -5.25, b: -4.45, lo: fl, hi: fl + 2.1 }, { a: ED[0], b: ED[1], lo: fl, hi: edTop }], P, 0.12, 0); // living room and entrance to dining room
+  walled(inside, "x", XF, LW, HW, fl, top, [{ a: ED[0], b: ED[1], lo: fl, hi: edTop }], P, 0.12, 0); // the entrance to the dining room
   walled(inside, "x", XF, HE, x1, fl, top, [{ a: 4.3, b: 5.1, lo: fl, hi: fl + 2.1 }], P, 0.12, 0); // study to bedroom
   walled(inside, "x", XR, x0, HW, fl, top, [{ a: -6.05, b: -5.15, lo: fl, hi: fl + 2.2 }, { a: -2.17, b: -0.94, lo: fl, hi: fl + 2.2 }], P, 0.12, 0); // dining room to kitchen, at its west end; the closet's opening
   walled(inside, "x", XR, HE, x1, fl, top, [{ a: 4.82, b: 5.58, lo: fl, hi: fl + 2.1 }], P, 0.12, 0); // bedroom to its bathroom, centered on the bath
@@ -592,7 +593,7 @@ function bungalow(home: Home) {
   // The living room's corner by the chimney is closed off by a wall at 45°, in the room's blue, just hiding the stack;
   // its fireplace spans that wall.
   {
-    const cx = LW2 - 0.11, cz = XF + 0.06, dd = 1.5, n = Math.SQRT1_2; // the corner's inside, and how far the wall runs along each side, just clear of the stack
+    const cx = LW - 0.06, cz = XF2 + 0.11, dd = 1.5, n = Math.SQRT1_2; // the corner's inside, and how far the wall runs along each side, just clear of the stack
     const mxw = cx - dd / 2, mzw = cz + dd / 2; // the middle of the angled wall's face
     inside.add(new THREE.BoxGeometry(dd * Math.SQRT2 + 0.1, top - fl, 0.1), paint(0xbcd9ee), M(mxw + n * 0.05, (fl + top) / 2, mzw - n * 0.05, 0, -Math.PI / 4, 0));
     // A cap over the closed-off corner at the ceiling, so the stack stays hidden from above too.
@@ -605,12 +606,12 @@ function bungalow(home: Home) {
   const ext = (along: "x" | "z", at: number) => (along === "x" ? at === zb || at === zf : at === x0 || at === x1);
   const skin = (b: Batch, rooms: [number, number, number, number, THREE.Material][], y0: number, y1: number) => {
     for (const [ax, bx, az, bz, mat] of rooms) {
-      const ht = (along: "x" | "z", at: number) => (ext(along, at) || (along === "z" && Math.abs(at - LW2) < 0.01) ? 0.11 : 0.06);
+      const ht = (along: "x" | "z", at: number) => (ext(along, at) || (along === "x" && Math.abs(at - XF2) < 0.01) ? 0.11 : 0.06);
       const sides: ["x" | "z", number, number, number, number][] = [["x", az, ax, bx, 1], ["x", bz, ax, bx, -1], ["z", ax, az, bz, 1], ["z", bx, az, bz, -1]];
       for (const [along, at, a, bb, dir] of sides) {
         const perp = along === "x" ? "z" : "x", lo = a + ht(perp, a), hi = bb - ht(perp, bb);
         const holes = plan
-          .filter((w) => w.along === along && Math.abs(w.at - at) < 0.01 && w.b > a && w.a < bb)
+          .filter((w) => w.along === along && Math.abs(w.at - at) < 0.06 && w.b > a && w.a < bb) // the thicker far wall's holes reach the dining room's side too
           .flatMap((w) => w.holes)
           .filter((h) => h.b > lo && h.a < hi)
           .map((h) => ({ ...h, a: Math.max(h.a, lo), b: Math.min(h.b, hi) }));
@@ -619,7 +620,7 @@ function bungalow(home: Home) {
     }
   };
   skin(inside, [
-    [x0, LW2, XF, zf, paint(0xbcd9ee)], // the living room, light blue
+    [x0, LW, XF2, zf, paint(0xbcd9ee)], // the living room, light blue
     [x0, HW, XR, XF, paint(0xc29f6e)], // the dining room, tan
     [x0, HW, zb, XR, paint(0xf6f3ec)], // the kitchen, white
     [HE, x1, XF, zf, MATS.floral()], // the study, purple and tan floral paper
@@ -627,7 +628,7 @@ function bungalow(home: Home) {
     [HE, 4.0, zb, XR, paint(0xcfe7e2)], // the bathroom and laundry, pale aqua
     [4.0, x1, zb, XR, paint(0xf2e6be)], // the corner bathroom, butter
     [HW, HE, zb, XF, paint(0x5a1618)], // the hall, a deep dark red
-    [LW2, HE, XF, zf, paint(0x5a1618)], // the entrance room, the same red
+    [LW, HE, XF, zf, paint(0x5a1618)], // the entrance room, the same red
   ], fl, top);
   // Every doorway off the hall and the entrance is cased in white, both faces: jambs and a head standing proud of the
   // wall.
@@ -641,7 +642,8 @@ function bungalow(home: Home) {
   cased("x", XF, HD[0], HD[1], hdTop, 0.1);
   cased("x", XF, ED[0], ED[1], edTop);
   cased("z", HW, -18.4, -17.4, fl + 2.1); // to the kitchen
-  cased("z", LW2, PD[0], PD[1], pdTop, 0.08, 0.32); // to the living room, its pocket door's opening
+  cased("z", LW, -7.4, -5.9, fl + 2.3); // to the living room
+  cased("x", XF2, PD[0], PD[1], pdTop, 0.08, 0.32); // the living room to the dining room, its pocket door's opening
   for (const [a, b] of [[-16.5, -15.6], [-13.6, -12.7], [-7.1, -6.2]]) cased("z", HE, a, b, fl + 2.1); // to the bath, the bedroom, the study
   // An open closet in the dining room, on the east end of its back wall: no door, the opening cased in white, its back
   // set into the kitchen (white on the kitchen's side, tan within), and wooden shelves across it.
@@ -1018,17 +1020,17 @@ function bungalow(home: Home) {
 
   const shellG = shell.build(), frontG = front.build(), roofG = roofB.build(), insideG = inside.build(true, true), atticG = attic.build(), backG = back.build();
   {
-    // The living room's pocket door: white, six panels a side, sliding toward the front out of the wall to close.
+    // The living room's pocket door: white, six panels a side, sliding out of the far wall from the left to close.
     const pd = new Batch(), w = PD[1] - PD[0] + 0.02, h = pdTop - fl - 0.01, white = std({ color: 0xf8f6f0, roughness: 0.5 }), inset = std({ color: 0xe6e0d2, roughness: 0.5 });
-    pd.add(new THREE.BoxGeometry(0.04, h, w), white, M(0, h / 2, 0));
+    pd.add(new THREE.BoxGeometry(w, h, 0.04), white, M(0, h / 2, 0));
     for (const side of [-1, 1]) for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++)
-      pd.add(new THREE.BoxGeometry(0.012, h * 0.36, w / 3 - 0.16), inset, M(side * 0.024, h * (0.27 + j * 0.46), -w / 3 + (i * w) / 3));
-    pd.add(new THREE.BoxGeometry(0.05, 0.16, 0.03), MAT.brass(), M(0, 1.0, w / 2 - 0.06)); // the pull at its leading edge
+      pd.add(new THREE.BoxGeometry(w / 3 - 0.16, h * 0.36, 0.012), inset, M(-w / 3 + (i * w) / 3, h * (0.27 + j * 0.46), side * 0.024));
+    pd.add(new THREE.BoxGeometry(0.03, 0.16, 0.05), MAT.brass(), M(w / 2 - 0.06, 1.0, 0)); // the pull at its leading edge
     const door = pd.build();
     door.name = "pocket-door";
     insideG.add(door);
     const shut = (PD[0] + PD[1]) / 2 + 0.01, away = shut - (PD[1] - PD[0]);
-    home.movers.push(mover((t) => door.position.set(LW2, fl, away + (shut - away) * t), 1.6, 3));
+    home.movers.push(mover((t) => door.position.set(away + (shut - away) * t, fl, XF2), 1.6, 3));
   }
   frontG.name = "front";
   roofG.name = "roof";

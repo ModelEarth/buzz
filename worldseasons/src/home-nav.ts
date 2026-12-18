@@ -80,7 +80,7 @@ ${BEDS.map(([x0, x1, z0, z1]) => rect(x0, z0, x1 - x0, z1 - z0, "#6b4a2e")).join
 ${rect(hx0, hz0, H.w, H.d, "#e9e2d2", 'stroke="#5c6b5a" stroke-width=".4"')}
 ${rect(-PORCH_W / 2, H.front, PORCH_W, PORCH, "#d5cbb6", wall)}
 ${rect(B.x0, hz0 - B.d, B.x1 - B.x0, B.d, "#cfd6cf", wall)}
-<path d="M-0.8 ${hz0}V-10.6M-2.06 -10.6V${H.front}M1.3 ${hz0}V${H.front}M${hx0} -10.6H-1.805M-1.055 -10.6H-0.4M0.9 -10.6H${hx0 + H.w}M${hx0} -15.4H-6.05M-5.15 -15.4H-0.8M1.3 -15.4H${hx0 + H.w}M4 ${hz0}V-15.4" ${wall}/>
+<path d="M-0.8 ${hz0}V-10.6M-2.06 -10.6V-7.4M-2.06 -5.9V${H.front}M1.3 ${hz0}V${H.front}M${hx0} -10.6H-5.44M-4.45 -10.6H-1.805M-1.055 -10.6H-0.4M0.9 -10.6H${hx0 + H.w}M${hx0} -15.4H-6.05M-5.15 -15.4H-0.8M1.3 -15.4H${hx0 + H.w}M4 ${hz0}V-15.4" ${wall}/>
 ${[-1, 1].map((s) => rect(s * 2.8 - 0.98, -11.1, 1.96, 1.0, "#b5523c")).join("")}
 ${rect(G.x - G.w / 2, G.z - G.d / 2, G.w, G.d, "#e2d8c4", 'stroke="#5c6b5a" stroke-width=".4"')}
 ${TOWERS.map((t) => rect(t.x - 0.6, t.z - 0.5, 1.2, 1, "#f2f0ea", 'stroke="#3f8fb8" stroke-width=".3"')).join("")}
