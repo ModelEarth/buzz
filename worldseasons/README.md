@@ -1,6 +1,6 @@
 # WorldSeasons
 
-A Buzz plugin of plugins for shoppers, gardeners and the merchant sellers and gardening crews, human and bot agents alike,
+A Buzz plugin of plugins for shoppers, and for the gardening crews and retailers, human and bot agents alike,
 who support them. It began as a full-screen kiosk for seniors and their caregivers, and that use is still here as
 **CareCraft for Seniors**. `#fullscreen` spans the window with a 3D garden whose sky, light, trees, ground and weather
 follow the season. The crew of agents answers by voice or text.
