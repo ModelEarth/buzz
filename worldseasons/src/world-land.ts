@@ -19,6 +19,8 @@ export const PORCH_W = 9.2;
 export const BACK_PORCH = { x0: -3, x1: 3, d: 3.4 };
 /** The detached garage, where the bots are serviced and charged. Its doors face south. */
 export const GARAGE = { x: 15.5, z: -12.5, w: 7.4, d: 8.2 };
+/** The trampoline in the backyard, west of the screened porch, between the house and the woods. */
+export const TRAMPOLINE = { x: -6.2, z: -24.6, r: 1.9 };
 export const LAKE_Y = -15.5;
 
 type P2 = readonly [number, number];

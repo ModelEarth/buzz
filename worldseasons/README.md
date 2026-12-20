@@ -30,8 +30,8 @@ in a lawn that rolls out into wildflower meadows and woods, under a physical sky
 - The bungalow: narrow and deep under a front gable, its ridge running front to back, with horizontal lap siding in a darker tan, bargeboards
   and knee braces, and clear windows that show the rooms inside. A deep porch across the front, set in under the
   gable's roofline, on stone piers with tapered columns, under a lower, flatter roof of its own, with rockers and a
-  swing; and a screened porch on the back. The front door, beside a square of stained glass, opens into a red entrance
-  room, with white-cased doorways back into the hall and into the dining room, where an open closet of wooden
+  swing; and a screened porch on the back, with a trampoline in the backyard beyond it. The front door, beside a square of stained glass, opens into a red entrance
+  room, with white-cased doorways back into the hall, into the living room and into the dining room, where an open closet of wooden
   shelves is set back into the kitchen wall. Each side of the center hall has three rooms, front, center and back, on
   both floors. Two red brick chimneys rise either side of the hall, in the walls between the front and center rooms,
   with a wide fireplace into each of those rooms, upstairs and down: eight in all; downstairs, a door beside each
@@ -73,7 +73,7 @@ CloudRoot's project builder (`project/builder/`) carries the same choices, so fu
 
 | In WorldSeasons | From | What it does here |
 | --- | --- | --- |
-| World Builder | Goals worlds (`worlds-plugin`) | The 3D garden: place trees, flowers, benches, ponds and caretaker bots by tapping the ground, or ask Juniper |
+| World Builder | Goals worlds (`worlds-plugin`) | The 3D garden: place trees, flowers, benches, ponds, trampolines and caretaker bots by tapping the ground anywhere in the scene, one each time it's chosen (hold ⌘ to place more), or ask Juniper |
 | Café | new | Drinks served in a tall cup, which appears on the garden's patio table |
 | Caregiver / Customers | new | "I'm doing well", "Please call me", "I need help", messages, pictures and order approvals |
 | Cup Counter | Counter (`block/buzz-app`) | Cups enjoyed today, filled by every drink that's delivered |

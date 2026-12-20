@@ -89,10 +89,10 @@ function lt(e) {
 function ut(e) {
 	return 2 ** Math.ceil(Math.log(e) / Math.LN2);
 }
-function dt(e) {
+function w(e) {
 	return 2 ** Math.floor(Math.log(e) / Math.LN2);
 }
-function w(e, t, n, r, i) {
+function T(e, t, n, r, i) {
 	let a = Math.cos, o = Math.sin, s = a(n / 2), c = o(n / 2), l = a((t + r) / 2), u = o((t + r) / 2), d = a((t - r) / 2), f = o((t - r) / 2), p = a((r - t) / 2), m = o((r - t) / 2);
 	switch (i) {
 		case "XYX":
@@ -116,7 +116,7 @@ function w(e, t, n, r, i) {
 		default: console.warn("THREE.MathUtils: .setQuaternionFromProperEuler() encountered an unknown order: " + i);
 	}
 }
-function T(e, t) {
+function dt(e, t) {
 	switch (t.constructor) {
 		case Float32Array: return e;
 		case Uint32Array: return e / 4294967295;
@@ -161,10 +161,10 @@ var pt = {
 	radToDeg: ct,
 	isPowerOfTwo: lt,
 	ceilPowerOfTwo: ut,
-	floorPowerOfTwo: dt,
-	setQuaternionFromProperEuler: w,
+	floorPowerOfTwo: w,
+	setQuaternionFromProperEuler: T,
 	normalize: ft,
-	denormalize: T
+	denormalize: dt
 }, E = class e {
 	constructor(t = 0, n = 0) {
 		e.prototype.isVector2 = !0, this.x = t, this.y = n;
@@ -3024,35 +3024,35 @@ var _r = /*@__PURE__*/ new D(), vr = /*@__PURE__*/ new E(), yr = 0, br = class {
 	}
 	getComponent(e, t) {
 		let n = this.array[e * this.itemSize + t];
-		return this.normalized && (n = T(n, this.array)), n;
+		return this.normalized && (n = dt(n, this.array)), n;
 	}
 	setComponent(e, t, n) {
 		return this.normalized && (n = ft(n, this.array)), this.array[e * this.itemSize + t] = n, this;
 	}
 	getX(e) {
 		let t = this.array[e * this.itemSize];
-		return this.normalized && (t = T(t, this.array)), t;
+		return this.normalized && (t = dt(t, this.array)), t;
 	}
 	setX(e, t) {
 		return this.normalized && (t = ft(t, this.array)), this.array[e * this.itemSize] = t, this;
 	}
 	getY(e) {
 		let t = this.array[e * this.itemSize + 1];
-		return this.normalized && (t = T(t, this.array)), t;
+		return this.normalized && (t = dt(t, this.array)), t;
 	}
 	setY(e, t) {
 		return this.normalized && (t = ft(t, this.array)), this.array[e * this.itemSize + 1] = t, this;
 	}
 	getZ(e) {
 		let t = this.array[e * this.itemSize + 2];
-		return this.normalized && (t = T(t, this.array)), t;
+		return this.normalized && (t = dt(t, this.array)), t;
 	}
 	setZ(e, t) {
 		return this.normalized && (t = ft(t, this.array)), this.array[e * this.itemSize + 2] = t, this;
 	}
 	getW(e) {
 		let t = this.array[e * this.itemSize + 3];
-		return this.normalized && (t = T(t, this.array)), t;
+		return this.normalized && (t = dt(t, this.array)), t;
 	}
 	setW(e, t) {
 		return this.normalized && (t = ft(t, this.array)), this.array[e * this.itemSize + 3] = t, this;
@@ -3095,28 +3095,28 @@ var _r = /*@__PURE__*/ new D(), vr = /*@__PURE__*/ new E(), yr = 0, br = class {
 	}
 	getX(e) {
 		let t = gr(this.array[e * this.itemSize]);
-		return this.normalized && (t = T(t, this.array)), t;
+		return this.normalized && (t = dt(t, this.array)), t;
 	}
 	setX(e, t) {
 		return this.normalized && (t = ft(t, this.array)), this.array[e * this.itemSize] = hr(t), this;
 	}
 	getY(e) {
 		let t = gr(this.array[e * this.itemSize + 1]);
-		return this.normalized && (t = T(t, this.array)), t;
+		return this.normalized && (t = dt(t, this.array)), t;
 	}
 	setY(e, t) {
 		return this.normalized && (t = ft(t, this.array)), this.array[e * this.itemSize + 1] = hr(t), this;
 	}
 	getZ(e) {
 		let t = gr(this.array[e * this.itemSize + 2]);
-		return this.normalized && (t = T(t, this.array)), t;
+		return this.normalized && (t = dt(t, this.array)), t;
 	}
 	setZ(e, t) {
 		return this.normalized && (t = ft(t, this.array)), this.array[e * this.itemSize + 2] = hr(t), this;
 	}
 	getW(e) {
 		let t = gr(this.array[e * this.itemSize + 3]);
-		return this.normalized && (t = T(t, this.array)), t;
+		return this.normalized && (t = dt(t, this.array)), t;
 	}
 	setW(e, t) {
 		return this.normalized && (t = ft(t, this.array)), this.array[e * this.itemSize + 3] = hr(t), this;
@@ -3957,7 +3957,7 @@ var Yr = "void main() {\n	gl_Position = projectionMatrix * modelViewMatrix * vec
 	}
 	getComponent(e, t) {
 		let n = this.array[e * this.data.stride + this.offset + t];
-		return this.normalized && (n = T(n, this.array)), n;
+		return this.normalized && (n = dt(n, this.array)), n;
 	}
 	setComponent(e, t, n) {
 		return this.normalized && (n = ft(n, this.array)), this.data.array[e * this.data.stride + this.offset + t] = n, this;
@@ -3976,19 +3976,19 @@ var Yr = "void main() {\n	gl_Position = projectionMatrix * modelViewMatrix * vec
 	}
 	getX(e) {
 		let t = this.data.array[e * this.data.stride + this.offset];
-		return this.normalized && (t = T(t, this.array)), t;
+		return this.normalized && (t = dt(t, this.array)), t;
 	}
 	getY(e) {
 		let t = this.data.array[e * this.data.stride + this.offset + 1];
-		return this.normalized && (t = T(t, this.array)), t;
+		return this.normalized && (t = dt(t, this.array)), t;
 	}
 	getZ(e) {
 		let t = this.data.array[e * this.data.stride + this.offset + 2];
-		return this.normalized && (t = T(t, this.array)), t;
+		return this.normalized && (t = dt(t, this.array)), t;
 	}
 	getW(e) {
 		let t = this.data.array[e * this.data.stride + this.offset + 3];
-		return this.normalized && (t = T(t, this.array)), t;
+		return this.normalized && (t = dt(t, this.array)), t;
 	}
 	setXY(e, t, n) {
 		return e = e * this.data.stride + this.offset, this.normalized && (t = ft(t, this.array), n = ft(n, this.array)), this.data.array[e + 0] = t, this.data.array[e + 1] = n, this;
@@ -24780,7 +24780,11 @@ var X = {
 	z: -12.5,
 	w: 7.4,
 	d: 8.2
-}, KM = -15.5, qM = [
+}, KM = {
+	x: -6.2,
+	z: -24.6,
+	r: 1.9
+}, qM = -15.5, JM = [
 	[-15.6, -17.4],
 	[-16.8, -13.5],
 	[-17.2, -9],
@@ -24789,28 +24793,28 @@ var X = {
 	[-16.6, 4.2],
 	[-15.4, 8.2],
 	[-15, 11.2]
-], JM = [
+], YM = [
 	[-15.8, 15.2],
 	[-17.6, 20],
 	[-17, 26],
 	[-19.5, 33],
 	[-18, 42],
 	[-21, 54]
-], YM = [
+], XM = [
 	[9.2, 13.2],
 	[8, 12.6],
 	[6.6, 12.2]
-], XM = {
+], ZM = {
 	x: -15,
 	z: 12.8,
 	r: 2.4
-}, ZM = [{
+}, QM = [{
 	x: -15.2,
 	z: -18.6
 }, {
 	x: 10.2,
 	z: 14.2
-}], QM = [
+}], $M = [
 	[15.5, -7.6],
 	[15.8, -2],
 	[17.6, 4.5],
@@ -24818,21 +24822,21 @@ var X = {
 	[28.5, 16.5],
 	[36, 20],
 	[43, 21.5]
-], $M = 46.5, eN = [
+], eN = 46.5, tN = [
 	[0, -.8],
 	[0, 1.9],
 	[6.5, 2],
 	[11.5, 2.7],
 	[16.6, 2.4]
-], tN = {
+], nN = {
 	x: -9.8,
 	z: .8,
 	r: 2.9
-}, nN = [
+}, rN = [
 	[0, 1],
 	[-4, 1.1],
 	[-7.4, .9]
-], rN = (() => {
+], iN = (() => {
 	let e = [
 		-5.7,
 		-3.8,
@@ -24852,7 +24856,7 @@ var X = {
 		t,
 		t + 1.8
 	]));
-})(), iN = [[0, 1.9], [0, 13.6]], aN = [
+})(), aN = [[0, 1.9], [0, 13.6]], oN = [
 	[
 		-4.6,
 		-1.9,
@@ -24884,60 +24888,60 @@ var X = {
 		-10.2
 	]
 ];
-function oN(e, t, n, r, i, a) {
+function sN(e, t, n, r, i, a) {
 	let o = i - n, s = a - r, c = TM(((e - n) * o + (t - r) * s) / (o * o + s * s || 1));
 	return Math.hypot(e - n - o * c, t - r - s * c);
 }
-function sN(e, t, n) {
+function cN(e, t, n) {
 	let r = Infinity;
-	for (let i = 0; i < n.length - 1; i++) r = Math.min(r, oN(e, t, n[i][0], n[i][1], n[i + 1][0], n[i + 1][1]));
+	for (let i = 0; i < n.length - 1; i++) r = Math.min(r, sN(e, t, n[i][0], n[i][1], n[i + 1][0], n[i + 1][1]));
 	return r;
 }
-var cN = (e, t, n, r, i, a) => Math.max(n - e, e - r, i - t, t - a), lN = (e, t) => Math.min(Math.abs(e - $M), Math.abs(t - 74));
-function uN(e, t) {
-	let n = Math.min(sN(e, t, eN) - .75, sN(e, t, nN) - .6, sN(e, t, iN) - .6, Math.hypot(e - tN.x, t - tN.z) - tN.r);
-	return n = Math.min(n, cN(e, t, -1.7, 1.7, -1.4, .4), cN(e, t, WM.x1 - .2, WM.x1 + 1.4, X.z - X.d / 2 - WM.d + .2, X.z - X.d / 2 - .8)), 1 - wM(-.1, .1, n);
-}
+var lN = (e, t, n, r, i, a) => Math.max(n - e, e - r, i - t, t - a), uN = (e, t) => Math.min(Math.abs(e - eN), Math.abs(t - 74));
 function dN(e, t) {
-	return 1 - wM(-.15, .15, Math.min(sN(e, t, QM) - 1.7, cN(e, t, GM.x - 3.6, GM.x + 3.6, GM.z + GM.d / 2, GM.z + GM.d / 2 + 3)));
+	let n = Math.min(cN(e, t, tN) - .75, cN(e, t, rN) - .6, cN(e, t, aN) - .6, Math.hypot(e - nN.x, t - nN.z) - nN.r);
+	return n = Math.min(n, lN(e, t, -1.7, 1.7, -1.4, .4), lN(e, t, WM.x1 - .2, WM.x1 + 1.4, X.z - X.d / 2 - WM.d + .2, X.z - X.d / 2 - .8)), 1 - wM(-.1, .1, n);
 }
 function fN(e, t) {
-	let n = Infinity;
-	for (let [r, i, a, o] of [...rN, ...aN]) n = Math.min(n, cN(e, t, r, i, a, o));
-	return 1 - wM(-.1, .1, n);
+	return 1 - wM(-.15, .15, Math.min(cN(e, t, $M) - 1.7, lN(e, t, GM.x - 3.6, GM.x + 3.6, GM.z + GM.d / 2, GM.z + GM.d / 2 + 3)));
 }
 function pN(e, t) {
-	let n = 19 + (OM(e * .08 + 3, t * .08, 3) - .5) * 12, r = Math.hypot((e - 1) * .9, t + 2);
-	return TM(wM(n - 3, n + 4, r)) * (1 - uN(e, t)) * (1 - dN(e, t)) * wM(3.5, 6, lN(e, t));
+	let n = Infinity;
+	for (let [r, i, a, o] of [...iN, ...oN]) n = Math.min(n, lN(e, t, r, i, a, o));
+	return 1 - wM(-.1, .1, n);
 }
 function mN(e, t) {
+	let n = 19 + (OM(e * .08 + 3, t * .08, 3) - .5) * 12, r = Math.hypot((e - 1) * .9, t + 2);
+	return TM(wM(n - 3, n + 4, r)) * (1 - dN(e, t)) * (1 - fN(e, t)) * wM(3.5, 6, uN(e, t));
+}
+function hN(e, t) {
 	let n = .45 * Math.sin(e * .07 + 1.1) * Math.cos(t * .06 - .4) + (OM(e * .03 + 9, t * .03 - 2, 4) - .5) * 2.4;
 	n -= 1.4 * Math.exp(-((e - 2) ** 2 + (t + 3) ** 2) / 2888), n += 16 * wM(-25, -170, t) + 32 * wM(-170, -650, t), n -= 21 * wM(45, 300, t) * (1 - .5 * wM(500, 1400, Math.abs(e)));
 	let r = Math.hypot(e, t);
 	return n += (OM(e * .008, t * .008, 5) - .5) * 80 * wM(90, 600, r) + 22 * wM(120, 700, Math.abs(e)) * wM(-100, 200, t), n < -14 && (n = -14 - (-14 - n) * .4), n;
 }
-var hN = mN(X.x, X.z + 2) + .05, gN = mN(GM.x, GM.z + 3) + .05;
-function _N(e, t) {
-	let n = mN(e, t), r = 1 - wM(0, 5, cN(e, t, X.x - X.w / 2 - 1, X.x + X.w / 2 + 1, X.z - X.d / 2 - WM.d - 1.6, X.front + HM + 1.8));
-	n += (hN - n) * r;
-	let i = 1 - wM(0, 5, cN(e, t, GM.x - GM.w / 2 - 1, GM.x + GM.w / 2 + 1, GM.z - GM.d / 2 - 1, GM.z + GM.d / 2 + 3));
-	n += (gN - n) * i;
-	let a = lN(e, t);
+var gN = hN(X.x, X.z + 2) + .05, _N = hN(GM.x, GM.z + 3) + .05;
+function vN(e, t) {
+	let n = hN(e, t), r = 1 - wM(0, 5, lN(e, t, X.x - X.w / 2 - 1, X.x + X.w / 2 + 1, X.z - X.d / 2 - WM.d - 1.6, X.front + HM + 1.8));
+	n += (gN - n) * r;
+	let i = 1 - wM(0, 5, lN(e, t, GM.x - GM.w / 2 - 1, GM.x + GM.w / 2 + 1, GM.z - GM.d / 2 - 1, GM.z + GM.d / 2 + 3));
+	n += (_N - n) * i;
+	let a = uN(e, t);
 	if (a < 12) {
-		let r = Math.abs(e - 46.5) < Math.abs(t - 74) ? mN($M, t) * .5 + mN(49.5, t) * .25 + mN(43.5, t) * .25 : mN(e, 74) * .5 + mN(e, 77) * .25 + mN(e, 71) * .25;
+		let r = Math.abs(e - 46.5) < Math.abs(t - 74) ? hN(eN, t) * .5 + hN(49.5, t) * .25 + hN(43.5, t) * .25 : hN(e, 74) * .5 + hN(e, 77) * .25 + hN(e, 71) * .25;
 		n += (r - n) * (1 - wM(4, 12, a));
 	}
-	let o = Math.min(sN(e, t, qM), sN(e, t, JM));
+	let o = Math.min(cN(e, t, JM), cN(e, t, YM));
 	o < 1.4 && (n -= .36 * (1 - wM(.25, 1.4, o)));
-	let s = sN(e, t, YM);
+	let s = cN(e, t, XM);
 	s < .9 && (n -= .2 * (1 - wM(.15, .9, s)));
-	let c = Math.hypot(e - XM.x, t - XM.z);
-	return c < XM.r + 1.2 && (n -= .45 * (1 - wM(XM.r - .8, XM.r + 1.2, c))), n;
+	let c = Math.hypot(e - ZM.x, t - ZM.z);
+	return c < ZM.r + 1.2 && (n -= .45 * (1 - wM(ZM.r - .8, ZM.r + 1.2, c))), n;
 }
-function vN(e, t) {
-	return _N(e, t) + .12;
+function yN(e, t) {
+	return vN(e, t) + .12;
 }
-var yN = {
+var bN = {
 	lawn: mM(new cr(5208626)),
 	lawnDry: mM(new cr(7309884)),
 	meadow: mM(new cr(7178048)),
@@ -24948,22 +24952,22 @@ var yN = {
 	rock: mM(new cr(9078135)),
 	snow: mM(0)
 };
-function bN() {
-	let e = new Ob({ roughness: .92 }), t = Ij("zoneA", "vec4"), n = Ij("zoneB", "vec4"), r = yN, i = uM(-.2, .2, lM(sM.x.mul(.62).add(sM.z.mul(.08)))).mul(.04).add(.98), a = Zj(r.lawn, r.lawnDry, n.w).mul(i).mul(t.x).add(r.meadow.mul(t.y)).add(r.gravel.mul(t.z)).add(r.soil.mul(t.w)).add(r.paving.mul(n.x)).add(r.forest.mul(n.y)).add(r.rock.mul(n.z)), o = fM(MM.detail(), sM.xz.mul(.45)).r.mul(.55).add(.62), s = fM(MM.detail(), sM.xz.mul(.021)).r.mul(.5).add(.72);
+function xN() {
+	let e = new Ob({ roughness: .92 }), t = Ij("zoneA", "vec4"), n = Ij("zoneB", "vec4"), r = bN, i = uM(-.2, .2, lM(sM.x.mul(.62).add(sM.z.mul(.08)))).mul(.04).add(.98), a = Zj(r.lawn, r.lawnDry, n.w).mul(i).mul(t.x).add(r.meadow.mul(t.y)).add(r.gravel.mul(t.z)).add(r.soil.mul(t.w)).add(r.paving.mul(n.x)).add(r.forest.mul(n.y)).add(r.rock.mul(n.z)), o = fM(MM.detail(), sM.xz.mul(.45)).r.mul(.55).add(.62), s = fM(MM.detail(), sM.xz.mul(.021)).r.mul(.5).add(.72);
 	a = a.mul(o).mul(s);
 	let c = uM(.55, .9, nM.y);
 	return e.colorNode = Zj(a, yM(.93, .95, .99), r.snow.mul(c)), e.roughnessNode = Zj(Uj(.95), Uj(.8), t.z), e;
 }
-function xN(e, t) {
+function SN(e, t) {
 	let n = e.attributes.position, r = new Float32Array(n.count * 4), i = new Float32Array(n.count * 4);
 	for (let e = 0; e < n.count; e++) {
-		let a = n.getX(e), o = n.getZ(e), s = n.getY(e), c = Math.hypot(a, o), l = 0, u = 0, d = 0, f = 0, p = 0, m = pN(a, o);
+		let a = n.getX(e), o = n.getZ(e), s = n.getY(e), c = Math.hypot(a, o), l = 0, u = 0, d = 0, f = 0, p = 0, m = mN(a, o);
 		if (t && c < 70) {
-			l = dN(a, o), u = uN(a, o) * (1 - l), d = fN(a, o) * (1 - l - u) * .9;
-			let e = Math.min(sN(a, o, qM), sN(a, o, JM), sN(a, o, YM));
+			l = fN(a, o), u = dN(a, o) * (1 - l), d = pN(a, o) * (1 - l - u) * .9;
+			let e = Math.min(cN(a, o, JM), cN(a, o, YM), cN(a, o, XM));
 			d = Math.max(d, (1 - wM(.3, .75, e)) * .9);
 		}
-		f = wM(.5, .62, OM(a * .018 + 3, o * .018 - 7, 4)) * wM(34, 70, c) * wM(7, 14, lN(a, o)), p = wM(30, 60, s) * wM(.55, .75, DM(a * .01, o * .01)), s < -15.1 && (p = Math.max(p, .4), f = 0);
+		f = wM(.5, .62, OM(a * .018 + 3, o * .018 - 7, 4)) * wM(34, 70, c) * wM(7, 14, uN(a, o)), p = wM(30, 60, s) * wM(.55, .75, DM(a * .01, o * .01)), s < -15.1 && (p = Math.max(p, .4), f = 0);
 		let h = Math.max(0, 1 - l - u - d), g = h * m * (1 - f), _ = h * (1 - m) * (1 - f), v = wM(.3, .8, OM(a * .06, o * .06, 3)), y = _ + g + l + d + u + f * h + p || 1;
 		r.set([
 			_ / y,
@@ -24979,12 +24983,12 @@ function xN(e, t) {
 	}
 	e.setAttribute("zoneA", new br(r, 4)), e.setAttribute("zoneB", new br(i, 4));
 }
-function SN() {
-	let e = bN(), t = new Do(240, 240, 360, 360);
+function CN() {
+	let e = xN(), t = new Do(240, 240, 360, 360);
 	t.rotateX(-Math.PI / 2);
 	let n = t.attributes.position;
-	for (let e = 0; e < n.count; e++) n.setY(e, _N(n.getX(e), n.getZ(e)));
-	t.computeVertexNormals(), xN(t, !0);
+	for (let e = 0; e < n.count; e++) n.setY(e, vN(n.getX(e), n.getZ(e)));
+	t.computeVertexNormals(), SN(t, !0);
 	let r = new Wr(t, e);
 	r.receiveShadow = !0;
 	let i = new Do(2400, 2400, 200, 200);
@@ -24992,9 +24996,9 @@ function SN() {
 	let a = i.attributes.position;
 	for (let e = 0; e < a.count; e++) {
 		let t = a.getX(e), n = a.getZ(e), r = Math.max(Math.abs(t), Math.abs(n)) < 118;
-		a.setY(e, _N(t, n) - (r ? 3 : 0));
+		a.setY(e, vN(t, n) - (r ? 3 : 0));
 	}
-	i.computeVertexNormals(), xN(i, !1);
+	i.computeVertexNormals(), SN(i, !1);
 	let o = new Wr(i, e);
 	return o.receiveShadow = !0, {
 		near: r,
@@ -25002,7 +25006,7 @@ function SN() {
 		material: e
 	};
 }
-function CN() {
+function wN() {
 	let e = [], t = [], n = [];
 	for (let n = 0; n <= 22; n++) {
 		let r = n / 22, i = 1300 + r * 1500;
@@ -25023,7 +25027,7 @@ function CN() {
 		roughness: 1
 	}));
 }
-function wN(e = 0, t = .35) {
+function TN(e = 0, t = .35) {
 	let n = new Ab({
 		color: 1915452,
 		roughness: .03,
@@ -25033,7 +25037,7 @@ function wN(e = 0, t = .35) {
 	}), r = pM.mul(.05), i = e ? vM(gM().x.mul(e).sub(pM.mul(.35)), gM().y.mul(.8)) : sM.xz.mul(t).add(vM(r, r.mul(.6)));
 	return n.normalNode = tM(fM(MM.ripple(), i), vM(e ? .5 : .28)), n;
 }
-function TN(e, t) {
+function EN(e, t) {
 	let n = new ga(e.map(([e, t]) => new D(e, 0, t)), !1, "centripetal"), r = Math.max(40, Math.round(n.getLength() * 3)), i = [], a = [], o = [], s = 0, c = n.getPoint(0);
 	for (let e = 0; e <= r; e++) {
 		let l = e / r, u = n.getPoint(l), d = n.getTangent(l);
@@ -25041,7 +25045,7 @@ function TN(e, t) {
 		let f = -d.z, p = d.x, m = t * (.75 + .35 * DM(u.x * .7, u.z * .7));
 		for (let e of [-1, 1]) {
 			let t = u.x + f * m * .5 * e, n = u.z + p * m * .5 * e;
-			i.push(t, vN(u.x, u.z), n), a.push(s / 4, +(e > 0));
+			i.push(t, yN(u.x, u.z), n), a.push(s / 4, +(e > 0));
 		}
 		if (e < r) {
 			let t = e * 2;
@@ -25052,8 +25056,8 @@ function TN(e, t) {
 	return l.setAttribute("position", new wr(i, 3)), l.setAttribute("uv", new wr(a, 2)), l.setIndex(o), l.computeVertexNormals(), l;
 }
 // src/home-nav.ts
-var EN = [
-	AN("Living room", "Living", -3.4, -8.2, "the living room, a coffee table set for checkers by the brick chimney's fireplace", {
+var DN = [
+	jN("Living room", "Living", -3.4, -8.2, "the living room, a coffee table set for checkers by the brick chimney's fireplace", {
 		x: -3.2,
 		z: -8.4,
 		radius: 13,
@@ -25061,7 +25065,7 @@ var EN = [
 		theta: -.6,
 		cut: 2
 	}),
-	AN("Dining room", "Dining", -3.4, -13, "the dining room, a table for six by the fire", {
+	jN("Dining room", "Dining", -3.4, -13, "the dining room, a table for six by the fire", {
 		x: -3.4,
 		z: -13,
 		radius: 12,
@@ -25069,7 +25073,7 @@ var EN = [
 		theta: -.9,
 		cut: 2
 	}),
-	AN("Kitchen", "Kitchen", -3.7, -17.4, "the kitchen at the back, its vintage-colored appliances each in the Shop", {
+	jN("Kitchen", "Kitchen", -3.7, -17.4, "the kitchen at the back, its vintage-colored appliances each in the Shop", {
 		x: -3.7,
 		z: -17.4,
 		radius: 13,
@@ -25077,7 +25081,7 @@ var EN = [
 		theta: -2.5,
 		cut: 2
 	}),
-	AN("Study", "Study", 3.7, -8.2, "the study, with the garden's dashboard on its screen and a chair by the fire", {
+	jN("Study", "Study", 3.7, -8.2, "the study, with the garden's dashboard on its screen and a chair by the fire", {
 		x: 3.6,
 		z: -8.4,
 		radius: 13,
@@ -25085,7 +25089,7 @@ var EN = [
 		theta: .6,
 		cut: 2
 	}),
-	AN("Bedroom", "Bedroom", 3.7, -13, "the downstairs bedroom, with a fireplace and its own bathroom", {
+	jN("Bedroom", "Bedroom", 3.7, -13, "the downstairs bedroom, with a fireplace and its own bathroom", {
 		x: 3.7,
 		z: -13,
 		radius: 12,
@@ -25093,7 +25097,7 @@ var EN = [
 		theta: .9,
 		cut: 2
 	}),
-	AN("Bathrooms and laundry", "Baths", 3.7, -17.4, "a bathroom with the washer and dryer off the hall, and the bedroom's clawfoot bath in the corner", {
+	jN("Bathrooms and laundry", "Baths", 3.7, -17.4, "a bathroom with the washer and dryer off the hall, and the bedroom's clawfoot bath in the corner", {
 		x: 3.6,
 		z: -17.5,
 		radius: 12,
@@ -25101,7 +25105,7 @@ var EN = [
 		theta: .2,
 		cut: 2
 	}),
-	AN("Upstairs, west", "Up west", -3, -12.5, "the children's room, the sewing room and the art studio", {
+	jN("Upstairs, west", "Up west", -3, -12.5, "the children's room, the sewing room and the art studio", {
 		x: -3.2,
 		z: -12.5,
 		radius: 17,
@@ -25109,7 +25113,7 @@ var EN = [
 		theta: -1.3,
 		cut: 1
 	}),
-	AN("Upstairs, east", "Up east", 3, -12.5, "the guest room, the reading and music room, and the two upstairs bathrooms", {
+	jN("Upstairs, east", "Up east", 3, -12.5, "the guest room, the reading and music room, and the two upstairs bathrooms", {
 		x: 3.2,
 		z: -12.5,
 		radius: 17,
@@ -25117,7 +25121,7 @@ var EN = [
 		theta: 1.3,
 		cut: 1
 	}),
-	AN("Screened porch", "Back porch", 0, -21.2, "the screened porch off the back hall, with a table and a sofa", {
+	jN("Screened porch", "Back porch", 0, -21.2, "the screened porch off the back hall, with a table and a sofa", {
 		x: .4,
 		z: -21.4,
 		radius: 12.5,
@@ -25125,7 +25129,7 @@ var EN = [
 		theta: .3,
 		cut: 1
 	}),
-	AN("Front porch", "Porch", 0, -3.4, "the deep front porch, with its rockers and swing", {
+	jN("Front porch", "Porch", 0, -3.4, "the deep front porch, with its rockers and swing", {
 		x: 0,
 		z: -3.6,
 		radius: 11,
@@ -25133,8 +25137,8 @@ var EN = [
 		theta: .12,
 		cut: 0
 	})
-], DN = [
-	AN("Children's room", "Kids", -3.5, -8, "upstairs at the front: two beds, and a desk in the dormer", {
+], ON = [
+	jN("Children's room", "Kids", -3.5, -8, "upstairs at the front: two beds, and a desk in the dormer", {
 		x: -3.5,
 		z: -8,
 		radius: 12,
@@ -25142,7 +25146,7 @@ var EN = [
 		theta: -.7,
 		cut: 1
 	}),
-	AN("Sewing room", "Sewing", -3.2, -13, "upstairs in the center, by the fire: a sewing machine and a dress form", {
+	jN("Sewing room", "Sewing", -3.2, -13, "upstairs in the center, by the fire: a sewing machine and a dress form", {
 		x: -3.2,
 		z: -13,
 		radius: 11,
@@ -25150,7 +25154,7 @@ var EN = [
 		theta: -.9,
 		cut: 1
 	}),
-	AN("Art studio", "Art", -3.5, -17.4, "upstairs at the back: an easel in the dormer's light and a table of paints", {
+	jN("Art studio", "Art", -3.5, -17.4, "upstairs at the back: an easel in the dormer's light and a table of paints", {
 		x: -3.5,
 		z: -17.4,
 		radius: 12,
@@ -25158,7 +25162,7 @@ var EN = [
 		theta: -2.4,
 		cut: 1
 	}),
-	AN("Guest room", "Guest", 3.5, -8, "upstairs at the front: a double bed, and an armchair in the dormer", {
+	jN("Guest room", "Guest", 3.5, -8, "upstairs at the front: a double bed, and an armchair in the dormer", {
 		x: 3.5,
 		z: -8,
 		radius: 12,
@@ -25166,7 +25170,7 @@ var EN = [
 		theta: .7,
 		cut: 1
 	}),
-	AN("Reading and music room", "Music", 3.2, -13, "upstairs in the center, by the fire: an upright piano and books", {
+	jN("Reading and music room", "Music", 3.2, -13, "upstairs in the center, by the fire: an upright piano and books", {
 		x: 3.2,
 		z: -13,
 		radius: 11,
@@ -25174,7 +25178,7 @@ var EN = [
 		theta: .9,
 		cut: 1
 	}),
-	AN("Upstairs bathrooms", "Baths up", 3.5, -17.4, "upstairs at the back, two over the two below: a shower bath off the hall, and a clawfoot tub in the dormer reached from the music room", {
+	jN("Upstairs bathrooms", "Baths up", 3.5, -17.4, "upstairs at the back, two over the two below: a shower bath off the hall, and a clawfoot tub in the dormer reached from the music room", {
 		x: 3.5,
 		z: -17.4,
 		radius: 12,
@@ -25182,11 +25186,11 @@ var EN = [
 		theta: 2.4,
 		cut: 1
 	})
-], ON = [
-	...EN.slice(0, 6),
-	...DN,
-	...EN.slice(8),
-	AN("Garage and bot service", "Garage", GM.x, GM.z, "where the caretaker bots charge on their pads and are serviced", {
+], kN = [
+	...DN.slice(0, 6),
+	...ON,
+	...DN.slice(8),
+	jN("Garage and bot service", "Garage", GM.x, GM.z, "where the caretaker bots charge on their pads and are serviced", {
 		x: GM.x,
 		z: GM.z + 1,
 		radius: 13,
@@ -25194,61 +25198,61 @@ var EN = [
 		theta: .35,
 		cut: 1
 	}),
-	AN("Kitchen garden", "Beds", 0, 8.2, "24 raised beds of vegetables, flowers and herbs, either side of the middle path", {
+	jN("Kitchen garden", "Beds", 0, 8.2, "24 raised beds of vegetables, flowers and herbs, either side of the middle path", {
 		x: 0,
 		z: 8.2,
 		radius: 15,
 		phi: .85,
 		theta: .1
 	}),
-	AN("Patio", "Patio", tN.x, tN.z, "the patio table under the oak, where the café's cups are set", {
-		x: tN.x,
-		z: tN.z,
+	jN("Patio", "Patio", nN.x, nN.z, "the patio table under the oak, where the café's cups are set", {
+		x: nN.x,
+		z: nN.z,
 		radius: 10,
 		phi: 1,
 		theta: .35
 	}),
-	AN("Pond", "Pond", XM.x, XM.z, "the pond the streams fill, under the willow", {
-		x: XM.x,
-		z: XM.z,
+	jN("Pond", "Pond", ZM.x, ZM.z, "the pond the streams fill, under the willow", {
+		x: ZM.x,
+		z: ZM.z,
 		radius: 12,
 		phi: 1.05,
 		theta: -.35
 	}),
-	AN("Water from air unit", "Water", ZM[1].x, ZM[1].z, "an air-to-water unit, condensing water from the air for the beds", {
-		x: ZM[1].x,
-		z: ZM[1].z,
+	jN("Water from air unit", "Water", QM[1].x, QM[1].z, "an air-to-water unit, condensing water from the air for the beds", {
+		x: QM[1].x,
+		z: QM[1].z,
 		radius: 8,
 		phi: 1.1,
 		theta: .3
 	}),
-	AN("Water from Air trailer", "Trailer", 38.5, 26.5, "the air-to-water vehicle, parked down the drive", {
+	jN("Water from Air trailer", "Trailer", 38.5, 26.5, "the air-to-water vehicle, parked down the drive", {
 		x: 38.5,
 		z: 26.5,
 		radius: 13,
 		phi: 1.1,
 		theta: .6
 	}),
-	AN("Mailbox and road", "Road", 43, 21.5, "where the long drive meets the road", {
+	jN("Mailbox and road", "Road", 43, 21.5, "where the long drive meets the road", {
 		x: 43,
 		z: 22,
 		radius: 18,
 		phi: 1,
 		theta: .8
 	}),
-	AN("Crossroads", "Crossing", $M, 74, "the crossroads, with its stop sign", {
-		x: $M,
+	jN("Crossroads", "Crossing", eN, 74, "the crossroads, with its stop sign", {
+		x: eN,
 		z: 74,
 		radius: 22,
 		phi: .95,
 		theta: .2
 	})
 ];
-function kN(e, t) {
-	let n = EN[t === "0" ? 9 : Number(t) - 1];
+function AN(e, t) {
+	let n = DN[t === "0" ? 9 : Number(t) - 1];
 	return n ? (e.view(n.view), n) : null;
 }
-function AN(e, t, n, r, i, a) {
+function jN(e, t, n, r, i, a) {
 	return {
 		name: e,
 		short: t,
@@ -25262,39 +25266,39 @@ function AN(e, t, n, r, i, a) {
 		view: a
 	};
 }
-var jN = [
+var MN = [
 	-34,
 	-30,
 	88,
 	64
 ];
-function MN() {
-	let e = (e, t, n) => `<polyline points="${e.map((e) => e.join(",")).join(" ")}" fill="none" stroke="${n}" stroke-width="${t}" stroke-linecap="round" stroke-linejoin="round"/>`, t = (e, t, n, r, i, a = "") => `<rect x="${e}" y="${t}" width="${n}" height="${r}" fill="${i}" ${a}/>`, n = X, r = GM, i = WM, [a, o, s, c] = jN, l = n.x - n.w / 2, u = n.z - n.d / 2, d = "stroke=\"#5c6b5a\" stroke-width=\".3\"";
-	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${jN.join(" ")}">
+function NN() {
+	let e = (e, t, n) => `<polyline points="${e.map((e) => e.join(",")).join(" ")}" fill="none" stroke="${n}" stroke-width="${t}" stroke-linecap="round" stroke-linejoin="round"/>`, t = (e, t, n, r, i, a = "") => `<rect x="${e}" y="${t}" width="${n}" height="${r}" fill="${i}" ${a}/>`, n = X, r = GM, i = WM, [a, o, s, c] = MN, l = n.x - n.w / 2, u = n.z - n.d / 2, d = "stroke=\"#5c6b5a\" stroke-width=\".3\"";
+	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${MN.join(" ")}">
 ${t(a, o, s, c, "#6f8f4a")}
 <ellipse cx="1" cy="-2" rx="22" ry="19" fill="#7fa457"/>
-${e([[$M, o], [$M, o + c]], 6, "#55585c")}${e([[a, 74], [a + s, 74]], 6, "#55585c")}
-${e(QM, 3.2, "#c9bfa8")}${e(eN, 1.4, "#ddd3bf")}${e(nN, 1.2, "#ddd3bf")}${e(iN, 1.2, "#ddd3bf")}
-${e(qM, .9, "#5aa6d6")}${e(JM, 1.1, "#5aa6d6")}${e(YM, .6, "#5aa6d6")}
-<circle cx="${XM.x}" cy="${XM.z}" r="${XM.r}" fill="#4f9ccc"/>
-<circle cx="${tN.x}" cy="${tN.z}" r="${tN.r}" fill="#d9cdb4"/>
-${rN.map(([e, n, r, i]) => t(e, r, n - e, i - r, "#6b4a2e")).join("")}
+${e([[eN, o], [eN, o + c]], 6, "#55585c")}${e([[a, 74], [a + s, 74]], 6, "#55585c")}
+${e($M, 3.2, "#c9bfa8")}${e(tN, 1.4, "#ddd3bf")}${e(rN, 1.2, "#ddd3bf")}${e(aN, 1.2, "#ddd3bf")}
+${e(JM, .9, "#5aa6d6")}${e(YM, 1.1, "#5aa6d6")}${e(XM, .6, "#5aa6d6")}
+<circle cx="${ZM.x}" cy="${ZM.z}" r="${ZM.r}" fill="#4f9ccc"/>
+<circle cx="${nN.x}" cy="${nN.z}" r="${nN.r}" fill="#d9cdb4"/>
+${iN.map(([e, n, r, i]) => t(e, r, n - e, i - r, "#6b4a2e")).join("")}
 ${t(l, u, n.w, n.d, "#e9e2d2", "stroke=\"#5c6b5a\" stroke-width=\".4\"")}
 ${t(-UM / 2, n.front, UM, HM, "#d5cbb6", d)}
 ${t(i.x0, u - i.d, i.x1 - i.x0, i.d, "#cfd6cf", d)}
 <path d="M-0.8 ${u}V-10.6M-2.06 -10.6V-7.4M-2.06 -5.9V${n.front}M1.3 ${u}V${n.front}M${l} -10.6H-5.44M-4.45 -10.6H-1.805M-1.055 -10.6H-0.4M0.9 -10.6H${l + n.w}M${l} -15.4H-6.05M-5.15 -15.4H-0.8M1.3 -15.4H${l + n.w}M4 ${u}V-15.4" ${d}/>
 ${[-1, 1].map((e) => t(e * 2.8 - .98, -11.1, 1.96, 1, "#b5523c")).join("")}
 ${t(r.x - r.w / 2, r.z - r.d / 2, r.w, r.d, "#e2d8c4", "stroke=\"#5c6b5a\" stroke-width=\".4\"")}
-${ZM.map((e) => t(e.x - .6, e.z - .5, 1.2, 1, "#f2f0ea", "stroke=\"#3f8fb8\" stroke-width=\".3\"")).join("")}
+${QM.map((e) => t(e.x - .6, e.z - .5, 1.2, 1, "#f2f0ea", "stroke=\"#3f8fb8\" stroke-width=\".3\"")).join("")}
 ${t(36.6, 25.4, 3.8, 2.2, "#f2f0ea", "stroke=\"#3f8fb8\" stroke-width=\".4\" transform=\"rotate(-20 38.5 26.5)\"")}
 </svg>`;
 }
-function NN(e, t, n, r, i) {
+function PN(e, t, n, r, i) {
 	let a = n.shared;
 	if (!a) return () => {};
 	let o = __WS_GOALS_BASE__, s = {
 		...n.homeFiles ?? {},
-		"/ws-home/floorplan.svg": MN()
+		"/ws-home/floorplan.svg": NN()
 	};
 	for (let e of n.goals) s[`/project/goals/world/img/icons/${e.key}.svg`] = e.icon;
 	for (let e of n.order) s[`/ws-home/episode-${e}.svg`] = n.episodes[e].icon;
@@ -25346,7 +25350,7 @@ function NN(e, t, n, r, i) {
 		},
 		attach() {}
 	};
-	let p = (e) => ON.find((t) => t.name === e), m = {
+	let p = (e) => kN.find((t) => t.name === e), m = {
 		on: !1,
 		hotspot: null,
 		visit(e) {
@@ -25371,7 +25375,7 @@ function NN(e, t, n, r, i) {
 		title: "The garden",
 		flight: m,
 		camera: () => t.pose(),
-		hotspots: ON,
+		hotspots: kN,
 		plan: `${o}/ws-home/floorplan.svg`,
 		assets: null,
 		episodes: "garden",
@@ -25414,7 +25418,7 @@ function NN(e, t, n, r, i) {
 		clearInterval(ee), y.disconnect(), document.removeEventListener("click", g, !0), window.fetch === u && (window.fetch = c), d.GoalsEpisodes = f, h.hide(), e.querySelector(":scope > .talk-circle-topleft")?.remove(), e.querySelector(":scope > #worldPanel")?.remove();
 	};
 }
-var PN = "\n.ws-root #fullscreen > .talk-circle-topleft { position: absolute; z-index: 11; top: var(--ws-icons-top, 18px); left: var(--ws-icons-left, 520px); display: flex; gap: 0; pointer-events: none; }\n.ws-root #fullscreen > .talk-circle-topleft > #worldIcons > * { pointer-events: auto; }\n.ws-root #fullscreen > #worldPanel { position: absolute; z-index: 12; top: calc(var(--ws-icons-top, 18px) + 56px); left: var(--ws-panel-left, 520px); width: min(var(--wp-max, 820px), var(--ws-panel-w, 600px)); }\n.ws-root #fullscreen > #worldPanel[data-section=commands] { --wp-max: 400px; }\n.ws-root #fullscreen > #worldPanel[data-tab=goals] { --wp-max: 660px; }\n.ws-root:has(#fullscreen > .talk-circle-topleft #worldIcons) .ws-episodes-btn { display: none; }\n@media (max-width: 820px) { .ws-root #fullscreen > .talk-circle-topleft { top: 70px; left: 12px; } .ws-root #fullscreen > #worldPanel { top: 126px; left: 12px; width: calc(100% - 24px); } }\n", FN = [
+var FN = "\n.ws-root #fullscreen > .talk-circle-topleft { position: absolute; z-index: 11; top: var(--ws-icons-top, 18px); left: var(--ws-icons-left, 520px); display: flex; gap: 0; pointer-events: none; }\n.ws-root #fullscreen > .talk-circle-topleft > #worldIcons > * { pointer-events: auto; }\n.ws-root #fullscreen > #worldPanel { position: absolute; z-index: 12; top: calc(var(--ws-icons-top, 18px) + 56px); left: var(--ws-panel-left, 520px); width: min(var(--wp-max, 820px), var(--ws-panel-w, 600px)); }\n.ws-root #fullscreen > #worldPanel[data-section=commands] { --wp-max: 400px; }\n.ws-root #fullscreen > #worldPanel[data-tab=goals] { --wp-max: 660px; }\n.ws-root:has(#fullscreen > .talk-circle-topleft #worldIcons) .ws-episodes-btn { display: none; }\n@media (max-width: 820px) { .ws-root #fullscreen > .talk-circle-topleft { top: 70px; left: 12px; } .ws-root #fullscreen > #worldPanel { top: 126px; left: 12px; width: calc(100% - 24px); } }\n", IN = [
 	"What would you like to plant this season?",
 	"Shall we add a bench somewhere?",
 	"Would you like something warm to drink?",
@@ -25423,14 +25427,14 @@ var PN = "\n.ws-root #fullscreen > .talk-circle-topleft { position: absolute; z-
 	"Who would you like to hear from today?",
 	"Shall we visit one of the five worlds?",
 	"Would you like to change the season?"
-], IN = "WorldSeasons' talk circle asked this, over a 3D craftsman bungalow and garden tended by caretaker bots. Answer warmly in a sentence or two, do what's asked with the garden's tools, and end with a gentle follow-up question.";
-function LN(e) {
+], LN = "WorldSeasons' talk circle asked this, over a 3D craftsman bungalow and garden tended by caretaker bots. Answer warmly in a sentence or two, do what's asked with the garden's tools, and end with a gentle follow-up question.";
+function RN(e) {
 	document.dispatchEvent(new CustomEvent("voice-chat:state", { detail: { state: e } }));
 }
-function RN(e) {
+function zN(e) {
 	document.dispatchEvent(new CustomEvent("voice-chat:reply", { detail: { text: e } }));
 }
-function zN(e, t) {
+function BN(e, t) {
 	let n = window, r = n.TalkCircle;
 	if (!r) return () => {};
 	let i = n.VoiceChat;
@@ -25439,9 +25443,9 @@ function zN(e, t) {
 	a.className = "ws-talk-area", e.append(a), r.init({
 		parent: e,
 		area: a,
-		context: IN,
+		context: LN,
 		avoid: ".ws-talk, .ws-chat, .ws-panel"
-	}), r.setQuestions(FN.map((e) => ({ text: e })), IN);
+	}), r.setQuestions(IN.map((e) => ({ text: e })), LN);
 	let o = a.querySelector(".talk-circle");
 	if (o && !o.querySelector(".ws-talk-mic-badge")) {
 		let e = document.createElement("span");
@@ -25451,12 +25455,12 @@ function zN(e, t) {
 		a.hidden = !0, a.style.display = "none", n.VoiceChat = i;
 	};
 }
-var BN = "\n.ws-root .ws-talk-area { position: absolute; z-index: 7; inset: 90px 30% calc(var(--ws-dock-h, 150px) + 20px) 22%; pointer-events: none; }\n.ws-root .talk-circle {\n  --talk-ring: color-mix(in srgb, var(--ws-accent) 70%, white); --talk-glow: color-mix(in srgb, var(--ws-accent) 40%, transparent);\n  border: 0; color: #fff;\n  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, color-mix(in srgb, var(--ws-accent) 70%, white) 55%, transparent), color-mix(in srgb, var(--ws-accent) 50%, transparent) 60%, color-mix(in srgb, color-mix(in srgb, var(--ws-accent) 70%, black) 50%, transparent));\n  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);\n  box-shadow: 0 18px 40px -14px color-mix(in srgb, var(--ws-accent) 60%, transparent), 0 0 0 12px color-mix(in srgb, var(--ws-fill-hi, #fff) 40%, transparent);\n  font-family: var(--ws-font, inherit);\n}\n.ws-root .talk-circle[data-state=\"listening\"] { --talk-ring: color-mix(in srgb, var(--ws-accent-2) 75%, white); --talk-glow: color-mix(in srgb, var(--ws-accent-2) 45%, transparent); }\n.ws-root .talk-circle[data-state=\"thinking\"] { --talk-ring: color-mix(in srgb, var(--ws-accent-2) 55%, white); }\n.ws-root .talk-circle .ws-talk-mic-badge { position: absolute; right: 9%; bottom: 9%; width: 22%; height: 22%; padding: 4.5%; box-sizing: border-box; border-radius: 50%; background: var(--ws-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws-fill-hi, #fff) 70%, transparent); pointer-events: none; }\n.ws-root .talk-circle .ws-talk-mic-badge svg { width: 100%; height: 100%; display: block; }\n.ws-root .talk-circle[data-state=\"listening\"] .ws-talk-mic-badge { background: var(--ws-accent-2); }\n.ws-root .talk-circle-dock { color: #fff; background: linear-gradient(135deg, var(--ws-accent), var(--ws-accent-2)); border: 0; }\n@media (max-width: 820px) { .ws-root .ws-talk-area { inset: 80px 12px calc(var(--ws-dock-h, 190px) + 20px) 12px; } }\n", Z = void 0;
-function VN(e) {
+var VN = "\n.ws-root .ws-talk-area { position: absolute; z-index: 7; inset: 90px 30% calc(var(--ws-dock-h, 150px) + 20px) 22%; pointer-events: none; }\n.ws-root .talk-circle {\n  --talk-ring: color-mix(in srgb, var(--ws-accent) 70%, white); --talk-glow: color-mix(in srgb, var(--ws-accent) 40%, transparent);\n  border: 0; color: #fff;\n  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, color-mix(in srgb, var(--ws-accent) 70%, white) 55%, transparent), color-mix(in srgb, var(--ws-accent) 50%, transparent) 60%, color-mix(in srgb, color-mix(in srgb, var(--ws-accent) 70%, black) 50%, transparent));\n  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);\n  box-shadow: 0 18px 40px -14px color-mix(in srgb, var(--ws-accent) 60%, transparent), 0 0 0 12px color-mix(in srgb, var(--ws-fill-hi, #fff) 40%, transparent);\n  font-family: var(--ws-font, inherit);\n}\n.ws-root .talk-circle[data-state=\"listening\"] { --talk-ring: color-mix(in srgb, var(--ws-accent-2) 75%, white); --talk-glow: color-mix(in srgb, var(--ws-accent-2) 45%, transparent); }\n.ws-root .talk-circle[data-state=\"thinking\"] { --talk-ring: color-mix(in srgb, var(--ws-accent-2) 55%, white); }\n.ws-root .talk-circle .ws-talk-mic-badge { position: absolute; right: 9%; bottom: 9%; width: 22%; height: 22%; padding: 4.5%; box-sizing: border-box; border-radius: 50%; background: var(--ws-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws-fill-hi, #fff) 70%, transparent); pointer-events: none; }\n.ws-root .talk-circle .ws-talk-mic-badge svg { width: 100%; height: 100%; display: block; }\n.ws-root .talk-circle[data-state=\"listening\"] .ws-talk-mic-badge { background: var(--ws-accent-2); }\n.ws-root .talk-circle-dock { color: #fff; background: linear-gradient(135deg, var(--ws-accent), var(--ws-accent-2)); border: 0; }\n@media (max-width: 820px) { .ws-root .ws-talk-area { inset: 80px 12px calc(var(--ws-dock-h, 190px) + 20px) 12px; } }\n", Z = void 0;
+function HN(e) {
 	Z = e;
 }
 // src/assets/water-from-air.jpg
-var HN = "data:image/jpeg;base64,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", UN = [
+var UN = "data:image/jpeg;base64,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", WN = [
 	{
 		id: "world",
 		name: "Garden",
@@ -25593,7 +25597,7 @@ var HN = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEU
 		feeds: [],
 		key: "D"
 	}
-], WN = (e) => UN.find((t) => t.id === e), GN = [
+], GN = (e) => WN.find((t) => t.id === e), KN = [
 	{
 		id: "build",
 		group: "production",
@@ -25697,7 +25701,7 @@ var HN = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEU
 		lead: "sage",
 		prompts: ["Everyone, what should we build today?"]
 	}
-], KN = [
+], qN = [
 	{
 		id: "sage",
 		name: "Sage",
@@ -25770,7 +25774,7 @@ var HN = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEU
 		},
 		persona: "a calm care coordinator who keeps the caregiver informed, writes care notes and handles approvals"
 	}
-], qN = (e) => KN.find((t) => t.id === e), JN = [
+], JN = (e) => qN.find((t) => t.id === e), YN = [
 	{
 		id: "cocoa",
 		name: "Hot Cocoa",
@@ -25886,7 +25890,7 @@ var HN = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEU
 		price: 0,
 		words: ["water", "cucumber"]
 	}
-], YN = (e) => JN.find((t) => t.id === e), XN = [
+], XN = (e) => YN.find((t) => t.id === e), ZN = [
 	{
 		id: "socks",
 		name: "Fuzzy socks",
@@ -26193,7 +26197,7 @@ var HN = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEU
 		garden: !0,
 		blurb: "A tripod walker that picks fruit into baskets"
 	}
-], ZN = (e) => XN.find((t) => t.id === e), QN = [
+], QN = (e) => ZN.find((t) => t.id === e), $N = [
 	{
 		id: "tree",
 		name: "Tree",
@@ -26292,6 +26296,20 @@ var HN = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEU
 		words: ["fountain"]
 	},
 	{
+		id: "trampoline",
+		name: "Trampoline",
+		icon: "🤸",
+		words: [
+			"trampoline",
+			"bounce",
+			"bouncing"
+		],
+		about: {
+			heading: "Bounce in the backyard",
+			text: ["A round trampoline with a padded frame and a safety net all around, and a little ladder up to its door. Zip the door shut before bouncing, and take turns: one jumper at a time is safest."]
+		}
+	},
+	{
 		id: "cabin",
 		name: "Cottage",
 		icon: "🛖",
@@ -26325,7 +26343,7 @@ var HN = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEU
 				label: "Read about WattAir",
 				url: "https://www.hypepotamus.com/atlanta-startup-wattair-clean-water-smarter-cooling/"
 			},
-			picture: HN
+			picture: UN
 		}
 	},
 	{
@@ -26365,12 +26383,12 @@ var HN = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEU
 		words: ["snowman", "snow man"],
 		seasons: ["winter"]
 	}
-], $N = (e) => QN.find((t) => t.id === e), eP = [
+], eP = (e) => $N.find((t) => t.id === e), tP = [
 	"spring",
 	"summer",
 	"fall",
 	"winter"
-], tP = {
+], nP = {
 	spring: {
 		id: "spring",
 		name: "Spring",
@@ -26631,18 +26649,18 @@ var HN = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEU
 		}
 	}
 };
-function nP(e = /* @__PURE__ */ new Date()) {
+function rP(e = /* @__PURE__ */ new Date()) {
 	let t = e.getHours();
 	return t < 5 ? "Good evening" : t < 12 ? "Good morning" : t < 17 ? "Good afternoon" : "Good evening";
 }
-function rP(e = /* @__PURE__ */ new Date()) {
+function iP(e = /* @__PURE__ */ new Date()) {
 	let t = e.getMonth();
 	return t < 2 || t === 11 ? "winter" : t < 5 ? "spring" : t < 8 ? "summer" : "fall";
 }
 // src/store.ts
-var iP = "worldseasons.v1", aP = {
+var aP = "worldseasons.v1", oP = {
 	v: 1,
-	season: rP(),
+	season: iP(),
 	active: [
 		"world",
 		"cafe",
@@ -26689,7 +26707,7 @@ var iP = "worldseasons.v1", aP = {
 		agentsHidden: !1,
 		persona: "store"
 	}
-}, oP = {
+}, sP = {
 	toasts: [],
 	links: [],
 	speaking: null,
@@ -26709,17 +26727,17 @@ var iP = "worldseasons.v1", aP = {
 		index: 0,
 		cart: {}
 	}
-}, sP = 0, cP = (e = "id") => `${e}-${Date.now().toString(36)}-${(sP++).toString(36)}`;
-function lP(e) {
+}, cP = 0, lP = (e = "id") => `${e}-${Date.now().toString(36)}-${(cP++).toString(36)}`;
+function uP(e) {
 	try {
 		let t = globalThis.localStorage?.getItem(e);
-		if (!t) return aP;
+		if (!t) return oP;
 		let n = JSON.parse(t);
 		return n.v === 1 ? {
-			...aP,
+			...oP,
 			...n,
 			care: {
-				...aP.care,
+				...oP.care,
 				...n.care,
 				...n.care?.name === "Maria" && n.care.relation === "daughter" ? {
 					name: "James",
@@ -26727,35 +26745,35 @@ function lP(e) {
 				} : null
 			},
 			cups: {
-				...aP.cups,
+				...oP.cups,
 				...n.cups
 			},
 			settings: {
-				...aP.settings,
+				...oP.settings,
 				...n.settings,
 				ideasHidden: !0
 			}
-		} : aP;
+		} : oP;
 	} catch {
-		return aP;
+		return oP;
 	}
 }
-var uP = {
+var dP = {
 	agentsHidden: !0,
 	helloHidden: !0,
 	ideasHidden: !0,
 	micSmall: !0
 };
-function dP(e = iP) {
-	let t = lP(e);
+function fP(e = aP) {
+	let t = uP(e);
 	t = {
 		...t,
 		settings: {
 			...t.settings,
-			...uP
+			...dP
 		}
 	};
-	let n = oP, r = /* @__PURE__ */ new Set(), i, a = () => r.forEach((e) => e()), o = () => {
+	let n = sP, r = /* @__PURE__ */ new Set(), i, a = () => r.forEach((e) => e()), o = () => {
 		clearTimeout(i), i = setTimeout(() => {
 			try {
 				let n = {
@@ -26791,7 +26809,7 @@ function dP(e = iP) {
 		},
 		toast(e, t, n = "info") {
 			let r = {
-				id: cP("t"),
+				id: lP("t"),
 				icon: e,
 				text: t,
 				tone: n,
@@ -26801,7 +26819,7 @@ function dP(e = iP) {
 		},
 		link(e, t, n) {
 			let r = {
-				id: cP("l"),
+				id: lP("l"),
 				from: e,
 				to: t,
 				label: n,
@@ -26811,7 +26829,7 @@ function dP(e = iP) {
 		},
 		reset() {
 			t = {
-				...aP,
+				...oP,
 				season: t.season
 			}, o(), a();
 		}
@@ -26819,10 +26837,10 @@ function dP(e = iP) {
 	return s;
 }
 // src/tools.ts
-var fP = {
-	x: tN.x,
-	z: tN.z
-}, pP = [
+var pP = {
+	x: nN.x,
+	z: nN.z
+}, mP = [
 	"tortoise",
 	"heron",
 	"beetle",
@@ -26832,10 +26850,10 @@ var fP = {
 	"rabbit",
 	"hedgehog",
 	"owl"
-], mP = [
+], hP = [
 	{
-		x: fP.x,
-		z: fP.z,
+		x: pP.x,
+		z: pP.z,
 		r: 3
 	},
 	{
@@ -26862,6 +26880,11 @@ var fP = {
 		x: 0,
 		z: -21.5,
 		r: 3.8
+	},
+	{
+		x: KM.x,
+		z: KM.z,
+		r: KM.r + .6
 	},
 	{
 		x: 15.5,
@@ -26923,32 +26946,32 @@ var fP = {
 		z: 12.8,
 		r: 2.8
 	}
-], hP = (e) => typeof e == "string" ? e.trim() : "", gP = (e, t) => typeof e == "number" && Number.isFinite(e) ? e : typeof e == "string" && e.trim() && Number.isFinite(+e) ? +e : t, _P = (e) => qN(e)?.name ?? (e === "me" ? "You" : e === "caregiver" ? "Your caregiver" : e), vP = (e) => e === 0 ? "free" : `$${e.toFixed(2)}`;
-function yP(e, t) {
+], gP = (e) => typeof e == "string" ? e.trim() : "", _P = (e, t) => typeof e == "number" && Number.isFinite(e) ? e : typeof e == "string" && e.trim() && Number.isFinite(+e) ? +e : t, vP = (e) => JN(e)?.name ?? (e === "me" ? "You" : e === "caregiver" ? "Your caregiver" : e), yP = (e) => e === 0 ? "free" : `$${e.toFixed(2)}`;
+function bP(e, t) {
 	let n = e.toLowerCase();
-	return JN.map((e) => ({
+	return YN.map((e) => ({
 		d: e,
 		score: Math.max(0, ...e.words.map((e) => n.includes(e) ? e.length : 0), n.includes(e.id) ? 99 : 0)
-	})).filter((e) => e.score > 0).sort((e, t) => t.score - e.score)[0]?.d ?? JN.find((e) => e.seasons?.[0] === t) ?? JN[0];
-}
-function bP(e) {
-	let t = e.toLowerCase();
-	return ZN(t) ?? XN.find((e) => e.words.some((e) => t.includes(e)) || t.includes(e.name.toLowerCase()));
+	})).filter((e) => e.score > 0).sort((e, t) => t.score - e.score)[0]?.d ?? YN.find((e) => e.seasons?.[0] === t) ?? YN[0];
 }
 function xP(e) {
 	let t = e.toLowerCase();
-	if ($N(t)) return t;
-	let n = QN.flatMap((e) => e.words.filter((e) => t.includes(e)).map((t) => ({
+	return QN(t) ?? ZN.find((e) => e.words.some((e) => t.includes(e)) || t.includes(e.name.toLowerCase()));
+}
+function SP(e) {
+	let t = e.toLowerCase();
+	if (eP(t)) return t;
+	let n = $N.flatMap((e) => e.words.filter((e) => t.includes(e)).map((t) => ({
 		k: e,
 		len: t.length
 	})));
 	return n.sort((e, t) => t.len - e.len), n[0]?.k.id;
 }
-function SP(e, t) {
+function CP(e, t) {
 	let n = (t, n, r) => {
 		e.get().active.includes(t) || (e.update((e) => ({ active: [...e.active, t] })), r && e.link(n === "me" ? "you" : n, t, r));
 	}, r = (t, n, r = !0) => e.update((e) => ({ notes: [...e.notes, {
-		id: cP("n"),
+		id: lP("n"),
 		text: t,
 		at: Date.now(),
 		by: n,
@@ -26957,7 +26980,7 @@ function SP(e, t) {
 	}] })), i = (t, n, r, i) => e.update((e) => ({ care: {
 		...e.care,
 		thread: [...e.care.thread, {
-			id: cP("c"),
+			id: lP("c"),
 			from: n,
 			text: t,
 			at: Date.now(),
@@ -26978,10 +27001,10 @@ function SP(e, t) {
 			i(r[t ?? "message"] ?? r.message, "caregiver"), e.toast("💬", `${n}: ${r[t ?? "message"] ?? r.message}`, "good");
 		}, 2600 + Math.random() * 1800);
 	}, o = (t) => {
-		let n = e.get().world, r = t === "waterair" ? 5.2 : t === "pond" || t === "cabin" || t === "fountain" ? 3.4 : 2.2;
+		let n = e.get().world, r = t === "waterair" ? 5.2 : t === "pond" || t === "cabin" || t === "fountain" || t === "trampoline" ? 3.4 : 2.2;
 		for (let e = 0; e < 80; e++) {
 			let e = Math.random() * Math.PI * 2, t = 4 + Math.random() * 13, i = Math.cos(e) * t, a = Math.sin(e) * t;
-			if (!mP.some((e) => Math.hypot(e.x - i, e.z - a) < e.r + r * .4) && !n.some((e) => Math.hypot(e.x - i, e.z - a) < r)) return {
+			if (!hP.some((e) => Math.hypot(e.x - i, e.z - a) < e.r + r * .4) && !n.some((e) => Math.hypot(e.x - i, e.z - a) < r)) return {
 				x: i,
 				z: a
 			};
@@ -26993,7 +27016,7 @@ function SP(e, t) {
 		};
 	}, s = (t, n, r, i, a) => {
 		let s = r ?? o(t), c = {
-			id: cP("w"),
+			id: lP("w"),
 			kind: t,
 			x: s.x,
 			z: s.z,
@@ -27026,8 +27049,8 @@ function SP(e, t) {
 					z: .42
 				}
 			], c = s("cup", "bea", {
-				x: fP.x + o[a % 3].x,
-				z: fP.z + o[a % 3].z
+				x: pP.x + o[a % 3].x,
+				z: pP.z + o[a % 3].z
 			}, n.color);
 			e.get().active.includes("world") && (e.link("cafe", "world", "Tall cup on the patio table"), t.current?.focus(c.x, c.z)), e.update((e) => ({ cups: {
 				...e.cups,
@@ -27036,14 +27059,14 @@ function SP(e, t) {
 		}, 6500);
 	}, d = (n) => {
 		if (n.kind === "drink") return u(n);
-		let i = ZN(n.ref)?.bot;
+		let i = QN(n.ref)?.bot;
 		if (i) {
 			l(n.id, { status: "delivered" });
 			let a;
 			for (let e = 0; e < n.qty; e++) a = s("bot", "bea", void 0, void 0, i);
-			r(`${n.qty > 1 ? `${n.qty} × ` : ""}${n.title} joined the garden crew (${vP(n.price * n.qty)}).`, "bea"), e.link("shop", "world", `${n.icon} Bot joined the garden`), a && e.get().active.includes("world") && setTimeout(() => t.current?.focus(a.x, a.z), 300), e.toast(n.icon, `${n.title} is in the garden and at work.`, "good");
-		} else l(n.id, { status: "ordered" }), r(`Ordered ${n.qty} × ${n.title} (${vP(n.price * n.qty)}).`, "bea"), e.toast(n.icon, `${n.title} ordered. It should arrive in 2 days.`, "good");
-	}, f = (t, r) => (e.update((e) => ({ orders: [...e.orders, t] })), c() && t.price > 0 ? (n("caregiver", r), i(`Approval requested: ${t.qty > 1 ? `${t.qty} × ` : ""}${t.title} (${vP(t.price * t.qty)})`, "cal", "approval"), e.link(t.kind === "drink" ? "cafe" : "shop", "caregiver", "Asked for approval"), e.get().care.demoReplies && setTimeout(() => p(t.id, !0, "caregiver"), 4200), `${t.title} is waiting for ${e.get().care.name}'s approval.`) : (d(t), t.kind === "drink" ? `${t.title} is being made now. It'll be on your patio table in a moment.` : `${t.title} is ordered.`)), p = (t, n, r) => {
+			r(`${n.qty > 1 ? `${n.qty} × ` : ""}${n.title} joined the garden crew (${yP(n.price * n.qty)}).`, "bea"), e.link("shop", "world", `${n.icon} Bot joined the garden`), a && e.get().active.includes("world") && setTimeout(() => t.current?.focus(a.x, a.z), 300), e.toast(n.icon, `${n.title} is in the garden and at work.`, "good");
+		} else l(n.id, { status: "ordered" }), r(`Ordered ${n.qty} × ${n.title} (${yP(n.price * n.qty)}).`, "bea"), e.toast(n.icon, `${n.title} ordered. It should arrive in 2 days.`, "good");
+	}, f = (t, r) => (e.update((e) => ({ orders: [...e.orders, t] })), c() && t.price > 0 ? (n("caregiver", r), i(`Approval requested: ${t.qty > 1 ? `${t.qty} × ` : ""}${t.title} (${yP(t.price * t.qty)})`, "cal", "approval"), e.link(t.kind === "drink" ? "cafe" : "shop", "caregiver", "Asked for approval"), e.get().care.demoReplies && setTimeout(() => p(t.id, !0, "caregiver"), 4200), `${t.title} is waiting for ${e.get().care.name}'s approval.`) : (d(t), t.kind === "drink" ? `${t.title} is being made now. It'll be on your patio table in a moment.` : `${t.title} is ordered.`)), p = (t, n, r) => {
 		let a = e.get().orders.find((e) => e.id === t);
 		return !a || a.status !== "awaiting" ? "That order isn't waiting for approval." : n ? (i(`Approved: ${a.title} ✅`, "caregiver", "message"), e.link("caregiver", a.kind === "drink" ? "cafe" : "shop", "Approved"), d(a), `Approved ${a.title}.`) : (l(t, { status: "declined" }), i(`Declined: ${a.title}`, "caregiver", "message"), e.toast("🙅", `${a.title} was declined.`, "warn"), `Declined ${a.title}.`);
 	}, m = async (r, o, s) => {
@@ -27051,10 +27074,10 @@ function SP(e, t) {
 		let c = t.current?.snapshot();
 		if (!c) return "The world isn't ready for a picture yet. Try again in a moment.";
 		let l = {
-			id: cP("m"),
+			id: lP("m"),
 			src: c,
 			at: Date.now(),
-			caption: r || `My ${tP[e.get().season].name.toLowerCase()} garden`,
+			caption: r || `My ${nP[e.get().season].name.toLowerCase()} garden`,
 			shared: s
 		};
 		return e.update((e) => ({ moments: [...e.moments.slice(-7), l] })), n("moments", o), e.link("world", "moments", "New picture"), s && (i(l.caption, "me", "photo", c), e.link("moments", "caregiver", "Shared a picture"), a("photo")), e.toast("📸", s ? `Picture sent to ${e.get().care.name}.` : "Picture saved to Moments.", "good"), s ? `Took a picture and sent it to ${e.get().care.name}.` : "Took a picture of your world.";
@@ -27069,13 +27092,13 @@ function SP(e, t) {
 				type: "object",
 				properties: { season: {
 					type: "string",
-					enum: [...eP]
+					enum: [...tP]
 				} },
 				required: ["season"]
 			},
 			run(t) {
-				let n = hP(t.season).toLowerCase().replace("autumn", "fall"), r = eP.find((e) => e === n);
-				return r ? (e.update(() => ({ season: r })), e.link("season", "world", `${tP[r].icon} ${tP[r].name}`), `It's ${tP[r].name.toLowerCase()} now. ${tP[r].tagline}.`) : `Seasons are ${eP.join(", ")}.`;
+				let n = gP(t.season).toLowerCase().replace("autumn", "fall"), r = tP.find((e) => e === n);
+				return r ? (e.update(() => ({ season: r })), e.link("season", "world", `${nP[r].icon} ${nP[r].name}`), `It's ${nP[r].name.toLowerCase()} now. ${nP[r].tagline}.`) : `Seasons are ${tP.join(", ")}.`;
 			}
 		},
 		{
@@ -27083,23 +27106,23 @@ function SP(e, t) {
 			title: "Show or hide a plugin",
 			icon: "🧩",
 			module: "tools",
-			description: `Turn one of the kiosk's plugins on or off. Plugins: ${UN.map((e) => `${e.id} (${e.name})`).join(", ")}.`,
+			description: `Turn one of the kiosk's plugins on or off. Plugins: ${WN.map((e) => `${e.id} (${e.name})`).join(", ")}.`,
 			inputSchema: {
 				type: "object",
 				properties: {
 					plugin: {
 						type: "string",
-						enum: UN.map((e) => e.id)
+						enum: WN.map((e) => e.id)
 					},
 					on: { type: "boolean" }
 				},
 				required: ["plugin"]
 			},
 			run(t, n) {
-				let r = WN(hP(t.plugin)) ?? UN.find((e) => e.name.toLowerCase() === hP(t.plugin).toLowerCase());
+				let r = GN(gP(t.plugin)) ?? WN.find((e) => e.name.toLowerCase() === gP(t.plugin).toLowerCase());
 				if (!r) return "I don't know that plugin.";
 				let i = t.on !== !1;
-				return e.update((e) => ({ active: i ? e.active.includes(r.id) ? e.active : [...e.active, r.id] : e.active.filter((e) => e !== r.id) })), i && e.setLive(() => ({ focus: r.id })), `${r.name} is ${i ? "open" : "closed"}${n === "me" ? "" : ` (by ${_P(n)})`}.`;
+				return e.update((e) => ({ active: i ? e.active.includes(r.id) ? e.active : [...e.active, r.id] : e.active.filter((e) => e !== r.id) })), i && e.setLive(() => ({ focus: r.id })), `${r.name} is ${i ? "open" : "closed"}${n === "me" ? "" : ` (by ${vP(n)})`}.`;
 			}
 		},
 		{
@@ -27107,20 +27130,20 @@ function SP(e, t) {
 			title: "Choose a goal",
 			icon: "🎯",
 			module: "projects",
-			description: `Select or clear one of the person's goals; selecting opens the plugins it needs. Goals: ${GN.map((e) => `${e.id} (${e.name})`).join(", ")}.`,
+			description: `Select or clear one of the person's goals; selecting opens the plugins it needs. Goals: ${KN.map((e) => `${e.id} (${e.name})`).join(", ")}.`,
 			inputSchema: {
 				type: "object",
 				properties: {
 					goal: {
 						type: "string",
-						enum: GN.map((e) => e.id)
+						enum: KN.map((e) => e.id)
 					},
 					on: { type: "boolean" }
 				},
 				required: ["goal"]
 			},
 			run(t, r) {
-				let i = GN.find((e) => e.id === hP(t.goal));
+				let i = KN.find((e) => e.id === gP(t.goal));
 				if (!i) return "I don't know that goal.";
 				let a = t.on !== !1;
 				if (e.update((e) => ({
@@ -27143,13 +27166,13 @@ function SP(e, t) {
 			title: "Add to the 3D world",
 			icon: "🌳",
 			module: "world",
-			description: `Add things to the person's 3D garden. Kinds: ${QN.map((e) => e.id).join(", ")}. count is 1–6.`,
+			description: `Add things to the person's 3D garden. Kinds: ${$N.map((e) => e.id).join(", ")}. count is 1–6.`,
 			inputSchema: {
 				type: "object",
 				properties: {
 					kind: {
 						type: "string",
-						enum: QN.map((e) => e.id)
+						enum: $N.map((e) => e.id)
 					},
 					count: {
 						type: "number",
@@ -27160,14 +27183,14 @@ function SP(e, t) {
 				required: ["kind"]
 			},
 			run(r, i) {
-				let a = xP(hP(r.kind));
-				if (!a) return `I can add ${QN.map((e) => e.name.toLowerCase()).join(", ")}.`;
-				let o = Math.max(1, Math.min(6, Math.round(gP(r.count, 1))));
+				let a = SP(gP(r.kind));
+				if (!a) return `I can add ${$N.map((e) => e.name.toLowerCase()).join(", ")}.`;
+				let o = Math.max(1, Math.min(6, Math.round(_P(r.count, 1))));
 				n("world", i, "Building");
-				let c, l = a === "bot" ? pP.find((e) => hP(r.kind).toLowerCase().includes(e)) ?? "tortoise" : void 0;
+				let c, l = a === "bot" ? mP.find((e) => gP(r.kind).toLowerCase().includes(e)) ?? "tortoise" : void 0;
 				for (let e = 0; e < o; e++) c = s(a, i, void 0, void 0, l);
 				c && setTimeout(() => t.current?.focus(c.x, c.z), 120);
-				let u = $N(a);
+				let u = eP(a);
 				return e.link("world", "projects", `${u.icon} +${o}`), `Added ${o === 1 ? "a" : o} ${u.name.toLowerCase()}${o > 1 && !u.name.endsWith("s") ? "s" : ""} to your world.`;
 			}
 		},
@@ -27190,7 +27213,7 @@ function SP(e, t) {
 			title: "Order a drink",
 			icon: "🥤",
 			module: "cafe",
-			description: `Order a drink, served in a tall cup on the patio table of the 3D world. Drinks: ${JN.map((e) => `${e.id} (${e.name})`).join(", ")}.`,
+			description: `Order a drink, served in a tall cup on the patio table of the 3D world. Drinks: ${YN.map((e) => `${e.id} (${e.name})`).join(", ")}.`,
 			inputSchema: {
 				type: "object",
 				properties: {
@@ -27230,11 +27253,11 @@ function SP(e, t) {
 				required: ["drink"]
 			},
 			run(t, r) {
-				let i = e.get().season, a = YN(hP(t.drink)) ?? yP(hP(t.drink), i), o = hP(t.temperature), s = a.temps.includes(o) ? o : a.temps[0], c = [
+				let i = e.get().season, a = XN(gP(t.drink)) ?? bP(gP(t.drink), i), o = gP(t.temperature), s = a.temps.includes(o) ? o : a.temps[0], c = [
 					"short",
 					"tall",
 					"grande"
-				].includes(hP(t.size)) ? hP(t.size) : "tall", l = hP(t.milk), u = Math.round(gP(t.sweetness, 2)), d = [
+				].includes(gP(t.size)) ? gP(t.size) : "tall", l = gP(t.milk), u = Math.round(_P(t.sweetness, 2)), d = [
 					l && l !== "none" ? `${l} milk` : "",
 					t.decaf === !0 ? "decaf" : "",
 					[
@@ -27245,7 +27268,7 @@ function SP(e, t) {
 					][u] ?? ""
 				].filter(Boolean), p = `${c[0].toUpperCase()}${c.slice(1)} ${s === "iced" && !a.name.startsWith("Iced") && a.temps.length > 1 ? "Iced " : ""}${a.name}`;
 				return n("cafe", r, "Drink order"), f({
-					id: cP("o"),
+					id: lP("o"),
 					kind: "drink",
 					ref: a.id,
 					title: p,
@@ -27265,7 +27288,7 @@ function SP(e, t) {
 			title: "Order a product",
 			icon: "🛍️",
 			module: "shop",
-			description: `Order an everyday product; the caregiver approves it when that goal is on. Products: ${XN.map((e) => `${e.id} (${e.name})`).join(", ")}.`,
+			description: `Order an everyday product; the caregiver approves it when that goal is on. Products: ${ZN.map((e) => `${e.id} (${e.name})`).join(", ")}.`,
 			inputSchema: {
 				type: "object",
 				properties: {
@@ -27279,11 +27302,11 @@ function SP(e, t) {
 				required: ["product"]
 			},
 			run(e, t) {
-				let r = bP(hP(e.product));
-				if (!r) return `I can order ${XN.map((e) => e.name.toLowerCase()).join(", ")}.`;
-				let i = Math.max(1, Math.min(6, Math.round(gP(e.quantity, 1))));
+				let r = xP(gP(e.product));
+				if (!r) return `I can order ${ZN.map((e) => e.name.toLowerCase()).join(", ")}.`;
+				let i = Math.max(1, Math.min(6, Math.round(_P(e.quantity, 1))));
 				return n("shop", t, "Product order"), f({
-					id: cP("o"),
+					id: lP("o"),
 					kind: "product",
 					ref: r.id,
 					title: r.name,
@@ -27312,7 +27335,7 @@ function SP(e, t) {
 				required: ["order", "approve"]
 			},
 			run(e, t) {
-				return p(hP(e.order), e.approve === !0, t);
+				return p(gP(e.order), e.approve === !0, t);
 			}
 		},
 		{
@@ -27343,7 +27366,7 @@ function SP(e, t) {
 					"call",
 					"help",
 					"message"
-				].includes(hP(t.kind)) ? hP(t.kind) : "message", c = hP(t.text) || {
+				].includes(gP(t.kind)) ? gP(t.kind) : "message", c = gP(t.text) || {
 					ok: "I'm doing well today 😊",
 					call: "Could you give me a call? 📞",
 					help: "I need help, please come or call 🆘",
@@ -27364,7 +27387,7 @@ function SP(e, t) {
 				required: ["text"]
 			},
 			run(t, i) {
-				let a = hP(t.text);
+				let a = gP(t.text);
 				return a ? (n("notes", i, "Note"), r(a, i, !1), e.link(i === "me" ? "you" : i, "notes", "New note"), `Noted: “${a}”`) : "What should the note say?";
 			}
 		},
@@ -27383,12 +27406,12 @@ function SP(e, t) {
 				} }
 			},
 			run(t, r) {
-				let i = Math.round(gP(t.count, 1));
+				let i = Math.round(_P(t.count, 1));
 				n("counter", r), e.update((e) => ({ cups: {
 					...e.cups,
 					log: i >= 0 ? [...e.cups.log, ...Array.from({ length: i }, () => Date.now())] : e.cups.log.slice(0, Math.max(0, e.cups.log.length + i))
 				} })), e.link("counter", "vizz", i >= 0 ? `+${i}` : `${i}`);
-				let a = CP(e.get().cups.log), o = e.get().cups.goal;
+				let a = wP(e.get().cups.log), o = e.get().cups.goal;
 				return a >= o ? `That's ${a} cups today. You reached your goal! 🎉` : `That's ${a} of ${o} cups today.`;
 			}
 		},
@@ -27404,7 +27427,7 @@ function SP(e, t) {
 				required: ["mood"]
 			},
 			run(t, n) {
-				let r = hP(t.mood).toLowerCase() || "okay", o = /great|wonderful|excellent|happy/.test(r) ? 5 : /good|fine|well/.test(r) ? 4 : /ok|alright|so-so/.test(r) ? 3 : /tired|sleepy|bored/.test(r) ? 2 : 1;
+				let r = gP(t.mood).toLowerCase() || "okay", o = /great|wonderful|excellent|happy/.test(r) ? 5 : /good|fine|well/.test(r) ? 4 : /ok|alright|so-so/.test(r) ? 3 : /tired|sleepy|bored/.test(r) ? 2 : 1;
 				return e.update((e) => ({ moods: [...e.moods.slice(-40), {
 					at: Date.now(),
 					mood: r,
@@ -27433,7 +27456,7 @@ function SP(e, t) {
 				}
 			},
 			run(e, t) {
-				return m(hP(e.caption), t, e.share === !0);
+				return m(gP(e.caption), t, e.share === !0);
 			}
 		},
 		{
@@ -27447,7 +27470,7 @@ function SP(e, t) {
 				properties: {}
 			},
 			run() {
-				return JSON.stringify(wP(e));
+				return JSON.stringify(TP(e));
 			}
 		}
 	], g = new Map(h.map((e) => [e.name, e]));
@@ -27461,7 +27484,7 @@ function SP(e, t) {
 			o = !1, s = e instanceof Error ? e.message : String(e);
 		}
 		return r !== "me" && e.update((e) => ({ toolLog: [...e.toolLog.slice(-59), {
-			id: cP("x"),
+			id: lP("x"),
 			tool: i,
 			args: n,
 			by: r,
@@ -27478,11 +27501,11 @@ function SP(e, t) {
 		addObject: s
 	};
 }
-function CP(e) {
+function wP(e) {
 	let t = /* @__PURE__ */ new Date();
 	return t.setHours(0, 0, 0, 0), e.filter((e) => e >= t.getTime()).length;
 }
-function wP(e) {
+function TP(e) {
 	let t = e.get();
 	return {
 		season: t.season,
@@ -27490,7 +27513,7 @@ function wP(e) {
 		goals: t.goals,
 		world: Object.entries(t.world.reduce((e, t) => (e[t.kind] = (e[t.kind] ?? 0) + 1, e), {})).map(([e, t]) => `${t} ${e}`),
 		orders: t.orders.slice(-5).map((e) => `${e.title}: ${e.status}`),
-		cupsToday: CP(t.cups.log),
+		cupsToday: wP(t.cups.log),
 		cupGoal: t.cups.goal,
 		caregiver: `${t.care.name} (${t.care.relation})`,
 		lastCaregiverMessages: t.care.thread.slice(-3).map((e) => `${e.from}: ${e.text}`),
@@ -27498,32 +27521,32 @@ function wP(e) {
 	};
 }
 // src/brain.ts
-var TP = "http://localhost:3703/api/voice-chat";
-async function EP(e) {
+var EP = "http://localhost:3703/api/voice-chat";
+async function DP(e) {
 	try {
 		return (await e({
-			url: `${TP}/health`,
+			url: `${EP}/health`,
 			timeoutMs: 2500
 		})).status === 200;
 	} catch {
 		return !1;
 	}
 }
-var DP = KN.map((e) => e.name).join("|");
-function OP(e, t, n) {
-	let r = qN(t);
+var OP = qN.map((e) => e.name).join("|");
+function kP(e, t, n) {
+	let r = JN(t);
 	return [
 		"[WorldSeasons kiosk] You are a crew of helpers on a full-screen kiosk used by an older adult, who builds a 3D garden,",
 		"orders drinks served in a tall cup and everyday products, and keeps in touch with their caregiver. The crew:",
-		...KN.map((e) => `- ${e.name}, ${e.role}: ${e.persona}.`),
+		...qN.map((e) => `- ${e.name}, ${e.role}: ${e.persona}.`),
 		r ? `Only ${r.name} answers this time.` : "Answer as whichever crew member fits best; a second may add one short line when their area is involved.",
-		`Begin each speaker's line with their name and a colon, like "${KN[2].name}: ...". Use 1-3 short, warm sentences each,`,
+		`Begin each speaker's line with their name and a colon, like "${qN[2].name}: ...". Use 1-3 short, warm sentences each,`,
 		"plain words a person hears aloud, no markdown or lists. When the person asks for something a page action does, use it:",
 		`${n.defs.map((e) => e.name).join(", ")}. Never claim something happened without its action.`,
-		`The kiosk now: ${JSON.stringify(wP(e))}`
+		`The kiosk now: ${JSON.stringify(TP(e))}`
 	].join("\n");
 }
-function kP(e) {
+function AP(e) {
 	let t = "", n = "";
 	for (let r of e.split("\n")) if (r.trim()) try {
 		let e = JSON.parse(r);
@@ -27543,8 +27566,8 @@ function kP(e) {
 		spoken: t.replace(/<(mood|action|important|summary)\b[^>]*>[\s\S]*?<\/\1>/g, "").replace(/\[\[|\]\]/g, "").trim()
 	};
 }
-function AP(e, t) {
-	let n = [], r = RegExp(`(?:^|\\n)\\s*\\**(${DP})\\**\\s*:\\s*`, "gi"), i = e.split(r);
+function jP(e, t) {
+	let n = [], r = RegExp(`(?:^|\\n)\\s*\\**(${OP})\\**\\s*:\\s*`, "gi"), i = e.split(r);
 	if (i.length < 3) return e ? [{
 		agent: t,
 		text: e
@@ -27554,7 +27577,7 @@ function AP(e, t) {
 		text: i[0].trim()
 	});
 	for (let e = 1; e < i.length; e += 2) {
-		let r = KN.find((t) => t.name.toLowerCase() === i[e].toLowerCase())?.id ?? t, a = i[e + 1]?.trim();
+		let r = qN.find((t) => t.name.toLowerCase() === i[e].toLowerCase())?.id ?? t, a = i[e + 1]?.trim();
 		a && n.push({
 			agent: r,
 			text: a
@@ -27562,15 +27585,15 @@ function AP(e, t) {
 	}
 	return n;
 }
-async function jP(e, t, n, r, i) {
+async function MP(e, t, n, r, i) {
 	let a = [...t.get().chat.slice(-10).map((e) => ({
 		role: e.from === "me" ? "user" : "assistant",
-		content: e.from === "me" ? e.text : `${qN(e.from)?.name ?? e.from}: ${e.text}`
+		content: e.from === "me" ? e.text : `${JN(e.from)?.name ?? e.from}: ${e.text}`
 	})), {
 		role: "user",
-		content: `${OP(t, i, n)}\n\nThe person says: ${r}`
+		content: `${kP(t, i, n)}\n\nThe person says: ${r}`
 	}], o = await e({
-		url: TP,
+		url: EP,
 		method: "POST",
 		headers: { "content-type": "application/json" },
 		body: JSON.stringify({
@@ -27586,15 +27609,15 @@ async function jP(e, t, n, r, i) {
 		timeoutMs: 12e4
 	});
 	if (o.status !== 200) throw Error(`The bridge answered ${o.status}`);
-	let { actions: s, spoken: c } = kP(o.body), l = qN(i)?.id ?? PP(t, r);
+	let { actions: s, spoken: c } = AP(o.body), l = JN(i)?.id ?? FP(t, r);
 	for (let e of s) await n.run(e.name, e.input, l);
-	let u = AP(c, l);
+	let u = jP(c, l);
 	return !u.length && s.length ? [{
 		agent: l,
 		text: "Done!"
 	}] : u;
 }
-var MP = {
+var NP = {
 	a: 1,
 	an: 1,
 	one: 1,
@@ -27609,19 +27632,19 @@ var MP = {
 	six: 6,
 	several: 4
 };
-function NP(e) {
+function PP(e) {
 	let t = e.match(/\b(\d+|a|an|one|two|couple|pair|three|few|some|four|five|six|several)\b/);
-	return t ? Number.isFinite(+t[1]) ? Math.min(6, +t[1]) : MP[t[1]] ?? 1 : 1;
+	return t ? Number.isFinite(+t[1]) ? Math.min(6, +t[1]) : NP[t[1]] ?? 1 : 1;
 }
-function PP(e, t) {
+function FP(e, t) {
 	let n = t.toLowerCase();
-	return /\b(order|drink|coffee|tea|cocoa|latte|lemonade|cup|buy|shop|socks|blanket)\b/.test(n) ? "bea" : /\b(caregiver|call|message|tell|help|note|approve|share|send)\b/.test(n) || n.includes(e.get().care.name.toLowerCase()) ? "cal" : /\b(world|garden|tree|plant|build|bench|flower|pond|season|spring|summer|fall|autumn|winter)\b/.test(n) ? "juniper" : GN.find((t) => e.get().goals.includes(t.id))?.lead ?? "sage";
+	return /\b(order|drink|coffee|tea|cocoa|latte|lemonade|cup|buy|shop|socks|blanket)\b/.test(n) ? "bea" : /\b(caregiver|call|message|tell|help|note|approve|share|send)\b/.test(n) || n.includes(e.get().care.name.toLowerCase()) ? "cal" : /\b(world|garden|tree|plant|build|bench|flower|pond|season|spring|summer|fall|autumn|winter)\b/.test(n) ? "juniper" : KN.find((t) => e.get().goals.includes(t.id))?.lead ?? "sage";
 }
-async function FP(e, t, n, r) {
+async function IP(e, t, n, r) {
 	let i = ` ${n.toLowerCase().replace(/[’']/g, "'")} `, a = e.get(), o = a.care.name, s = [], c = (e, t) => s.push({
-		agent: r in IP ? r : e,
+		agent: r in LP ? r : e,
 		text: t
-	}), l = async (e, n, i) => c(e, await t.run(n, i, r in IP ? r : e)), u = !1;
+	}), l = async (e, n, i) => c(e, await t.run(n, i, r in LP ? r : e)), u = !1;
 	if (/\b(help me|emergency|i fell|i've fallen|can't get up|chest pain|hurt myself)\b/.test(i)) return await l("cal", "message_caregiver", {
 		text: n.trim(),
 		kind: "help"
@@ -27635,22 +27658,22 @@ async function FP(e, t, n, r) {
 	}), u = !0)), /\b(picture|photo|snapshot)\b/.test(i) && (await l("juniper", "take_picture", { share: /\b(send|share|show)\b/.test(i) }), u = !0);
 	let d = /\b(spring|summer|fall|autumn|winter)\b/.exec(i)?.[1];
 	d && (/\b(make|switch|change|set|turn|it's|let's|go to|show)\b/.test(i) || i.trim().split(/\s+/).length <= 3) && (await l("juniper", "set_season", { season: d }), u = !0);
-	let f = /\b(order|get me|want|would like|i'd like|have a|bring|make me|could i|can i|craving|thirsty)\b/.test(i), p = bP(i);
+	let f = /\b(order|get me|want|would like|i'd like|have a|bring|make me|could i|can i|craving|thirsty)\b/.test(i), p = xP(i);
 	p && /\b(order|buy|need|get|running low|out of|more)\b/.test(i) ? (await l("bea", "order_product", {
 		product: p.id,
-		quantity: NP(i.replace(/\b(a|an)\b/g, ""))
-	}), u = !0) : f && (/\b(drink|beverage|tall cup|cup of)\b/.test(i) || yP(i, a.season) && /\b(cocoa|chocolate|mocha|latte|coffee|cappuccino|tea|cider|lemonade|smoothie|water|peppermint|pumpkin)\b/.test(i)) ? (await l("bea", "order_drink", {
-		drink: yP(i, a.season).id,
+		quantity: PP(i.replace(/\b(a|an)\b/g, ""))
+	}), u = !0) : f && (/\b(drink|beverage|tall cup|cup of)\b/.test(i) || bP(i, a.season) && /\b(cocoa|chocolate|mocha|latte|coffee|cappuccino|tea|cider|lemonade|smoothie|water|peppermint|pumpkin)\b/.test(i)) ? (await l("bea", "order_drink", {
+		drink: bP(i, a.season).id,
 		temperature: /\b(iced|cold|ice)\b/.test(i) ? "iced" : /\b(hot|warm)\b/.test(i) ? "hot" : void 0,
 		size: /\bgrande|large|big\b/.test(i) ? "grande" : /\b(short|small)\b/.test(i) ? "short" : "tall",
 		milk: /\boat\b/.test(i) ? "oat" : /\balmond\b/.test(i) ? "almond" : /\b(whole )?milk\b/.test(i) ? "whole" : void 0,
 		sweetness: /\b(no sugar|unsweet|not sweet)\b/.test(i) ? 0 : /\b(not too sweet|lightly sweet|a little sweet)\b/.test(i) ? 1 : /\b(extra sweet|very sweet)\b/.test(i) ? 3 : 2,
 		decaf: /\bdecaf\b/.test(i)
-	}), r === "all" && a.active.includes("world") && c("juniper", "I'll make room on the patio table for it."), u = !0) : /\b(drank|finished|had|drink|drunk)\b.*\b(water|glass|cup|bottle)\b/.test(i) && !f && (await l("sage", "log_cup", { count: NP(i) }), u = !0);
-	let m = xP(i);
+	}), r === "all" && a.active.includes("world") && c("juniper", "I'll make room on the patio table for it."), u = !0) : /\b(drank|finished|had|drink|drunk)\b.*\b(water|glass|cup|bottle)\b/.test(i) && !f && (await l("sage", "log_cup", { count: PP(i) }), u = !0);
+	let m = SP(i);
 	m && /\b(add|plant|build|put|place|make|grow|give me|want|more|another)\b/.test(i) && !/\b(picture|photo)\b/.test(i) && (await l("juniper", "add_to_world", {
 		kind: m,
-		count: NP(i)
+		count: PP(i)
 	}), u = !0), /\b(clear|reset|start over|empty)\b.*\b(world|garden)\b/.test(i) && (await l("juniper", "clear_world", {}), u = !0);
 	let h = /\bi(?:'m| am| feel|'m feeling| am feeling)\s+(?:so |very |a bit |pretty |really |quite )?(great|wonderful|happy|good|fine|well|okay|ok|alright|tired|sleepy|bored|sad|lonely|down|anxious|worried|in pain)\b/.exec(i);
 	h && !u && (await l("sage", "check_in", { mood: h[1] }), u = !0);
@@ -27658,7 +27681,7 @@ async function FP(e, t, n, r) {
 	g && (await l("cal", "add_note", { text: g }), u = !0);
 	let _ = /\b(open|show|turn on|start|bring up)\b/.test(i) ? !0 : !/\b(close|hide|turn off|put away)\b/.test(i) && null;
 	if (_ !== null && !u) {
-		let e = UN.find((e) => i.includes(e.name.toLowerCase()) || i.includes(` ${e.id} `) || e.id === "cafe" && /\bcaf[eé]\b/.test(i));
+		let e = WN.find((e) => i.includes(e.name.toLowerCase()) || i.includes(` ${e.id} `) || e.id === "cafe" && /\bcaf[eé]\b/.test(i));
 		e && (await l("sage", "toggle_plugin", {
 			plugin: e.id,
 			on: _
@@ -27669,21 +27692,21 @@ async function FP(e, t, n, r) {
 		c("cal", t.length ? `${t.map((e) => e.title).join(", ")} ${t.length === 1 ? "is" : "are"} waiting for ${o}.` : `Nothing is waiting for ${o} right now.`), u = !0;
 	}
 	if (/\bhow many (cups|glasses)\b/.test(i) && (await l("sage", "log_cup", { count: 0 }), u = !0), u) return s;
-	let v = tP[a.season];
+	let v = nP[a.season];
 	if (/\b(what can you do|help|how does this work|what is this)\b/.test(i)) return c("sage", "We're your crew. Just say what you'd like, or tap the lists on the left."), r === "all" && (c("juniper", `I build your 3D garden. Try “plant three trees” or “make it ${v.id === "winter" ? "spring" : "winter"}”.`), c("bea", "I make drinks in a tall cup and order everyday things. Try “a tall hot cocoa”."), c("cal", `I keep ${o} in the loop, write care notes and handle approvals.`)), s;
 	if (r === "all" && /\b(everyone|all of you|everybody|crew|team)\b/.test(i)) {
-		let e = QN.filter((e) => !e.seasons || e.seasons.includes(a.season)), t = e[Math.floor(Math.random() * e.length)], n = yP("", a.season);
+		let e = $N.filter((e) => !e.seasons || e.seasons.includes(a.season)), t = e[Math.floor(Math.random() * e.length)], n = bP("", a.season);
 		return c("juniper", `How about ${t.icon} a ${t.name.toLowerCase()} for the ${v.name.toLowerCase()} garden?`), c("bea", `And a tall ${n.name.toLowerCase()} ${n.icon} to enjoy while we build.`), c("cal", `Then we can send ${o} a picture of it.`), c("sage", "Just say the word and we'll get started."), s;
 	}
 	if (/\b(hello|hi|hey|good morning|good afternoon|good evening)\b/.test(i)) return c("sage", `Hello! It's a lovely ${v.name.toLowerCase()} day in your garden. ${v.tagline}. What would you like to do?`), s;
 	if (/\b(thank|thanks)\b/.test(i)) return c("sage", "You're very welcome. I'm here whenever you need me."), s;
-	let y = GN.filter((e) => a.goals.includes(e.id)).flatMap((e) => e.prompts), b = y[Math.floor(Math.random() * y.length)];
+	let y = KN.filter((e) => a.goals.includes(e.id)).flatMap((e) => e.prompts), b = y[Math.floor(Math.random() * y.length)];
 	return c("sage", `I heard “${n.trim()}”. ${b ? `You could say “${b}”.` : "Tell me what you'd like to build, order or share."}`), s;
 }
-var IP = Object.fromEntries(KN.map((e) => [e.id, !0]));
-async function LP(e, t, n, r, i) {
+var LP = Object.fromEntries(qN.map((e) => [e.id, !0]));
+async function RP(e, t, n, r, i) {
 	if (e && t.live().bridge === "online") try {
-		let a = await jP(e, t, n, r, i);
+		let a = await MP(e, t, n, r, i);
 		if (a.length) return {
 			replies: a,
 			via: "claude"
@@ -27692,59 +27715,59 @@ async function LP(e, t, n, r, i) {
 		t.setLive(() => ({ bridge: "offline" }));
 	}
 	return {
-		replies: await FP(t, n, r, i),
+		replies: await IP(t, n, r, i),
 		via: "local"
 	};
 }
 // src/diag.ts
-var RP = [], zP = 0, BP = /* @__PURE__ */ new Set(), VP = {
+var zP = [], BP = 0, VP = /* @__PURE__ */ new Set(), HP = {
 	log(e, t, n = "info") {
-		RP = [...RP.slice(-299), {
-			id: ++zP,
+		zP = [...zP.slice(-299), {
+			id: ++BP,
 			at: Date.now(),
 			area: e,
 			text: t,
 			level: n
-		}], BP.forEach((e) => e()), (n === "error" ? console.warn : console.debug)(`[WorldSeasons ${e}] ${t}`);
+		}], VP.forEach((e) => e()), (n === "error" ? console.warn : console.debug)(`[WorldSeasons ${e}] ${t}`);
 	},
-	entries: () => RP,
+	entries: () => zP,
 	subscribe(e) {
-		return BP.add(e), () => void BP.delete(e);
+		return VP.add(e), () => void VP.delete(e);
 	},
 	clear() {
-		RP = [], BP.forEach((e) => e());
+		zP = [], VP.forEach((e) => e());
 	}
 };
-function HP(e) {
+function UP(e) {
 	if (e && typeof e == "object") {
 		let { name: t, message: n } = e;
 		if (t || n) return [t, n].filter(Boolean).join(": ");
 	}
 	return String(e);
 }
-var UP = (e) => {
+var WP = (e) => {
 	let t = new Date(e);
 	return `${t.toLocaleTimeString([], { hour12: !1 })}.${String(t.getMilliseconds()).padStart(3, "0")}`;
-}, WP = () => globalThis.SpeechRecognition ?? globalThis.webkitSpeechRecognition, GP = !1, KP = (e) => !!WP() && !GP || e;
-function qP(e) {
-	return WP() && !GP ? "recognition" : e ? "record" : "dictation";
+}, GP = () => globalThis.SpeechRecognition ?? globalThis.webkitSpeechRecognition, KP = !1, qP = (e) => !!GP() && !KP || e;
+function JP(e) {
+	return GP() && !KP ? "recognition" : e ? "record" : "dictation";
 }
-function JP() {
+function YP() {
 	let e = globalThis;
 	return {
 		name: e.SpeechRecognition ? "SpeechRecognition" : e.webkitSpeechRecognition ? "webkitSpeechRecognition" : null,
-		refused: GP
+		refused: KP
 	};
 }
-function YP(e, t) {
-	e.onstart = () => VP.log(t, "recognition started"), e.onaudiostart = () => VP.log(t, "audio capture started", "good"), e.onsoundstart = () => VP.log(t, "sound heard"), e.onspeechstart = () => VP.log(t, "speech heard", "good"), e.onspeechend = () => VP.log(t, "speech ended"), e.onnomatch = () => VP.log(t, "no match for what was said", "warn");
+function XP(e, t) {
+	e.onstart = () => HP.log(t, "recognition started"), e.onaudiostart = () => HP.log(t, "audio capture started", "good"), e.onsoundstart = () => HP.log(t, "sound heard"), e.onspeechstart = () => HP.log(t, "speech heard", "good"), e.onspeechend = () => HP.log(t, "speech ended"), e.onnomatch = () => HP.log(t, "no match for what was said", "warn");
 }
-function XP(e) {
-	let t = !1, n = null, r = WP();
-	if (r && !GP) {
-		VP.log("voice", `listening with ${JP().name} (${navigator.language || "en-US"})`);
+function ZP(e) {
+	let t = !1, n = null, r = GP();
+	if (r && !KP) {
+		HP.log("voice", `listening with ${YP().name} (${navigator.language || "en-US"})`);
 		let i = new r();
-		YP(i, "voice"), i.lang = navigator.language || "en-US", i.interimResults = !0, i.continuous = !1;
+		XP(i, "voice"), i.lang = navigator.language || "en-US", i.interimResults = !0, i.continuous = !1;
 		let a = "", o = !1, s, c = !1;
 		i.onresult = (t) => {
 			let n = "";
@@ -27752,7 +27775,7 @@ function XP(e) {
 				let r = t.results[e];
 				r.isFinal ? a += r[0].transcript : n += r[0].transcript;
 			}
-			e.onInterim((a + n).trim()), VP.log("voice", `heard: "${(a + n).trim().slice(0, 80)}"${n ? " (so far)" : ""}`);
+			e.onInterim((a + n).trim()), HP.log("voice", `heard: "${(a + n).trim().slice(0, 80)}"${n ? " (so far)" : ""}`);
 		};
 		let l = [], u = (t) => {
 			if (!o) {
@@ -27760,11 +27783,11 @@ function XP(e) {
 				try {
 					i.abort();
 				} catch {}
-				VP.log("voice", `recognition finished (${t})${a.trim() ? ` with "${a.trim().slice(0, 80)}"` : " with no words"}${c ? "; refused, so it won't be tried again" : ""}`, a.trim() ? "good" : "warn"), a.trim() && e.onFinal(a.trim()), e.onEnd(s, c);
+				HP.log("voice", `recognition finished (${t})${a.trim() ? ` with "${a.trim().slice(0, 80)}"` : " with no words"}${c ? "; refused, so it won't be tried again" : ""}`, a.trim() ? "good" : "warn"), a.trim() && e.onFinal(a.trim()), e.onEnd(s, c);
 			}
 		};
 		i.onerror = (e) => {
-			VP.log("voice", `recognition error: ${e.error}${e.message ? ` (${e.message})` : ""}`, e.error === "no-speech" || e.error === "aborted" ? "warn" : "error"), e.error === "service-not-allowed" || e.error === "not-allowed" ? GP = c = !0 : e.error !== "no-speech" && e.error !== "aborted" && (s = `Speech input stopped (${e.error}).`), l.push(setTimeout(() => u(`error ${e.error}`), 300));
+			HP.log("voice", `recognition error: ${e.error}${e.message ? ` (${e.message})` : ""}`, e.error === "no-speech" || e.error === "aborted" ? "warn" : "error"), e.error === "service-not-allowed" || e.error === "not-allowed" ? KP = c = !0 : e.error !== "no-speech" && e.error !== "aborted" && (s = `Speech input stopped (${e.error}).`), l.push(setTimeout(() => u(`error ${e.error}`), 300));
 		}, i.onend = () => u("ended");
 		let d = !1, f = i.onstart;
 		i.onstart = () => {
@@ -27773,14 +27796,14 @@ function XP(e) {
 		let p = i.onaudiostart;
 		i.onaudiostart = () => {
 			d = !0, p?.();
-		}, n = ZP(e.onLevel);
+		}, n = QP(e.onLevel);
 		try {
 			i.start();
 		} catch (e) {
-			VP.log("voice", `recognition couldn't start: ${HP(e)}`, "error"), GP = c = !0, u("couldn't start");
+			HP.log("voice", `recognition couldn't start: ${UP(e)}`, "error"), KP = c = !0, u("couldn't start");
 		}
 		return l.push(setTimeout(() => {
-			d || o || (VP.log("voice", "recognition didn't start within 4 seconds", "error"), GP = c = !0, u("no start"));
+			d || o || (HP.log("voice", "recognition didn't start within 4 seconds", "error"), KP = c = !0, u("no start"));
 		}, 4e3)), l.push(setTimeout(() => u("time limit"), 3e4)), { stop: () => {
 			if (!t) {
 				t = !0;
@@ -27791,26 +27814,26 @@ function XP(e) {
 			}
 		} };
 	}
-	VP.log("voice", "recording for the bridge's speech to text");
+	HP.log("voice", "recording for the bridge's speech to text");
 	let i = null, a = null, o = [], s = 0, c = !1, l = async () => {
 		if (t) return;
 		t = !0, a?.getTracks().forEach((e) => e.stop());
 		let n = i?.sampleRate ?? 48e3;
-		if (i?.close(), !c) return VP.log("voice", "recording ended without hearing speech", "warn"), e.onEnd();
+		if (i?.close(), !c) return HP.log("voice", "recording ended without hearing speech", "warn"), e.onEnd();
 		e.onInterim("…");
 		try {
-			let t = QP(o, n, 16e3), r = await fetch(`${TP}/transcribe?lang=${encodeURIComponent(navigator.language || "en-US")}`, {
+			let t = $P(o, n, 16e3), r = await fetch(`${EP}/transcribe?lang=${encodeURIComponent(navigator.language || "en-US")}`, {
 				method: "POST",
 				body: t,
 				headers: { "content-type": "audio/wav" }
 			}), i = await r.json();
-			VP.log("voice", `bridge transcribed (${r.status}): ${i.text ? `"${i.text.slice(0, 80)}"` : i.error ?? "no text"}`, i.text ? "good" : "error"), i.text && e.onFinal(i.text), e.onEnd(i.error);
+			HP.log("voice", `bridge transcribed (${r.status}): ${i.text ? `"${i.text.slice(0, 80)}"` : i.error ?? "no text"}`, i.text ? "good" : "error"), i.text && e.onFinal(i.text), e.onEnd(i.error);
 		} catch (t) {
-			VP.log("voice", `bridge speech to text failed: ${HP(t)}`, "error"), e.onEnd("Voice needs the local bridge on this device. You can type instead.");
+			HP.log("voice", `bridge speech to text failed: ${UP(t)}`, "error"), e.onEnd("Voice needs the local bridge on this device. You can type instead.");
 		}
 	};
-	return navigator.mediaDevices?.getUserMedia || VP.log("voice", "this page has no microphone API (getUserMedia)", "error"), navigator.mediaDevices?.getUserMedia({ audio: !0 }).then((n) => {
-		if (VP.log("voice", `microphone open: ${n.getAudioTracks()[0]?.label || "unnamed"}`, "good"), t) return n.getTracks().forEach((e) => e.stop());
+	return navigator.mediaDevices?.getUserMedia || HP.log("voice", "this page has no microphone API (getUserMedia)", "error"), navigator.mediaDevices?.getUserMedia({ audio: !0 }).then((n) => {
+		if (HP.log("voice", `microphone open: ${n.getAudioTracks()[0]?.label || "unnamed"}`, "good"), t) return n.getTracks().forEach((e) => e.stop());
 		a = n, i = new AudioContext();
 		let r = i.createMediaStreamSource(n), u = i.createScriptProcessor(4096, 1, 1);
 		u.onaudioprocess = (t) => {
@@ -27822,10 +27845,10 @@ function XP(e) {
 			e.onLevel(a), a > .12 ? (c = !0, s = 0) : s += n.length / (i?.sampleRate ?? 48e3), (c && s > 1.3 || o.length * 4096 > (i?.sampleRate ?? 48e3) * 25) && l();
 		}, r.connect(u), u.connect(i.destination);
 	}).catch((t) => {
-		VP.log("voice", `microphone refused: ${HP(t)}`, "error"), e.onEnd("The microphone isn't available. You can type instead.");
+		HP.log("voice", `microphone refused: ${UP(t)}`, "error"), e.onEnd("The microphone isn't available. You can type instead.");
 	}), { stop: () => void l() };
 }
-function ZP(e) {
+function QP(e) {
 	let t = 0, n = null, r = null, i = !1;
 	return navigator.mediaDevices?.getUserMedia({ audio: !0 }).then((a) => {
 		if (i) return a.getTracks().forEach((e) => e.stop());
@@ -27839,11 +27862,11 @@ function ZP(e) {
 			e(Math.min(1, Math.sqrt(n / s.length) * 6)), t = requestAnimationFrame(c);
 		};
 		c();
-	}).catch((e) => VP.log("voice", `level meter: microphone refused: ${HP(e)}`, "warn")), { stop() {
+	}).catch((e) => HP.log("voice", `level meter: microphone refused: ${UP(e)}`, "warn")), { stop() {
 		i = !0, cancelAnimationFrame(t), n?.getTracks().forEach((e) => e.stop()), r?.close(), e(0);
 	} };
 }
-function QP(e, t, n) {
+function $P(e, t, n) {
 	let r = e.reduce((e, t) => e + t.length, 0), i = t / n, a = Math.floor(r / i), o = /* @__PURE__ */ new ArrayBuffer(44 + a * 2), s = new DataView(o), c = (e, t) => [...t].forEach((t, n) => s.setUint8(e + n, t.charCodeAt(0)));
 	c(0, "RIFF"), s.setUint32(4, 36 + a * 2, !0), c(8, "WAVE"), c(12, "fmt "), s.setUint32(16, 16, !0), s.setUint16(20, 1, !0), s.setUint16(22, 1, !0), s.setUint32(24, n, !0), s.setUint32(28, n * 2, !0), s.setUint16(32, 2, !0), s.setUint16(34, 16, !0), c(36, "data"), s.setUint32(40, a * 2, !0);
 	let l = new Float32Array(r), u = 0;
@@ -27854,8 +27877,8 @@ function QP(e, t, n) {
 	}
 	return new Blob([o], { type: "audio/wav" });
 }
-var $P = () => !!WP() || !!navigator.mediaDevices?.getUserMedia, eF = () => typeof speechSynthesis < "u";
-function tF(e) {
+var eF = () => !!GP() || !!navigator.mediaDevices?.getUserMedia, tF = () => typeof speechSynthesis < "u";
+function nF(e) {
 	let t = [], n = !1, r = () => {
 		let i = t.shift();
 		if (!i) {
@@ -27863,40 +27886,40 @@ function tF(e) {
 			return;
 		}
 		n = !0;
-		let a = new SpeechSynthesisUtterance(i.text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")), o = qN(i.agent), s = speechSynthesis.getVoices().filter((e) => e.lang.startsWith((navigator.language || "en").slice(0, 2))), c = o?.voice.prefer.map((e) => s.find((t) => t.name.includes(e))).find(Boolean) ?? s[0];
+		let a = new SpeechSynthesisUtterance(i.text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")), o = JN(i.agent), s = speechSynthesis.getVoices().filter((e) => e.lang.startsWith((navigator.language || "en").slice(0, 2))), c = o?.voice.prefer.map((e) => s.find((t) => t.name.includes(e))).find(Boolean) ?? s[0];
 		c && (a.voice = c), a.pitch = o?.voice.pitch ?? 1, a.rate = (o?.voice.rate ?? 1) * i.rate, a.onstart = () => e(i.agent), a.onend = () => r(), a.onerror = (e) => {
-			VP.log("speech", `speaking failed: ${e.error ?? "unknown"}`, "error"), r();
+			HP.log("speech", `speaking failed: ${e.error ?? "unknown"}`, "error"), r();
 		}, speechSynthesis.speak(a);
 	};
 	return {
 		say(e, i, a = 1) {
-			eF() && (t.push({
+			tF() && (t.push({
 				agent: e,
 				text: i,
 				rate: a
 			}), n || r());
 		},
 		stop() {
-			t.length = 0, eF() && speechSynthesis.cancel(), n = !1, e(null);
+			t.length = 0, tF() && speechSynthesis.cancel(), n = !1, e(null);
 		},
 		get busy() {
 			return n || t.length > 0;
 		}
 	};
 }
-async function nF(e, t = 4) {
-	if (!navigator.mediaDevices?.getUserMedia) return VP.log("test", "microphone: this page has no getUserMedia", "error"), "No microphone API here";
-	VP.log("test", "microphone: asking for it…");
+async function rF(e, t = 4) {
+	if (!navigator.mediaDevices?.getUserMedia) return HP.log("test", "microphone: this page has no getUserMedia", "error"), "No microphone API here";
+	HP.log("test", "microphone: asking for it…");
 	let n;
 	try {
 		n = await navigator.mediaDevices.getUserMedia({ audio: !0 });
 	} catch (e) {
-		return VP.log("test", `microphone refused: ${HP(e)}`, "error"), `Refused: ${HP(e)}`;
+		return HP.log("test", `microphone refused: ${UP(e)}`, "error"), `Refused: ${UP(e)}`;
 	}
 	let r = n.getAudioTracks()[0];
-	VP.log("test", `microphone open: ${r?.label || "unnamed"} (${r?.readyState ?? "?"}, muted ${r?.muted ?? "?"})`, "good");
+	HP.log("test", `microphone open: ${r?.label || "unnamed"} (${r?.readyState ?? "?"}, muted ${r?.muted ?? "?"})`, "good");
 	let i = new AudioContext();
-	i.state !== "running" && await i.resume().catch(() => {}), VP.log("test", `audio context ${i.state}, ${i.sampleRate} Hz`);
+	i.state !== "running" && await i.resume().catch(() => {}), HP.log("test", `audio context ${i.state}, ${i.sampleRate} Hz`);
 	let a = i.createAnalyser();
 	a.fftSize = 1024, i.createMediaStreamSource(n).connect(a);
 	let o = new Uint8Array(a.fftSize), s = 0;
@@ -27911,22 +27934,22 @@ async function nF(e, t = 4) {
 		i();
 	}), n.getTracks().forEach((e) => e.stop()), i.close(), e(0);
 	let c = Math.round(s * 100);
-	return VP.log("test", `microphone loudest level ${c}%`, c > 8 ? "good" : "warn"), c > 8 ? `Working: loudest level ${c}%` : `Open, but quiet: loudest level ${c}% (try speaking)`;
+	return HP.log("test", `microphone loudest level ${c}%`, c > 8 ? "good" : "warn"), c > 8 ? `Working: loudest level ${c}%` : `Open, but quiet: loudest level ${c}% (try speaking)`;
 }
-function rF() {
-	let e = WP();
+function iF() {
+	let e = GP();
 	return e ? new Promise((t) => {
 		let n = new e();
-		n.lang = navigator.language || "en-US", n.interimResults = !0, n.continuous = !1, YP(n, "test");
+		n.lang = navigator.language || "en-US", n.interimResults = !0, n.continuous = !1, XP(n, "test");
 		let r = "", i = "";
 		n.onresult = (e) => {
-			r = Array.from({ length: e.results.length }, (t, n) => e.results[n][0].transcript).join("").trim(), VP.log("test", `recognition heard: "${r.slice(0, 80)}"`, "good");
+			r = Array.from({ length: e.results.length }, (t, n) => e.results[n][0].transcript).join("").trim(), HP.log("test", `recognition heard: "${r.slice(0, 80)}"`, "good");
 		};
 		let a = !1, o = (e) => {
-			a || (a = !0, clearTimeout(s), VP.log("test", `recognition finished (${e})`), t(r ? `Heard: "${r}"` : i ? `Error: ${i}` : "Ended without hearing words"));
+			a || (a = !0, clearTimeout(s), HP.log("test", `recognition finished (${e})`), t(r ? `Heard: "${r}"` : i ? `Error: ${i}` : "Ended without hearing words"));
 		};
 		n.onerror = (e) => {
-			i = e.error, VP.log("test", `recognition error: ${e.error}${e.message ? ` (${e.message})` : ""}`, "error"), setTimeout(() => o(`error ${e.error}; no end event`), 300);
+			i = e.error, HP.log("test", `recognition error: ${e.error}${e.message ? ` (${e.message})` : ""}`, "error"), setTimeout(() => o(`error ${e.error}; no end event`), 300);
 		}, n.onend = () => o("ended");
 		let s = setTimeout(() => {
 			try {
@@ -27935,50 +27958,50 @@ function rF() {
 			setTimeout(() => o("time limit"), 1200);
 		}, 8e3);
 		try {
-			VP.log("test", `recognition: starting ${JP().name}, say something…`), n.start();
+			HP.log("test", `recognition: starting ${YP().name}, say something…`), n.start();
 		} catch (e) {
-			clearTimeout(s), VP.log("test", `recognition couldn't start: ${HP(e)}`, "error"), t(`Couldn't start: ${HP(e)}`);
+			clearTimeout(s), HP.log("test", `recognition couldn't start: ${UP(e)}`, "error"), t(`Couldn't start: ${UP(e)}`);
 		}
-	}) : (VP.log("test", "recognition: this page has none", "error"), Promise.resolve("No speech recognition here"));
+	}) : (HP.log("test", "recognition: this page has none", "error"), Promise.resolve("No speech recognition here"));
 }
-function iF() {
-	return eF() ? new Promise((e) => {
+function aF() {
+	return tF() ? new Promise((e) => {
 		let t = new SpeechSynthesisUtterance("Hello! This is WorldSeasons testing its voice."), n = speechSynthesis.getVoices();
-		VP.log("test", `speaking: ${n.length} voices; default ${n.find((e) => e.default)?.name ?? n[0]?.name ?? "none"}`), t.onstart = () => VP.log("test", "speaking started", "good"), t.onend = () => {
-			VP.log("test", "speaking finished", "good"), e("Spoke the test sentence");
+		HP.log("test", `speaking: ${n.length} voices; default ${n.find((e) => e.default)?.name ?? n[0]?.name ?? "none"}`), t.onstart = () => HP.log("test", "speaking started", "good"), t.onend = () => {
+			HP.log("test", "speaking finished", "good"), e("Spoke the test sentence");
 		}, t.onerror = (t) => {
-			VP.log("test", `speaking error: ${t.error}`, "error"), e(`Error: ${t.error}`);
+			HP.log("test", `speaking error: ${t.error}`, "error"), e(`Error: ${t.error}`);
 		}, speechSynthesis.cancel(), speechSynthesis.speak(t), setTimeout(() => e("No answer from the voice after 8 seconds"), 8e3);
-	}) : (VP.log("test", "speaking: no speechSynthesis here", "error"), Promise.resolve("No speech output here"));
+	}) : (HP.log("test", "speaking: no speechSynthesis here", "error"), Promise.resolve("No speech output here"));
 }
-var aF = null;
-function oF(e) {
+var oF = null;
+function sF(e) {
 	try {
-		aF ??= new AudioContext();
-		let t = aF;
+		oF ??= new AudioContext();
+		let t = oF;
 		t.state !== "running" && t.resume();
 		let n = e === "start" ? [660, 990] : [880, 587], r = t.currentTime + .01;
 		n.forEach((e, n) => {
 			let i = r + n * .09, a = t.createOscillator(), o = t.createGain();
 			a.type = "sine", a.frequency.setValueAtTime(e, i), o.gain.setValueAtTime(1e-4, i), o.gain.exponentialRampToValueAtTime(.22, i + .015), o.gain.exponentialRampToValueAtTime(1e-4, i + .28), a.connect(o).connect(t.destination), a.start(i), a.stop(i + .3);
-		}), VP.log("sound", `${e} chime (audio ${t.state})`);
+		}), HP.log("sound", `${e} chime (audio ${t.state})`);
 	} catch (e) {
-		VP.log("sound", `chime couldn't play: ${HP(e)}`, "warn");
+		HP.log("sound", `chime couldn't play: ${UP(e)}`, "warn");
 	}
 }
 // src/diagnostics.tsx
-async function sF(e) {
+async function cF(e) {
 	let t = [], n = (e, n, r) => t.push({
 		label: e,
 		value: n,
 		tone: r
 	});
 	n("Version", "WorldSeasons 1.188"), n("Page", `${location.protocol}//${location.host}${isSecureContext ? " (secure)" : " (not secure: no microphone)"}`, isSecureContext ? void 0 : "bad"), n("Browser", navigator.userAgent);
-	let r = e.net ? await EP(e.net).catch(() => !1) : !1;
+	let r = e.net ? await DP(e.net).catch(() => !1) : !1;
 	n("Claude bridge", r ? "Answering (localhost:3703)" : "Not reachable from here", r ? "good" : "warn");
-	let i = JP();
+	let i = YP();
 	n("Speech recognition", i.name ? i.refused ? `${i.name}, but this app refused it` : `${i.name} available` : "None in this app", i.name && !i.refused ? "good" : "warn");
-	let a = qP(r);
+	let a = JP(r);
 	n("Talk button uses", a === "recognition" ? "Speech recognition" : a === "record" ? "Recording, sent to the bridge's speech to text" : "The system's Dictation into the message box", a === "dictation" ? "warn" : "good");
 	let o = [...document.querySelectorAll(".ws-mic, .ws-talk-mic")].find((e) => e.getClientRects().length > 0) ?? null;
 	if (!o) n("Talk button", "Not on the page", "bad");
@@ -27998,13 +28021,13 @@ async function sF(e) {
 		let e = (await navigator.mediaDevices.enumerateDevices()).filter((e) => e.kind === "audioinput");
 		n("Microphones", e.length ? `${e.length} found${e[0].label ? `: ${e.map((e) => e.label).join(", ")}` : ""}` : "None found", e.length ? "good" : "bad");
 	} catch (e) {
-		n("Microphones", `Couldn't list: ${HP(e)}`, "warn");
+		n("Microphones", `Couldn't list: ${UP(e)}`, "warn");
 	}
-	n("Spoken replies", eF() ? `${speechSynthesis.getVoices().length} voices${e.store.get().settings.speak ? "" : " (turned off in the kiosk)"}` : "No speech output here", eF() ? "good" : "warn");
+	n("Spoken replies", tF() ? `${speechSynthesis.getVoices().length} voices${e.store.get().settings.speak ? "" : " (turned off in the kiosk)"}` : "No speech output here", tF() ? "good" : "warn");
 	let c = e.store.live();
 	return n("Buzz agents", c.buzzTools ? `Tools added; ${c.buzzAgents.length} agents listed` : "Not on this device", c.buzzTools ? "good" : void 0), n("Screen", `${innerWidth}×${innerHeight} at ${devicePixelRatio}×; 3D world ${e.scene.current ? "running" : "off"}`), t;
 }
-function cF(e, t, n) {
+function lF(e, t, n) {
 	return [
 		`WorldSeasons diagnostics, ${(/* @__PURE__ */ new Date()).toString()}`,
 		"",
@@ -28012,10 +28035,10 @@ function cF(e, t, n) {
 		"",
 		...Object.entries(t).map(([e, t]) => `Test ${e}: ${t}`),
 		"",
-		...n.map((e) => `${UP(e.at)} [${e.area}] ${e.level === "info" ? "" : `${e.level.toUpperCase()} `}${e.text}`)
+		...n.map((e) => `${WP(e.at)} [${e.area}] ${e.level === "info" ? "" : `${e.level.toUpperCase()} `}${e.text}`)
 	].join("\n");
 }
-var lF = [
+var uF = [
 	{
 		id: "microphone",
 		label: "🎤 Microphone"
@@ -28029,27 +28052,27 @@ var lF = [
 		label: "🔊 Speaking"
 	}
 ];
-function uF({ d: e }) {
-	let t = Z.useSyncExternalStore(VP.subscribe, VP.entries), [n, r] = Z.useState([]), [i, a] = Z.useState(!1), [o, s] = Z.useState(null), [c, l] = Z.useState({}), [u, d] = Z.useState(0), [f, p] = Z.useState(""), m = Z.useRef(null), h = async () => {
+function dF({ d: e }) {
+	let t = Z.useSyncExternalStore(HP.subscribe, HP.entries), [n, r] = Z.useState([]), [i, a] = Z.useState(!1), [o, s] = Z.useState(null), [c, l] = Z.useState({}), [u, d] = Z.useState(0), [f, p] = Z.useState(""), m = Z.useRef(null), h = async () => {
 		a(!0);
-		let t = await sF(e);
-		r(t), a(!1), VP.log("checks", `ran ${t.length} checks; ${t.filter((e) => e.tone === "bad").length} problems, ${t.filter((e) => e.tone === "warn").length} warnings`);
+		let t = await cF(e);
+		r(t), a(!1), HP.log("checks", `ran ${t.length} checks; ${t.filter((e) => e.tone === "bad").length} problems, ${t.filter((e) => e.tone === "warn").length} warnings`);
 	};
 	Z.useEffect(() => {
 		h();
 	}, []);
 	let g = async (e) => {
 		s(e);
-		let t = e === "microphone" ? await nF(d) : e === "recognition" ? await rF() : await iF();
+		let t = e === "microphone" ? await rF(d) : e === "recognition" ? await iF() : await aF();
 		l((n) => ({
 			...n,
 			[e]: t
 		})), s(null), h();
-	}, _ = cF(n, c, t), v = async () => {
+	}, _ = lF(n, c, t), v = async () => {
 		try {
 			await navigator.clipboard.writeText(_), p("Copied");
 		} catch (e) {
-			VP.log("checks", `copy failed (${HP(e)}); select the report text instead`, "warn"), m.current?.focus(), m.current?.select(), p("Selected: press ⌘C");
+			HP.log("checks", `copy failed (${UP(e)}); select the report text instead`, "warn"), m.current?.focus(), m.current?.select(), p("Selected: press ⌘C");
 		}
 		setTimeout(() => p(""), 3e3);
 	};
@@ -28068,7 +28091,7 @@ function uF({ d: e }) {
 	}, i ? "Checking…" : "🔁 Check again"), /* @__PURE__ */ Z.createElement("div", { className: "ws-sub" }, "Tests"), /* @__PURE__ */ Z.createElement("p", {
 		className: "ws-muted",
 		style: { marginTop: 0 }
-	}, "Each one tries a single part on its own. Speak when a test is listening."), /* @__PURE__ */ Z.createElement("div", { className: "ws-diag-tests" }, lF.map((e) => /* @__PURE__ */ Z.createElement("button", {
+	}, "Each one tries a single part on its own. Speak when a test is listening."), /* @__PURE__ */ Z.createElement("div", { className: "ws-diag-tests" }, uF.map((e) => /* @__PURE__ */ Z.createElement("button", {
 		key: e.id,
 		type: "button",
 		className: "ws-chip",
@@ -28092,7 +28115,7 @@ function uF({ d: e }) {
 	}, f || "📋 Copy report"), /* @__PURE__ */ Z.createElement("button", {
 		type: "button",
 		className: "ws-chip",
-		onClick: () => VP.clear()
+		onClick: () => HP.clear()
 	}, "Clear")), /* @__PURE__ */ Z.createElement("div", {
 		className: "ws-diag-log",
 		role: "log",
@@ -28100,7 +28123,7 @@ function uF({ d: e }) {
 	}, t.length === 0 && /* @__PURE__ */ Z.createElement("div", { className: "ws-muted" }, "Nothing yet. Tap the talk button, then look here."), [...t].reverse().map((e) => /* @__PURE__ */ Z.createElement("div", {
 		key: e.id,
 		"data-level": e.level
-	}, /* @__PURE__ */ Z.createElement("span", null, UP(e.at)), " ", /* @__PURE__ */ Z.createElement("b", null, e.area), " ", e.text))), /* @__PURE__ */ Z.createElement("details", { className: "ws-diag-details" }, /* @__PURE__ */ Z.createElement("summary", null, "Report as text"), /* @__PURE__ */ Z.createElement("textarea", {
+	}, /* @__PURE__ */ Z.createElement("span", null, WP(e.at)), " ", /* @__PURE__ */ Z.createElement("b", null, e.area), " ", e.text))), /* @__PURE__ */ Z.createElement("details", { className: "ws-diag-details" }, /* @__PURE__ */ Z.createElement("summary", null, "Report as text"), /* @__PURE__ */ Z.createElement("textarea", {
 		ref: m,
 		className: "ws-input ws-diag-report",
 		readOnly: !0,
@@ -28108,7 +28131,7 @@ function uF({ d: e }) {
 	})));
 }
 // src/vizz.tsx
-function dF({ log: e }) {
+function fF({ log: e }) {
 	let t = /* @__PURE__ */ new Date();
 	t.setHours(0, 0, 0, 0);
 	let n = Array.from({ length: 17 }, (e, t) => t + 6), r = n.map((n) => e.filter((e) => e >= t.getTime() && new Date(e).getHours() === n).length), i = Math.max(2, ...r), a = 318 / n.length;
@@ -28149,7 +28172,7 @@ function dF({ log: e }) {
 		}, n[t] % 12 || 12, n[t] < 12 ? "a" : "p"));
 	}));
 }
-function fF({ moods: e }) {
+function pF({ moods: e }) {
 	let t = e.slice(-10);
 	if (t.length === 0) return /* @__PURE__ */ Z.createElement("div", { className: "ws-empty" }, "Check in with Sage or ", "your caregiver", " to see your mood here.");
 	let n = (e) => 24 + (t.length === 1 ? 158 : e / (t.length - 1) * 306), r = (e) => 110 - (e - 1) / 4 * 94 - 4, i = [
@@ -28203,8 +28226,8 @@ function fF({ moods: e }) {
 		}
 	}, t.at(-1).mood));
 }
-function pF({ world: e }) {
-	let t = QN.map((t) => ({
+function mF({ world: e }) {
+	let t = $N.map((t) => ({
 		k: t,
 		n: e.filter((e) => e.kind === t.id).length
 	})).filter((e) => e.n > 0).sort((e, t) => t.n - e.n).slice(0, 6);
@@ -28234,8 +28257,8 @@ function pF({ world: e }) {
 		}, e.n));
 	}));
 }
-function mF({ s: e }) {
-	let t = CP(e.cups.log), n = e.orders.filter((e) => e.status === "delivered" || e.status === "ordered").reduce((e, t) => e + t.price * t.qty, 0), [r, i] = Z.useState("charts");
+function hF({ s: e }) {
+	let t = wP(e.cups.log), n = e.orders.filter((e) => e.status === "delivered" || e.status === "ordered").reduce((e, t) => e + t.price * t.qty, 0), [r, i] = Z.useState("charts");
 	return /* @__PURE__ */ Z.createElement(Z.Fragment, null, /* @__PURE__ */ Z.createElement("div", { className: "ws-stats" }, /* @__PURE__ */ Z.createElement("div", { className: "ws-stat" }, /* @__PURE__ */ Z.createElement("b", null, t, "/", e.cups.goal), /* @__PURE__ */ Z.createElement("small", null, "cups today")), /* @__PURE__ */ Z.createElement("div", { className: "ws-stat" }, /* @__PURE__ */ Z.createElement("b", null, e.world.filter((e) => e.kind !== "cup").length), /* @__PURE__ */ Z.createElement("small", null, "things built")), /* @__PURE__ */ Z.createElement("div", { className: "ws-stat" }, /* @__PURE__ */ Z.createElement("b", null, "$", n.toFixed(0)), /* @__PURE__ */ Z.createElement("small", null, "ordered"))), /* @__PURE__ */ Z.createElement("div", {
 		className: "ws-row",
 		style: { margin: "10px 0 0" },
@@ -28251,7 +28274,7 @@ function mF({ s: e }) {
 		className: "ws-chip",
 		"aria-pressed": r === "table",
 		onClick: () => i("table")
-	}, "Table")), r === "charts" ? /* @__PURE__ */ Z.createElement(Z.Fragment, null, /* @__PURE__ */ Z.createElement("div", { className: "ws-sub" }, "Cups by hour, today"), /* @__PURE__ */ Z.createElement(dF, { log: e.cups.log }), /* @__PURE__ */ Z.createElement("div", { className: "ws-sub" }, "Mood check-ins"), /* @__PURE__ */ Z.createElement(fF, { moods: e.moods }), /* @__PURE__ */ Z.createElement("div", { className: "ws-sub" }, "Your world"), /* @__PURE__ */ Z.createElement(pF, { world: e.world.filter((e) => e.kind !== "cup") })) : /* @__PURE__ */ Z.createElement("table", { style: {
+	}, "Table")), r === "charts" ? /* @__PURE__ */ Z.createElement(Z.Fragment, null, /* @__PURE__ */ Z.createElement("div", { className: "ws-sub" }, "Cups by hour, today"), /* @__PURE__ */ Z.createElement(fF, { log: e.cups.log }), /* @__PURE__ */ Z.createElement("div", { className: "ws-sub" }, "Mood check-ins"), /* @__PURE__ */ Z.createElement(pF, { moods: e.moods }), /* @__PURE__ */ Z.createElement("div", { className: "ws-sub" }, "Your world"), /* @__PURE__ */ Z.createElement(mF, { world: e.world.filter((e) => e.kind !== "cup") })) : /* @__PURE__ */ Z.createElement("table", { style: {
 		width: "100%",
 		marginTop: 10,
 		borderCollapse: "collapse",
@@ -28260,7 +28283,7 @@ function mF({ s: e }) {
 		["Cups today", `${t} of ${e.cups.goal}`],
 		["Latest mood", e.moods.at(-1)?.mood ?? "—"],
 		["Check-ins", String(e.moods.length)],
-		...QN.map((t) => [t.name, String(e.world.filter((e) => e.kind === t.id).length)]).filter(([, e]) => e !== "0"),
+		...$N.map((t) => [t.name, String(e.world.filter((e) => e.kind === t.id).length)]).filter(([, e]) => e !== "0"),
 		["Orders", String(e.orders.length)],
 		["Notes", String(e.notes.length)]
 	].map(([e, t]) => /* @__PURE__ */ Z.createElement("tr", {
@@ -28272,7 +28295,7 @@ function mF({ s: e }) {
 	} }, t))))));
 }
 // src/pos.tsx
-var hF = {
+var gF = {
 	world: {
 		name: "Garden",
 		title: "Garden Design",
@@ -28333,7 +28356,7 @@ var hF = {
 		title: "Diagnostics",
 		blurb: "Checks, tests and a log"
 	}
-}, gF = (e) => e.settings.persona ?? "store", _F = (e, t) => (t === "store" ? hF[e.id]?.name : void 0) ?? e.name, vF = (e, t) => (t === "store" ? hF[e.id]?.title : void 0) ?? e.title ?? e.name, yF = {
+}, _F = (e) => e.settings.persona ?? "store", vF = (e, t) => (t === "store" ? gF[e.id]?.name : void 0) ?? e.name, yF = (e, t) => (t === "store" ? gF[e.id]?.title : void 0) ?? e.title ?? e.name, bF = {
 	world: "radial-gradient(120% 90% at 30% 20%, #9fc78a 0%, #4f7d43 45%, #23401f 100%)",
 	cafe: "radial-gradient(120% 90% at 70% 20%, #e8c9a2 0%, #a66d3f 50%, #4a2a17 100%)",
 	caregiver: "radial-gradient(120% 90% at 30% 20%, #bcd3e8 0%, #5d86ad 50%, #243a55 100%)",
@@ -28347,18 +28370,18 @@ var hF = {
 	shortcuts: "radial-gradient(120% 90% at 30% 20%, #e8e8e8 0%, #999 50%, #333 100%)",
 	market: "radial-gradient(120% 90% at 30% 20%, #f3dda0 0%, #c29a32 50%, #574315 100%)",
 	diag: "radial-gradient(120% 90% at 70% 20%, #d4e9ef 0%, #6b9fae 50%, #24424c 100%)"
-}, bF = .0825, xF = (e) => e.toLocaleString("en-US", {
+}, xF = .0825, SF = (e) => e.toLocaleString("en-US", {
 	style: "currency",
 	currency: "USD"
-}), SF = (e, t) => e.store.setLive((e) => ({ shop: {
+}), CF = (e, t) => e.store.setLive((e) => ({ shop: {
 	...e.shop,
 	cart: t
 } }));
-function CF({ s: e, live: t, d: n, goalsOpen: r, onGoals: i, onGarden: a, onTile: o, onToggle: s, onClose: c, goals: l }) {
-	let u = gF(e), [d, f] = Z.useState(!1), p = t.shop.cart, m = Object.entries(p).filter(([, e]) => e > 0).map(([e, t]) => ({
-		p: XN.find((t) => t.id === e),
+function wF({ s: e, live: t, d: n, goalsOpen: r, onGoals: i, onGarden: a, onTile: o, onToggle: s, onClose: c, goals: l }) {
+	let u = _F(e), [d, f] = Z.useState(!1), p = t.shop.cart, m = Object.entries(p).filter(([, e]) => e > 0).map(([e, t]) => ({
+		p: ZN.find((t) => t.id === e),
 		n: t
-	})).filter((e) => e.p), h = m.reduce((e, t) => e + t.n, 0), g = m.reduce((e, t) => e + t.p.price * t.n, 0), _ = Math.round(g * bF * 100) / 100, v = (e) => SF(n, {
+	})).filter((e) => e.p), h = m.reduce((e, t) => e + t.n, 0), g = m.reduce((e, t) => e + t.p.price * t.n, 0), _ = Math.round(g * xF * 100) / 100, v = (e) => CF(n, {
 		...p,
 		[e]: (p[e] ?? 0) + 1
 	}), y = async () => {
@@ -28366,13 +28389,13 @@ function CF({ s: e, live: t, d: n, goalsOpen: r, onGoals: i, onGarden: a, onTile
 			product: e.p.id,
 			quantity: e.n
 		}, "me");
-		SF(n, {});
+		CF(n, {});
 	}, b = e.goals.includes("approve"), ee = u === "care" ? b ? `Ask ${e.care.name} to approve` : "Place order" : "Pay", x = u === "store" ? [
 		"bot-tortoise",
 		"bot-hummingbird",
 		"roses",
 		"wildseed"
-	].map((e) => XN.find((t) => t.id === e)).filter(Boolean) : XN.filter((t) => !t.bot && !t.garden && (!t.seasons || t.seasons.includes(e.season))).slice(0, 4), S = (e) => n.store.update((t) => ({ settings: {
+	].map((e) => ZN.find((t) => t.id === e)).filter(Boolean) : ZN.filter((t) => !t.bot && !t.garden && (!t.seasons || t.seasons.includes(e.season))).slice(0, 4), S = (e) => n.store.update((t) => ({ settings: {
 		...t.settings,
 		persona: e
 	} }));
@@ -28408,28 +28431,28 @@ function CF({ s: e, live: t, d: n, goalsOpen: r, onGoals: i, onGarden: a, onTile
 	}, /* @__PURE__ */ Z.createElement("path", { d: "M6 6l12 12M18 6L6 18" })))), /* @__PURE__ */ Z.createElement("div", { className: "ws-pos-body" }, /* @__PURE__ */ Z.createElement("section", {
 		className: "ws-pos-tiles",
 		"aria-label": u === "store" ? "Garden Store plugins" : "CareCraft plugins"
-	}, /* @__PURE__ */ Z.createElement("div", { className: "ws-pos-grid" }, UN.filter((e) => e.id !== "shortcuts").map((t) => {
+	}, /* @__PURE__ */ Z.createElement("div", { className: "ws-pos-grid" }, WN.filter((e) => e.id !== "shortcuts").map((t) => {
 		let n = e.active.includes(t.id);
 		return /* @__PURE__ */ Z.createElement("div", {
 			key: t.id,
 			className: "ws-pos-tile",
 			"data-on": n,
-			style: { background: yF[t.id] }
+			style: { background: bF[t.id] }
 		}, /* @__PURE__ */ Z.createElement("button", {
 			type: "button",
 			className: "ws-pos-open",
 			onClick: () => o(t.id),
-			title: u === "store" ? hF[t.id]?.blurb ?? t.blurb : t.blurb,
-			"aria-label": `Open ${vF(t, u)}`
+			title: u === "store" ? gF[t.id]?.blurb ?? t.blurb : t.blurb,
+			"aria-label": `Open ${yF(t, u)}`
 		}, /* @__PURE__ */ Z.createElement("span", {
 			className: "ws-pos-art",
 			"aria-hidden": "true"
-		}, t.icon), /* @__PURE__ */ Z.createElement("span", { className: "ws-pos-label" }, vF(t, u))), /* @__PURE__ */ Z.createElement("button", {
+		}, t.icon), /* @__PURE__ */ Z.createElement("span", { className: "ws-pos-label" }, yF(t, u))), /* @__PURE__ */ Z.createElement("button", {
 			type: "button",
 			role: "checkbox",
 			"aria-checked": n,
 			className: "ws-pos-check",
-			"aria-label": `${vF(t, u)} on`,
+			"aria-label": `${yF(t, u)} on`,
 			onClick: () => s(t.id)
 		}, /* @__PURE__ */ Z.createElement("svg", {
 			viewBox: "0 0 20 20",
@@ -28452,7 +28475,7 @@ function CF({ s: e, live: t, d: n, goalsOpen: r, onGoals: i, onGarden: a, onTile
 		"aria-expanded": r,
 		"aria-controls": "ws-goals",
 		onClick: i
-	}, /* @__PURE__ */ Z.createElement("span", { "aria-hidden": "true" }, "🎯"), "My Goals ", /* @__PURE__ */ Z.createElement("em", null, GN.filter((t) => e.goals.includes(t.id)).length)), n.spring && /* @__PURE__ */ Z.createElement("button", {
+	}, /* @__PURE__ */ Z.createElement("span", { "aria-hidden": "true" }, "🎯"), "My Goals ", /* @__PURE__ */ Z.createElement("em", null, KN.filter((t) => e.goals.includes(t.id)).length)), n.spring && /* @__PURE__ */ Z.createElement("button", {
 		type: "button",
 		className: "ws-pos-pastel",
 		"data-tone": "green",
@@ -28506,16 +28529,16 @@ function CF({ s: e, live: t, d: n, goalsOpen: r, onGoals: i, onGarden: a, onTile
 		role: "menuitem",
 		disabled: !h,
 		onClick: () => {
-			f(!1), SF(n, {});
+			f(!1), CF(n, {});
 		}
 	}, "Clear the order")))), /* @__PURE__ */ Z.createElement("div", { className: "ws-pos-card ws-pos-lines" }, m.length ? m.map(({ p: e, n: t }) => /* @__PURE__ */ Z.createElement("div", {
 		key: e.id,
 		className: "ws-pos-line"
-	}, /* @__PURE__ */ Z.createElement("div", null, /* @__PURE__ */ Z.createElement("b", null, e.name, t > 1 && /* @__PURE__ */ Z.createElement("span", null, " × ", t)), /* @__PURE__ */ Z.createElement("small", null, e.blurb ?? (e.bot ? "Caretaker bot · ceramic finish" : e.garden ? "Garden goods" : "Everyday goods"))), /* @__PURE__ */ Z.createElement("span", { className: "ws-pos-price" }, xF(e.price * t)), /* @__PURE__ */ Z.createElement("button", {
+	}, /* @__PURE__ */ Z.createElement("div", null, /* @__PURE__ */ Z.createElement("b", null, e.name, t > 1 && /* @__PURE__ */ Z.createElement("span", null, " × ", t)), /* @__PURE__ */ Z.createElement("small", null, e.blurb ?? (e.bot ? "Caretaker bot · ceramic finish" : e.garden ? "Garden goods" : "Everyday goods"))), /* @__PURE__ */ Z.createElement("span", { className: "ws-pos-price" }, SF(e.price * t)), /* @__PURE__ */ Z.createElement("button", {
 		type: "button",
 		className: "ws-pos-minus",
 		"aria-label": `Remove one ${e.name}`,
-		onClick: () => SF(n, {
+		onClick: () => CF(n, {
 			...p,
 			[e.id]: t - 1
 		})
@@ -28524,22 +28547,22 @@ function CF({ s: e, live: t, d: n, goalsOpen: r, onGoals: i, onGarden: a, onTile
 		type: "button",
 		className: "ws-pos-line ws-pos-suggest",
 		onClick: () => v(e.id)
-	}, /* @__PURE__ */ Z.createElement("div", null, /* @__PURE__ */ Z.createElement("b", null, /* @__PURE__ */ Z.createElement("span", { "aria-hidden": "true" }, e.icon, " "), e.name), /* @__PURE__ */ Z.createElement("small", null, e.blurb ?? (e.garden ? "Garden goods" : "Everyday goods"))), /* @__PURE__ */ Z.createElement("span", { className: "ws-pos-price" }, xF(e.price)), /* @__PURE__ */ Z.createElement("span", {
+	}, /* @__PURE__ */ Z.createElement("div", null, /* @__PURE__ */ Z.createElement("b", null, /* @__PURE__ */ Z.createElement("span", { "aria-hidden": "true" }, e.icon, " "), e.name), /* @__PURE__ */ Z.createElement("small", null, e.blurb ?? (e.garden ? "Garden goods" : "Everyday goods"))), /* @__PURE__ */ Z.createElement("span", { className: "ws-pos-price" }, SF(e.price)), /* @__PURE__ */ Z.createElement("span", {
 		className: "ws-pos-plus",
 		"aria-hidden": "true"
-	}, "+"))))), /* @__PURE__ */ Z.createElement("div", { className: "ws-pos-card ws-pos-totals" }, /* @__PURE__ */ Z.createElement("div", null, /* @__PURE__ */ Z.createElement("span", null, "Subtotal"), /* @__PURE__ */ Z.createElement("span", null, xF(g))), /* @__PURE__ */ Z.createElement("div", null, /* @__PURE__ */ Z.createElement("span", null, "Tax"), /* @__PURE__ */ Z.createElement("span", null, xF(_))), /* @__PURE__ */ Z.createElement("div", { className: "ws-pos-total" }, /* @__PURE__ */ Z.createElement("span", null, "Total"), /* @__PURE__ */ Z.createElement("span", null, xF(g + _)))), /* @__PURE__ */ Z.createElement("button", {
+	}, "+"))))), /* @__PURE__ */ Z.createElement("div", { className: "ws-pos-card ws-pos-totals" }, /* @__PURE__ */ Z.createElement("div", null, /* @__PURE__ */ Z.createElement("span", null, "Subtotal"), /* @__PURE__ */ Z.createElement("span", null, SF(g))), /* @__PURE__ */ Z.createElement("div", null, /* @__PURE__ */ Z.createElement("span", null, "Tax"), /* @__PURE__ */ Z.createElement("span", null, SF(_))), /* @__PURE__ */ Z.createElement("div", { className: "ws-pos-total" }, /* @__PURE__ */ Z.createElement("span", null, "Total"), /* @__PURE__ */ Z.createElement("span", null, SF(g + _)))), /* @__PURE__ */ Z.createElement("button", {
 		type: "button",
 		className: "ws-pos-pay",
 		disabled: !h,
 		onClick: y
-	}, h ? `${ee} · ${xF(g + _)}` : ee))));
+	}, h ? `${ee} · ${SF(g + _)}` : ee))));
 }
 // src/cards.tsx
-var wF = (e) => new Date(e).toLocaleTimeString([], {
+var TF = (e) => new Date(e).toLocaleTimeString([], {
 	hour: "numeric",
 	minute: "2-digit"
-}), TF = (e) => e === 0 ? "Free" : `$${e.toFixed(2)}`, EF = (e, t) => e === "me" ? "You" : e === "caregiver" ? t.care.name : e.startsWith("buzz:") ? e.slice(5) : qN(e)?.name ?? e;
-function DF({ size: e = 18 }) {
+}), EF = (e) => e === 0 ? "Free" : `$${e.toFixed(2)}`, DF = (e, t) => e === "me" ? "You" : e === "caregiver" ? t.care.name : e.startsWith("buzz:") ? e.slice(5) : JN(e)?.name ?? e;
+function OF({ size: e = 18 }) {
 	return /* @__PURE__ */ Z.createElement("svg", {
 		className: "ws-mic-icon",
 		viewBox: "0 0 24 24",
@@ -28560,8 +28583,8 @@ function DF({ size: e = 18 }) {
 		fill: "currentColor"
 	}), /* @__PURE__ */ Z.createElement("path", { d: "M5 11a7 7 0 0 0 14 0M12 18v3" }));
 }
-function OF(e) {
-	let t = WN(e.id), n = Z.useRef(null);
+function kF(e) {
+	let t = GN(e.id), n = Z.useRef(null);
 	return Z.useEffect(() => {
 		e.focus && n.current?.scrollIntoView({
 			behavior: "smooth",
@@ -28589,7 +28612,7 @@ function OF(e) {
 		"aria-hidden": "true"
 	}, /* @__PURE__ */ Z.createElement("path", { d: "M5.5 5.5l13 13M18.5 5.5l-13 13" })))), e.children);
 }
-function kF(e) {
+function AF(e) {
 	let t = Math.max(0, Math.min(1, e.fill ?? 1)), n = 30 + (1 - t) * 150, r = Z.useId().replace(/:/g, "");
 	return /* @__PURE__ */ Z.createElement("svg", {
 		viewBox: "0 0 120 200",
@@ -28667,12 +28690,12 @@ function kF(e) {
 		strokeWidth: "2"
 	}));
 }
-function AF({ s: e, live: t, d: n }) {
-	let r = e.world.reduce((e, t) => (e[t.kind] = (e[t.kind] ?? 0) + 1, e), {}), i = QN.filter((t) => !t.seasons || t.seasons.includes(e.season));
+function jF({ s: e, live: t, d: n }) {
+	let r = e.world.reduce((e, t) => (e[t.kind] = (e[t.kind] ?? 0) + 1, e), {}), i = $N.filter((t) => !t.seasons || t.seasons.includes(e.season));
 	return /* @__PURE__ */ Z.createElement(Z.Fragment, null, /* @__PURE__ */ Z.createElement("p", {
 		className: "ws-muted",
 		style: { margin: "0 0 10px" }
-	}, t.placing ? `Tap the ground in your world to place the ${QN.find((e) => e.id === t.placing)?.name.toLowerCase()}.` : "Choose something, then tap the ground to place it. Double-click anything in your garden to move or turn it."), /* @__PURE__ */ Z.createElement("div", { className: "ws-grid" }, i.map((e) => /* @__PURE__ */ Z.createElement("button", {
+	}, t.placing ? `Tap the ground in your world to place the ${$N.find((e) => e.id === t.placing)?.name.toLowerCase()}. Hold ⌘ while tapping to place more than one.` : "Choose something, then tap the ground to place it. Double-click anything in your garden to move or turn it."), /* @__PURE__ */ Z.createElement("div", { className: "ws-grid" }, i.map((e) => /* @__PURE__ */ Z.createElement("button", {
 		key: e.id,
 		type: "button",
 		className: "ws-tile",
@@ -28697,9 +28720,9 @@ function AF({ s: e, live: t, d: n }) {
 				await n.tools.run("add_to_world", { kind: t.id }, "juniper"), await new Promise((e) => setTimeout(e, 450));
 			}
 			n.store.update((e) => ({ chat: [...e.chat, {
-				id: cP("a"),
+				id: lP("a"),
 				from: "juniper",
-				text: `I added a few ${tP[e.season].name.toLowerCase()} touches. Drag the world to look around!`,
+				text: `I added a few ${nP[e.season].name.toLowerCase()} touches. Drag the world to look around!`,
 				at: Date.now()
 			}] }));
 		}
@@ -28725,7 +28748,7 @@ function AF({ s: e, live: t, d: n }) {
 		onClick: () => n.tools.run("clear_world", {}, "me")
 	}, "Clear")));
 }
-var jF = {
+var MF = {
 	awaiting: {
 		label: "Waiting for approval",
 		tone: "warn",
@@ -28755,8 +28778,8 @@ var jF = {
 		step: 0
 	}
 };
-function MF({ o: e, s: t }) {
-	let n = jF[e.status];
+function NF({ o: e, s: t }) {
+	let n = MF[e.status];
 	return /* @__PURE__ */ Z.createElement("li", {
 		className: "ws-item",
 		style: { gridTemplateColumns: "auto 1fr" }
@@ -28770,9 +28793,9 @@ function MF({ o: e, s: t }) {
 		"data-tone": n.tone
 	}, n.label)), /* @__PURE__ */ Z.createElement("small", null, [
 		e.detail,
-		TF(e.price * e.qty),
-		`by ${EF(e.by, t)}`,
-		wF(e.at)
+		EF(e.price * e.qty),
+		`by ${DF(e.by, t)}`,
+		TF(e.at)
 	].filter(Boolean).join(" · ")), e.kind === "drink" && e.status !== "declined" && /* @__PURE__ */ Z.createElement("div", {
 		className: "ws-steps",
 		"aria-label": n.label
@@ -28787,8 +28810,8 @@ function MF({ o: e, s: t }) {
 		"data-now": t === n.step && n.step < 4 && e.status !== "awaiting"
 	})))));
 }
-function NF({ s: e, d: t }) {
-	let n = JN.filter((t) => t.seasons?.includes(e.season)), [r, i] = Z.useState(n[0]?.id ?? JN[0].id), a = YN(r) ?? JN[0], [o, s] = Z.useState(a.temps[0]), [c, l] = Z.useState("tall"), [u, d] = Z.useState("none"), [f, p] = Z.useState(2), [m, h] = Z.useState(!1);
+function PF({ s: e, d: t }) {
+	let n = YN.filter((t) => t.seasons?.includes(e.season)), [r, i] = Z.useState(n[0]?.id ?? YN[0].id), a = XN(r) ?? YN[0], [o, s] = Z.useState(a.temps[0]), [c, l] = Z.useState("tall"), [u, d] = Z.useState("none"), [f, p] = Z.useState(2), [m, h] = Z.useState(!1);
 	Z.useEffect(() => {
 		a.temps.includes(o) || s(a.temps[0]);
 	}, [r]);
@@ -28796,13 +28819,13 @@ function NF({ s: e, d: t }) {
 	return /* @__PURE__ */ Z.createElement(Z.Fragment, null, /* @__PURE__ */ Z.createElement("div", {
 		className: "ws-sub",
 		style: { marginTop: 0 }
-	}, tP[e.season].icon, " ", tP[e.season].name, " specials"), /* @__PURE__ */ Z.createElement("div", { className: "ws-grid" }, [...n, ...JN.filter((t) => !t.seasons?.includes(e.season))].slice(0, 8).map((e) => /* @__PURE__ */ Z.createElement("button", {
+	}, nP[e.season].icon, " ", nP[e.season].name, " specials"), /* @__PURE__ */ Z.createElement("div", { className: "ws-grid" }, [...n, ...YN.filter((t) => !t.seasons?.includes(e.season))].slice(0, 8).map((e) => /* @__PURE__ */ Z.createElement("button", {
 		key: e.id,
 		type: "button",
 		className: "ws-tile",
 		"aria-pressed": r === e.id,
 		onClick: () => i(e.id)
-	}, /* @__PURE__ */ Z.createElement("span", null, e.icon), e.name, /* @__PURE__ */ Z.createElement("em", null, TF(e.price))))), /* @__PURE__ */ Z.createElement("div", { className: "ws-drink" }, /* @__PURE__ */ Z.createElement(kF, {
+	}, /* @__PURE__ */ Z.createElement("span", null, e.icon), e.name, /* @__PURE__ */ Z.createElement("em", null, EF(e.price))))), /* @__PURE__ */ Z.createElement("div", { className: "ws-drink" }, /* @__PURE__ */ Z.createElement(AF, {
 		color: a.color,
 		iced: o === "iced",
 		fill: c === "short" ? .62 : c === "grande" ? .96 : .82,
@@ -28866,22 +28889,22 @@ function NF({ s: e, d: t }) {
 			sweetness: f,
 			decaf: m
 		}, "me")
-	}, "Order ", TF(a.price), " ", e.goals.includes("approve") && a.price > 0 ? `· ${e.care.name} approves` : ""), g.length > 0 && /* @__PURE__ */ Z.createElement("ul", {
+	}, "Order ", EF(a.price), " ", e.goals.includes("approve") && a.price > 0 ? `· ${e.care.name} approves` : ""), g.length > 0 && /* @__PURE__ */ Z.createElement("ul", {
 		className: "ws-items",
 		style: { marginTop: 12 }
-	}, g.map((t) => /* @__PURE__ */ Z.createElement(MF, {
+	}, g.map((t) => /* @__PURE__ */ Z.createElement(NF, {
 		key: t.id,
 		o: t,
 		s: e
 	}))));
 }
-var PF = (e) => {
-	let t = [...XN.filter((t) => t.seasons?.includes(e.season)), ...XN.filter((t) => !t.seasons?.includes(e.season))];
-	return gF(e) === "store" ? [...t.filter((e) => e.garden), ...t.filter((e) => !e.garden)] : [...t.filter((e) => !e.bot), ...t.filter((e) => e.bot)];
-}, FF = (e, t) => e.seasons?.includes(t.season) ? " · in season" : "", IF = (e, t) => e.store.setLive((e) => ({ shop: {
+var FF = (e) => {
+	let t = [...ZN.filter((t) => t.seasons?.includes(e.season)), ...ZN.filter((t) => !t.seasons?.includes(e.season))];
+	return _F(e) === "store" ? [...t.filter((e) => e.garden), ...t.filter((e) => !e.garden)] : [...t.filter((e) => !e.bot), ...t.filter((e) => e.bot)];
+}, IF = (e, t) => e.seasons?.includes(t.season) ? " · in season" : "", LF = (e, t) => e.store.setLive((e) => ({ shop: {
 	...e.shop,
 	...t
-} })), LF = [
+} })), RF = [
 	{
 		id: "grid",
 		label: "Grid",
@@ -28898,28 +28921,28 @@ var PF = (e) => {
 		path: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"
 	}
 ];
-function RF({ s: e, live: t, d: n }) {
-	let { view: r, cart: i } = t.shop, a = (e) => IF(n, { cart: {
+function zF({ s: e, live: t, d: n }) {
+	let { view: r, cart: i } = t.shop, a = (e) => LF(n, { cart: {
 		...i,
 		[e]: (i[e] ?? 0) + 1
-	} }), o = PF(e), s = Object.entries(i).filter(([, e]) => e > 0), c = s.reduce((e, [t, n]) => e + (XN.find((e) => e.id === t)?.price ?? 0) * n, 0), l = async () => {
+	} }), o = FF(e), s = Object.entries(i).filter(([, e]) => e > 0), c = s.reduce((e, [t, n]) => e + (ZN.find((e) => e.id === t)?.price ?? 0) * n, 0), l = async () => {
 		for (let [e, t] of s) await n.tools.run("order_product", {
 			product: e,
 			quantity: t
 		}, "me");
-		IF(n, { cart: {} });
+		LF(n, { cart: {} });
 	}, u = e.orders.filter((e) => e.kind === "product").slice(-4).reverse();
 	return /* @__PURE__ */ Z.createElement(Z.Fragment, null, /* @__PURE__ */ Z.createElement("div", {
 		className: "ws-views",
 		role: "group",
 		"aria-label": "Layout"
-	}, LF.map((e) => /* @__PURE__ */ Z.createElement("button", {
+	}, RF.map((e) => /* @__PURE__ */ Z.createElement("button", {
 		key: e.id,
 		type: "button",
 		"aria-pressed": r === e.id,
 		"aria-label": e.label,
 		title: e.label,
-		onClick: () => IF(n, e.id === "photo" ? {
+		onClick: () => LF(n, e.id === "photo" ? {
 			view: e.id,
 			back: r === "photo" ? t.shop.back : r
 		} : { view: e.id })
@@ -28941,24 +28964,24 @@ function RF({ s: e, live: t, d: n }) {
 	}, /* @__PURE__ */ Z.createElement("span", {
 		className: "ws-prod-pic",
 		"aria-hidden": "true"
-	}, t.icon), /* @__PURE__ */ Z.createElement("span", { className: "ws-prod-text" }, /* @__PURE__ */ Z.createElement("b", null, t.name), /* @__PURE__ */ Z.createElement("small", null, TF(t.price), FF(t, e)), /* @__PURE__ */ Z.createElement("em", null, i[t.id] ? `${i[t.id]} in cart` : "Tap to add to cart")))))) : /* @__PURE__ */ Z.createElement("div", { className: "ws-grid" }, o.slice(0, 9).map((e) => /* @__PURE__ */ Z.createElement("button", {
+	}, t.icon), /* @__PURE__ */ Z.createElement("span", { className: "ws-prod-text" }, /* @__PURE__ */ Z.createElement("b", null, t.name), /* @__PURE__ */ Z.createElement("small", null, EF(t.price), IF(t, e)), /* @__PURE__ */ Z.createElement("em", null, i[t.id] ? `${i[t.id]} in cart` : "Tap to add to cart")))))) : /* @__PURE__ */ Z.createElement("div", { className: "ws-grid" }, o.slice(0, 9).map((e) => /* @__PURE__ */ Z.createElement("button", {
 		key: e.id,
 		type: "button",
 		className: "ws-tile",
 		"aria-pressed": !!i[e.id],
 		onClick: () => a(e.id)
-	}, /* @__PURE__ */ Z.createElement("span", null, e.icon), e.name, /* @__PURE__ */ Z.createElement("em", null, i[e.id] ? `${i[e.id]} in cart` : TF(e.price))))), s.length > 0 && /* @__PURE__ */ Z.createElement("div", {
+	}, /* @__PURE__ */ Z.createElement("span", null, e.icon), e.name, /* @__PURE__ */ Z.createElement("em", null, i[e.id] ? `${i[e.id]} in cart` : EF(e.price))))), s.length > 0 && /* @__PURE__ */ Z.createElement("div", {
 		className: "ws-row",
 		style: {
 			marginTop: 12,
 			justifyContent: "space-between"
 		}
-	}, /* @__PURE__ */ Z.createElement("span", null, /* @__PURE__ */ Z.createElement("b", null, s.reduce((e, [, t]) => e + t, 0), " items"), " · ", TF(c)), /* @__PURE__ */ Z.createElement("div", { className: "ws-row" }, /* @__PURE__ */ Z.createElement("button", {
+	}, /* @__PURE__ */ Z.createElement("span", null, /* @__PURE__ */ Z.createElement("b", null, s.reduce((e, [, t]) => e + t, 0), " items"), " · ", EF(c)), /* @__PURE__ */ Z.createElement("div", { className: "ws-row" }, /* @__PURE__ */ Z.createElement("button", {
 		type: "button",
 		className: "ws-btn",
 		"data-variant": "soft",
 		"data-size": "sm",
-		onClick: () => IF(n, { cart: {} })
+		onClick: () => LF(n, { cart: {} })
 	}, "Empty"), /* @__PURE__ */ Z.createElement("button", {
 		type: "button",
 		className: "ws-btn",
@@ -28966,7 +28989,7 @@ function RF({ s: e, live: t, d: n }) {
 	}, e.goals.includes("approve") ? `Ask ${e.care.name}` : "Order"))), u.length > 0 && /* @__PURE__ */ Z.createElement("ul", {
 		className: "ws-items",
 		style: { marginTop: 12 }
-	}, u.map((t) => /* @__PURE__ */ Z.createElement(MF, {
+	}, u.map((t) => /* @__PURE__ */ Z.createElement(NF, {
 		key: t.id,
 		o: t,
 		s: e
@@ -28975,8 +28998,8 @@ function RF({ s: e, live: t, d: n }) {
 		style: { marginBottom: 0 }
 	}, "Orders here are requests: nothing is charged from the kiosk."));
 }
-function zF({ s: e, live: t, d: n }) {
-	let r = PF(e), i = r.length, a = (t.shop.index % i + i) % i, o = r[a], s = t.shop.cart[o.id] ?? 0, c = (e) => IF(n, { index: (a + e + i) % i }), l = () => IF(n, { view: t.shop.back });
+function BF({ s: e, live: t, d: n }) {
+	let r = FF(e), i = r.length, a = (t.shop.index % i + i) % i, o = r[a], s = t.shop.cart[o.id] ?? 0, c = (e) => LF(n, { index: (a + e + i) % i }), l = () => LF(n, { view: t.shop.back });
 	return Z.useEffect(() => {
 		let e = (e) => {
 			e.key === "ArrowRight" ? (e.preventDefault(), c(1)) : e.key === "ArrowLeft" ? (e.preventDefault(), c(-1)) : e.key === "Escape" && l();
@@ -29005,10 +29028,10 @@ function zF({ s: e, live: t, d: n }) {
 		key: o.id,
 		className: "ws-photo-pic",
 		"aria-hidden": "true"
-	}, o.icon), /* @__PURE__ */ Z.createElement("div", { className: "ws-photo-text" }, /* @__PURE__ */ Z.createElement("b", null, o.name), /* @__PURE__ */ Z.createElement("span", null, TF(o.price), FF(o, e)), /* @__PURE__ */ Z.createElement("button", {
+	}, o.icon), /* @__PURE__ */ Z.createElement("div", { className: "ws-photo-text" }, /* @__PURE__ */ Z.createElement("b", null, o.name), /* @__PURE__ */ Z.createElement("span", null, EF(o.price), IF(o, e)), /* @__PURE__ */ Z.createElement("button", {
 		type: "button",
 		className: "ws-btn",
-		onClick: () => IF(n, { cart: {
+		onClick: () => LF(n, { cart: {
 			...t.shop.cart,
 			[o.id]: s + 1
 		} })
@@ -29047,7 +29070,7 @@ function zF({ s: e, live: t, d: n }) {
 		"aria-hidden": "true"
 	}, /* @__PURE__ */ Z.createElement("path", { d: "M9 5l7 7-7 7" })))));
 }
-function BF({ s: e, d: t }) {
+function VF({ s: e, d: t }) {
 	let [n, r] = Z.useState(""), [i, a] = Z.useState(!1), o = Z.useRef(null);
 	Z.useEffect(() => {
 		o.current?.scrollTo({
@@ -29120,7 +29143,7 @@ function BF({ s: e, d: t }) {
 	}, /* @__PURE__ */ Z.createElement("span", null, "🆘"), "I need help")), s.length > 0 && /* @__PURE__ */ Z.createElement(Z.Fragment, null, /* @__PURE__ */ Z.createElement("div", { className: "ws-sub" }, "Waiting for ", e.care.name), /* @__PURE__ */ Z.createElement("ul", { className: "ws-items" }, s.map((e) => /* @__PURE__ */ Z.createElement("li", {
 		key: e.id,
 		className: "ws-item"
-	}, /* @__PURE__ */ Z.createElement("span", { style: { fontSize: 26 } }, e.icon), /* @__PURE__ */ Z.createElement("div", null, /* @__PURE__ */ Z.createElement("b", null, e.title), /* @__PURE__ */ Z.createElement("small", null, TF(e.price * e.qty))), /* @__PURE__ */ Z.createElement("div", { className: "ws-row" }, /* @__PURE__ */ Z.createElement("button", {
+	}, /* @__PURE__ */ Z.createElement("span", { style: { fontSize: 26 } }, e.icon), /* @__PURE__ */ Z.createElement("div", null, /* @__PURE__ */ Z.createElement("b", null, e.title), /* @__PURE__ */ Z.createElement("small", null, EF(e.price * e.qty))), /* @__PURE__ */ Z.createElement("div", { className: "ws-row" }, /* @__PURE__ */ Z.createElement("button", {
 		type: "button",
 		className: "ws-btn",
 		"data-size": "sm",
@@ -29143,7 +29166,7 @@ function BF({ s: e, d: t }) {
 	}, t.image && /* @__PURE__ */ Z.createElement("img", {
 		src: t.image,
 		alt: t.text
-	}), t.text, /* @__PURE__ */ Z.createElement("small", null, t.from === "caregiver" ? e.care.name : t.from === "cal" ? "Cal, for you" : "You", " · ", wF(t.at))))), /* @__PURE__ */ Z.createElement("form", {
+	}), t.text, /* @__PURE__ */ Z.createElement("small", null, t.from === "caregiver" ? e.care.name : t.from === "cal" ? "Cal, for you" : "You", " · ", TF(t.at))))), /* @__PURE__ */ Z.createElement("form", {
 		className: "ws-compose",
 		style: { marginTop: 10 },
 		onSubmit: (e) => {
@@ -29168,7 +29191,7 @@ function BF({ s: e, d: t }) {
 		} }))
 	}), "Demo replies from ", e.care.name, " (until they join in Buzz)"));
 }
-function VF({ s: e, d: t }) {
+function HF({ s: e, d: t }) {
 	let [n, r] = Z.useState(""), [i, a] = Z.useState(null);
 	return /* @__PURE__ */ Z.createElement(Z.Fragment, null, /* @__PURE__ */ Z.createElement("form", {
 		className: "ws-compose",
@@ -29187,7 +29210,7 @@ function VF({ s: e, d: t }) {
 		"aria-label": "Speak a note",
 		onClick: () => {
 			if (i) return i.stop();
-			a(XP({
+			a(ZP({
 				onInterim: (e) => r(e),
 				onFinal: (e) => r(e),
 				onLevel: () => {},
@@ -29196,7 +29219,7 @@ function VF({ s: e, d: t }) {
 				}
 			}));
 		}
-	}, i ? "■" : /* @__PURE__ */ Z.createElement(DF, { size: 22 })), /* @__PURE__ */ Z.createElement("button", { className: "ws-btn" }, "Add")), /* @__PURE__ */ Z.createElement("ul", {
+	}, i ? "■" : /* @__PURE__ */ Z.createElement(OF, { size: 22 })), /* @__PURE__ */ Z.createElement("button", { className: "ws-btn" }, "Add")), /* @__PURE__ */ Z.createElement("ul", {
 		className: "ws-items",
 		style: {
 			marginTop: 12,
@@ -29204,7 +29227,7 @@ function VF({ s: e, d: t }) {
 			overflowY: "auto"
 		}
 	}, e.notes.length === 0 && /* @__PURE__ */ Z.createElement("li", { className: "ws-empty" }, "What's inspiring you today?"), [...e.notes].reverse().slice(0, 12).map((n) => {
-		let r = qN(n.by);
+		let r = JN(n.by);
 		return /* @__PURE__ */ Z.createElement("li", {
 			key: n.id,
 			className: "ws-item"
@@ -29216,7 +29239,7 @@ function VF({ s: e, d: t }) {
 				height: 34,
 				fontSize: 16
 			}
-		}, r?.icon ?? "🙂"), /* @__PURE__ */ Z.createElement("div", null, n.text, /* @__PURE__ */ Z.createElement("small", null, EF(n.by, e), " · ", wF(n.at), n.auto ? " · logged automatically" : "")), /* @__PURE__ */ Z.createElement("button", {
+		}, r?.icon ?? "🙂"), /* @__PURE__ */ Z.createElement("div", null, n.text, /* @__PURE__ */ Z.createElement("small", null, DF(n.by, e), " · ", TF(n.at), n.auto ? " · logged automatically" : "")), /* @__PURE__ */ Z.createElement("button", {
 			type: "button",
 			className: "ws-x",
 			"aria-label": "Delete note",
@@ -29224,9 +29247,9 @@ function VF({ s: e, d: t }) {
 		}, "×"));
 	})));
 }
-function HF({ s: e, d: t }) {
-	let n = CP(e.cups.log), r = e.orders.filter((e) => e.kind === "drink" && e.status === "delivered").at(-1);
-	return /* @__PURE__ */ Z.createElement("div", { className: "ws-split" }, /* @__PURE__ */ Z.createElement("div", { className: "ws-cupviz" }, /* @__PURE__ */ Z.createElement(kF, {
+function UF({ s: e, d: t }) {
+	let n = wP(e.cups.log), r = e.orders.filter((e) => e.kind === "drink" && e.status === "delivered").at(-1);
+	return /* @__PURE__ */ Z.createElement("div", { className: "ws-split" }, /* @__PURE__ */ Z.createElement("div", { className: "ws-cupviz" }, /* @__PURE__ */ Z.createElement(AF, {
 		color: r?.color ?? "#6cc3e0",
 		fill: n / e.cups.goal,
 		iced: !0,
@@ -29266,8 +29289,8 @@ function HF({ s: e, d: t }) {
 		} }))
 	}, n)))));
 }
-var UF = [
-	...UN.map((e) => ({
+var WF = [
+	...WN.map((e) => ({
 		key: e.key,
 		label: e.keyLabel ?? e.name
 	})),
@@ -29292,24 +29315,24 @@ var UF = [
 		label: "Day or night"
 	}
 ];
-function WF({ s: e }) {
+function GF({ s: e }) {
 	let t = Object.values(e.keys).reduce((e, t) => e + t, 0);
 	return /* @__PURE__ */ Z.createElement(Z.Fragment, null, /* @__PURE__ */ Z.createElement("p", {
 		className: "ws-muted",
 		style: { marginTop: 0 }
-	}, "Press a key anywhere (outside a text box). ", t ? `${t} presses so far.` : ""), /* @__PURE__ */ Z.createElement("div", { className: "ws-keys" }, UF.map((t) => /* @__PURE__ */ Z.createElement("div", {
+	}, "Press a key anywhere (outside a text box). ", t ? `${t} presses so far.` : ""), /* @__PURE__ */ Z.createElement("div", { className: "ws-keys" }, WF.map((t) => /* @__PURE__ */ Z.createElement("div", {
 		key: t.key,
 		className: "ws-key"
 	}, /* @__PURE__ */ Z.createElement("kbd", null, t.key), /* @__PURE__ */ Z.createElement("b", null, t.label), e.keys[t.key] ? /* @__PURE__ */ Z.createElement("small", { className: "ws-muted" }, e.keys[t.key], "×") : null))));
 }
-function GF(e) {
-	let t = (t) => e.world.filter((e) => t.includes(e.kind)).length, n = (/* @__PURE__ */ new Date()).setHours(0, 0, 0, 0), r = CP(e.cups.log), i = e.care.thread.filter((e) => e.at >= n);
+function KF(e) {
+	let t = (t) => e.world.filter((e) => t.includes(e.kind)).length, n = (/* @__PURE__ */ new Date()).setHours(0, 0, 0, 0), r = wP(e.cups.log), i = e.care.thread.filter((e) => e.at >= n);
 	return [
 		{
 			id: "garden",
 			goal: "build",
-			name: `${tP[e.season].name} garden`,
-			icon: tP[e.season].icon,
+			name: `${nP[e.season].name} garden`,
+			icon: nP[e.season].icon,
 			tasks: [
 				{
 					text: "Plant three trees",
@@ -29396,7 +29419,7 @@ function GF(e) {
 		}
 	];
 }
-function KF({ value: e }) {
+function qF({ value: e }) {
 	let t = 2 * Math.PI * 22;
 	return /* @__PURE__ */ Z.createElement("svg", {
 		className: "ws-ring",
@@ -29431,14 +29454,14 @@ function KF({ value: e }) {
 		}
 	}, Math.round(e * 100), "%"));
 }
-function qF({ s: e, d: t }) {
-	let [n, r] = Z.useState(""), i = GF(e), a = i.filter((t) => e.goals.includes(t.goal) || t.goal === "checkin" && e.goals.includes("share") || t.goal === "drink" && e.goals.includes("wellness"));
+function JF({ s: e, d: t }) {
+	let [n, r] = Z.useState(""), i = KF(e), a = i.filter((t) => e.goals.includes(t.goal) || t.goal === "checkin" && e.goals.includes("share") || t.goal === "drink" && e.goals.includes("wellness"));
 	return /* @__PURE__ */ Z.createElement(Z.Fragment, null, (a.length ? a : i.slice(0, 2)).map((e) => {
 		let t = e.tasks.filter((e) => e.done).length;
 		return /* @__PURE__ */ Z.createElement("div", {
 			key: e.id,
 			className: "ws-project"
-		}, /* @__PURE__ */ Z.createElement("div", { className: "ws-project-head" }, /* @__PURE__ */ Z.createElement(KF, { value: t / e.tasks.length }), /* @__PURE__ */ Z.createElement("div", null, /* @__PURE__ */ Z.createElement("b", null, e.icon, " ", e.name), /* @__PURE__ */ Z.createElement("div", { className: "ws-muted" }, t, " of ", e.tasks.length, " done"))), e.tasks.map((e) => /* @__PURE__ */ Z.createElement("div", {
+		}, /* @__PURE__ */ Z.createElement("div", { className: "ws-project-head" }, /* @__PURE__ */ Z.createElement(qF, { value: t / e.tasks.length }), /* @__PURE__ */ Z.createElement("div", null, /* @__PURE__ */ Z.createElement("b", null, e.icon, " ", e.name), /* @__PURE__ */ Z.createElement("div", { className: "ws-muted" }, t, " of ", e.tasks.length, " done"))), e.tasks.map((e) => /* @__PURE__ */ Z.createElement("div", {
 			key: e.text,
 			className: "ws-task",
 			"data-done": e.done
@@ -29466,7 +29489,7 @@ function qF({ s: e, d: t }) {
 		style: { marginTop: 6 },
 		onSubmit: (e) => {
 			e.preventDefault(), n.trim() && (t.store.update((e) => ({ tasks: [...e.tasks, {
-				id: cP("k"),
+				id: lP("k"),
 				text: n.trim(),
 				done: !1
 			}] })), r(""));
@@ -29482,7 +29505,7 @@ function qF({ s: e, d: t }) {
 		"data-size": "sm"
 	}, "Add"))));
 }
-function JF({ s: e, d: t }) {
+function YF({ s: e, d: t }) {
 	return /* @__PURE__ */ Z.createElement(Z.Fragment, null, /* @__PURE__ */ Z.createElement("div", {
 		className: "ws-row",
 		style: { marginBottom: 10 }
@@ -29498,7 +29521,7 @@ function JF({ s: e, d: t }) {
 	}, "Send one to ", e.care.name)), e.moments.length === 0 ? /* @__PURE__ */ Z.createElement("div", { className: "ws-empty" }, "Pictures of your world show here.") : /* @__PURE__ */ Z.createElement("div", { className: "ws-gallery" }, [...e.moments].reverse().map((e) => /* @__PURE__ */ Z.createElement("figure", { key: e.id }, /* @__PURE__ */ Z.createElement("img", {
 		src: e.src,
 		alt: e.caption
-	}), /* @__PURE__ */ Z.createElement("figcaption", null, /* @__PURE__ */ Z.createElement("span", null, e.caption, /* @__PURE__ */ Z.createElement("br", null), /* @__PURE__ */ Z.createElement("span", { className: "ws-muted" }, wF(e.at))), e.shared ? /* @__PURE__ */ Z.createElement("span", {
+	}), /* @__PURE__ */ Z.createElement("figcaption", null, /* @__PURE__ */ Z.createElement("span", null, e.caption, /* @__PURE__ */ Z.createElement("br", null), /* @__PURE__ */ Z.createElement("span", { className: "ws-muted" }, TF(e.at))), e.shared ? /* @__PURE__ */ Z.createElement("span", {
 		className: "ws-badge",
 		"data-tone": "good"
 	}, "Sent") : /* @__PURE__ */ Z.createElement("button", {
@@ -29514,7 +29537,7 @@ function JF({ s: e, d: t }) {
 				care: {
 					...t.care,
 					thread: [...t.care.thread, {
-						id: cP("c"),
+						id: lP("c"),
 						from: "me",
 						text: e.caption,
 						at: Date.now(),
@@ -29526,7 +29549,7 @@ function JF({ s: e, d: t }) {
 		}
 	}, "Send"))))));
 }
-function YF({ s: e, live: t, d: n }) {
+function XF({ s: e, live: t, d: n }) {
 	let r = e.toolLog.reduce((e, t) => (e[t.tool] = (e[t.tool] ?? 0) + 1, e), {});
 	return /* @__PURE__ */ Z.createElement(Z.Fragment, null, /* @__PURE__ */ Z.createElement("div", {
 		className: "ws-row",
@@ -29562,9 +29585,9 @@ function YF({ s: e, live: t, d: n }) {
 	})), /* @__PURE__ */ Z.createElement("div", { className: "ws-sub" }, "What agents did"), /* @__PURE__ */ Z.createElement("div", { className: "ws-log" }, e.toolLog.length === 0 && /* @__PURE__ */ Z.createElement("div", { className: "ws-empty" }, "Nothing yet."), [...e.toolLog].reverse().slice(0, 12).map((t) => /* @__PURE__ */ Z.createElement("div", {
 		key: t.id,
 		"data-ok": t.ok
-	}, /* @__PURE__ */ Z.createElement("b", null, EF(t.by, e)), " · ", n.tools.defs.find((e) => e.name === t.tool)?.title ?? t.tool, " · ", /* @__PURE__ */ Z.createElement("span", { className: "ws-muted" }, wF(t.at)), /* @__PURE__ */ Z.createElement("br", null), t.result.length > 140 ? `${t.result.slice(0, 140)}…` : t.result))));
+	}, /* @__PURE__ */ Z.createElement("b", null, DF(t.by, e)), " · ", n.tools.defs.find((e) => e.name === t.tool)?.title ?? t.tool, " · ", /* @__PURE__ */ Z.createElement("span", { className: "ws-muted" }, TF(t.at)), /* @__PURE__ */ Z.createElement("br", null), t.result.length > 140 ? `${t.result.slice(0, 140)}…` : t.result))));
 }
-var XF = "https://raw.githubusercontent.com/block/buzz-plugins/index/index.json", ZF = {
+var ZF = "https://raw.githubusercontent.com/block/buzz-plugins/index/index.json", QF = {
 	"github.com/block/buzz-app/examples/plugins/counter": "counter",
 	"github.com/block/buzz-app/examples/plugins/notes": "notes",
 	"github.com/block/buzz-app/examples/plugins/shortcut-counter": "shortcuts",
@@ -29572,7 +29595,7 @@ var XF = "https://raw.githubusercontent.com/block/buzz-plugins/index/index.json"
 	"github.com/block/buzz-vizz": "vizz",
 	"github.com/panosdigital/buzz-plugin-codex-with-mcp": "tools"
 };
-function QF({ s: e, d: t }) {
+function $F({ s: e, d: t }) {
 	let [n, r] = Z.useState(null), [i, a] = Z.useState(""), [o, s] = Z.useState("");
 	Z.useEffect(() => {
 		let e = !0;
@@ -29580,7 +29603,7 @@ function QF({ s: e, d: t }) {
 			try {
 				if (!t.net) throw Error("No network here");
 				let n = await t.net({
-					url: XF,
+					url: ZF,
 					timeoutMs: 15e3
 				});
 				if (n.status !== 200) throw Error(`The directory answered ${n.status}`);
@@ -29620,7 +29643,7 @@ function QF({ s: e, d: t }) {
 		className: "ws-muted",
 		style: { marginTop: 0 }
 	}, "The Buzz plugin directory. Plugins marked “In WorldSeasons” already work here."), !n && !i && /* @__PURE__ */ Z.createElement("div", { className: "ws-empty" }, "Loading the directory…"), i && /* @__PURE__ */ Z.createElement("div", { className: "ws-empty" }, "Couldn't load the directory (", i, ")."), /* @__PURE__ */ Z.createElement("div", { className: "ws-market" }, n?.map((e, n) => {
-		let r = ZF[e.key];
+		let r = QF[e.key];
 		return /* @__PURE__ */ Z.createElement("div", {
 			key: e.key,
 			className: "ws-listing"
@@ -29631,7 +29654,7 @@ function QF({ s: e, d: t }) {
 			type: "button",
 			className: "ws-chip",
 			onClick: () => t.store.update((e) => ({ active: e.active.includes(r) ? e.active : [...e.active, r] }))
-		}, WN(r).icon, " In WorldSeasons") : t.installer ? /* @__PURE__ */ Z.createElement("button", {
+		}, GN(r).icon, " In WorldSeasons") : t.installer ? /* @__PURE__ */ Z.createElement("button", {
 			type: "button",
 			className: "ws-btn",
 			"data-size": "sm",
@@ -29640,21 +29663,21 @@ function QF({ s: e, d: t }) {
 		}, "Add to Buzz") : null);
 	})));
 }
-var $F = {
-	world: AF,
-	cafe: NF,
-	shop: RF,
-	caregiver: BF,
-	notes: VF,
-	counter: HF,
-	shortcuts: WF,
-	projects: qF,
-	vizz: mF,
-	tools: YF,
-	market: QF,
-	moments: JF,
-	diag: uF
-}, eI = /*@__PURE__*/ new BS(), tI = /*@__PURE__*/ new E(), nI = /*@__PURE__*/ new E(1, 0), rI = /*@__PURE__*/ new E(0, 1), iI, aI = class extends wc {
+var eI = {
+	world: jF,
+	cafe: PF,
+	shop: zF,
+	caregiver: VF,
+	notes: HF,
+	counter: UF,
+	shortcuts: GF,
+	projects: JF,
+	vizz: hF,
+	tools: XF,
+	market: $F,
+	moments: YF,
+	diag: dF
+}, tI = /*@__PURE__*/ new BS(), nI = /*@__PURE__*/ new E(), rI = /*@__PURE__*/ new E(1, 0), iI = /*@__PURE__*/ new E(0, 1), aI, oI = class extends wc {
 	static get type() {
 		return "BloomNode";
 	}
@@ -29687,12 +29710,12 @@ var $F = {
 	}
 	updateBefore(e) {
 		let { renderer: t } = e;
-		iI = zT.resetRendererState(t, iI);
-		let n = t.getDrawingBufferSize(tI);
-		this.setSize(n.width, n.height), t.setRenderTarget(this._renderTargetBright), eI.material = this._highPassFilterMaterial, eI.render(t);
+		aI = zT.resetRendererState(t, aI);
+		let n = t.getDrawingBufferSize(nI);
+		this.setSize(n.width, n.height), t.setRenderTarget(this._renderTargetBright), tI.material = this._highPassFilterMaterial, tI.render(t);
 		let r = this._renderTargetBright;
-		for (let e = 0; e < this._nMips; e++) eI.material = this._separableBlurMaterials[e], this._separableBlurMaterials[e].colorTexture.value = r.texture, this._separableBlurMaterials[e].direction.value = nI, t.setRenderTarget(this._renderTargetsHorizontal[e]), eI.render(t), this._separableBlurMaterials[e].colorTexture.value = this._renderTargetsHorizontal[e].texture, this._separableBlurMaterials[e].direction.value = rI, t.setRenderTarget(this._renderTargetsVertical[e]), eI.render(t), r = this._renderTargetsVertical[e];
-		t.setRenderTarget(this._renderTargetsHorizontal[0]), eI.material = this._compositeMaterial, eI.render(t), zT.restoreRendererState(t, iI);
+		for (let e = 0; e < this._nMips; e++) tI.material = this._separableBlurMaterials[e], this._separableBlurMaterials[e].colorTexture.value = r.texture, this._separableBlurMaterials[e].direction.value = rI, t.setRenderTarget(this._renderTargetsHorizontal[e]), tI.render(t), this._separableBlurMaterials[e].colorTexture.value = this._renderTargetsHorizontal[e].texture, this._separableBlurMaterials[e].direction.value = iI, t.setRenderTarget(this._renderTargetsVertical[e]), tI.render(t), r = this._renderTargetsVertical[e];
+		t.setRenderTarget(this._renderTargetsHorizontal[0]), tI.material = this._compositeMaterial, tI.render(t), zT.restoreRendererState(t, aI);
 	}
 	setup(e) {
 		let t = Mj(() => {
@@ -29758,7 +29781,7 @@ var $F = {
 		}), d = new Z_();
 		return d.fragmentNode = u().context(e.getSharedContext()), d.name = "Bloom_separable", d.needsUpdate = !0, d.colorTexture = i, d.direction = s, d.invSize = o, d;
 	}
-}, oI = (e, t, n, r) => eM(new aI(eM(e), t, n, r)), sI = class extends Wr {
+}, sI = (e, t, n, r) => eM(new oI(eM(e), t, n, r)), cI = class extends Wr {
 	constructor() {
 		let e = new Z_();
 		super(new O(1, 1, 1), e), this.turbidity = mM(2), this.rayleigh = mM(1), this.mieCoefficient = mM(.005), this.mieDirectionalG = mM(.8), this.sunPosition = mM(new D()), this.upUniform = mM(new D(0, 1, 0)), this.isSky = !0;
@@ -29783,14 +29806,14 @@ var $F = {
 		})();
 		e.side = 1, e.depthWrite = !1, e.vertexNode = o, e.colorNode = s;
 	}
-}, cI = new D();
-function lI(e, t, n, r, i, a) {
+}, lI = new D();
+function uI(e, t, n, r, i, a) {
 	let o = 2 * Math.PI * i / 4, s = Math.max(a - 2 * i, 0), c = Math.PI / 4;
-	cI.copy(t), cI[r] = 0, cI.normalize();
-	let l = .5 * o / (o + s), u = 1 - cI.angleTo(e) / c;
-	return Math.sign(cI[n]) === 1 ? u * l : s / (o + s) + l + l * (1 - u);
+	lI.copy(t), lI[r] = 0, lI.normalize();
+	let l = .5 * o / (o + s), u = 1 - lI.angleTo(e) / c;
+	return Math.sign(lI[n]) === 1 ? u * l : s / (o + s) + l + l * (1 - u);
 }
-var uI = class e extends O {
+var dI = class e extends O {
 	constructor(e = 1, t = 1, n = 1, r = 2, i = .1) {
 		let a = r * 2 + 1;
 		if (i = Math.min(e / 2, t / 2, n / 2, i), super(1, 1, 1, a, a, a), this.type = "RoundedBoxGeometry", this.parameters = {
@@ -29805,27 +29828,27 @@ var uI = class e extends O {
 		let s = new D(), c = new D(), l = new D(e, t, n).divideScalar(2).subScalar(i), u = this.attributes.position.array, d = this.attributes.normal.array, f = this.attributes.uv.array, p = u.length / 6, m = new D(), h = .5 / a;
 		for (let r = 0, a = 0; r < u.length; r += 3, a += 2) switch (s.fromArray(u, r), c.copy(s), c.x -= Math.sign(c.x) * h, c.y -= Math.sign(c.y) * h, c.z -= Math.sign(c.z) * h, c.normalize(), u[r + 0] = l.x * Math.sign(s.x) + c.x * i, u[r + 1] = l.y * Math.sign(s.y) + c.y * i, u[r + 2] = l.z * Math.sign(s.z) + c.z * i, d[r + 0] = c.x, d[r + 1] = c.y, d[r + 2] = c.z, Math.floor(r / p)) {
 			case 0:
-				m.set(1, 0, 0), f[a + 0] = lI(m, c, "z", "y", i, n), f[a + 1] = 1 - lI(m, c, "y", "z", i, t);
+				m.set(1, 0, 0), f[a + 0] = uI(m, c, "z", "y", i, n), f[a + 1] = 1 - uI(m, c, "y", "z", i, t);
 				break;
 			case 1:
-				m.set(-1, 0, 0), f[a + 0] = 1 - lI(m, c, "z", "y", i, n), f[a + 1] = 1 - lI(m, c, "y", "z", i, t);
+				m.set(-1, 0, 0), f[a + 0] = 1 - uI(m, c, "z", "y", i, n), f[a + 1] = 1 - uI(m, c, "y", "z", i, t);
 				break;
 			case 2:
-				m.set(0, 1, 0), f[a + 0] = 1 - lI(m, c, "x", "z", i, e), f[a + 1] = lI(m, c, "z", "x", i, n);
+				m.set(0, 1, 0), f[a + 0] = 1 - uI(m, c, "x", "z", i, e), f[a + 1] = uI(m, c, "z", "x", i, n);
 				break;
 			case 3:
-				m.set(0, -1, 0), f[a + 0] = 1 - lI(m, c, "x", "z", i, e), f[a + 1] = 1 - lI(m, c, "z", "x", i, n);
+				m.set(0, -1, 0), f[a + 0] = 1 - uI(m, c, "x", "z", i, e), f[a + 1] = 1 - uI(m, c, "z", "x", i, n);
 				break;
 			case 4:
-				m.set(0, 0, 1), f[a + 0] = 1 - lI(m, c, "x", "y", i, e), f[a + 1] = 1 - lI(m, c, "y", "x", i, t);
+				m.set(0, 0, 1), f[a + 0] = 1 - uI(m, c, "x", "y", i, e), f[a + 1] = 1 - uI(m, c, "y", "x", i, t);
 				break;
-			case 5: m.set(0, 0, -1), f[a + 0] = lI(m, c, "x", "y", i, e), f[a + 1] = 1 - lI(m, c, "y", "x", i, t);
+			case 5: m.set(0, 0, -1), f[a + 0] = uI(m, c, "x", "y", i, e), f[a + 1] = 1 - uI(m, c, "y", "x", i, t);
 		}
 	}
 	static fromJSON(t) {
 		return new e(t.width, t.height, t.depth, t.segments, t.radius);
 	}
-}, dI = {};
+}, fI = {};
 for (let e of [
 	"oak",
 	"beech",
@@ -29837,14 +29860,14 @@ for (let e of [
 	"conifer",
 	"yew",
 	"shrub"
-]) dI[e] = new Fo({
+]) fI[e] = new Fo({
 	map: MM.leaf(),
 	alphaTest: .5,
 	side: 2,
 	color: 5208626,
 	roughness: .82
 });
-var fI = {
+var pI = {
 	spring: {
 		oak: 8826954,
 		beech: 7224122,
@@ -29894,19 +29917,19 @@ var fI = {
 		shrub: 4872756
 	}
 };
-function pI(e, t, n = .9, r) {
+function mI(e, t, n = .9, r) {
 	let i = new Ob({ roughness: n }), a = e ? fM(e, r ? sM.xz.mul(r) : gM()).rgb.mul(zj(t)) : zj(t), o = uM(.35, .8, nM.y);
-	return i.colorNode = Zj(a, yM(.94, .96, 1), yN.snow.mul(o)), i;
+	return i.colorNode = Zj(a, yM(.94, .96, 1), bN.snow.mul(o)), i;
 }
-var mI = (() => {
+var hI = (() => {
 	let e = new Ob({ roughness: .95 }), t = fM(MM.detail(), sM.xz.mul(1.3).add(sM.y)).r;
-	return e.colorNode = Zj(Zj(zj(2045209), zj(4152876), t), yM(.94, .96, 1), yN.snow.mul(uM(.35, .8, nM.y))), e;
-})(), hI = new D(0, 1, 0);
-function gI(e, t, n, r) {
-	let i = t.clone().sub(e), a = new k(r, n, i.length(), 7, 1, !0), o = new mt().setFromUnitVectors(hI, i.normalize());
+	return e.colorNode = Zj(Zj(zj(2045209), zj(4152876), t), yM(.94, .96, 1), bN.snow.mul(uM(.35, .8, nM.y))), e;
+})(), gI = new D(0, 1, 0);
+function _I(e, t, n, r) {
+	let i = t.clone().sub(e), a = new k(r, n, i.length(), 7, 1, !0), o = new mt().setFromUnitVectors(gI, i.normalize());
 	return a.applyMatrix4(new gn().compose(e.clone().add(t).multiplyScalar(.5), o, new D(1, 1, 1))), a;
 }
-function _I(e, t, n, r, i = !1) {
+function vI(e, t, n, r, i = !1) {
 	let a = [], o = [], s = [], c = new D(), l = new D(), u = new mt(), d = new En(), f = [
 		[-.5, -.5],
 		[.5, -.5],
@@ -29927,16 +29950,16 @@ function _I(e, t, n, r, i = !1) {
 	let p = new Mr();
 	return p.setAttribute("position", new wr(a, 3)), p.setAttribute("normal", new wr(o, 3)), p.setAttribute("uv", new wr(s, 2)), p;
 }
-function vI(e, t, n = 1) {
+function yI(e, t, n = 1) {
 	let r = CM(t), i = new BM(), a = e === "birch" ? J.birch() : J.bark(), o = (e === "willow" ? 2.4 : e === "magnolia" || e === "cherry" ? 1.8 : 2.8) * n * (.9 + r() * .25), s = .26 * n, c = new D((r() - .5) * .4 * n, o, (r() - .5) * .4 * n);
-	i.add(gI(new D(0, -.3, 0), c, s * 1.15, s * .72), a), i.add(new aa(s * 1.9, s * 2.4, 8, 1, !0), a, Y(0, s * .6, 0));
+	i.add(_I(new D(0, -.3, 0), c, s * 1.15, s * .72), a), i.add(new aa(s * 1.9, s * 2.4, 8, 1, !0), a, Y(0, s * .6, 0));
 	let l = [], u = e === "willow" ? 3.2 : e === "birch" ? 1.6 : e === "cherry" || e === "magnolia" ? 2.6 : 3.4, d = e === "birch" ? 4 : 5 + Math.floor(r() * 2), f = new D(0, o + u * .55 * n, 0);
 	for (let t = 0; t < d; t++) {
 		let f = t / d * Math.PI * 2 + r() * .6, p = e === "birch" ? 2.6 : e === "willow" ? .9 : 1.3 + r() * .8, m = c.clone().lerp(new D(0, o * .75, 0), r() * .5), h = m.clone().add(new D(Math.cos(f) * u * n * (.7 + r() * .4), p * n * (.8 + r() * .5), Math.sin(f) * u * n * (.7 + r() * .4)));
-		i.add(gI(m, h, s * .55, s * .26), a);
+		i.add(_I(m, h, s * .55, s * .26), a);
 		for (let t = 0; t < 3; t++) {
 			let o = (r() - .5) * 1.6 + f, c = m.clone().lerp(h, .55 + t * .2), u = c.clone().add(new D(Math.cos(o) * n * (.9 + r()), n * (.4 + r() * .9) * (e === "willow" ? .4 : 1), Math.sin(o) * n * (.9 + r())));
-			i.add(gI(c, u, s * .22, s * .07), a), l.push({
+			i.add(_I(c, u, s * .22, s * .07), a), l.push({
 				c: u,
 				r: n * (e === "birch" ? .9 : 1.25 + r() * .5)
 			});
@@ -29950,15 +29973,15 @@ function vI(e, t, n = 1) {
 		c: f.clone().add(new D((r() - .5) * 2.4 * n, (r() - .2) * 1.4 * n, (r() - .5) * 2.4 * n)),
 		r: n * 1.5
 	});
-	let p = i.build(!0, !0), m = new Wr(_I(l, r, (e === "willow" ? .75 : 1.05) * n, f, e === "willow"), dI[e]);
+	let p = i.build(!0, !0), m = new Wr(vI(l, r, (e === "willow" ? .75 : 1.05) * n, f, e === "willow"), fI[e]);
 	return m.castShadow = !0, m.receiveShadow = !0, m.name = "leaves", p.add(m), p.userData.type = e, p;
 }
-function yI(e, t, n = 1) {
+function bI(e, t, n = 1) {
 	let r = CM(t), i = new ci();
 	if (e === "yew") {
-		let e = new Wr(new aa(.9 * n, 2.6 * n, 18, 6), mI);
+		let e = new Wr(new aa(.9 * n, 2.6 * n, 18, 6), hI);
 		e.position.y = 1.3 * n;
-		let t = new Wr(new jo(.28 * n, 12, 8), mI);
+		let t = new Wr(new jo(.28 * n, 12, 8), hI);
 		return t.position.y = 2.75 * n, i.add(e, t), e.castShadow = t.castShadow = !0, e.receiveShadow = !0, i;
 	}
 	let a = (e === "cypress" ? 8.5 : 10) * n * (.85 + r() * .3), o = new BM();
@@ -29976,10 +29999,10 @@ function yI(e, t, n = 1) {
 	}
 	let l = o.build();
 	i.add(l);
-	let u = new Wr(_I(s, r, .8 * n, new D(0, a * .5, 0)), dI.conifer);
+	let u = new Wr(vI(s, r, .8 * n, new D(0, a * .5, 0)), fI.conifer);
 	return u.castShadow = u.receiveShadow = !0, i.add(u), i.userData.type = "conifer", i;
 }
-function bI() {
+function xI() {
 	let e = /* @__PURE__ */ new Map(), t = new En(), n = new mt(), r = new D(), i = new D();
 	return {
 		add(a, o, s, c, l, u, d, f, p = 16777215, m = 0, h = 0, g = 0) {
@@ -30004,7 +30027,7 @@ function bI() {
 		}
 	};
 }
-var xI = [
+var SI = [
 	"tomato",
 	"lettuce",
 	"sunflower",
@@ -30030,11 +30053,11 @@ var xI = [
 	"strawberry",
 	"potato"
 ];
-function SI() {
-	let e = CM(77), t = bI(), n = bI(), r = _I([{
+function CI() {
+	let e = CM(77), t = xI(), n = xI(), r = vI([{
 		c: new D(0, .45, 0),
 		r: .55
-	}], CM(3), .42, new D(0, .2, 0)), i = new To(1, 1), a = new k(1, 1, 1, 6).translate(0, .5, 0), o = new aa(1, 1, 6).translate(0, .5, 0), s = new Fo({ roughness: .7 }), c = new Fo({ roughness: .35 }), l = dI.shrub, u = (t = .06) => (e() - .5) * t, d = [
+	}], CM(3), .42, new D(0, .2, 0)), i = new To(1, 1), a = new k(1, 1, 1, 6).translate(0, .5, 0), o = new aa(1, 1, 6).translate(0, .5, 0), s = new Fo({ roughness: .7 }), c = new Fo({ roughness: .35 }), l = fI.shrub, u = (t = .06) => (e() - .5) * t, d = [
 		13116474,
 		15231626,
 		16116440,
@@ -30042,16 +30065,16 @@ function SI() {
 		11766488,
 		14708794
 	], f = 0;
-	for (let [a, o, s, p] of aN) for (let m = a + .45; m < o - .2; m += .8) for (let a = s + .4; a < p - .2; a += .8) {
-		let o = m + u(.2), s = a + u(.2), p = _N(o, s) - .05, h = .75 + e() * .4, g = d[(f++ >> 2) % d.length];
+	for (let [a, o, s, p] of oN) for (let m = a + .45; m < o - .2; m += .8) for (let a = s + .4; a < p - .2; a += .8) {
+		let o = m + u(.2), s = a + u(.2), p = vN(o, s) - .05, h = .75 + e() * .4, g = d[(f++ >> 2) % d.length];
 		t.add(r, l, o, p, s, h, h, h, 16777215, 0, e() * 6);
 		for (let t = 0; t < 7; t++) {
 			let t = e() * 6.28, r = e() * .42 * h;
 			n.add(i, c, o + Math.cos(t) * r, p + (.35 + e() * .45) * h, s + Math.sin(t) * r, .075, .075, .075, new cr(g).offsetHSL(0, 0, u(.08)).getHex());
 		}
 	}
-	return rN.forEach(([d, f, p, m], h) => {
-		let g = _N((d + f) / 2, (p + m) / 2) + .33, _ = (e, t, n) => {
+	return iN.forEach(([d, f, p, m], h) => {
+		let g = vN((d + f) / 2, (p + m) / 2) + .33, _ = (e, t, n) => {
 			let r = 0;
 			for (let i = 0; i < e; i++) for (let a = 0; a < t; a++) n(d + .1 + (i + .5) * (f - d - .2) / e + u(), p + .1 + (a + .5) * (m - p - .2) / t + u(), r++);
 		}, v = (n, i, a) => t.add(r, l, n, g - .05, i, a, a, a, 16777215, 0, e() * 6), y = (t, r, a, o, s, l, u, d = .2, f = .6) => {
@@ -30060,7 +30083,7 @@ function SI() {
 				n.add(i, c, t + Math.cos(o) * m, g + (d + e() * (f - d)) * a, r + Math.sin(o) * m, s, l, s, u[p % u.length]);
 			}
 		}, b = (e, n, r, i, o, c = 0, l = 0) => t.add(a, s, e, g, n, i, r, i, o, c, 0, l);
-		switch (xI[h]) {
+		switch (SI[h]) {
 			case "tomato":
 				_(2, 3, (t, n) => {
 					b(t, n, 1.15, .015, 8018490), v(t, n, .7 + e() * .15), y(t, n, 1, 6, .05, .045, [
@@ -30116,7 +30139,7 @@ function SI() {
 				break;
 			case "pumpkin":
 			case "squash": {
-				let e = xI[h] === "squash";
+				let e = SI[h] === "squash";
 				_(1, 2, (n, r) => {
 					v(n, r, .95);
 					for (let e = 0; e < 3; e++) t.add(a, s, n + u(.6), g + .15, r + u(.8), .2, .015, .2, 5208622, u(.4), 0, u(.4));
@@ -30216,15 +30239,15 @@ function SI() {
 	};
 }
 mM(new cr(4151842)), mM(new cr(10203738));
-var CI = (e) => {
+var wI = (e) => {
 	let t = Wj(Gj).mul(6.283), n = gM().y.mul(gM().y);
 	return yM(lM(pM.mul(1.6).add(t).add(sM.x.mul(.15))).mul(e).mul(n), 0, lM(pM.mul(1.2).add(t.mul(1.7))).mul(e * .6).mul(n));
 };
-function wI() {
+function TI() {
 	let e = CM(101), t = [], n = 9e3;
 	for (let r = 0; r < n * 8 && t.length < n; r++) {
-		let n = (e() - .5) * 120, r = (e() - .5) * 110 + 6, i = pN(n, r);
-		i < .35 || e() > i || DM(n * .16 + 4, r * .16) < .4 || Math.min(sN(n, r, qM), sN(n, r, JM)) < .6 || sN(n, r, YM) < .35 || Math.hypot(n - XM.x, r - XM.z) < XM.r + .3 || sN(n, r, QM) < 2.4 || lN(n, r) < 5 || _N(n, r) < -15.2 || t.push([n, r]);
+		let n = (e() - .5) * 120, r = (e() - .5) * 110 + 6, i = mN(n, r);
+		i < .35 || e() > i || DM(n * .16 + 4, r * .16) < .4 || Math.min(cN(n, r, JM), cN(n, r, YM)) < .6 || cN(n, r, XM) < .35 || Math.hypot(n - ZM.x, r - ZM.z) < ZM.r + .3 || cN(n, r, $M) < 2.4 || uN(n, r) < 5 || vN(n, r) < -15.2 || t.push([n, r]);
 	}
 	let r = [
 		14169130,
@@ -30239,15 +30262,15 @@ function wI() {
 	let a = new Ob({ roughness: .6 });
 	a.positionNode = oM.add(yM(lM(pM.mul(1.6).add(Wj(Gj).mul(6.283))).mul(.04), 0, 0));
 	let o = new Vi(i, a, t.length), s = new Ob({ roughness: .9 });
-	s.colorNode = zj(5205802), s.positionNode = oM.add(CI(.04));
+	s.colorNode = zj(5205802), s.positionNode = oM.add(wI(.04));
 	let c = new k(.006, .009, 1, 3, 2, !0);
 	c.translate(0, .5, 0);
-	let l = new Vi(c, s, t.length), u = new Vi(_I([{
+	let l = new Vi(c, s, t.length), u = new Vi(vI([{
 		c: new D(0, .1, 0),
 		r: .14
-	}], CM(8), .14, new D(0, 0, 0)), dI.shrub, t.length), d = new gn(), f = new mt(), p = new En(), m = new cr();
+	}], CM(8), .14, new D(0, 0, 0)), fI.shrub, t.length), d = new gn(), f = new mt(), p = new En(), m = new cr();
 	t.forEach(([t, n], i) => {
-		let a = Math.floor(OM(t * .12, n * .12, 2) * r.length * 1.6) % r.length, s = e() < .75 ? a : Math.floor(e() * r.length), c = .22 + e() * .4, h = _N(t, n);
+		let a = Math.floor(OM(t * .12, n * .12, 2) * r.length * 1.6) % r.length, s = e() < .75 ? a : Math.floor(e() * r.length), c = .22 + e() * .4, h = vN(t, n);
 		d.compose(new D(t, h + c, n), f.setFromEuler(p.set(0, e() * 6, 0)), new D(1, 1, 1).multiplyScalar(.8 + e() * .6)), o.setMatrixAt(i, d), o.setColorAt(i, m.setHex(r[s]).offsetHSL(0, 0, (e() - .5) * .06)), d.compose(new D(t, h, n), f, new D(1, c, 1)), l.setMatrixAt(i, d), d.compose(new D(t, h - .02, n), f, new D(1, 1, 1).multiplyScalar(.8 + e() * .8)), u.setMatrixAt(i, d);
 	}), o.frustumCulled = l.frustumCulled = u.frustumCulled = !1, u.receiveShadow = !0;
 	let h = new ci();
@@ -30256,16 +30279,16 @@ function wI() {
 		wild: h
 	};
 }
-var TI = new Fo({
+var EI = new Fo({
 	color: 5208626,
 	roughness: 1
 });
-function EI() {
+function DI() {
 	let e = CM(202), t = [], n = [];
 	for (let r = 0; r < 26e3 && t.length + n.length < 7e3; r++) {
 		let r = e() * Math.PI * 2, i = 52 + e() ** 1.6 * 740, a = Math.cos(r) * i, o = Math.sin(r) * i;
 		if (OM(a * .018 + 3, o * .018 - 7, 4) < .5 + e() * .08 || i < 90 && o / i > .35) continue;
-		let s = _N(a, o);
+		let s = vN(a, o);
 		if (s < -14.9) continue;
 		let c = (i < 90 ? 5 : 6) + e() * (i < 90 ? 5 : 8), l = new gn().compose(new D(a, s, o), new mt().setFromEuler(new En(0, e() * 6, 0)), new D(c * (.8 + e() * .4), c, c * (.8 + e() * .4)));
 		(e() < .45 ? n : t).push(l);
@@ -30319,9 +30342,9 @@ function EI() {
 			i.setMatrixAt(n, t), i.setColorAt(n, a.setScalar(.75 + e() * .4));
 		}), i.receiveShadow = !0, i.castShadow = !1, i;
 	}, l = new ci();
-	return l.add(c(i, TI, t), c(o, s, n), c(a, J.bark(), t)), l;
+	return l.add(c(i, EI, t), c(o, s, n), c(a, J.bark(), t)), l;
 }
-function DI() {
+function OI() {
 	let e = [
 		{
 			type: "oak",
@@ -30393,7 +30416,7 @@ function DI() {
 			size: 1,
 			seed: 10
 		}
-	], t = (e, t) => Math.abs(e - X.x) > X.w / 2 + 3 || t < X.z - X.d / 2 - WM.d - 2.5 || t > X.front + 4.2 + 2 ? !(Math.abs(e - GM.x) < GM.w / 2 + 2.5 && Math.abs(t - GM.z) < GM.d / 2 + 4) && sN(e, t, QM) > 4 && sN(e, t, eN) > 2.5 && lN(e, t) > 6 && Math.hypot(e - tN.x, t - tN.z) > 4.5 && Math.min(sN(e, t, qM), sN(e, t, JM)) > 1.6 && ZM.every((n) => Math.hypot(e - n.x, t - n.z) > 3.5) : !1, n = CM(303);
+	], t = (e, t) => Math.abs(e - X.x) > X.w / 2 + 3 || t < X.z - X.d / 2 - WM.d - 2.5 || t > X.front + 4.2 + 2 ? !(Math.abs(e - GM.x) < GM.w / 2 + 2.5 && Math.abs(t - GM.z) < GM.d / 2 + 4) && cN(e, t, $M) > 4 && cN(e, t, tN) > 2.5 && uN(e, t) > 6 && Math.hypot(e - nN.x, t - nN.z) > 4.5 && Math.min(cN(e, t, JM), cN(e, t, YM)) > 1.6 && QM.every((n) => Math.hypot(e - n.x, t - n.z) > 3.5) && Math.hypot(e - KM.x, t - KM.z) > KM.r + 3 : !1, n = CM(303);
 	for (let r = 0; r < 260 && e.length < 70; r++) {
 		let i = (n() - .5) * 90, a = -18 - n() * 40 + (Math.abs(i) > 26 ? n() * 50 : 0);
 		if (!t(i, a) || e.some((e) => Math.hypot(e.x - i, e.z - a) < 4.4)) continue;
@@ -30463,11 +30486,11 @@ function DI() {
 	return e;
 }
 // src/world-home.ts
-var OI = (e) => {
+var kI = (e) => {
 	let t;
 	return () => t ??= e();
-}, kI = (e) => new Fo(e), AI = (e) => new Io(e), jI = {
-	siding: OI(() => kM(256, 256, (e, t, n) => {
+}, AI = (e) => new Fo(e), jI = (e) => new Io(e), MI = {
+	siding: kI(() => kM(256, 256, (e, t, n) => {
 		let r = CM(41), i = n / 12;
 		e.fillStyle = "#9a8052", e.fillRect(0, 0, t, n);
 		for (let n = 0; n < 12; n++) {
@@ -30477,7 +30500,7 @@ var OI = (e) => {
 			e.fillStyle = "rgba(60,46,30,.45)", e.fillRect(0, a, t, 2), e.fillStyle = "rgba(255,240,210,.22)", e.fillRect(0, a + i - 1, t, 1);
 		}
 	})),
-	stained: OI(() => kM(256, 256, (e, t, n) => {
+	stained: kI(() => kM(256, 256, (e, t, n) => {
 		let r = "#2a2622", i = (t - 68) / 7;
 		e.fillStyle = "#e7b54a", e.fillRect(0, 0, t, n);
 		let a = e.createRadialGradient(t / 2, n / 2, 10, t / 2, n / 2, t / 2);
@@ -30502,7 +30525,7 @@ var OI = (e) => {
 		for (let r = 1; r < 7; r++) for (let a of [34 + r * i]) e.beginPath(), e.moveTo(a, 0), e.lineTo(a, 34), e.moveTo(a, n - 34), e.lineTo(a, n), e.moveTo(0, a), e.lineTo(34, a), e.moveTo(t - 34, a), e.lineTo(t, a), e.stroke();
 		e.beginPath(), e.moveTo(o, s - 78), e.lineTo(o + 78, s), e.lineTo(o, s + 78), e.lineTo(o - 78, s), e.closePath(), e.stroke(), e.beginPath(), e.moveTo(o, 34), e.lineTo(o, s - 78), e.moveTo(o, s + 78), e.lineTo(o, n - 34), e.moveTo(34, s), e.lineTo(o - 78, s), e.moveTo(o + 78, s), e.lineTo(t - 34, s), e.stroke();
 	})),
-	roof: OI(() => kM(256, 256, (e, t, n) => {
+	roof: kI(() => kM(256, 256, (e, t, n) => {
 		let r = CM(52);
 		e.fillStyle = "#3b3a38", e.fillRect(0, 0, t, n);
 		for (let i = 0; i < 8; i++) {
@@ -30514,7 +30537,7 @@ var OI = (e) => {
 			e.fillStyle = "rgba(0,0,0,.45)", e.fillRect(0, a + n / 8 - 3, t, 3);
 		}
 	})),
-	road: OI(() => {
+	road: kI(() => {
 		let e = kM(256, 512, (e, t, n) => {
 			let r = CM(63);
 			e.fillStyle = "#3d3f41", e.fillRect(0, 0, t, n);
@@ -30526,25 +30549,25 @@ var OI = (e) => {
 		});
 		return e.wrapS = t, e;
 	}),
-	checker: OI(() => kM(128, 128, (e, t, n) => {
+	checker: kI(() => kM(128, 128, (e, t, n) => {
 		for (let r = 0; r < 4; r++) for (let i = 0; i < 4; i++) e.fillStyle = (r + i) % 2 ? "#cfe9dc" : "#f5efe2", e.fillRect(r * t / 4, i * n / 4, t / 4, n / 4);
 	})),
-	board: OI(() => kM(256, 256, (e, t, n) => {
+	board: kI(() => kM(256, 256, (e, t, n) => {
 		for (let r = 0; r < 8; r++) for (let i = 0; i < 8; i++) e.fillStyle = (r + i) % 2 ? "#3a2a20" : "#e6d4b0", e.fillRect(r * t / 8, i * n / 8, t / 8, n / 8);
 		for (let r = 0; r < 8; r++) for (let i = 0; i < 8; i++) (r + i) % 2 && (i < 3 || i > 4) && (e.fillStyle = i < 3 ? "#b8322a" : "#f3efe6", e.beginPath(), e.arc((r + .5) * t / 8, (i + .5) * n / 8, t / 22, 0, Math.PI * 2), e.fill());
 	})),
-	rug: OI(() => kM(256, 256, (e, t, n) => {
+	rug: kI(() => kM(256, 256, (e, t, n) => {
 		e.fillStyle = "#8a3b2c", e.fillRect(0, 0, t, n), e.strokeStyle = "#d9b36a", e.lineWidth = 10, e.strokeRect(14, 14, t - 28, n - 28), e.strokeStyle = "#2f4d3e", e.lineWidth = 6, e.strokeRect(34, 34, t - 68, n - 68), e.fillStyle = "#d9b36a";
 		for (let r = 0; r < 5; r++) e.beginPath(), e.arc(t / 2, n / 2, 12 + r * 16, 0, Math.PI * 2), e.lineWidth = 3, e.strokeStyle = r % 2 ? "#2f4d3e" : "#d9b36a", e.stroke();
 	})),
-	tile: OI(() => kM(128, 128, (e, t, n) => {
+	tile: kI(() => kM(128, 128, (e, t, n) => {
 		let r = CM(9);
 		for (let i = 0; i < 4; i++) for (let a = 0; a < 4; a++) {
 			let o = r();
 			e.fillStyle = `rgb(${66 + o * 20},${108 + o * 24},${84 + o * 18})`, e.fillRect(i * t / 4 + 1, a * n / 4 + 1, t / 4 - 2, n / 4 - 2);
 		}
 	})),
-	floral: OI(() => kM(256, 256, (e, t, n) => {
+	floral: kI(() => kM(256, 256, (e, t, n) => {
 		let r = CM(23);
 		e.fillStyle = "#d8c29c", e.fillRect(0, 0, t, n);
 		for (let r = 0; r < t; r += 8) e.fillStyle = "rgba(255,248,230,.18)", e.fillRect(r, 0, 3, n);
@@ -30571,7 +30594,7 @@ var OI = (e) => {
 			(e + r) % 2 ? i(a, o, 15, "#6b3c88", "#c9a463") : i(a, o, 11, "#9a72b8", "#8a5a2e");
 		}
 	})),
-	brick: OI(() => kM(128, 128, (e, t, n) => {
+	brick: kI(() => kM(128, 128, (e, t, n) => {
 		let r = CM(17);
 		e.fillStyle = "#cfc3b0", e.fillRect(0, 0, t, n);
 		for (let i = 0; i < 8; i++) {
@@ -30582,51 +30605,51 @@ var OI = (e) => {
 			}
 		}
 	})),
-	bathTile: OI(() => kM(128, 128, (e, t, n) => {
+	bathTile: kI(() => kM(128, 128, (e, t, n) => {
 		e.fillStyle = "#6f7d76", e.fillRect(0, 0, t, n);
 		for (let r = 0; r < 8; r++) for (let i = 0; i < 8; i++) e.fillStyle = (r * 3 + i) % 7 ? (r + i) % 2 ? "#9fbcab" : "#b7cfc0" : "#4f7a64", e.fillRect(r * t / 8 + 1, i * n / 8 + 1, t / 8 - 2, n / 8 - 2);
 	})),
-	painting: OI(() => kM(128, 128, (e, t, n) => {
+	painting: kI(() => kM(128, 128, (e, t, n) => {
 		e.fillStyle = "#f4efe2", e.fillRect(0, 0, t, n), e.fillStyle = "#8cc4e8", e.fillRect(8, 8, t - 16, n * .45), e.fillStyle = "#f2d36b", e.beginPath(), e.arc(t * .7, n * .25, 12, 0, Math.PI * 2), e.fill(), e.fillStyle = "#5c8a46", e.beginPath(), e.moveTo(8, n * .6), e.quadraticCurveTo(t * .35, n * .32, t * .7, n * .58), e.lineTo(t * .7, n * .75), e.lineTo(8, n * .75), e.fill(), e.fillStyle = "#3f86b8", e.fillRect(8, n * .72, t * .5, n * .12);
 	})),
-	screen: OI(() => kM(256, 160, (e, t, n) => {
+	screen: kI(() => kM(256, 160, (e, t, n) => {
 		e.fillStyle = "#10201a", e.fillRect(0, 0, t, n), e.fillStyle = "#5dffa0";
 		for (let t = 0; t < 6; t++) e.fillRect(20 + t * 36, n - 30 - t * 14, 22, 20 + t * 14);
 		e.fillStyle = "#f2e6c8", e.font = "bold 18px sans-serif", e.fillText("Garden today", 18, 28);
 	}))
 }, Q = {
-	siding: OI(() => kI({
-		map: jI.siding(),
+	siding: kI(() => AI({
+		map: MI.siding(),
 		color: 16777215,
 		roughness: .8
 	})),
-	trim: OI(() => kI({
+	trim: kI(() => AI({
 		color: 15853778,
 		roughness: .55
 	})),
-	door: OI(() => kI({
+	door: kI(() => AI({
 		color: 9318180,
 		roughness: .45
 	})),
-	stained: OI(() => kI({
-		map: jI.stained(),
+	stained: kI(() => AI({
+		map: MI.stained(),
 		emissive: 16777215,
-		emissiveMap: jI.stained(),
+		emissiveMap: MI.stained(),
 		emissiveIntensity: .22,
 		roughness: .2,
 		transparent: !0,
 		opacity: .9
 	})),
-	roof: OI(() => pI(jI.roof(), 16777215, .9)),
-	rafter: OI(() => kI({
+	roof: kI(() => mI(MI.roof(), 16777215, .9)),
+	rafter: kI(() => AI({
 		color: 15326400,
 		roughness: .6
 	})),
-	plaster: OI(() => kI({
+	plaster: kI(() => AI({
 		color: 15722196,
 		roughness: .9
 	})),
-	floor: OI(() => kI({
+	floor: kI(() => AI({
 		map: (() => {
 			let e = J.wood().map.clone();
 			return e.repeat.set(3, 3), e.needsUpdate = !0, e;
@@ -30634,56 +30657,56 @@ var OI = (e) => {
 		color: 13146216,
 		roughness: .5
 	})),
-	checker: OI(() => kI({
-		map: jI.checker(),
+	checker: kI(() => AI({
+		map: MI.checker(),
 		color: 16777215,
 		roughness: .35
 	})),
-	road: OI(() => pI(jI.road(), 16777215, .92)),
-	concrete: OI(() => kI({
+	road: kI(() => mI(MI.road(), 16777215, .92)),
+	concrete: kI(() => AI({
 		color: 11117980,
 		roughness: .9
 	})),
-	fabric: OI(() => kI({
+	fabric: kI(() => AI({
 		color: 6056778,
 		roughness: .95
 	})),
-	quilt: OI(() => kI({
+	quilt: kI(() => AI({
 		color: 13208650,
 		roughness: .95
 	})),
-	linen: OI(() => kI({
+	linen: kI(() => AI({
 		color: 15986402,
 		roughness: .95
 	})),
-	rug: OI(() => kI({
-		map: jI.rug(),
+	rug: kI(() => AI({
+		map: MI.rug(),
 		color: 16777215,
 		roughness: 1
 	})),
-	board: OI(() => kI({
-		map: jI.board(),
+	board: kI(() => AI({
+		map: MI.board(),
 		color: 16777215,
 		roughness: .5
 	})),
-	tile: OI(() => kI({
-		map: jI.tile(),
+	tile: kI(() => AI({
+		map: MI.tile(),
 		color: 16777215,
 		roughness: .3
 	})),
-	screen: OI(() => kI({
-		map: jI.screen(),
+	screen: kI(() => AI({
+		map: MI.screen(),
 		emissive: 16777215,
-		emissiveMap: jI.screen(),
+		emissiveMap: MI.screen(),
 		emissiveIntensity: .9,
 		color: 0
 	})),
-	bronze: OI(() => kI({
+	bronze: kI(() => AI({
 		color: 3812900,
 		metalness: .7,
 		roughness: .45
 	})),
-	amber: OI(() => kI({
+	amber: kI(() => AI({
 		color: 16769704,
 		emissive: 16756816,
 		emissiveIntensity: .2,
@@ -30691,29 +30714,29 @@ var OI = (e) => {
 		transparent: !0,
 		opacity: .9
 	})),
-	fire: OI(() => kI({
+	fire: kI(() => AI({
 		color: 16751164,
 		emissive: 16742944,
 		emissiveIntensity: 1.6
 	})),
-	steel: OI(() => kI({
+	steel: kI(() => AI({
 		color: 12896460,
 		metalness: .9,
 		roughness: .3
 	})),
-	rubber: OI(() => kI({
+	rubber: kI(() => AI({
 		color: 1974050,
 		roughness: .8
 	})),
-	pegboard: OI(() => kI({
+	pegboard: kI(() => AI({
 		color: 13019260,
 		roughness: .8
 	})),
-	sign: OI(() => kI({
+	sign: kI(() => AI({
 		color: 3107653,
 		roughness: .5
 	})),
-	mesh: OI(() => kI({
+	mesh: kI(() => AI({
 		color: 2304043,
 		roughness: .9,
 		transparent: !0,
@@ -30721,46 +30744,46 @@ var OI = (e) => {
 		depthWrite: !1,
 		side: 2
 	})),
-	painting: OI(() => kI({
-		map: jI.painting(),
+	painting: kI(() => AI({
+		map: MI.painting(),
 		color: 16777215,
 		roughness: .7
 	})),
-	stop: OI(() => kI({
+	stop: kI(() => AI({
 		color: 11740702,
 		roughness: .5
 	})),
-	brick: OI(() => kI({
-		map: jI.brick(),
+	brick: kI(() => AI({
+		map: MI.brick(),
 		color: 16777215,
 		roughness: .92
 	})),
-	floral: OI(() => kI({
-		map: jI.floral(),
+	floral: kI(() => AI({
+		map: MI.floral(),
 		color: 16777215,
 		roughness: .85
 	})),
-	soot: OI(() => kI({
+	soot: kI(() => AI({
 		color: 1512207,
 		roughness: 1
 	})),
-	bathTile: OI(() => kI({
-		map: jI.bathTile(),
+	bathTile: kI(() => AI({
+		map: MI.bathTile(),
 		color: 16777215,
 		roughness: .25
 	})),
-	porcelain: OI(() => AI({
+	porcelain: kI(() => jI({
 		color: 16513782,
 		roughness: .15,
 		clearcoat: 1,
 		clearcoatRoughness: .05
 	}))
-}, MI = /* @__PURE__ */ new Map(), NI = (e) => (MI.has(e) || MI.set(e, kI({
+}, NI = /* @__PURE__ */ new Map(), PI = (e) => (NI.has(e) || NI.set(e, AI({
 	color: e,
 	roughness: .92
-})), MI.get(e)), PI = /* @__PURE__ */ new Map(), FI = (e, ...t) => {
+})), NI.get(e)), FI = /* @__PURE__ */ new Map(), II = (e, ...t) => {
 	let n = [e, ...t].join(",");
-	if (!PI.has(n)) {
+	if (!FI.has(n)) {
 		let r = new cr(e), i = CM(e % 997 + t.length), a = (e, t) => `rgb(${Math.min(255, e.r * 255 * t)},${Math.min(255, e.g * 255 * t)},${Math.min(255, e.b * 255 * t)})`, o = kM(256, 256, (e, n, o) => {
 			let s = n / 8;
 			e.fillStyle = "#3b332b", e.fillRect(0, 0, n, o);
@@ -30770,53 +30793,53 @@ var OI = (e) => {
 			}
 			for (let t = 0; t < 90; t++) e.fillStyle = i() < .5 ? "#f0c95a" : "#c8962c", e.fillRect(i() * n, i() * o, 1 + i() * 2.5, 1 + i() * 2.5);
 		}, !1);
-		PI.set(n, kI({
+		FI.set(n, AI({
 			map: o,
 			color: 16777215,
 			roughness: .22,
 			metalness: .12
 		}));
 	}
-	return PI.get(n);
-}, II = {
-	mint: AI({
+	return FI.get(n);
+}, LI = {
+	mint: jI({
 		color: 10475712,
 		roughness: .22,
 		clearcoat: 1,
 		clearcoatRoughness: .08
 	}),
-	cherry: AI({
+	cherry: jI({
 		color: 13120044,
 		roughness: .22,
 		clearcoat: 1,
 		clearcoatRoughness: .08
 	}),
-	butter: AI({
+	butter: jI({
 		color: 15913835,
 		roughness: .22,
 		clearcoat: 1,
 		clearcoatRoughness: .08
 	}),
-	sky: AI({
+	sky: jI({
 		color: 9225448,
 		roughness: .22,
 		clearcoat: 1,
 		clearcoatRoughness: .08
 	}),
-	coral: AI({
+	coral: jI({
 		color: 15764076,
 		roughness: .22,
 		clearcoat: 1,
 		clearcoatRoughness: .08
 	}),
-	aqua: AI({
+	aqua: jI({
 		color: 6080196,
 		roughness: .22,
 		clearcoat: 1,
 		clearcoatRoughness: .08
 	})
-}, LI = Q.amber;
-function RI(e, t, n, r, i, a, o, s, c, l = .22, u = .5) {
+}, RI = Q.amber;
+function zI(e, t, n, r, i, a, o, s, c, l = .22, u = .5) {
 	let d = (r, i, a, o) => {
 		if (i - r < .01 || o - a < .01) return;
 		let s = i - r, d = (r + i) / 2, f = (a + o) / 2, p = t === "x" ? new O(s, o - a, l) : new O(l, o - a, s);
@@ -30825,7 +30848,18 @@ function RI(e, t, n, r, i, a, o, s, c, l = .22, u = .5) {
 	for (let e of f) d(p, e.a, a, o), d(e.a, e.b, a, e.lo), d(e.a, e.b, e.hi, o), p = e.b;
 	d(p, i, a, o);
 }
-var zI = OI(() => AI({
+function BI(e, t, n, r) {
+	let i = r * Math.hypot(1, n), a = (e, t) => new E(e, t);
+	return new La([
+		a(0, t + i),
+		a(e, t + i - e * n),
+		a(e, t - i - e * n),
+		a(0, t - i),
+		a(-e, t - i - e * n),
+		a(-e, t + i - e * n)
+	]);
+}
+var VI = kI(() => jI({
 	color: 14083818,
 	roughness: .04,
 	metalness: 0,
@@ -30836,9 +30870,9 @@ var zI = OI(() => AI({
 	emissive: 16760174,
 	emissiveIntensity: 0
 }));
-function BI(e, t, n, r, i, a, o, s) {
+function HI(e, t, n, r, i, a, o, s) {
 	let c = (e, i, a = 0) => t === "x" ? Y(r + e, i, n + a * s) : Y(n + a * s, i, r + e, 0, Math.PI / 2), l = a - i;
-	e.add(new O(o, l, .02), zI(), c(0, (i + a) / 2));
+	e.add(new O(o, l, .02), VI(), c(0, (i + a) / 2));
 	let u = Q.trim();
 	e.add(new O(o + .36, .16, .08), u, c(0, a + .08, .13)), e.add(new O(o + .5, .06, .12), u, c(0, a + .19, .15)), e.add(new O(o + .3, .07, .18), u, c(0, i - .03, .15));
 	for (let t of [-1, 1]) e.add(new O(.16, l + .1, .08), u, c(t * (o / 2 + .08), (i + a) / 2, .13));
@@ -30846,7 +30880,7 @@ function BI(e, t, n, r, i, a, o, s) {
 	e.add(new O(o, .06, .07), u, c(0, d, .05));
 	for (let t of [-1, 1]) e.add(new O(.04, a - d, .06), u, c(t * o / 6, (d + a) / 2, .05));
 }
-function VI(e, t, n) {
+function UI(e, t, n) {
 	let r = t * 2 + n, i = () => r * 19 * (.5 + Math.random()), a = 0, o = i() * Math.random();
 	return e(0), { tick(r) {
 		o -= r, o <= 0 && (a = (a + 1) % 4, o = a === 0 ? i() : a === 2 ? n : t);
@@ -30854,41 +30888,41 @@ function VI(e, t, n) {
 		e(a === 0 ? 0 : a === 1 ? c : a === 2 ? 1 : 1 - c);
 	} };
 }
-var HI = () => _N(X.x, X.z + 2) + .62;
-function UI(e, t, n, r, i, a) {
-	e.add(new uI(a, .42, .9, 2, .08), Q.fabric(), Y(t, n + .3, r, 0, i)), e.add(new uI(a, .55, .22, 2, .08), Q.fabric(), Y(t, n + .72, r, 0, i).multiply(Y(0, 0, -.36)));
-	for (let o of [-1, 1]) e.add(new uI(.2, .62, .9, 2, .06), J.darkWood(), Y(t, n + .4, r, 0, i).multiply(Y(a / 2 * o, 0, 0)));
+var WI = () => vN(X.x, X.z + 2) + .62;
+function GI(e, t, n, r, i, a) {
+	e.add(new dI(a, .42, .9, 2, .08), Q.fabric(), Y(t, n + .3, r, 0, i)), e.add(new dI(a, .55, .22, 2, .08), Q.fabric(), Y(t, n + .72, r, 0, i).multiply(Y(0, 0, -.36)));
+	for (let o of [-1, 1]) e.add(new dI(.2, .62, .9, 2, .06), J.darkWood(), Y(t, n + .4, r, 0, i).multiply(Y(a / 2 * o, 0, 0)));
 }
-function WI(e, t, n, r, i, a, o) {
+function KI(e, t, n, r, i, a, o) {
 	let s = (e, a, o) => Y(t, n, r, 0, i).multiply(Y(e, a, o));
-	e.add(new O(a + .06, .4, 2.1), J.darkWood(), s(0, .2, 0)), e.add(new uI(a, .22, 2, 2, .06), Q.linen(), s(0, .5, 0)), e.add(new uI(a + .06, .08, 1.4, 2, .03), o, s(0, .62, .35));
-	for (let t of a > 1.2 ? [-1, 1] : [0]) e.add(new uI(a > 1.2 ? .6 : .7, .13, .36, 2, .06), Q.linen(), s(t * a / 4, .68, -.76));
+	e.add(new O(a + .06, .4, 2.1), J.darkWood(), s(0, .2, 0)), e.add(new dI(a, .22, 2, 2, .06), Q.linen(), s(0, .5, 0)), e.add(new dI(a + .06, .08, 1.4, 2, .03), o, s(0, .62, .35));
+	for (let t of a > 1.2 ? [-1, 1] : [0]) e.add(new dI(a > 1.2 ? .6 : .7, .13, .36, 2, .06), Q.linen(), s(t * a / 4, .68, -.76));
 	e.add(new O(a + .16, .86, .08), J.darkWood(), s(0, .53, -1.07));
 }
-function GI(e, t, n, r, i, a, o) {
+function qI(e, t, n, r, i, a, o) {
 	let s = (e, a, o) => Y(t, n, r, 0, i).multiply(Y(e, a, o));
 	e.add(new O(a, o, .34), J.darkWood(), s(0, o / 2, 0));
 	let c = Math.floor(o / .42), l = Math.floor((a - .2) / .1);
 	for (let t = 0; t < c; t++) for (let n = 0; n < l; n++) e.add(new O(.07 + n % 3 * .015, .3, .24), [
-		II.cherry,
-		II.mint,
-		II.butter,
+		LI.cherry,
+		LI.mint,
+		LI.butter,
 		Q.fabric(),
-		II.sky
+		LI.sky
 	][(t * 3 + n) % 5], s(-a / 2 + .14 + n * .1, .22 + t * .42, .06));
 }
-function KI(e, t, n, r) {
-	e.add(new k(.025, .06, .3, 8), J.brass(), Y(t, n + .15, r)), e.add(new k(.11, .16, .2, 12), LI(), Y(t, n + .38, r));
+function JI(e, t, n, r) {
+	e.add(new k(.025, .06, .3, 8), J.brass(), Y(t, n + .15, r)), e.add(new k(.11, .16, .2, 12), RI(), Y(t, n + .38, r));
 }
-function qI(e) {
-	let t = new BM(), n = new BM(), r = new BM(), i = new BM(), a = new BM(), o = X.x - X.w / 2, s = X.x + X.w / 2, c = X.z - X.d / 2, l = X.front, u = X.z, d = HI(), f = d + 3, p = d - .62, m = Q.siding(), h = Q.trim(), g = Q.roof(), _ = [], v = (e, t, n, r, i, a, o, s, c, l = .22, u = .5) => {
+function YI(e) {
+	let t = new BM(), n = new BM(), r = new BM(), i = new BM(), a = new BM(), o = X.x - X.w / 2, s = X.x + X.w / 2, c = X.z - X.d / 2, l = X.front, u = X.z, d = WI(), f = d + 3, p = d - .62, m = Q.siding(), h = Q.trim(), g = Q.roof(), _ = [], v = (e, t, n, r, i, a, o, s, c, l = .22, u = .5) => {
 		_.push({
 			along: t,
 			at: n,
 			a: r,
 			b: i,
 			holes: s
-		}), RI(e, t, n, r, i, a, o, s, c, l, u);
+		}), zI(e, t, n, r, i, a, o, s, c, l, u);
 	};
 	t.add(new O(X.w + .3, 1.5, X.d + .3), J.stone(), Y(X.x, d - .78, u), .6), v(t, "x", c, o, s, d, f, [
 		{
@@ -30971,7 +31005,7 @@ function qI(e) {
 			lo: d + .9,
 			hi: d + 2.4
 		}
-	], m), BI(t, "x", c - .12, -4.3, d + .95, d + 2.3, 1, -1), BI(t, "x", c - .12, -3.2, d + .95, d + 2.3, .8, -1), BI(t, "x", c - .12, -2.1, d + .95, d + 2.3, .8, -1), BI(t, "z", o - .12, -17.45, d + .95, d + 2.3, 1.2, -1), BI(t, "z", o - .12, -14, d + .7, d + 2.4, .9, -1), BI(t, "z", o - .12, -12, d + .7, d + 2.4, .9, -1), BI(t, "z", s + .12, -13, d + 1, d + 2.4, 1.2, 1), BI(t, "x", c - .12, 2.7, d + 1.2, d + 2.3, 1, -1), BI(t, "x", c - .12, 5.1, d + 1.1, d + 2.3, 1, -1), BI(t, "z", o - .12, -8.2, d + .7, d + 2.4, 1.2, -1), BI(t, "z", s + .12, -16.5, d + 1.2, d + 2.3, 1.2, 1), BI(t, "z", s + .12, -8.9, d + .9, d + 2.4, 1.8, 1), t.add(new O(.95, 2.15, .06), Q.door(), Y(0, d + 1.08, c - .03)), t.add(new O(.6, .8, .03), FM(), Y(0, d + 1.55, c - .07));
+	], m), HI(t, "x", c - .12, -4.3, d + .95, d + 2.3, 1, -1), HI(t, "x", c - .12, -3.2, d + .95, d + 2.3, .8, -1), HI(t, "x", c - .12, -2.1, d + .95, d + 2.3, .8, -1), HI(t, "z", o - .12, -17.45, d + .95, d + 2.3, 1.2, -1), HI(t, "z", o - .12, -14, d + .7, d + 2.4, .9, -1), HI(t, "z", o - .12, -12, d + .7, d + 2.4, .9, -1), HI(t, "z", s + .12, -13, d + 1, d + 2.4, 1.2, 1), HI(t, "x", c - .12, 2.7, d + 1.2, d + 2.3, 1, -1), HI(t, "x", c - .12, 5.1, d + 1.1, d + 2.3, 1, -1), HI(t, "z", o - .12, -8.2, d + .7, d + 2.4, 1.2, -1), HI(t, "z", s + .12, -16.5, d + 1.2, d + 2.3, 1.2, 1), HI(t, "z", s + .12, -8.9, d + .9, d + 2.4, 1.8, 1), t.add(new O(.95, 2.15, .06), Q.door(), Y(0, d + 1.08, c - .03)), t.add(new O(.6, .8, .03), FM(), Y(0, d + 1.55, c - .07));
 	for (let e of [-1, 1]) t.add(new O(.14, 2.3, .1), h, Y(e * .56, d + 1.15, c - .1));
 	t.add(new O(1.3, .2, .12), h, Y(0, d + 2.32, c - .1));
 	for (let [e, n] of [
@@ -31007,10 +31041,10 @@ function qI(e) {
 			lo: d + .75,
 			hi: d + 2.4
 		}
-	], m), BI(n, "x", l + .12, -3.8, d + .6, d + 2.4, 1.1, 1), BI(n, "x", l + .12, 3.7, d + .75, d + 2.4, 1.1, 1), n.add(new O(y, 2.2, .08), Q.door(), Y(ee, d + 1.1, l + .04));
+	], m), HI(n, "x", l + .12, -3.8, d + .6, d + 2.4, 1.1, 1), HI(n, "x", l + .12, 3.7, d + .75, d + 2.4, 1.1, 1), n.add(new O(y, 2.2, .08), Q.door(), Y(ee, d + 1.1, l + .04));
 	for (let e = -1; e <= 1; e++) n.add(new O(.2, .34, .03), FM(), Y(ee + e * .24, d + 1.86, l + .09));
 	n.add(new jo(.04, 8, 6), J.brass(), Y(1.02, d + 1.05, l + .12)), n.add(new O(y, y, .03), Q.stained(), Y(-.5900000000000001, x - y / 2, l)), n.add(new O(b, 2.4, .1), h, Y(0, d + 1.2, l + .12)), n.add(new O(.14, 2.4, .1), h, Y(1.1900000000000002, d + 1.2, l + .12)), n.add(new O(.14, 1.26, .1), h, Y(-1.1900000000000002, x - y / 2 + .1, l + .12)), n.add(new O(1.36, .07, .18), h, Y(-.5900000000000001, x - y - .03, l + .15)), n.add(new O(2.7800000000000002, .22, .14), h, Y(0, d + 2.38, l + .12));
-	let S = l - .11 - .025, te = kI({
+	let S = l - .11 - .025, te = AI({
 		color: 16316144,
 		roughness: .5
 	});
@@ -31045,91 +31079,129 @@ function qI(e) {
 		n.add(new O(.62, .06, .6), J.darkWood(), Y(e, d + .45, ne + 1.8, 0, t)), n.add(new O(.62, .7, .06), J.darkWood(), Y(e, d + .82, ne + 1.52, -.18, t));
 		for (let r of [-1, 1]) n.add(new O(.05, .08, .8), J.darkWood(), Y(e + r * .3, d + .06, ne + 1.8, 0, t));
 	}
-	n.add(new k(.28, .28, .05, 16), J.darkWood(), Y(-3, d + .55, ne + 2.75)), n.add(new k(.04, .05, .52, 8), J.darkWood(), Y(-3, d + .27, ne + 2.75)), n.add(new k(.07, .06, .14, 12), II.aqua, Y(-2.92, d + .65, ne + 2.7)), n.add(new O(1.8, .07, .55), J.wood(), Y(3, d + .5, ne + 1)), n.add(new O(1.8, .55, .06), J.wood(), Y(3, d + .8, ne + .76, -.15));
+	n.add(new k(.28, .28, .05, 16), J.darkWood(), Y(-3, d + .55, ne + 2.75)), n.add(new k(.04, .05, .52, 8), J.darkWood(), Y(-3, d + .27, ne + 2.75)), n.add(new k(.07, .06, .14, 12), LI.aqua, Y(-2.92, d + .65, ne + 2.7)), n.add(new O(1.8, .07, .55), J.wood(), Y(3, d + .5, ne + 1)), n.add(new O(1.8, .55, .06), J.wood(), Y(3, d + .8, ne + .76, -.15));
 	for (let e of [-1, 1]) n.add(new k(.008, .008, 2.1, 4), J.brass(), Y(3 + e * .85, d + 1.57, ne + 1));
 	n.add(new O(1.1, .02, .6), Q.fabric(), Y(0, d + .01, ne + .55));
-	let me = .62, he = .7, ge = X.w / 2 + he, _e = f - he * me, ve = _e + ge * me, ye = Math.atan(me), be = Math.hypot(ge, ge * me), xe = (e) => ve - Math.abs(e - X.x) * me, Se = X.d + 1.2;
-	for (let e of [-1, 1]) r.add(new O(be, .16, Se), g, Y(X.x + e * ge / 2, (ve + _e) / 2, u, 0, 0, -e * ye), 2);
-	r.add(new O(.3, .06, Se), g, Y(X.x, ve + .05, u), 2);
+	let me = .62, he = .7, ge = X.w / 2 + he, _e = f - he * me, ve = _e + ge * me, ye = Math.atan(me);
+	Math.hypot(ge, ge * me);
+	let be = (e) => ve - Math.abs(e - X.x) * me, xe = X.d + 1.2;
+	r.add(new O(.3, .06, xe), g, Y(X.x, ve + .05, u), 2);
 	for (let e = c - .3; e <= l + .35; e += .6) for (let t of [-1, 1]) r.add(new O(.55, .14, .07), Q.rafter(), Y(X.x + t * (ge - .25), _e - .1, e, 0, 0, -t * ye));
-	for (let e of [-1, 1]) r.add(new O(.06, .2, Se), h, Y(X.x + e * (ge + .02), _e - .02, u));
+	for (let e of [-1, 1]) r.add(new O(.06, .2, xe), h, Y(X.x + e * (ge + .02), _e - .02, u));
 	for (let [e, t] of [[l, 1], [c, -1]]) {
 		let n = new La([
 			new E(o, f),
 			new E(s, f),
 			new E(X.x, ve - .1)
 		]);
+		for (let [e, t] of [[-1.45, -.05], [.05, 1.45]]) n.holes.push(new Ia([
+			new E(e, f + .85),
+			new E(t, f + .85),
+			new E(t, f + 2.25),
+			new E(e, f + 2.25)
+		]));
 		r.add(new So(n, {
 			depth: .2,
 			bevelEnabled: !1
-		}), m, Y(0, 0, e - .1), .5), BI(r, "x", e + t * .12, -.75, f + .85, f + 2.25, 1.4, t), BI(r, "x", e + t * .12, .75, f + .85, f + 2.25, 1.4, t), r.add(new O(.7, .36, .08), h, Y(X.x, ve - .85, e + t * .14));
+		}), m, Y(0, 0, e - .1), .5), HI(r, "x", e + t * .12, -.75, f + .85, f + 2.25, 1.4, t), HI(r, "x", e + t * .12, .75, f + .85, f + 2.25, 1.4, t), r.add(new O(.7, .36, .08), h, Y(X.x, ve - .85, e + t * .14));
 		for (let n = 0; n < 3; n++) r.add(new O(.56, .04, .05), Q.bronze(), Y(X.x, ve - .95 + n * .1, e + t * .19));
 		let i = e + t * .6;
-		for (let n of [-1, 1]) {
-			r.add(new O(be, .3, .08), h, Y(X.x + n * ge / 2, (ve + _e) / 2 - .12, i + t * .02, 0, 0, -n * ye));
-			for (let i of [2.4, 5.4]) r.add(new O(.12, .12, .85), h, Y(X.x + n * i, xe(i) - .42, e + t * .32, t * .7, 0, 0));
-		}
+		r.add(new So(BI(ge + .05, ve - .12, me, .15), {
+			depth: .08,
+			bevelEnabled: !1
+		}), h, Y(X.x, 0, i + t * .02 - .04));
+		for (let n of [-1, 1]) for (let i of [2.4, 5.4]) r.add(new O(.12, .12, .85), h, Y(X.x + n * i, be(i) - .42, e + t * .32, t * .7, 0, 0));
 	}
-	let Ce = -10.6, we = -15.4, Te = 2.8, Ee = .8, De = .8, Oe = Ce, C = ve + .75, ke = f + 1.9;
-	for (let t of [-1, 1]) r.add(new O(Ee, C - ke, De), Q.brick(), Y(t * Te, (C + ke) / 2, Oe), .6), r.add(new O(.9600000000000001, .1, .9600000000000001), Q.brick(), Y(t * Te, C - .2, Oe), .6), r.add(new O(.5, .06, .5), Q.soot(), Y(t * Te, C + .01, Oe)), e.chimneys.push([
-		t * Te,
-		C + .15,
-		Oe
+	let Se = -10.6, Ce = -15.4, we = 2.8, Te = .8, Ee = .8, De = Se, Oe = ve + .75, C = f + 1.9;
+	for (let t of [-1, 1]) r.add(new O(Te, Oe - C, Ee), Q.brick(), Y(t * we, (Oe + C) / 2, De), .6), r.add(new O(.9600000000000001, .1, .9600000000000001), Q.brick(), Y(t * we, Oe - .2, De), .6), r.add(new O(.5, .06, .5), Q.soot(), Y(t * we, Oe + .01, De)), e.chimneys.push([
+		t * we,
+		Oe + .15,
+		De
 	]);
-	let Ae = (e, t, n, r, i, a, o, s, c) => {
+	let ke = (e, t, n, r, i, a, o, s, c) => {
 		let l = c / 1.12, u = (e, n, r) => t.clone().multiply(Y(e, n, r));
 		r > 0 && e.add(new O(n, c - .04, r), Q.brick(), u(0, (c - .04) / 2, r / 2), .6), e.add(new O(n - .12, c - .16, .03), s, u(0, .06 + (c - .16) / 2, r + .015), 1.5), e.add(new O(1.05, .6 * l, .04), Q.soot(), u(i, .06 + .3 * l, r + .04)), e.add(new O(.6, .18, .06), Q.fire(), u(i, .2, r + .07));
 		for (let t of [-1, 1]) e.add(new k(.045, .045, .72, 8), J.darkWood(), u(i, .14, r + .09 + t * .03).multiply(Y(0, 0, 0, 0, t * .15, Math.PI / 2)));
 		e.add(new O(o - a, .09, .3), J.darkWood(), u((a + o) / 2, c, r + .1)), e.add(new O(n, .06, .5), s, u(0, .03, r + .25), 1.5);
-	}, je = (e, t, n, r, i, a, o) => {
-		let s = o ?? Te - 1.96 / 2, c = 3.78, l = t * (s + c) / 2, u = (e) => (e - l) * r, d = u(t * (o ?? s - .12)), f = u(t * 3.9);
-		Ae(e, Y(l, n, Ce + r * .06, 0, r > 0 ? 0 : Math.PI, 0), c - s, .44, u(t * Te), Math.min(d, f), Math.max(d, f), i, a);
-	}, Me = new BM(), Ne = X.w / 2 - .5, Pe = f + 2.45, Fe = .9, Ie = [[Ce, u + 6.3], [u - 6.7, we]], Le = Ie.map(([e, t]) => (e + t) / 2);
-	for (let e of [-1, 1]) for (let [t, n] of Ie) {
-		let r = (t + n) / 2, i = n - t, a = (ve - Pe) / me - .2, o = (ve - Pe - Fe) / me;
-		Me.add(new O(Ne - a, Pe - f - .1, i), m, Y(e * (a + Ne) / 2, (f + .1 + Pe) / 2, r), .5);
-		for (let t of [-.75, .75]) BI(Me, "z", e * (Ne + .12), r + t, f + .75, Pe - .2, 1.15, e);
-		let s = new La([
-			new E(-i / 2 - .25, 0),
-			new E(i / 2 + .25, 0),
-			new E(0, Fe)
+	}, Ae = (e, t, n, r, i, a, o) => {
+		let s = o ?? we - 1.96 / 2, c = 3.78, l = t * (s + c) / 2, u = (e) => (e - l) * r, d = u(t * (o ?? s - .12)), f = u(t * 3.9);
+		ke(e, Y(l, n, Se + r * .06, 0, r > 0 ? 0 : Math.PI, 0), c - s, .44, u(t * we), Math.min(d, f), Math.max(d, f), i, a);
+	}, je = new BM(), Me = X.w / 2 - .5, Ne = f + 2.45, Pe = .9, Fe = [[Se, u + 6.3], [u - 6.7, Ce]], Ie = Fe.map(([e, t]) => (e + t) / 2);
+	for (let e of [-1, 1]) for (let [t, n] of Fe) {
+		let r = (t + n) / 2, i = n - t, a = (ve - Ne) / me - .2, o = (ve - Ne - Pe) / me, s = Q.plaster(), c = [-.75, .75].map((e) => ({
+			a: r + e - .575,
+			b: r + e + .575,
+			lo: f + .75,
+			hi: Ne - .2
+		}));
+		zI(je, "z", e * Me, t - .07, n + .07, f + .1, Ne, c, m, .14, .5), zI(je, "z", e * (Me - .076), t + .07, n - .07, f + .1, Ne, c, s, .01, .8);
+		let l = (ve - Ne) / me, u = new La([
+			new E(e * Me, Ne),
+			new E(e * Me, be(Me)),
+			new E(e * l, Ne)
 		]);
-		Me.add(new So(s, {
+		for (let [e, r] of [[t, 1], [n, -1]]) je.add(new So(u, {
 			depth: .14,
 			bevelEnabled: !1
-		}), m, Y(e * (Ne - .05), Pe, r, 0, e * Math.PI / 2, 0), .5);
-		let c = i / 2 + .3, l = Math.atan2(.9500000000000001, c), u = Math.hypot(c, .9500000000000001), d = Ne + .35;
-		for (let t of [-1, 1]) Me.add(new O(d - o, .12, u), g, Y(e * (d + o) / 2, Pe + Fe / 2 + .04, r + t * c / 2, t * l, 0, 0), 2), Me.add(new O(.08, .22, u), h, Y(e * (d + .02), Pe + Fe / 2 - .06, r + t * c / 2, t * l, 0, 0)), Me.add(new O(.12, .12, .6), h, Y(e * (Ne + .2), Pe - .25, r + t * (i / 2 - .15), 0, 0, -e * .7).multiply(Y(0, 0, 0, 0, Math.PI / 2, 0)));
-		Me.add(new O(.14, .14, i + .5), h, Y(e * (Ne + .12), Pe + .02, r));
+		}), m, Y(0, 0, e - .07), .5), je.add(new So(u, {
+			depth: .01,
+			bevelEnabled: !1
+		}), s, Y(0, 0, e + r * .075 - (r < 0 ? .01 : 0)), .8);
+		je.add(new O(Me - a, .12, i), s, Y(e * (a + Me) / 2, Ne - .06, r));
+		for (let t of [-.75, .75]) HI(je, "z", e * (Me + .12), r + t, f + .75, Ne - .2, 1.15, e);
+		let d = new La([
+			new E(-i / 2 - .25, 0),
+			new E(i / 2 + .25, 0),
+			new E(0, Pe)
+		]);
+		je.add(new So(d, {
+			depth: .14,
+			bevelEnabled: !1
+		}), m, Y(e * (Me - .05), Ne, r, 0, e * Math.PI / 2, 0), .5);
+		let p = i / 2 + .3, _ = Math.atan2(.9500000000000001, p), v = Math.hypot(p, .9500000000000001), y = Me + .35;
+		for (let t of [-1, 1]) je.add(new O(y - o, .12, v), g, Y(e * (y + o) / 2, Ne + Pe / 2 + .04, r + t * p / 2, t * _, 0, 0), 2), je.add(new O(.12, .12, .6), h, Y(e * (Me + .2), Ne - .25, r + t * (i / 2 - .15), 0, 0, -e * .7).multiply(Y(0, 0, 0, 0, Math.PI / 2, 0)));
+		je.add(new So(BI(p, Ne + Pe - .035, .9500000000000001 / p, .11), {
+			depth: .08,
+			bevelEnabled: !1
+		}), h, Y(e * (y + .02) - .04, 0, r, 0, Math.PI / 2, 0)), je.add(new O(.14, .14, i + .5), h, Y(e * (Me + .12), Ne + .02, r));
 	}
-	let Re = Me.build(), ze = Q.plaster();
-	i.add(new O(X.w - .3, .05, X.d - .3), Q.floor(), Y(X.x, d + .025, u)), i.add(new O(5.4, .052, we - c - .12), Q.checker(), Y(-3.6, d + .03, (we + c) / 2), 1.2), i.add(new O(5, .052, we - c - .12), Q.bathTile(), Y(3.85, d + .03, (we + c) / 2), 1.5);
-	let Be = -2.06, Ve = -.8, He = 1.3;
-	v(i, "z", Ve, c, Ce, d, f, [{
+	let Le = je.build();
+	{
+		let e = (e, t, n, i, a) => r.add(new O((n - t) / Math.cos(ye), .16, a - i), g, Y(X.x + e * (t + n) / 2, be((t + n) / 2), (i + a) / 2, 0, 0, -e * ye), 2), t = (ve - Ne) / me, n = [...Fe].sort((e, t) => e[0] - t[0]);
+		for (let r of [-1, 1]) {
+			let i = u - xe / 2;
+			for (let [a, o] of n) e(r, 0, ge, i, a), e(r, 0, t, a, o), e(r, Me - .1, ge, a, o), i = o;
+			e(r, 0, ge, i, u + xe / 2);
+		}
+	}
+	let Re = Q.plaster();
+	i.add(new O(X.w - .3, .05, X.d - .3), Q.floor(), Y(X.x, d + .025, u)), i.add(new O(5.4, .052, Ce - c - .12), Q.checker(), Y(-3.6, d + .03, (Ce + c) / 2), 1.2), i.add(new O(5, .052, Ce - c - .12), Q.bathTile(), Y(3.85, d + .03, (Ce + c) / 2), 1.5);
+	let ze = -2.06, Be = -.8, Ve = 1.3;
+	v(i, "z", Be, c, Se, d, f, [{
 		a: -18.4,
 		b: -17.4,
 		lo: d,
 		hi: d + 2.1
-	}], ze, .12, 0), v(i, "z", Be, Ce, l, d, f, [{
+	}], Re, .12, 0), v(i, "z", ze, Se, l, d, f, [{
 		a: -7.4,
 		b: -5.9,
 		lo: d,
 		hi: d + 2.3
-	}], ze, .12, 0);
-	let Ue = -10.549999999999999, We = [-5.44, -4.45], Ge = d + 2.5;
-	v(i, "x", Ue, o, Be, d, f, [{
-		a: We[0],
-		b: We[1],
+	}], Re, .12, 0);
+	let He = -10.549999999999999, Ue = [-5.44, -4.45], We = d + 2.5;
+	v(i, "x", He, o, ze, d, f, [{
+		a: Ue[0],
+		b: Ue[1],
 		lo: d,
-		hi: Ge
-	}], ze, .22, 0);
-	let Ke = [-.4, .9], qe = d + 2.2, Je = [-1.805, -1.055], Ye = d + 2.1;
-	v(i, "x", Ce, Ve, He, d, f, [{
-		a: Ke[0],
-		b: Ke[1],
+		hi: We
+	}], Re, .22, 0);
+	let Ge = [-.4, .9], Ke = d + 2.2, qe = [-1.805, -1.055], Je = d + 2.1;
+	v(i, "x", Se, Be, Ve, d, f, [{
+		a: Ge[0],
+		b: Ge[1],
 		lo: d,
-		hi: qe
-	}], ze, .12, 0), v(i, "z", He, c, l, d, f, [
+		hi: Ke
+	}], Re, .12, 0), v(i, "z", Ve, c, l, d, f, [
 		{
 			a: -16.5,
 			b: -15.6,
@@ -31148,17 +31220,17 @@ function qI(e) {
 			lo: d,
 			hi: d + 2.1
 		}
-	], ze, .12, 0), v(i, "x", Ce, Be, Ve, d, f, [{
-		a: Je[0],
-		b: Je[1],
+	], Re, .12, 0), v(i, "x", Se, ze, Be, d, f, [{
+		a: qe[0],
+		b: qe[1],
 		lo: d,
-		hi: Ye
-	}], ze, .12, 0), v(i, "x", Ce, He, s, d, f, [{
+		hi: Je
+	}], Re, .12, 0), v(i, "x", Se, Ve, s, d, f, [{
 		a: 4.3,
 		b: 5.1,
 		lo: d,
 		hi: d + 2.1
-	}], ze, .12, 0), v(i, "x", we, o, Ve, d, f, [{
+	}], Re, .12, 0), v(i, "x", Ce, o, Be, d, f, [{
 		a: -6.05,
 		b: -5.15,
 		lo: d,
@@ -31168,31 +31240,31 @@ function qI(e) {
 		b: -.94,
 		lo: d,
 		hi: d + 2.2
-	}], ze, .12, 0), v(i, "x", we, He, s, d, f, [{
+	}], Re, .12, 0), v(i, "x", Ce, Ve, s, d, f, [{
 		a: 4.82,
 		b: 5.58,
 		lo: d,
 		hi: d + 2.1
-	}], ze, .12, 0), v(i, "z", 4, c, we, d, f, [], ze, .12, 0);
+	}], Re, .12, 0), v(i, "z", 4, c, Ce, d, f, [], Re, .12, 0);
 	for (let e = 0; e < 14; e++) i.add(new O(.95, .21, .28), J.wood(), Y(-.27, d + .11 + e * .214, -12.24 - e * .26));
 	i.add(new O(.05, .9, 3.8), J.darkWood(), Y(.24, d + 2.1, -13.91, Math.atan2(3, 3.64), 0, 0));
-	for (let e of [-1, 1]) i.add(new O(Ee, f - d, De), Q.brick(), Y(e * Te, (d + f) / 2, Oe), .6), e > 0 && je(i, e, d, 1, FI(11901648, 8077232, 12872406, 14205596), 1.6), je(i, e, d, -1, e < 0 ? FI(12754798, 14254635, 10111532, 3116154) : FI(15780170, 16098851, 4026321, 16770442), 1.6, e < 0 ? 2.12 : void 0);
+	for (let e of [-1, 1]) i.add(new O(Te, f - d, Ee), Q.brick(), Y(e * we, (d + f) / 2, De), .6), e > 0 && Ae(i, e, d, 1, II(11901648, 8077232, 12872406, 14205596), 1.6), Ae(i, e, d, -1, e < 0 ? II(12754798, 14254635, 10111532, 3116154) : II(15780170, 16098851, 4026321, 16770442), 1.6, e < 0 ? 2.12 : void 0);
 	{
 		let e = -2.12, t = 1.5, n = Math.SQRT1_2, r = e - t / 2, a = -9.69;
-		i.add(new O(t * Math.SQRT2 + .1, f - d, .1), NI(12376558), Y(r + n * .05, (d + f) / 2, a - n * .05, 0, -Math.PI / 4, 0));
+		i.add(new O(t * Math.SQRT2 + .1, f - d, .1), PI(12376558), Y(r + n * .05, (d + f) / 2, a - n * .05, 0, -Math.PI / 4, 0));
 		let o = new La([
 			new E(e, 10.44),
 			new E(-3.72, 10.44),
 			new E(e, 8.84)
 		]);
-		i.add(new ko(o).rotateX(-Math.PI / 2), ze, Y(0, f - .02, 0));
+		i.add(new ko(o).rotateX(-Math.PI / 2), Re, Y(0, f - .02, 0));
 		let s = t * Math.SQRT2;
-		Ae(i, Y(r, d, a, 0, -Math.PI / 4, 0), s, .1, 0, -s / 2, s / 2, FI(12376558, 3108832, 1553366, 15903035), 1.6);
+		ke(i, Y(r, d, a, 0, -Math.PI / 4, 0), s, .1, 0, -s / 2, s / 2, II(12376558, 3108832, 1553366, 15903035), 1.6);
 	}
-	let Xe = (e, t) => e === "x" ? t === c || t === l : t === o || t === s;
+	let Ye = (e, t) => e === "x" ? t === c || t === l : t === o || t === s;
 	((e, t, n, r) => {
 		for (let [i, a, o, s, c] of t) {
-			let t = (e, t) => Xe(e, t) || e === "x" && Math.abs(t - Ue) < .01 ? .11 : .06, l = [
+			let t = (e, t) => Ye(e, t) || e === "x" && Math.abs(t - He) < .01 ? .11 : .06, l = [
 				[
 					"x",
 					o,
@@ -31228,90 +31300,90 @@ function qI(e) {
 					a: Math.max(e.a, d),
 					b: Math.min(e.b, f)
 				}));
-				RI(e, i, a + u * (t(i, a) + .006), d, f, n, r, p, c, .01, .8);
+				zI(e, i, a + u * (t(i, a) + .006), d, f, n, r, p, c, .01, .8);
 			}
 		}
 	})(i, [
 		[
 			o,
-			Be,
-			Ue,
-			l,
-			NI(12376558)
-		],
-		[
-			o,
-			Ve,
-			we,
-			Ce,
-			NI(12754798)
-		],
-		[
-			o,
-			Ve,
-			c,
-			we,
-			NI(16184300)
-		],
-		[
+			ze,
 			He,
-			s,
+			l,
+			PI(12376558)
+		],
+		[
+			o,
+			Be,
 			Ce,
+			Se,
+			PI(12754798)
+		],
+		[
+			o,
+			Be,
+			c,
+			Ce,
+			PI(16184300)
+		],
+		[
+			Ve,
+			s,
+			Se,
 			l,
 			Q.floral()
 		],
 		[
-			He,
+			Ve,
 			s,
-			we,
 			Ce,
-			NI(15780170)
-		],
-		[
-			He,
-			4,
-			c,
-			we,
-			NI(13625314)
-		],
-		[
-			4,
-			s,
-			c,
-			we,
-			NI(15918782)
+			Se,
+			PI(15780170)
 		],
 		[
 			Ve,
-			He,
+			4,
 			c,
 			Ce,
-			NI(5903896)
+			PI(13625314)
+		],
+		[
+			4,
+			s,
+			c,
+			Ce,
+			PI(15918782)
 		],
 		[
 			Be,
-			He,
-			Ce,
+			Ve,
+			c,
+			Se,
+			PI(5903896)
+		],
+		[
+			ze,
+			Ve,
+			Se,
 			l,
-			NI(5903896)
+			PI(5903896)
 		]
 	], d, f);
-	let Ze = kI({
+	let Xe = AI({
 		color: 16316144,
 		roughness: .5
-	}), Qe = (e, t, n, r, a, o = .08, s = .22) => {
-		let c = (n, r, a, o) => i.add(e === "x" ? new O(n, r, s) : new O(s, r, n), Ze, e === "x" ? Y(a, o, t) : Y(t, o, a));
+	}), Ze = (e, t, n, r, a, o = .08, s = .22) => {
+		let c = (n, r, a, o) => i.add(e === "x" ? new O(n, r, s) : new O(s, r, n), Xe, e === "x" ? Y(a, o, t) : Y(t, o, a));
 		for (let [e, t] of [[n, -1], [r, 1]]) c(o, a - d + .02, e + t * o / 2, d + (a - d) / 2);
 		c(r - n + 2 * o + .08, .12, (n + r) / 2, a + .06);
 	};
-	Qe("x", Ce, Ke[0], Ke[1], qe, .1), Qe("x", Ce, Je[0], Je[1], Ye), Qe("z", Ve, -18.4, -17.4, d + 2.1), Qe("z", Be, -7.4, -5.9, d + 2.3), Qe("x", Ue, We[0], We[1], Ge, .08, .32);
+	Ze("x", Se, Ge[0], Ge[1], Ke, .1), Ze("x", Se, qe[0], qe[1], Je), Ze("z", Be, -18.4, -17.4, d + 2.1), Ze("z", ze, -7.4, -5.9, d + 2.3), Ze("x", He, Ue[0], Ue[1], We, .08, .32);
 	for (let [e, t] of [
 		[-16.5, -15.6],
 		[-13.6, -12.7],
 		[-7.1, -6.2]
-	]) Qe("z", He, e, t, d + 2.1);
+	]) Ze("z", Ve, e, t, d + 2.1);
 	{
-		let e = -2.17, t = d + 2.2, n = NI(12754798), r = NI(16184300);
+		let e = -2.17, t = d + 2.2, n = PI(12754798), r = PI(16184300);
 		i.add(new O(1.37, f - d, .08), r, Y(-3.11 / 2, (d + f) / 2, -16.06)), i.add(new O(.08, f - d, .6199999999999992), r, Y(-2.21, (d + f) / 2, -31.42 / 2)), i.add(new O(1.23, f - d, .01), n, Y(-3.11 / 2, (d + f) / 2, -16.014)), i.add(new O(.01, f - d, .6199999999999992), n, Y(-2.164, (d + f) / 2, -31.42 / 2)), i.add(new O(.01, f - d, .6199999999999992), n, Y(-.946, (d + f) / 2, -31.42 / 2));
 		for (let e of [
 			.42,
@@ -31319,62 +31391,62 @@ function qI(e) {
 			1.3,
 			1.74
 		]) i.add(new O(1.21, .035, .5799999999999992), J.wood(), Y(-3.11 / 2, d + e, -31.42 / 2 + .02));
-		for (let n of [e, -.94]) i.add(new O(.08, t - d + .02, .22), Ze, Y(n + (n === e ? -.04 : .04), d + (t - d) / 2, we));
-		i.add(new O(1.47, .12, .22), Ze, Y(-3.11 / 2, t + .06, we));
+		for (let n of [e, -.94]) i.add(new O(.08, t - d + .02, .22), Xe, Y(n + (n === e ? -.04 : .04), d + (t - d) / 2, Ce));
+		i.add(new O(1.47, .12, .22), Xe, Y(-3.11 / 2, t + .06, Ce));
 	}
-	let $e = -4.5, et = -7.75;
-	i.add(new O(2, .02, 2.2), Q.rug(), Y($e, d + .06, et)), i.add(new uI(1.3, .12, .75, 2, .04), J.darkWood(), Y($e, d + .46, et));
+	let Qe = -4.5, $e = -7.75;
+	i.add(new O(2, .02, 2.2), Q.rug(), Y(Qe, d + .06, $e)), i.add(new dI(1.3, .12, .75, 2, .04), J.darkWood(), Y(Qe, d + .46, $e));
 	for (let [e, t] of [
 		[-.55, -.3],
 		[.55, -.3],
 		[-.55, .3],
 		[.55, .3]
-	]) i.add(new O(.07, .4, .07), J.darkWood(), Y($e + e, d + .2, et + t));
-	i.add(new O(.5, .012, .5), Q.board(), Y(-4.65, d + .53, et));
+	]) i.add(new O(.07, .4, .07), J.darkWood(), Y(Qe + e, d + .2, $e + t));
+	i.add(new O(.5, .012, .5), Q.board(), Y(-4.65, d + .53, $e));
 	for (let e = 0; e < 5; e++) i.add(new O(.07, .006, .1), J.paint(), Y(-4.1 + e * .012, d + .535 + e * .006, -7.55 + e * .03, 0, e * .3));
-	i.add(new k(.04, .035, .1, 10), II.coral, Y(-4.1, d + .58, -8)), UI(i, $e, d, -6.45, Math.PI, 2), UI(i, -5.75, d, -7.95, Math.PI / 2, .95), i.add(LM([
+	i.add(new k(.04, .035, .1, 10), LI.coral, Y(-4.1, d + .58, -8)), GI(i, Qe, d, -6.45, Math.PI, 2), GI(i, -5.75, d, -7.95, Math.PI / 2, .95), i.add(LM([
 		[.18, 0],
 		[.04, .05],
 		[.03, 1.5],
 		[.24, 1.5],
 		[.16, 1.8],
 		[.02, 1.8]
-	], 10), J.brass(), Y(-5.95, d, -6.05)), GI(i, o + .3, d, -9.85, Math.PI / 2, 1.2, 1.9);
-	let tt = -3.4;
-	i.add(new O(1.8, .06, .95), J.darkWood(), Y(tt, d + .76, -13));
-	for (let e of [-.8, .8]) for (let t of [-.38, .38]) i.add(new O(.07, .73, .07), J.darkWood(), Y(tt + e, d + .365, -13 + t));
-	let nt = (e, t, n) => {
+	], 10), J.brass(), Y(-5.95, d, -6.05)), qI(i, o + .3, d, -9.85, Math.PI / 2, 1.2, 1.9);
+	let et = -3.4;
+	i.add(new O(1.8, .06, .95), J.darkWood(), Y(et, d + .76, -13));
+	for (let e of [-.8, .8]) for (let t of [-.38, .38]) i.add(new O(.07, .73, .07), J.darkWood(), Y(et + e, d + .365, -13 + t));
+	let tt = (e, t, n) => {
 		let r = (r, i) => Y(e, d + r, t, 0, n).multiply(Y(0, 0, i));
 		i.add(new O(.44, .05, .44), J.wood(), r(.46, 0)), i.add(new O(.44, .5, .05), J.wood(), r(.72, -.2));
 		for (let e of [-.19, .19]) for (let t of [-.19, .19]) i.add(new O(.04, .44, .04), J.wood(), r(.22, t).multiply(Y(e, 0, 0)));
 	};
-	for (let e of [-.45, .45]) nt(tt + e, -13.72, 0), nt(tt + e, -12.28, Math.PI);
-	nt(-4.55, -13, Math.PI / 2), nt(-2.25, -13, -Math.PI / 2), i.add(new O(.45, .6, 2.4), J.darkWood(), Y(o + .33, d + .3, -12.65)), KI(i, o + .33, d + .6, -11.8), i.add(new O(3, .02, 2), Q.rug(), Y(tt, d + .06, -13)), i.add(new k(.006, .006, .6, 4), Q.rubber(), Y(tt, f - .3, -13)), i.add(LM([
+	for (let e of [-.45, .45]) tt(et + e, -13.72, 0), tt(et + e, -12.28, Math.PI);
+	tt(-4.55, -13, Math.PI / 2), tt(-2.25, -13, -Math.PI / 2), i.add(new O(.45, .6, 2.4), J.darkWood(), Y(o + .33, d + .3, -12.65)), JI(i, o + .33, d + .6, -11.8), i.add(new O(3, .02, 2), Q.rug(), Y(et, d + .06, -13)), i.add(new k(.006, .006, .6, 4), Q.rubber(), Y(et, f - .3, -13)), i.add(LM([
 		[.02, 0],
 		[.22, -.08],
 		[.3, -.24]
-	], 18).scale(1, -1, 1), J.brass(), Y(tt, f - .6, -13)), i.add(new jo(.09, 10, 8), LI(), Y(tt, f - .78, -13));
-	let rt = (e, t, n, r) => {
+	], 18).scale(1, -1, 1), J.brass(), Y(et, f - .6, -13)), i.add(new jo(.09, 10, 8), RI(), Y(et, f - .78, -13));
+	let nt = (e, t, n, r) => {
 		i.add(new O(n, .86, r), J.paint(), Y(e, d + .43, t)), i.add(new O(n + .04, .05, r + .04), J.wood(), Y(e, d + .885, t));
-	}, it = c + .45, at = -17.45;
-	rt(-2.55, it, 2.9, .65), rt(-4.96, it, .68, .65), rt(-5.95, -17.4, .65, 2.1), rt(-3.45, -15.790000000000001, .6, .65), rt(-3.3, at, 1.8, .9), i.add(new O(.4, .04, .8), J.chrome(), Y(-5.95, d + .9, -17.45)), i.add(LM([
+	}, rt = c + .45, it = -17.45;
+	nt(-2.55, rt, 2.9, .65), nt(-4.96, rt, .68, .65), nt(-5.95, -17.4, .65, 2.1), nt(-3.45, -15.790000000000001, .6, .65), nt(-3.3, it, 1.8, .9), i.add(new O(.4, .04, .8), J.chrome(), Y(-5.95, d + .9, -17.45)), i.add(LM([
 		[.02, 0],
 		[.02, .28],
 		[.14, .32]
 	], 8), J.chrome(), Y(-6.15, d + .9, -17.45, 0, Math.PI));
-	let ot = (t, n) => {
+	let at = (t, n) => {
 		let r = new BM();
 		n(r);
 		let i = r.build();
 		return i.name = "appliance:" + t, i.userData.product = t, e.appliances.push(i), i;
-	}, st = new ci();
-	st.add(ot("fridge-mint", (e) => {
+	}, ot = new ci();
+	ot.add(at("fridge-mint", (e) => {
 		let t = c + .5;
-		e.add(new uI(.9, 1.85, .75, 4, .12), II.mint, Y(-5.85, d + .93, t)), e.add(new O(.86, .02, .02), J.chrome(), Y(-5.85, d + 1.32, t + .39));
-		for (let n of [1, 1.6]) e.add(new uI(.05, .3, .06, 2, .02), J.chrome(), Y(-5.5, d + n, t + .41));
-	})), st.add(ot("range-cherry", (e) => {
+		e.add(new dI(.9, 1.85, .75, 4, .12), LI.mint, Y(-5.85, d + .93, t)), e.add(new O(.86, .02, .02), J.chrome(), Y(-5.85, d + 1.32, t + .39));
+		for (let n of [1, 1.6]) e.add(new dI(.05, .3, .06, 2, .02), J.chrome(), Y(-5.5, d + n, t + .41));
+	})), ot.add(at("range-cherry", (e) => {
 		let t = (e, t, n) => Y(-4.3, d + t, -15.82, 0, Math.PI).multiply(Y(e, 0, n)), n = Y(0, 0, 0, Math.PI / 2, 0, 0);
-		e.add(new uI(.95, .9, .68, 3, .06), II.cherry, t(0, .45, 0)), e.add(new uI(.95, .24, .12, 2, .04), II.cherry, t(0, 1.02, -.3)), e.add(new O(.7, .3, .02), FM(), t(0, .45, .35));
+		e.add(new dI(.95, .9, .68, 3, .06), LI.cherry, t(0, .45, 0)), e.add(new dI(.95, .24, .12, 2, .04), LI.cherry, t(0, 1.02, -.3)), e.add(new O(.7, .3, .02), FM(), t(0, .45, .35));
 		for (let r = 0; r < 4; r++) e.add(new k(.035, .035, .04, 10), J.chrome(), t(-.3 + r * .2, .82, .35).multiply(n));
 		for (let [r, i] of [
 			[-.22, -.15],
@@ -31382,58 +31454,58 @@ function qI(e) {
 			[-.22, .15],
 			[.22, .15]
 		]) e.add(new Mo(.09, .012, 4, 16), Q.rubber(), t(r, .91, i).multiply(n));
-		e.add(new k(.12, .1, .18, 14), II.aqua, t(.22, 1, -.15));
-	})), st.add(ot("dishwasher-sky", (e) => {
-		e.add(new uI(.62, .84, .64, 3, .05), II.sky, Y(-4.31, d + .43, it)), e.add(new O(.5, .03, .04), J.chrome(), Y(-4.31, d + .78, it + .35));
-	})), st.add(ot("mixer-butter", (e) => {
-		e.add(new uI(.2, .05, .32, 2, .02), II.butter, Y(-2.9, d + .94, -17.349999999999998)), e.add(new uI(.11, .28, .11, 2, .04), II.butter, Y(-2.9, d + 1.08, -17.47)), e.add(new uI(.14, .11, .34, 2, .05), II.butter, Y(-2.9, d + 1.24, -17.349999999999998)), e.add(LM([
+		e.add(new k(.12, .1, .18, 14), LI.aqua, t(.22, 1, -.15));
+	})), ot.add(at("dishwasher-sky", (e) => {
+		e.add(new dI(.62, .84, .64, 3, .05), LI.sky, Y(-4.31, d + .43, rt)), e.add(new O(.5, .03, .04), J.chrome(), Y(-4.31, d + .78, rt + .35));
+	})), ot.add(at("mixer-butter", (e) => {
+		e.add(new dI(.2, .05, .32, 2, .02), LI.butter, Y(-2.9, d + .94, -17.349999999999998)), e.add(new dI(.11, .28, .11, 2, .04), LI.butter, Y(-2.9, d + 1.08, -17.47)), e.add(new dI(.14, .11, .34, 2, .05), LI.butter, Y(-2.9, d + 1.24, -17.349999999999998)), e.add(LM([
 			[.04, 0],
 			[.11, .04],
 			[.12, .16]
 		], 16), J.chrome(), Y(-2.9, d + .97, -17.25));
-	})), st.add(ot("toaster-coral", (e) => {
-		e.add(new uI(.3, .2, .18, 3, .06), II.coral, Y(-3.75, d + 1, -17.55));
+	})), ot.add(at("toaster-coral", (e) => {
+		e.add(new dI(.3, .2, .18, 3, .06), LI.coral, Y(-3.75, d + 1, -17.55));
 		for (let t of [-1, 1]) e.add(new O(.2, .01, .025), Q.rubber(), Y(-3.75, d + 1.105, -17.55 + t * .04));
-	})), st.add(ot("kettle-aqua", (e) => {
+	})), ot.add(at("kettle-aqua", (e) => {
 		e.add(LM([
 			[.09, 0],
 			[.11, .05],
 			[.1, .16],
 			[.05, .22],
 			[.02, .24]
-		], 16), II.aqua, Y(-1.6, d + .91, it)), e.add(new Mo(.07, .012, 6, 16, Math.PI), Q.rubber(), Y(-1.6, d + 1.12, it));
+		], 16), LI.aqua, Y(-1.6, d + .91, rt)), e.add(new Mo(.07, .012, 6, 16, Math.PI), Q.rubber(), Y(-1.6, d + 1.12, rt));
 	}));
-	for (let e of [-2.8, -3.9]) i.add(new k(.006, .006, .8, 4), Q.rubber(), Y(e, f - .4, at)), i.add(LM([
+	for (let e of [-2.8, -3.9]) i.add(new k(.006, .006, .8, 4), Q.rubber(), Y(e, f - .4, it)), i.add(LM([
 		[.02, 0],
 		[.16, -.06],
 		[.2, -.2]
-	], 16).scale(1, -1, 1), II.mint, Y(e, f - .8, at)), i.add(new jo(.07, 10, 8), LI(), Y(e, f - .95, at));
+	], 16).scale(1, -1, 1), LI.mint, Y(e, f - .8, it)), i.add(new jo(.07, 10, 8), RI(), Y(e, f - .95, it));
 	i.add(new O(.7, .06, 1.6), J.darkWood(), Y(1.75, d + .76, -8.5));
 	for (let e of [-1, 1]) i.add(new O(.66, .74, .06), J.darkWood(), Y(1.75, d + .37, -8.5 + e * .76));
-	i.add(new O(.04, .5, .8), Q.screen(), Y(1.5, d + 1.12, -8.5)), i.add(new O(.06, .2, .06), J.brass(), Y(1.52, d + .86, -8.5)), UI(i, 2.45, d, -8.5, -Math.PI / 2, .6), UI(i, 4.4, d, -8.9, Math.PI + .97, .8), GI(i, s - .3, d, -6.6, -Math.PI / 2, 1.6, 1.9), i.add(new O(1.8, .02, 2), Q.rug(), Y(3.8, d + .06, -8.2)), WI(i, 5.3, d, -13, -Math.PI / 2, 1.64, Q.quilt());
-	for (let e of [-1, 1]) i.add(new O(.4, .55, .5), J.darkWood(), Y(6.05, d + .28, -13 + e * 1.15)), KI(i, 6.05, d + .55, -13 + e * 1.15);
-	i.add(new O(.5, .95, 1), J.darkWood(), Y(1.66, d + .48, -12.05)), i.add(new O(1.6, .02, 1.8), Q.rug(), Y(3.9, d + .06, -13)), UI(i, 3.4, d, -13, -.38, .85);
-	let ct = (e, t, n, r, i) => {
+	i.add(new O(.04, .5, .8), Q.screen(), Y(1.5, d + 1.12, -8.5)), i.add(new O(.06, .2, .06), J.brass(), Y(1.52, d + .86, -8.5)), GI(i, 2.45, d, -8.5, -Math.PI / 2, .6), GI(i, 4.4, d, -8.9, Math.PI + .97, .8), qI(i, s - .3, d, -6.6, -Math.PI / 2, 1.6, 1.9), i.add(new O(1.8, .02, 2), Q.rug(), Y(3.8, d + .06, -8.2)), KI(i, 5.3, d, -13, -Math.PI / 2, 1.64, Q.quilt());
+	for (let e of [-1, 1]) i.add(new O(.4, .55, .5), J.darkWood(), Y(6.05, d + .28, -13 + e * 1.15)), JI(i, 6.05, d + .55, -13 + e * 1.15);
+	i.add(new O(.5, .95, 1), J.darkWood(), Y(1.66, d + .48, -12.05)), i.add(new O(1.6, .02, 1.8), Q.rug(), Y(3.9, d + .06, -13)), GI(i, 3.4, d, -13, -.38, .85);
+	let st = (e, t, n, r, i) => {
 		let a = (e, a, o) => Y(t, n + a, r, 0, i).multiply(Y(e, 0, o));
 		e.add(LM([
 			[.12, 0],
 			[.07, .1],
 			[.06, .7],
 			[.1, .78]
-		], 14), Q.porcelain(), a(0, 0, 0)), e.add(new uI(.56, .14, .44, 2, .05), Q.porcelain(), a(0, .84, .04)), e.add(LM([
+		], 14), Q.porcelain(), a(0, 0, 0)), e.add(new dI(.56, .14, .44, 2, .05), Q.porcelain(), a(0, .84, .04)), e.add(LM([
 			[.015, 0],
 			[.015, .16],
 			[.07, .2]
 		], 8), J.chrome(), a(0, .91, -.12)), e.add(new O(.5, .65, .03), J.chrome(), a(0, 1.5, -.2));
-	}, lt = (e, t, n, r, i) => {
+	}, ct = (e, t, n, r, i) => {
 		let a = (e, a, o) => Y(t, n + a, r, 0, i).multiply(Y(e, 0, o));
 		e.add(LM([
 			[.13, 0],
 			[.11, .2],
 			[.18, .38],
 			[.19, .42]
-		], 16), Q.porcelain(), a(0, 0, .08).scale(new D(1, 1, 1.25))), e.add(new Mo(.16, .035, 6, 20).scale(1, 1.3, 1), J.wood(), a(0, .44, .1).multiply(Y(0, 0, 0, Math.PI / 2, 0, 0))), e.add(new uI(.46, .4, .2, 2, .04), Q.porcelain(), a(0, .72, -.2));
-	}, ut = (e, t, n, r, i) => {
+		], 16), Q.porcelain(), a(0, 0, .08).scale(new D(1, 1, 1.25))), e.add(new Mo(.16, .035, 6, 20).scale(1, 1.3, 1), J.wood(), a(0, .44, .1).multiply(Y(0, 0, 0, Math.PI / 2, 0, 0))), e.add(new dI(.46, .4, .2, 2, .04), Q.porcelain(), a(0, .72, -.2));
+	}, lt = (e, t, n, r, i) => {
 		let a = (e, a, o) => Y(t, n + a, r, 0, i).multiply(Y(e, 0, o));
 		e.add(LM([
 			[0, 0],
@@ -31451,7 +31523,7 @@ function qI(e) {
 			[.09, .3]
 		], 8), J.brass(), a(.75, .66, 0));
 	};
-	ct(i, 3.65, d, -15.95, -Math.PI / 2), lt(i, 3.62, d, -16.75, -Math.PI / 2), i.add(new O(.98, .1, .98), Q.porcelain(), Y(3.45, d + .05, -17.65));
+	st(i, 3.65, d, -15.95, -Math.PI / 2), ct(i, 3.62, d, -16.75, -Math.PI / 2), i.add(new O(.98, .1, .98), Q.porcelain(), Y(3.45, d + .05, -17.65));
 	for (let [e, t, n, r] of [[
 		-.49,
 		0,
@@ -31468,33 +31540,33 @@ function qI(e) {
 		[.02, .3],
 		[.08, .34]
 	], 8), J.chrome(), Y(3.88, d + 1.75, -17.65, 0, 0, Math.PI / 2)), i.add(new O(.7, .03, .45), Q.fabric(), Y(2.5, d + .06, -16.4));
-	let dt = (e, t, n) => st.add(ot(e, (e) => {
+	let ut = (e, t, n) => ot.add(at(e, (e) => {
 		let r = c + .48;
-		e.add(new uI(.68, .9, .66, 3, .05), n, Y(t, d + .45, r)), e.add(new Mo(.2, .035, 8, 24), J.chrome(), Y(t, d + .42, r + .34)), e.add(new ia(.19, 24), FM(), Y(t, d + .42, r + .335)), e.add(new O(.6, .12, .04), Q.trim(), Y(t, d + .8, r + .33)), e.add(new k(.03, .03, .03, 10), J.chrome(), Y(t + .2, d + .8, r + .36, Math.PI / 2, 0, 0));
+		e.add(new dI(.68, .9, .66, 3, .05), n, Y(t, d + .45, r)), e.add(new Mo(.2, .035, 8, 24), J.chrome(), Y(t, d + .42, r + .34)), e.add(new ia(.19, 24), FM(), Y(t, d + .42, r + .335)), e.add(new O(.6, .12, .04), Q.trim(), Y(t, d + .8, r + .33)), e.add(new k(.03, .03, .03, 10), J.chrome(), Y(t + .2, d + .8, r + .36, Math.PI / 2, 0, 0));
 	}));
-	dt("washer-sky", 1.85, II.sky), dt("dryer-butter", 2.6, II.butter), ut(i, 5.3, d, -18.65, 0), i.add(new O(.5, .82, 1.1), J.darkWood(), Y(6.1, d + .41, -16.5)), i.add(new O(.54, .05, 1.14), Q.porcelain(), Y(6.1, d + .85, -16.5)), i.add(LM([
+	ut("washer-sky", 1.85, LI.sky), ut("dryer-butter", 2.6, LI.butter), lt(i, 5.3, d, -18.65, 0), i.add(new O(.5, .82, 1.1), J.darkWood(), Y(6.1, d + .41, -16.5)), i.add(new O(.54, .05, 1.14), Q.porcelain(), Y(6.1, d + .85, -16.5)), i.add(LM([
 		[.015, 0],
 		[.015, .2],
 		[.07, .24]
-	], 8), J.chrome(), Y(6.28, d + .87, -16.5, 0, Math.PI)), lt(i, 6.05, d, -17.6, -Math.PI / 2), i.add(new O(.9, .03, .6), Q.fabric(), Y(4.9, d + .06, -17.3));
+	], 8), J.chrome(), Y(6.28, d + .87, -16.5, 0, Math.PI)), ct(i, 6.05, d, -17.6, -Math.PI / 2), i.add(new O(.9, .03, .6), Q.fabric(), Y(4.9, d + .06, -17.3));
 	for (let e of [1, 1.4]) i.add(new k(.015, .015, .6, 6), J.brass(), Y(4.1, d + e, -16.2, Math.PI / 2, 0, 0));
 	i.add(new O(.03, .5, .5), Q.linen(), Y(4.12, d + 1.15, -16.2));
 	for (let [t, n] of [
-		[$e, et],
-		[tt, -13],
-		[-3.7, at],
+		[Qe, $e],
+		[et, -13],
+		[-3.7, it],
 		[3.7, -8.2],
 		[3.7, -13],
 		[4, -17.45]
 	]) e.roomLights.push(new D(t, d + 2.2, n));
-	let w = new BM(), T = f + .12, ft = {
+	let w = new BM(), T = f + .12, dt = {
 		x0: -.75,
 		x1: .25,
 		z0: -15.81,
 		z1: -12.11
-	}, pt = (e, t, n, r) => w.add(new O(t - e, .12, r - n), Q.floor(), Y((e + t) / 2, f + .06, (n + r) / 2));
-	pt(o + .15, s - .15, ft.z1, l - .15), pt(o + .15, s - .15, c + .15, ft.z0), pt(o + .15, ft.x0, ft.z0, ft.z1), pt(ft.x1, s - .15, ft.z0, ft.z1), w.add(new O(.05, .9, ft.z1 - ft.z0), J.darkWood(), Y(ft.x1, T + .45, (ft.z0 + ft.z1) / 2));
-	let mt = 4.6, ht = xe(mt) - .12 - T, gt = (e) => e >= mt ? T + ht : xe(e) - .15, _t = (e, t, n, r = ze, i = t - .05, a = .1, o = 1.3, s = mt) => {
+	}, ft = (e, t, n, r) => w.add(new O(t - e, .12, r - n), Q.floor(), Y((e + t) / 2, f + .06, (n + r) / 2));
+	ft(o + .15, s - .15, dt.z1, l - .15), ft(o + .15, s - .15, c + .15, dt.z0), ft(o + .15, dt.x0, dt.z0, dt.z1), ft(dt.x1, s - .15, dt.z0, dt.z1), w.add(new O(.05, .9, dt.z1 - dt.z0), J.darkWood(), Y(dt.x1, T + .45, (dt.z0 + dt.z1) / 2));
+	let pt = 4.6, mt = be(pt) - .12 - T, ht = (e) => e >= pt ? T + mt : be(e) - .15, gt = (e, t, n, r = Re, i = t - .05, a = .1, o = 1.3, s = pt) => {
 		let c = n ? [
 			[
 				o,
@@ -31520,21 +31592,21 @@ function qI(e) {
 			let s = new La([
 				new E(e * t, o),
 				new E(e * n, o),
-				new E(e * n, gt(n)),
-				new E(e * t, gt(t))
+				new E(e * n, ht(n)),
+				new E(e * t, ht(t))
 			]);
 			w.add(new So(s, {
 				depth: a,
 				bevelEnabled: !1
 			}), r, Y(0, 0, i));
 		}
-	}, vt = (e, t, n, r) => {
+	}, _t = (e, t, n, r) => {
 		let i = [
 			new E(e, T),
 			new E(t, T),
-			new E(t, gt(Math.abs(t)))
+			new E(t, ht(Math.abs(t)))
 		];
-		e < 0 && t > 0 && i.push(new E(0, gt(0))), i.push(new E(e, gt(Math.abs(e))));
+		e < 0 && t > 0 && i.push(new E(0, ht(0))), i.push(new E(e, ht(Math.abs(e))));
 		let a = new La(i);
 		for (let [n, r] of [[-1.45, -.05], [.05, 1.45]]) {
 			let i = Math.max(n, e + .02), o = Math.min(r, t - .02);
@@ -31549,11 +31621,11 @@ function qI(e) {
 			depth: .01,
 			bevelEnabled: !1
 		}), r, Y(0, 0, n));
-	}, yt = NI(15965259), bt = NI(16230600), xt = -16.3;
-	vt(-1.25, 1.25, l - .111, yt), vt(-1.25, 1.25, c + .101, yt);
+	}, vt = PI(15965259), yt = PI(16230600), bt = -16.3;
+	_t(-1.25, 1.25, l - .111, vt), _t(-1.25, 1.25, c + .101, vt);
 	for (let e of [-1, 1]) {
-		let t = Ie.map(([e, t]) => [e, t]).sort((e, t) => e[0] - t[0]), n = c + .15;
-		for (let [r, i] of [...t, [l - .15, l]]) r - n > .05 && w.add(new O(.1, ht, r - n), ze, Y(e * mt, T + ht / 2, (n + r) / 2)), n = i;
+		let t = Fe.map(([e, t]) => [e, t]).sort((e, t) => e[0] - t[0]), n = c + .15;
+		for (let [r, i] of [...t, [l - .15, l]]) r - n > .05 && w.add(new O(.1, mt, r - n), Re, Y(e * pt, T + mt / 2, (n + r) / 2)), n = i;
 		let i = [e > 0 ? {
 			a: -17.25,
 			b: -16.45,
@@ -31575,17 +31647,17 @@ function qI(e) {
 			b: -13,
 			lo: T,
 			hi: T + 2.05
-		}), RI(w, "z", e * 1.3, c + .15, l - .15, T, T + 2.6, i, ze, .1, 0), _t(e, Ce);
+		}), zI(w, "z", e * 1.3, c + .15, l - .15, T, T + 2.6, i, Re, .1, 0), gt(e, Se);
 		let a = e < 0 ? [1.8, 2.5] : [2, 2.6];
-		_t(e, we, a);
+		gt(e, Ce, a);
 		let [o, s, u] = e < 0 ? [
-			NI(16307793),
-			NI(16030090),
-			NI(11130463)
+			PI(16307793),
+			PI(16030090),
+			PI(11130463)
 		] : [
-			NI(13022188),
-			NI(5223337),
-			NI(8836074)
+			PI(13022188),
+			PI(5223337),
+			PI(8836074)
 		], d = t.map(([e, t]) => ({
 			a: e,
 			b: t,
@@ -31602,7 +31674,7 @@ function qI(e) {
 		], [
 			-16.25,
 			-15.450000000000001,
-			bt
+			yt
 		]];
 		for (let [t, n, r] of [
 			[
@@ -31622,23 +31694,23 @@ function qI(e) {
 				a: Math.max(e.a, t),
 				b: Math.min(e.b, n)
 			}));
-			RI(w, "z", e * 1.356, t, n, T, T + 2.6, a(i), r, .01, .8), RI(w, "z", e * 4.544, t, n, T, T + ht, a(d), r, .01, .8);
+			zI(w, "z", e * 1.356, t, n, T, T + 2.6, a(i), r, .01, .8), zI(w, "z", e * 4.544, t, n, T, T + mt, a(d), r, .01, .8);
 		}
-		RI(w, "z", e * 1.244, c + .15, l - .15, T, T + 2.6, i, yt, .01, .8), _t(e, Ce, void 0, o, -10.549, .01, 1.35, 4.55), _t(e, Ce, void 0, s, -10.661, .01, 1.35, 4.55), _t(e, we, a, s, -15.349, .01, 1.35, 4.55), _t(e, we, a, e < 0 ? u : bt, -15.461, .01, 1.35, 4.55), vt(Math.min(e * 1.5, e * 4.55), Math.max(e * 1.5, e * 4.55), l - .111, o), e < 0 ? vt(-4.55, -1.5, c + .101, u) : (vt(1.5, 3.95, c + .101, u), vt(4.05, 4.55, c + .101, bt)), w.add(new O(Ee, ke - f, De), Q.brick(), Y(e * Te, (f + ke) / 2, Oe), .6), je(w, e, T, 1, e < 0 ? FI(16307793, 16747546, 3827396, 16734815) : FI(13022188, 9067765, 13855426, 6277544), 1.32), je(w, e, T, -1, e < 0 ? FI(16030090, 16734815, 2788488, 16757575) : FI(5223337, 1364157, 1929123, 15764061), 1.32);
-		let m = 3.7, h = xe(m) + .12;
+		zI(w, "z", e * 1.244, c + .15, l - .15, T, T + 2.6, i, vt, .01, .8), gt(e, Se, void 0, o, -10.549, .01, 1.35, 4.55), gt(e, Se, void 0, s, -10.661, .01, 1.35, 4.55), gt(e, Ce, a, s, -15.349, .01, 1.35, 4.55), gt(e, Ce, a, e < 0 ? u : yt, -15.461, .01, 1.35, 4.55), _t(Math.min(e * 1.5, e * 4.55), Math.max(e * 1.5, e * 4.55), l - .111, o), e < 0 ? _t(-4.55, -1.5, c + .101, u) : (_t(1.5, 3.95, c + .101, u), _t(4.05, 4.55, c + .101, yt)), w.add(new O(Te, C - f, Ee), Q.brick(), Y(e * we, (f + C) / 2, De), .6), Ae(w, e, T, 1, e < 0 ? II(16307793, 16747546, 3827396, 16734815) : II(13022188, 9067765, 13855426, 6277544), 1.32), Ae(w, e, T, -1, e < 0 ? II(16030090, 16734815, 2788488, 16757575) : II(5223337, 1364157, 1929123, 15764061), 1.32);
+		let m = 3.7, h = be(m) + .12;
 		r.add(new O(1, .06, 1.2), Q.trim(), Y(e * m, h, -13, 0, 0, -e * ye)), r.add(new O(.86, .02, 1.06), FM(), Y(e * m, h + .035, -13, 0, 0, -e * ye));
 	}
-	WI(w, -2.8, T, -6.65, -Math.PI / 2, .95, II.sky), WI(w, -2.8, T, -8.05, -Math.PI / 2, .95, II.coral), w.add(new O(1.4, .02, .9), Q.rug(), Y(-3, T + .02, -9.15)), w.add(new O(.6, .05, 1.3), J.wood(), Y(-5.35, T + .74, Le[0]));
-	for (let e of [-1, 1]) w.add(new O(.55, .72, .05), J.wood(), Y(-5.35, T + .36, Le[0] + e * .6));
-	KI(w, -5.4, T + .76, Le[0] - .4), w.add(new uI(.8, .45, .45, 2, .05), II.butter, Y(-4.15, T + .23, -6.3, 0, Math.PI / 2)), WI(w, 2.55, T, -8, Math.PI / 2, 1.5, Q.quilt()), UI(w, 5.25, T, Le[0], -Math.PI / 2, .85), w.add(new O(1.2, .85, .48), J.darkWood(), Y(2.6, T + .43, l - .45)), KI(w, 2.2, T + .85, l - .45), w.add(new O(1.6, .06, .8), J.wood(), Y(-3.4, T + .76, -13.7));
+	KI(w, -2.8, T, -6.65, -Math.PI / 2, .95, LI.sky), KI(w, -2.8, T, -8.05, -Math.PI / 2, .95, LI.coral), w.add(new O(1.4, .02, .9), Q.rug(), Y(-3, T + .02, -9.15)), w.add(new O(.6, .05, 1.3), J.wood(), Y(-5.35, T + .74, Ie[0]));
+	for (let e of [-1, 1]) w.add(new O(.55, .72, .05), J.wood(), Y(-5.35, T + .36, Ie[0] + e * .6));
+	JI(w, -5.4, T + .76, Ie[0] - .4), w.add(new dI(.8, .45, .45, 2, .05), LI.butter, Y(-4.15, T + .23, -6.3, 0, Math.PI / 2)), KI(w, 2.55, T, -8, Math.PI / 2, 1.5, Q.quilt()), GI(w, 5.25, T, Ie[0], -Math.PI / 2, .85), w.add(new O(1.2, .85, .48), J.darkWood(), Y(2.6, T + .43, l - .45)), JI(w, 2.2, T + .85, l - .45), w.add(new O(1.6, .06, .8), J.wood(), Y(-3.4, T + .76, -13.7));
 	for (let e of [-.75, .75]) for (let t of [-.35, .35]) w.add(new O(.05, .74, .05), J.wood(), Y(-3.4 + e, T + .37, -13.7 + t));
-	w.add(new uI(.42, .28, .2, 3, .07), II.mint, Y(-3.6, T + .94, -13.7));
+	w.add(new dI(.42, .28, .2, 3, .07), LI.mint, Y(-3.6, T + .94, -13.7));
 	for (let [e, t] of [
-		II.cherry,
-		II.butter,
-		II.sky
+		LI.cherry,
+		LI.butter,
+		LI.sky
 	].entries()) w.add(new k(.07, .07, .5, 10), t, Y(-2.9, T + .86, -13.9 + e * .16, 0, 0, Math.PI / 2));
-	UI(w, -3.6, T, -13, Math.PI, .5), w.add(LM([
+	GI(w, -3.6, T, -13, Math.PI, .5), w.add(LM([
 		[.02, 0],
 		[.18, .02],
 		[.03, .05],
@@ -31649,34 +31721,34 @@ function qI(e) {
 		[.06, 1.55],
 		[0, 1.58]
 	], 14), Q.linen(), Y(-2.1, T, -12.3));
-	let St = Le[1];
-	for (let e of [-1, 1]) w.add(new O(.04, 1.7, .04), J.wood(), Y(-5.1, T + .85, St + e * .32, 0, 0, .12).multiply(Y(0, 0, 0, e * .15, 0, 0)));
-	w.add(new O(.04, 1.6, .04), J.wood(), Y(-5.3999999999999995, T + .8, St, 0, 0, -.2)), w.add(new O(.03, .7, .9), Q.painting(), Y(-5.04, T + 1.2, St, 0, 0, .12)), w.add(new O(1.2, .06, .7), J.wood(), Y(-2.6, T + .76, -18.2));
+	let xt = Ie[1];
+	for (let e of [-1, 1]) w.add(new O(.04, 1.7, .04), J.wood(), Y(-5.1, T + .85, xt + e * .32, 0, 0, .12).multiply(Y(0, 0, 0, e * .15, 0, 0)));
+	w.add(new O(.04, 1.6, .04), J.wood(), Y(-5.3999999999999995, T + .8, xt, 0, 0, -.2)), w.add(new O(.03, .7, .9), Q.painting(), Y(-5.04, T + 1.2, xt, 0, 0, .12)), w.add(new O(1.2, .06, .7), J.wood(), Y(-2.6, T + .76, -18.2));
 	for (let e of [-.55, .55]) for (let t of [-.3, .3]) w.add(new O(.05, .74, .05), J.wood(), Y(-2.6 + e, T + .37, -18.2 + t));
 	for (let [e, t] of [
-		II.cherry,
-		II.butter,
-		II.sky,
-		II.mint,
-		II.coral
+		LI.cherry,
+		LI.butter,
+		LI.sky,
+		LI.mint,
+		LI.coral
 	].entries()) w.add(new k(.05, .05, .12, 10), t, Y(-3 + e * .18, T + .85, -18.3 + e % 2 * .15));
-	w.add(new k(.2, .2, .04, 14), J.wood(), Y(-2.6, T + .6, -17.5)), w.add(new k(.03, .03, .58, 6), J.wood(), Y(-2.6, T + .3, -17.5)), w.add(new O(1.5, 1.25, .6), J.darkWood(), Y(3, T + .63, -15.040000000000001)), w.add(new O(1.4, .04, .25), Q.linen(), Y(3, T + .76, -14.66)), w.add(new O(.6, .5, .36), J.darkWood(), Y(3, T + .25, -14.040000000000001)), GI(w, 1.55, T, -12.45, Math.PI / 2, 1, 1.3), UI(w, 3.75, T, -12.4, -.9, .85);
-	let Ct = Pe - .12, wt = (e) => Math.max(xe(e) - .15, Ct), Tt = (ve - .15 - Ct) / me;
-	for (let [e, t] of [[-16.35, NI(8836074)], [xt, bt]]) {
+	w.add(new k(.2, .2, .04, 14), J.wood(), Y(-2.6, T + .6, -17.5)), w.add(new k(.03, .03, .58, 6), J.wood(), Y(-2.6, T + .3, -17.5)), w.add(new O(1.5, 1.25, .6), J.darkWood(), Y(3, T + .63, -15.040000000000001)), w.add(new O(1.4, .04, .25), Q.linen(), Y(3, T + .76, -14.66)), w.add(new O(.6, .5, .36), J.darkWood(), Y(3, T + .25, -14.040000000000001)), qI(w, 1.55, T, -12.45, Math.PI / 2, 1, 1.3), GI(w, 3.75, T, -12.4, -.9, .85);
+	let St = Ne - .12, Ct = (e) => Math.max(be(e) - .15, St), wt = (ve - .15 - St) / me;
+	for (let [e, t] of [[-16.35, PI(8836074)], [bt, yt]]) {
 		let n = new La([
 			new E(1.35, T),
 			new E(4.05, T),
-			new E(4.05, Ct),
-			new E(Tt, Ct),
-			new E(1.35, wt(1.35))
+			new E(4.05, St),
+			new E(wt, St),
+			new E(1.35, Ct(1.35))
 		]);
 		w.add(new So(n, {
 			depth: .05,
 			bevelEnabled: !1
 		}), t, Y(0, 0, e));
 	}
-	for (let [e, t] of [[3.975, NI(8836074)], [4.025, bt]]) w.add(new O(.05, Ct - T, -16.35 - Ie[1][0]), t, Y(e, (T + Ct) / 2, (Ie[1][0] + xt - .05) / 2)), w.add(new O(.05, gt(4) - T, Ie[1][0] - c - .15), t, Y(e, (T + gt(4)) / 2, (c + .15 + Ie[1][0]) / 2));
-	w.add(new O(4.4, .012, we - c - .3), Q.bathTile(), Y(3.55, T + .006, (we + c) / 2 - .05), 1.5), ct(w, 1.65, T, -18.85, Math.PI / 2), lt(w, 1.62, T, -17.95, Math.PI / 2), w.add(new O(.98, .1, .98), Q.porcelain(), Y(3.45, T + .05, -18.8));
+	for (let [e, t] of [[3.975, PI(8836074)], [4.025, yt]]) w.add(new O(.05, St - T, -16.35 - Fe[1][0]), t, Y(e, (T + St) / 2, (Fe[1][0] + bt - .05) / 2)), w.add(new O(.05, ht(4) - T, Fe[1][0] - c - .15), t, Y(e, (T + ht(4)) / 2, (c + .15 + Fe[1][0]) / 2));
+	w.add(new O(4.4, .012, Ce - c - .3), Q.bathTile(), Y(3.55, T + .006, (Ce + c) / 2 - .05), 1.5), st(w, 1.65, T, -18.85, Math.PI / 2), ct(w, 1.62, T, -17.95, Math.PI / 2), w.add(new O(.98, .1, .98), Q.porcelain(), Y(3.45, T + .05, -18.8));
 	for (let [e, t, n, r] of [[
 		-.49,
 		0,
@@ -31694,11 +31766,11 @@ function qI(e) {
 		[.08, .34]
 	], 8), J.chrome(), Y(3.88, T + 1.75, -18.8, 0, 0, Math.PI / 2));
 	for (let e of [1, 1.4]) w.add(new k(.015, .015, .6, 6), J.brass(), Y(3.1, T + e, -16.400000000000002, 0, 0, Math.PI / 2));
-	w.add(new O(.5, .5, .03), Q.linen(), Y(3.1, T + 1.15, -16.42)), w.add(new O(.7, .03, .45), Q.fabric(), Y(2.4, T + .02, -17.6)), ut(w, 5.15, T, Le[1], -Math.PI / 2), w.add(new O(.5, .82, 1), J.darkWood(), Y(4.32, T + .41, -18.75)), w.add(new O(.54, .05, 1.04), Q.porcelain(), Y(4.32, T + .85, -18.75)), w.add(LM([
+	w.add(new O(.5, .5, .03), Q.linen(), Y(3.1, T + 1.15, -16.42)), w.add(new O(.7, .03, .45), Q.fabric(), Y(2.4, T + .02, -17.6)), lt(w, 5.15, T, Ie[1], -Math.PI / 2), w.add(new O(.5, .82, 1), J.darkWood(), Y(4.32, T + .41, -18.75)), w.add(new O(.54, .05, 1.04), Q.porcelain(), Y(4.32, T + .85, -18.75)), w.add(LM([
 		[.015, 0],
 		[.015, .2],
 		[.07, .24]
-	], 8), J.chrome(), Y(4.12, T + .87, -18.75)), w.add(new O(.03, .6, .45), J.chrome(), Y(4.07, T + 1.45, -18.75)), lt(w, 5.5, T, -15.85, -Math.PI / 2);
+	], 8), J.chrome(), Y(4.12, T + .87, -18.75)), w.add(new O(.03, .6, .45), J.chrome(), Y(4.07, T + 1.45, -18.75)), ct(w, 5.5, T, -15.85, -Math.PI / 2);
 	for (let e of [1, 1.4]) w.add(new k(.015, .015, .6, 6), J.brass(), Y(3, T + e, -15.5, 0, 0, Math.PI / 2));
 	w.add(new O(.5, .5, .03), Q.linen(), Y(3, T + 1.15, -15.52)), w.add(new O(1.4, .03, .5), Q.fabric(), Y(3.2, T + .02, -15.85)), e.roomLights.push(new D(4.9, T + 1.5, -16.6));
 	for (let t of [-3, 3]) for (let n of [
@@ -31706,85 +31778,85 @@ function qI(e) {
 		-13,
 		-17.45
 	]) e.roomLights.push(new D(t, T + 1.5, n));
-	let Et = WM, Dt = c, Ot = c - Et.d, kt = (Et.x0 + Et.x1) / 2, At = Et.x1 - Et.x0;
-	a.add(new O(At, .14, Et.d), J.wood(), Y(kt, d - .07, (Dt + Ot) / 2), .8), a.add(new O(At, d - p + .3, Et.d - .1), J.stone(), Y(kt, (p - .3 + d - .14) / 2, (Dt + Ot) / 2 + .05), .6);
-	let jt = [
-		[Et.x0 + .1, Ot + .1],
-		[-.95, Ot + .1],
-		[.95, Ot + .1],
-		[Et.x1 - .1, Ot + .1],
-		[Et.x0 + .1, Dt - 1.6],
-		[Et.x1 - .1, Dt - 1.6],
-		[Et.x1 - .1, Ot + 1.1]
+	let Tt = WM, Et = c, Dt = c - Tt.d, Ot = (Tt.x0 + Tt.x1) / 2, kt = Tt.x1 - Tt.x0;
+	a.add(new O(kt, .14, Tt.d), J.wood(), Y(Ot, d - .07, (Et + Dt) / 2), .8), a.add(new O(kt, d - p + .3, Tt.d - .1), J.stone(), Y(Ot, (p - .3 + d - .14) / 2, (Et + Dt) / 2 + .05), .6);
+	let At = [
+		[Tt.x0 + .1, Dt + .1],
+		[-.95, Dt + .1],
+		[.95, Dt + .1],
+		[Tt.x1 - .1, Dt + .1],
+		[Tt.x0 + .1, Et - 1.6],
+		[Tt.x1 - .1, Et - 1.6],
+		[Tt.x1 - .1, Dt + 1.1]
 	];
-	for (let [e, t] of jt) a.add(new O(.2, 2.6, .2), h, Y(e, d + 1.3, t));
-	let Mt = [
+	for (let [e, t] of At) a.add(new O(.2, 2.6, .2), h, Y(e, d + 1.3, t));
+	let jt = [
 		[
-			Et.x0 + .1,
-			Ot + .1,
-			Et.x1 - .1,
-			Ot + .1,
+			Tt.x0 + .1,
+			Dt + .1,
+			Tt.x1 - .1,
+			Dt + .1,
 			!1
 		],
 		[
-			Et.x0 + .1,
-			Dt,
-			Et.x0 + .1,
-			Ot + .1,
+			Tt.x0 + .1,
+			Et,
+			Tt.x0 + .1,
+			Dt + .1,
 			!1
 		],
 		[
-			Et.x1 - .1,
-			Dt,
-			Et.x1 - .1,
-			Dt - 1.6,
+			Tt.x1 - .1,
+			Et,
+			Tt.x1 - .1,
+			Et - 1.6,
 			!1
 		],
 		[
-			Et.x1 - .1,
-			Ot + 1.1,
-			Et.x1 - .1,
-			Ot + .1,
+			Tt.x1 - .1,
+			Dt + 1.1,
+			Tt.x1 - .1,
+			Dt + .1,
 			!1
 		],
 		[
-			Et.x1 - .1,
-			Dt - 1.6,
-			Et.x1 - .1,
-			Ot + 1.1,
+			Tt.x1 - .1,
+			Et - 1.6,
+			Tt.x1 - .1,
+			Dt + 1.1,
 			!0
 		]
 	];
-	for (let [e, t, n, r, i] of Mt) {
+	for (let [e, t, n, r, i] of jt) {
 		let o = Math.hypot(n - e, r - t), s = Math.atan2(n - e, r - t), c = (e + n) / 2, l = (t + r) / 2;
 		if (i || a.add(new O(.1, .75, o), m, Y(c, d + .38, l, 0, s), .5), a.add(new O(.12, .08, o), h, Y(c, d + (i ? 1.1 : .79), l, 0, s)), a.add(new O(.02, i ? 2.2 : 1.66, o), Q.mesh(), Y(c, d + (i ? 1.12 : 1.64), l, 0, s)), i) for (let i of [.06, o - .06]) a.add(new O(.08, 2.2, .08), J.wood(), Y(e + (n - e) * i / o, d + 1.12, t + (r - t) * i / o));
 		a.add(new O(.16, .2, o + .1), h, Y(c, d + 2.55, l, 0, s));
 	}
-	for (let e = 0; e < 3; e++) a.add(new O(.34, Math.max(.1, d - .16 * (e + 1) - p + .25), 1), J.stone(), Y(Et.x1 + .2 + e * .32, (d - .16 * (e + 1) + p - .25) / 2, Dt - 1.95), .6);
-	let Nt = Et.d + ue, Pt = d + 2.72 + le * Nt;
-	r.add(new O(At + .8, .14, Math.hypot(Nt, Nt * le)), g, Y(kt, Pt - le * Nt / 2, Dt - Nt / 2, -pe, 0, 0), 2), r.add(new O(At + .8, .2, .06), h, Y(kt, Pt - le * Nt - .06, Dt - Nt - .02)), a.add(new k(.45, .45, .05, 20), J.wood(), Y(-1.2, d + .74, Dt - 1.8)), a.add(new k(.06, .1, .72, 8), J.darkWood(), Y(-1.2, d + .36, Dt - 1.8)), a.add(new k(.09, .07, .16, 12), II.butter, Y(-1.1, d + .85, Dt - 1.75));
+	for (let e = 0; e < 3; e++) a.add(new O(.34, Math.max(.1, d - .16 * (e + 1) - p + .25), 1), J.stone(), Y(Tt.x1 + .2 + e * .32, (d - .16 * (e + 1) + p - .25) / 2, Et - 1.95), .6);
+	let Mt = Tt.d + ue, Nt = d + 2.72 + le * Mt;
+	r.add(new O(kt + .8, .14, Math.hypot(Mt, Mt * le)), g, Y(Ot, Nt - le * Mt / 2, Et - Mt / 2, -pe, 0, 0), 2), r.add(new O(kt + .8, .2, .06), h, Y(Ot, Nt - le * Mt - .06, Et - Mt - .02)), a.add(new k(.45, .45, .05, 20), J.wood(), Y(-1.2, d + .74, Et - 1.8)), a.add(new k(.06, .1, .72, 8), J.darkWood(), Y(-1.2, d + .36, Et - 1.8)), a.add(new k(.09, .07, .16, 12), LI.butter, Y(-1.1, d + .85, Et - 1.75));
 	for (let [e, t, n] of [[
 		-2.1,
-		Dt - 1.8,
+		Et - 1.8,
 		Math.PI / 2
 	], [
 		-1.2,
-		Dt - 2.7,
+		Et - 2.7,
 		0
 	]]) {
-		let r = ZI(.5);
+		let r = $I(.5);
 		r.updateMatrixWorld(), r.traverse((r) => {
 			let i = r;
 			i.isMesh && a.add(i.geometry, i.material, Y(e, d, t, 0, n));
 		});
 	}
-	UI(a, 1.6, d, Ot + .75, 0, 1.8);
-	let Ft = t.build(), It = n.build(), Lt = r.build(), Rt = i.build(!0, !0), zt = w.build(), Bt = a.build();
+	GI(a, 1.6, d, Dt + .75, 0, 1.8);
+	let Pt = t.build(), Ft = n.build(), It = r.build(), Lt = i.build(!0, !0), Rt = w.build(), zt = a.build();
 	{
-		let t = new BM(), n = We[1] - We[0] + .02, r = Ge - d - .01, i = kI({
+		let t = new BM(), n = Ue[1] - Ue[0] + .02, r = We - d - .01, i = AI({
 			color: 16316144,
 			roughness: .5
-		}), a = kI({
+		}), a = AI({
 			color: 15130834,
 			roughness: .5
 		});
@@ -31792,32 +31864,32 @@ function qI(e) {
 		for (let e of [-1, 1]) for (let i = 0; i < 3; i++) for (let o = 0; o < 2; o++) t.add(new O(n / 3 - .16, r * .36, .012), a, Y(-n / 3 + i * n / 3, r * (.27 + o * .46), e * .024));
 		t.add(new O(.03, .16, .05), J.brass(), Y(n / 2 - .06, 1, 0));
 		let o = t.build();
-		o.name = "pocket-door", Rt.add(o);
-		let s = (We[0] + We[1]) / 2 + .01, c = s - (We[1] - We[0]);
-		e.movers.push(VI((e) => o.position.set(c + (s - c) * e, d, Ue), 1.6, 3));
+		o.name = "pocket-door", Lt.add(o);
+		let s = (Ue[0] + Ue[1]) / 2 + .01, c = s - (Ue[1] - Ue[0]);
+		e.movers.push(UI((e) => o.position.set(c + (s - c) * e, d, He), 1.6, 3));
 	}
-	It.name = "front", Lt.name = "roof", Lt.add(Re), e.cutaway.push(Lt), e.attic.push(zt);
-	let Vt = new ci();
-	return Vt.add(Ft, It, Lt, zt, Rt, st, Bt), Vt.name = "house", Vt;
+	Ft.name = "front", It.name = "roof", It.add(Le), e.cutaway.push(It), e.attic.push(Rt);
+	let Bt = new ci();
+	return Bt.add(Pt, Ft, It, Rt, Lt, ot, zt), Bt.name = "house", Bt;
 }
-function JI(e) {
-	let t = new BM(), n = new BM(), { x: r, z: i, w: a, d: o } = GM, s = r - a / 2, c = r + a / 2, l = i - o / 2, u = i + o / 2, d = _N(r, i + 3) + .08, f = d + 3.1, p = Q.siding(), m = Q.trim();
-	t.add(new O(a + .2, .9, o + .2), Q.concrete(), Y(r, d - .45, i)), RI(t, "x", l, s, c, d, f, [{
+function XI(e) {
+	let t = new BM(), n = new BM(), { x: r, z: i, w: a, d: o } = GM, s = r - a / 2, c = r + a / 2, l = i - o / 2, u = i + o / 2, d = vN(r, i + 3) + .08, f = d + 3.1, p = Q.siding(), m = Q.trim();
+	t.add(new O(a + .2, .9, o + .2), Q.concrete(), Y(r, d - .45, i)), zI(t, "x", l, s, c, d, f, [{
 		a: r - 1.2,
 		b: r + 1.2,
 		lo: d + 1.4,
 		hi: d + 2.4
-	}], p), RI(t, "z", s, l, u, d, f, [{
+	}], p), zI(t, "z", s, l, u, d, f, [{
 		a: i - 1,
 		b: i + .6,
 		lo: d + 1.2,
 		hi: d + 2.4
-	}], p), RI(t, "z", c, l, u, d, f, [{
+	}], p), zI(t, "z", c, l, u, d, f, [{
 		a: i - 1.4,
 		b: i - .4,
 		lo: d,
 		hi: d + 2.2
-	}], p), BI(t, "x", l - .12, r, d + 1.4, d + 2.4, 2.4, -1), BI(t, "z", s - .12, i - .2, d + 1.2, d + 2.4, 1.6, -1), t.add(new O(.06, 2.2, 1), Q.door(), Y(c + .08, d + 1.1, i - .9)), RI(t, "x", u, s, c, d, f, [{
+	}], p), HI(t, "x", l - .12, r, d + 1.4, d + 2.4, 2.4, -1), HI(t, "z", s - .12, i - .2, d + 1.2, d + 2.4, 1.6, -1), t.add(new O(.06, 2.2, 1), Q.door(), Y(c + .08, d + 1.1, i - .9)), zI(t, "x", u, s, c, d, f, [{
 		a: r - 2.8,
 		b: r + 2.8,
 		lo: d,
@@ -31839,7 +31911,7 @@ function JI(e) {
 		x: n,
 		z: r
 	});
-	t.add(new jo(.12, 10, 8), LI(), Y(r, f - .4, i)), e.roomLights.push(new D(r, f - .6, i));
+	t.add(new jo(.12, 10, 8), RI(), Y(r, f - .4, i)), e.roomLights.push(new D(r, f - .6, i));
 	let _ = a / 2 + .6, v = _ * .5, y = Math.atan2(v, _), b = Math.hypot(v, _);
 	for (let e of [-1, 1]) n.add(new O(b, .14, o + 1.2), Q.roof(), Y(r + e * _ / 2, f + v / 2 - .25, i, 0, 0, -e * y), 2);
 	for (let e of [l, u]) {
@@ -31852,6 +31924,11 @@ function JI(e) {
 			depth: .2,
 			bevelEnabled: !1
 		}), p, Y(r, f, e - .1), .5);
+		let i = e === u ? 1 : -1;
+		n.add(new So(BI(_ + .02, f + v - .34, v / _, .14), {
+			depth: .08,
+			bevelEnabled: !1
+		}), m, Y(r, 0, e + i * .64 - .04));
 		for (let t of [-1, 1]) n.add(new O(.12, .12, .9), m, Y(r + t * 2.4, f - .2, e + (e === u ? .4 : -.4), 0, Math.PI / 2, t * .7));
 	}
 	n.add(new O(.9, .7, .9), m, Y(r, f + v + .1, i)), n.add(new aa(.75, .5, 4).rotateY(Math.PI / 4), Q.roof(), Y(r, f + v + .7, i)), n.add(new k(.015, .015, .7, 4), J.copper(), Y(r, f + v + 1.2, i)), n.add(new O(.5, .18, .02), J.copper(), Y(r, f + v + 1.4, i));
@@ -31863,19 +31940,19 @@ function JI(e) {
 		for (let e = 1; e < 4; e++) t.add(new O(n, .03, .07), Q.rubber(), Y(0, -e * (i / 4), 0));
 		for (let e = 0; e < 6; e++) t.add(new O(.7, .32, .06), FM(), Y(-2.33 + e * .93, -2.6 / 8, .005));
 		let o = t.build();
-		o.position.set(r, d + i, u - .02), o.name = "garage-door", ee.add(o), e.movers.push(VI((e) => {
+		o.position.set(r, d + i, u - .02), o.name = "garage-door", ee.add(o), e.movers.push(UI((e) => {
 			o.visible = e > .01, o.scale.y = Math.max(.01, e);
 		}, 4, 3));
 	}
 	return e.perch.set(r, f + v + 1, i + .5), ee;
 }
-function YI(e, t, n, r, i, a) {
+function ZI(e, t, n, r, i, a) {
 	let o = [], s = [], c = [], l = new ga(e.map(([e, t]) => new D(e, 0, t)), !1, "centripetal"), u = l.getLength(), d = Math.max(2, Math.round(u / n));
 	for (let e = 0; e <= d; e++) {
 		let n = e / d, i = l.getPointAt(n), f = l.getTangentAt(n), p = -f.z, m = f.x;
 		for (let e of [-1, 1]) {
 			let c = i.x + t / 2 * p * e, l = i.z + t / 2 * m * e;
-			o.push(c, _N(c, l) + r, l), s.push(+(e > 0), n * u / a);
+			o.push(c, vN(c, l) + r, l), s.push(+(e > 0), n * u / a);
 		}
 		if (e < d) {
 			let t = e * 2;
@@ -31887,21 +31964,16 @@ function YI(e, t, n, r, i, a) {
 	let p = new Wr(f, i);
 	return p.receiveShadow = !0, p;
 }
-function XI() {
-	let e = new BM(), t = kI({
+function QI() {
+	let e = new BM(), t = AI({
 		color: 1381653,
 		roughness: .35,
 		metalness: .4
 	});
 	e.add(new O(.3, .2, .3), J.stone(), Y(0, .1, 0)), e.add(new O(.11, 2.5, .11), Q.bronze(), Y(0, 1.4500000000000002, 0));
-	let n = 2.4;
-	e.add(new O(.9, .045, .045), t, Y(0, n, 0)), e.add(new O(.045, .045, .9), t, Y(0, n, 0));
-	for (let [r, i] of [
-		[-.45, 0],
-		[.45, 0],
-		[0, -.45],
-		[0, .45]
-	]) e.add(new jo(.06, 12, 8), t, Y(r, n, i));
+	let n = 2.1968, r = .3738;
+	e.add(new O(2 * r, .045, .045), t, Y(0, n, 0));
+	for (let i of [-.3738, r]) e.add(new jo(.0575, 12, 8), t, Y(i, n, 0));
 	e.add(new O(.3, .42, .3), Q.amber(), Y(0, 2.9000000000000004, 0));
 	for (let [t, n] of [
 		[-.15, -.15],
@@ -31910,14 +31982,14 @@ function XI() {
 		[.15, .15]
 	]) e.add(new O(.03, .46, .03), Q.bronze(), Y(t, 2.9000000000000004, n));
 	e.add(new aa(.3, .16, 4).rotateY(Math.PI / 4), Q.bronze(), Y(0, 3.2, 0)), e.add(new O(.36, .04, .36), Q.bronze(), Y(0, 2.6799999999999997, 0));
-	let r = e.build();
-	return r.userData.light = [
+	let i = e.build();
+	return i.userData.light = [
 		0,
 		2.9000000000000004,
 		0
-	], r;
+	], i;
 }
-function ZI(e = 1.6) {
+function $I(e = 1.6) {
 	let t = new BM(), n = J.wood();
 	t.add(new O(e, .06, .5), n, Y(0, .45, 0));
 	for (let r of [-1, 1]) {
@@ -31929,18 +32001,18 @@ function ZI(e = 1.6) {
 	for (let r = -e / 2 + .16; r < e / 2 - .1; r += .12) t.add(new O(.04, .42, .02), n, Y(r, .7, -.22));
 	return t.build();
 }
-function QI(e) {
-	let t = new BM(), { x: n, z: r } = tN, i = _N(n, r);
+function eL(e) {
+	let t = new BM(), { x: n, z: r } = nN, i = vN(n, r);
 	t.add(new k(.85, .85, .06, 32), J.wood(), Y(n, i + .97, r)), t.add(new k(.08, .12, .94, 10), J.darkWood(), Y(n, i + .47, r)), t.add(new k(.45, .5, .06, 16), J.darkWood(), Y(n, i + .03, r));
 	for (let e of [
 		.4,
 		2.5,
 		.4 + 4.2
 	]) {
-		let i = n + Math.sin(e) * 1.45, a = r + Math.cos(e) * 1.45, o = ZI(.55);
+		let i = n + Math.sin(e) * 1.45, a = r + Math.cos(e) * 1.45, o = $I(.55);
 		o.updateMatrixWorld(), o.traverse((n) => {
 			let r = n;
-			r.isMesh && t.add(r.geometry, r.material, Y(i, _N(i, a), a, 0, e + Math.PI));
+			r.isMesh && t.add(r.geometry, r.material, Y(i, vN(i, a), a, 0, e + Math.PI));
 		});
 	}
 	let a = t.build(), o = new BM();
@@ -31958,10 +32030,10 @@ function QI(e) {
 	let c = o.build();
 	return c.name = "umbrella", a.add(c), e.umbrella = c, a;
 }
-function $I() {
+function tL() {
 	let e = new BM();
-	for (let [t, n, r, i] of rN) {
-		let a = (t + n) / 2, o = (r + i) / 2, s = _N(a, o);
+	for (let [t, n, r, i] of iN) {
+		let a = (t + n) / 2, o = (r + i) / 2, s = vN(a, o);
 		for (let [c, l, u, d] of [
 			[
 				n - t,
@@ -31992,24 +32064,24 @@ function $I() {
 	}
 	return e.build();
 }
-function eL() {
+function nL() {
 	let e = new ci();
-	e.add(YI([[$M, -700], [$M, 700]], 7, 3, .06, Q.road(), 12));
-	let t = YI([[-700, 74], [700, 74]], 7, 3, .075, Q.road(), 12);
+	e.add(ZI([[eN, -700], [eN, 700]], 7, 3, .06, Q.road(), 12));
+	let t = ZI([[-700, 74], [700, 74]], 7, 3, .075, Q.road(), 12);
 	e.add(t);
-	let n = YI([[$M - 3.6, 74], [$M + 3.6, 74]], 7.2, 1, .09, kI({
+	let n = ZI([[eN - 3.6, 74], [eN + 3.6, 74]], 7.2, 1, .09, AI({
 		color: 4013889,
 		roughness: .92
 	}), 12);
 	e.add(n);
-	let r = new BM(), i = $M - 4.6, a = 69.4, o = _N(i, a);
+	let r = new BM(), i = eN - 4.6, a = 69.4, o = vN(i, a);
 	r.add(new k(.035, .035, 2.3, 6), Q.steel(), Y(i, o + 1.15, a)), r.add(new k(.38, .38, .03, 8).rotateX(Math.PI / 2).rotateZ(Math.PI / 8), Q.stop(), Y(i, o + 2.2, 69.43));
-	let s = $M + 4.6, c = 78.6, l = _N(s, c);
+	let s = eN + 4.6, c = 78.6, l = vN(s, c);
 	r.add(new k(.035, .035, 2.8, 6), Q.steel(), Y(s, l + 1.4, c)), r.add(new O(1.3, .24, .03), Q.sign(), Y(s, l + 2.7, c)), r.add(new O(.03, .24, 1.3), Q.sign(), Y(s, l + 2.45, c));
-	let u = QM[QM.length - 1], d = u[0] - 1.5, f = u[1] + 2.6, p = _N(d, f);
-	return r.add(new O(.1, 1.05, .1), J.darkWood(), Y(d, p + .52, f)), r.add(new uI(.5, .28, .24, 3, .1), II.cherry, Y(d, p + 1.18, f)), r.add(new O(.02, .18, .04), II.butter, Y(d + .13, p + 1.4, f + .13)), e.add(r.build()), e;
+	let u = $M[$M.length - 1], d = u[0] - 1.5, f = u[1] + 2.6, p = vN(d, f);
+	return r.add(new O(.1, 1.05, .1), J.darkWood(), Y(d, p + .52, f)), r.add(new dI(.5, .28, .24, 3, .1), LI.cherry, Y(d, p + 1.18, f)), r.add(new O(.02, .18, .04), LI.butter, Y(d + .13, p + 1.4, f + .13)), e.add(r.build()), e;
 }
-function tL() {
+function rL() {
 	let e = {
 		group: new ci(),
 		cutaway: [],
@@ -32023,21 +32095,21 @@ function tL() {
 		perch: new D(),
 		movers: []
 	};
-	e.group.add(qI(e), JI(e), QI(e), $I(), eL());
+	e.group.add(YI(e), XI(e), eL(e), tL(), nL());
 	for (let [t, n] of [
-		[-1.9, .9],
-		[1.9, .9],
+		[-1.9, 2.95],
+		[1.9, 2.95],
 		[9.2, 3.6],
-		[17.8, -.8],
-		[19.6, 8.6],
-		[26.6, 15.6],
-		[35.2, 21.6],
+		[13.9, .3],
+		[18.1, 9.6],
+		[25.4, 17],
+		[33.5, 21.5],
 		[42.4, 23.8],
 		[-9.6, 4.3],
 		[.9, 13.6]
 	]) {
-		let r = XI();
-		r.position.set(t, _N(t, n), n), e.group.add(r), e.lamps.push(new D(t, _N(t, n) + 2.9, n));
+		let r = QI();
+		r.position.set(t, vN(t, n), n), e.group.add(r), e.lamps.push(new D(t, vN(t, n) + 2.9, n));
 	}
 	for (let [t, n, r] of [
 		[
@@ -32056,20 +32128,20 @@ function tL() {
 			-Math.PI / 2 + .2
 		]
 	]) {
-		let i = ZI();
-		i.position.set(t, _N(t, n), n), i.rotation.y = r, e.group.add(i);
+		let i = $I();
+		i.position.set(t, vN(t, n), n), i.rotation.y = r, e.group.add(i);
 	}
 	return e;
 }
 // src/world-estate.ts
-var nL = new Fo({
+var iL = new Fo({
 	color: 16773846,
 	emissive: 16761966,
 	emissiveIntensity: .15,
 	roughness: .3,
 	transparent: !0,
 	opacity: .92
-}), rL = new Fo({
+}), aL = new Fo({
 	color: 15005439,
 	emissive: 8373472,
 	emissiveIntensity: .25,
@@ -32077,20 +32149,20 @@ var nL = new Fo({
 	transparent: !0,
 	opacity: .5,
 	depthWrite: !1
-}), iL = new Fo({
+}), oL = new Fo({
 	color: 12580607,
 	emissive: 5429503,
 	emissiveIntensity: 1.6
-}), aL = pI(MM.shingle(), 16777215, .7);
-pI(null, 7316885, .5);
-var oL = wN(0, .6), sL = wN(0, .35);
-function cL(e = 1.6) {
-	return ZI(e);
+}), sL = mI(MM.shingle(), 16777215, .7);
+mI(null, 7316885, .5);
+var cL = TN(0, .6), lL = TN(0, .35);
+function uL(e = 1.6) {
+	return $I(e);
 }
-function lL() {
-	return XI();
+function dL() {
+	return QI();
 }
-function uL(e = 1) {
+function fL(e = 1) {
 	let t = new BM();
 	t.add(LM([
 		[2.95, 0],
@@ -32101,7 +32173,7 @@ function uL(e = 1) {
 		[2.7, .5],
 		[2.68, .16],
 		[0, .16]
-	], 64), J.stone(), void 0, .6), t.add(new k(2.69, 2.69, .02, 64), oL, Y(0, .46, 0)), t.add(LM([
+	], 64), J.stone(), void 0, .6), t.add(new k(2.69, 2.69, .02, 64), cL, Y(0, .46, 0)), t.add(LM([
 		[.55, .16],
 		[.4, .4],
 		[.22, .8],
@@ -32116,7 +32188,7 @@ function uL(e = 1) {
 		[.34, 3],
 		[.3, 3.04],
 		[.04, 2.96]
-	], 32), J.verdigrisCopper()), t.add(new k(.7, .7, .02, 32), oL, Y(0, 2.17, 0));
+	], 32), J.verdigrisCopper()), t.add(new k(.7, .7, .02, 32), cL, Y(0, 2.17, 0));
 	for (let e = 0; e < 3; e++) {
 		let n = e / 3 * Math.PI * 2, r = Math.cos(n), i = Math.sin(n);
 		t.add(IM([
@@ -32149,7 +32221,7 @@ function uL(e = 1) {
 	}
 	let n = t.build(), r = new ci();
 	r.name = "jet";
-	let i = new Wr(new aa(.07, .9, 10, 1, !0), rL);
+	let i = new Wr(new aa(.07, .9, 10, 1, !0), aL);
 	i.position.y = 3.4, r.add(i);
 	for (let e = 0; e < 6; e++) {
 		let t = e / 6 * Math.PI * 2 + .3, n = Math.cos(t), i = Math.sin(t);
@@ -32174,17 +32246,17 @@ function uL(e = 1) {
 				.5,
 				i * 1.75
 			]
-		], .022, 20, 5), rL));
+		], .022, 20, 5), aL));
 	}
 	return n.add(r), n.scale.setScalar(e), n;
 }
-var dL = () => kM(512, 256, (e, t, n) => {
+var pL = () => kM(512, 256, (e, t, n) => {
 	let r = e.createLinearGradient(0, 0, t, n);
 	r.addColorStop(0, "#152a55"), r.addColorStop(1, "#0d1a38"), e.fillStyle = r, e.fillRect(0, 0, t, n), e.strokeStyle = "rgba(214,178,98,.85)", e.lineWidth = 3;
 	for (let r = 0; r < 9; r++) e.beginPath(), e.moveTo(0, n / 2), e.quadraticCurveTo(t * .5, r / 8 * n, t, r / 8 * n), e.stroke();
 	for (let r = 0; r <= t; r += t / 10) e.beginPath(), e.moveTo(r, 0), e.lineTo(r, n), e.stroke();
 });
-function fL(e, t, n, r, i = 1) {
+function mL(e, t, n, r, i = 1) {
 	e.add(LM([
 		[.22, 0],
 		[.55, .12],
@@ -32193,7 +32265,7 @@ function fL(e, t, n, r, i = 1) {
 		[.38, 1.08],
 		[.12, 1.32],
 		[.03, 1.55]
-	].map(([e, t]) => [e * i, t * i]), 40), J.chrome(), Y(t, n, r)), e.add(new Mo(.6 * i, .035 * i, 8, 48), iL, Y(t, n + .2 * i, r, Math.PI / 2, 0, 0)), e.add(LM([
+	].map(([e, t]) => [e * i, t * i]), 40), J.chrome(), Y(t, n, r)), e.add(new Mo(.6 * i, .035 * i, 8, 48), oL, Y(t, n + .2 * i, r, Math.PI / 2, 0, 0)), e.add(LM([
 		[.06, 0],
 		[.1, .1],
 		[.03, .3],
@@ -32201,7 +32273,7 @@ function fL(e, t, n, r, i = 1) {
 		[0, .6]
 	].map(([e, t]) => [e * i, t * i]), 10), J.brass(), Y(t, n + 1.5 * i, r));
 }
-function pL(e = 1) {
+function hL(e = 1) {
 	let t = new BM();
 	for (let n = 0; n < 18; n++) {
 		let r = n / 18 * Math.PI * 2;
@@ -32211,11 +32283,11 @@ function pL(e = 1) {
 	let n = t.build();
 	return n.name = "fins", n;
 }
-function mL() {
+function gL() {
 	let e = new BM();
-	e.add(new uI(1.7, .16, 1.4, 2, .05), J.stone(), Y(0, .08, 0), .6), e.add(new uI(1, 1.5, .8, 3, .12), J.ceramic(), Y(0, .91, 0)), e.add(new uI(1.04, .1, .84, 2, .04), J.chrome(), Y(0, .3, 0)), e.add(new k(.07, .07, .9, 16, 1, !0), J.glass(), Y(-.22, 1, .41)), e.add(new k(.06, .06, .6, 16), J.waterGlass(), Y(-.22, .85, .41));
+	e.add(new dI(1.7, .16, 1.4, 2, .05), J.stone(), Y(0, .08, 0), .6), e.add(new dI(1, 1.5, .8, 3, .12), J.ceramic(), Y(0, .91, 0)), e.add(new dI(1.04, .1, .84, 2, .04), J.chrome(), Y(0, .3, 0)), e.add(new k(.07, .07, .9, 16, 1, !0), J.glass(), Y(-.22, 1, .41)), e.add(new k(.06, .06, .6, 16), J.waterGlass(), Y(-.22, .85, .41));
 	for (let t of [.55, 1.45]) e.add(new k(.085, .085, .04, 16), J.brass(), Y(-.22, t, .41));
-	e.add(new k(.48, .52, .5, 32), J.chrome(), Y(0, 1.91, 0)), e.add(new Mo(.5, .025, 8, 40), iL, Y(0, 1.8, 0, Math.PI / 2, 0, 0)), e.add(new k(.06, .06, .2, 10), J.brass(), Y(0, 2.25, 0)), e.add(IM([
+	e.add(new k(.48, .52, .5, 32), J.chrome(), Y(0, 1.91, 0)), e.add(new Mo(.5, .025, 8, 40), oL, Y(0, 1.8, 0, Math.PI / 2, 0, 0)), e.add(new k(.06, .06, .2, 10), J.brass(), Y(0, 2.25, 0)), e.add(IM([
 		[
 			.5,
 			.75,
@@ -32232,14 +32304,14 @@ function mL() {
 			0
 		]
 	], .03, 12, 6), J.brass());
-	let t = e.build(), n = pL(.5);
+	let t = e.build(), n = hL(.5);
 	n.position.y = 2.2, t.add(n);
-	let r = new Wr(new k(.018, .03, .55, 8, 1, !0), rL);
+	let r = new Wr(new k(.018, .03, .55, 8, 1, !0), aL);
 	return r.position.set(.68, .33, 0), r.name = "jet", t.add(r), t;
 }
-function hL() {
+function _L() {
 	let e = new BM(), t = 5.6, n = 2.3, r = n / 2;
-	e.add(new O(5.8999999999999995, 1.35, 2.5999999999999996), J.stone(), Y(0, -.45 / 2, 0), .6), e.add(new uI(t, 2.25, n, 3, .24), J.ceramic(), Y(0, 1.575, 0)), e.add(new uI(5.64, .26, 2.34, 2, .1), J.chrome(), Y(0, .95, 0)), e.add(new uI(5.6499999999999995, .04, 2.3499999999999996, 1, .02), J.brass(), Y(0, 1.1300000000000001, 0));
+	e.add(new O(5.8999999999999995, 1.35, 2.5999999999999996), J.stone(), Y(0, -.45 / 2, 0), .6), e.add(new dI(t, 2.25, n, 3, .24), J.ceramic(), Y(0, 1.575, 0)), e.add(new dI(5.64, .26, 2.34, 2, .1), J.chrome(), Y(0, .95, 0)), e.add(new dI(5.6499999999999995, .04, 2.3499999999999996, 1, .02), J.brass(), Y(0, 1.1300000000000001, 0));
 	for (let r of [-1, 1]) for (let i of [-1, 1]) {
 		let a = r * t / 2, o = i * n / 2;
 		e.add(IM([
@@ -32276,7 +32348,7 @@ function hL() {
 		], .04, 40, 6), J.iron());
 	}
 	let i = -.45;
-	e.add(new O(2.5, 1, .04), nL, Y(i, 1.8, 1.1549999999999998)), e.add(new O(2.5, .36, .05), J.stained(), Y(i, 2.5, 1.16)), e.add(IM([
+	e.add(new O(2.5, 1, .04), iL, Y(i, 1.8, 1.1549999999999998)), e.add(new O(2.5, .36, .05), J.stained(), Y(i, 2.5, 1.16)), e.add(IM([
 		[
 			-1.75,
 			1.3,
@@ -32312,7 +32384,7 @@ function hL() {
 			1.3,
 			1.19
 		]
-	], .04, 50, 6), J.iron()), e.add(new uI(2.9, .07, .58, 2, .03), J.brass(), Y(i, 1.3, 1.42));
+	], .04, 50, 6), J.iron()), e.add(new dI(2.9, .07, .58, 2, .03), J.brass(), Y(i, 1.3, 1.42));
 	let a = 1.45, o = (t, n, r) => {
 		e.add(new k(.13, .13, .42, 24), new Io({
 			color: n,
@@ -32428,7 +32500,7 @@ function hL() {
 	let d = new La();
 	d.moveTo(0, 0), d.bezierCurveTo(.6, .55, 2, .7, 2.5, .35), d.bezierCurveTo(2.7, .1, 2.2, -.25, 1.4, -.2), d.bezierCurveTo(.8, -.2, .3, -.12, 0, 0);
 	let f = new ko(d, 24), p = new Io({
-		map: dL(),
+		map: pL(),
 		roughness: .15,
 		metalness: .3,
 		clearcoat: 1,
@@ -32443,11 +32515,11 @@ function hL() {
 		[.16, .4],
 		[.14, 1.3],
 		[.2, 1.45]
-	], 24), J.chrome(), Y(m, 2.7, 0)), fL(e, m, 4.15, 0, .85);
-	let h = e.build(), g = pL(.85);
+	], 24), J.chrome(), Y(m, 2.7, 0)), mL(e, m, 4.15, 0, .85);
+	let h = e.build(), g = hL(.85);
 	return g.position.set(m, 4.5, 0), h.add(g), h;
 }
-function gL(e = 1) {
+function vL(e = 1) {
 	let t = CM(e), n = new BM();
 	n.add(new k(1.75, 1.85, .5, 6), J.stone(), Y(0, .05, 0, 0, Math.PI / 6, 0), .6), n.add(new k(1.45, 1.45, 2.3, 6), J.clapboard(), Y(0, 1.45, 0, 0, Math.PI / 6, 0), .5), n.add(new k(1.6, 1.6, .18, 6), J.paint(), Y(0, 2.6, 0, 0, Math.PI / 6, 0));
 	let r = new BM();
@@ -32457,7 +32529,7 @@ function gL(e = 1) {
 		[1.1, .9],
 		[.5, 1.6],
 		[.08, 2.2]
-	], 6), aL, Y(0, 2.66, 0, 0, Math.PI / 6, 0), .55), n.add(LM([
+	], 6), sL, Y(0, 2.66, 0, 0, Math.PI / 6, 0), .55), n.add(LM([
 		[.08, 0],
 		[.13, .1],
 		[.04, .3],
@@ -32471,7 +32543,7 @@ function gL(e = 1) {
 	let i = n.build();
 	return i.add(r.build()), i.rotation.y = t() * .2, i;
 }
-function _L() {
+function yL() {
 	let e = new BM();
 	e.add(LM([
 		[.42, 0],
@@ -32484,7 +32556,7 @@ function _L() {
 		[.75, 1.2],
 		[.62, 1.18],
 		[0, 1.08]
-	], 32), J.stone(), void 0, .8), e.add(new k(.62, .62, .02, 28), oL, Y(0, 1.16, 0));
+	], 32), J.stone(), void 0, .8), e.add(new k(.62, .62, .02, 28), cL, Y(0, 1.16, 0));
 	let t = e.build(), n = new ci(), r = new Wr(new jo(.09, 14, 10), new Fo({
 		color: 5926794,
 		roughness: .7
@@ -32500,9 +32572,64 @@ function _L() {
 	let o = new Wr(new aa(.015, .05, 6), new Fo({ color: 2763306 }));
 	return o.rotation.z = -Math.PI / 2, o.position.set(.19, .07, 0), n.add(r, i, a, o), n.position.set(.66, 1.3, 0), n.name = "bird", t.add(n), t;
 }
-function vL(e = 1) {
+function bL(t = () => 0) {
+	let n = new BM(), r = new Fo({
+		color: 12173510,
+		metalness: .8,
+		roughness: .35
+	}), i = new Fo({
+		color: 1974050,
+		roughness: .85
+	}), a = new Fo({
+		color: 2977744,
+		roughness: .6
+	}), o = new Fo({
+		color: 1579034,
+		roughness: .95
+	}), s = new D(0, 1, 0), c = (e, t, r, i) => {
+		let a = t.clone().sub(e), o = a.length(), c = new gn().compose(e.clone().add(t).multiplyScalar(.5), new mt().setFromUnitVectors(s, a.normalize()), new D(1, 1, 1));
+		n.add(new k(r, r, o, 10), i, c);
+	}, l = 1.83, u = .9, d = (e, t, n) => new D(Math.sin(e) * t, n, Math.cos(e) * t);
+	n.add(new Mo(l, .03, 8, 64), r, Y(0, u, 0, Math.PI / 2, 0, 0)), n.add(new ia(1.58, 48), o, Y(0, .89, 0, -Math.PI / 2, 0, 0)), n.add(LM([
+		[1.86, .88],
+		[1.87, .92],
+		[1.84, .9500000000000001],
+		[1.58, .9500000000000001],
+		[1.55, .92],
+		[1.56, .88]
+	], 64), a);
+	for (let e = 0; e < 6; e++) {
+		let n = Math.PI / 6 + e * Math.PI / 3, a = t(Math.sin(n) * l, Math.cos(n) * l);
+		if (c(d(n, l, a - .1), d(n, l, u), .024, r), e % 2 == 0) {
+			let e = n + Math.PI / 3, i = t(Math.sin(e) * l, Math.cos(e) * l);
+			c(d(n, l, a + .03), d(e, l, i + .03), .022, r);
+		}
+		c(d(n, 1.9, .75), d(n, 1.9, 2.75), .035, i);
+	}
+	let f = .2;
+	n.add(new Mo(1.88, .014, 6, 64, Math.PI * 2 - 2 * f).rotateX(Math.PI / 2).rotateY(-Math.PI / 2 - f), i, Y(0, 2.7, 0));
+	let p = t(0, 2.4);
+	for (let e of [-1, 1]) c(new D(e * .22, p - .05, 2.42), new D(e * .22, .86, 2), .018, r);
+	for (let e = 1; e <= 2; e++) {
+		let t = e / 3;
+		n.add(new O(.44, .025, .1), r, Y(0, p + (u - p) * t, 2.42 - .42 * t));
+	}
+	let m = n.build(), h = kM(64, 64, (e, t, n) => {
+		e.clearRect(0, 0, t, n), e.strokeStyle = "rgba(20,20,22,0.95)", e.lineWidth = 3, e.beginPath(), e.moveTo(0, 0), e.lineTo(t, n), e.moveTo(t, 0), e.lineTo(0, n), e.stroke();
+	});
+	h.wrapS = h.wrapT = e, h.repeat.set(90, 14);
+	let g = new Fo({
+		map: h,
+		transparent: !0,
+		alphaTest: .35,
+		side: 2,
+		roughness: .9
+	}), _ = new Wr(new k(1.88, 1.88, 1.75, 64, 1, !0, f, Math.PI * 2 - 2 * f), g);
+	return _.position.y = 1.83, _.name = "net", m.add(_), m;
+}
+function xL(e = 1) {
 	let t = CM(e), n = new BM();
-	n.add(new ia(2.05, 40), sL, Y(0, .05, 0, -Math.PI / 2, 0, 0));
+	n.add(new ia(2.05, 40), lL, Y(0, .05, 0, -Math.PI / 2, 0, 0));
 	for (let e = 0; e < 22; e++) {
 		let r = e / 22 * Math.PI * 2 + t() * .1, i = .22 + t() * .16;
 		n.add(new sa(i, 1), J.stone(), Y(Math.cos(r) * 2.15, .02, Math.sin(r) * 2.15, t(), t(), t(), 1, .6, 1), 1.5);
@@ -32529,18 +32656,20 @@ function vL(e = 1) {
 	let c = new Wr(new O(.12, .03, .07), new Fo({ color: 14725690 }));
 	return c.position.set(.37, .18, 0), a.add(o, s, c), a.position.y = .12, a.name = "duck", i.add(a), i;
 }
-function yL() {
-	let e = new ci(), t = (t, n = 0, r = 0, i = 0, a) => (t.position.set(n, a ?? _N(n, r), r), t.rotation.y = i, e.add(t), t), n = tL();
-	e.add(n.group), ZM.forEach((e, n) => t(mL(), e.x, e.z, n ? 2.36 : -1.9, _N(e.x, e.z) - .05)), t(hL(), 38.5, 26.5, -.35, _N(38.5, 26.5) + .02), t(vL(9), XM.x, XM.z, 0, _N(XM.x, XM.z) + .02), t(_L(), -7.6, 7.6, 0);
-	let r = new Wr(bL ??= xL(), wN(1));
-	r.receiveShadow = !0, e.add(r);
-	let i = [], a = [];
+function SL() {
+	let e = new ci(), t = (t, n = 0, r = 0, i = 0, a) => (t.position.set(n, a ?? vN(n, r), r), t.rotation.y = i, e.add(t), t), n = rL();
+	e.add(n.group), QM.forEach((e, n) => t(gL(), e.x, e.z, n ? 2.36 : -1.9, vN(e.x, e.z) - .05)), t(_L(), 38.5, 26.5, -.35, vN(38.5, 26.5) + .02), t(xL(9), ZM.x, ZM.z, 0, vN(ZM.x, ZM.z) + .02), t(yL(), -7.6, 7.6, 0);
+	let r = KM, i = vN(r.x, r.z);
+	t(bL((e, t) => vN(r.x + e, r.z + t) - i), r.x, r.z, 0, i);
+	let a = new Wr(CL ??= wL(), TN(1));
+	a.receiveShadow = !0, e.add(a);
+	let o = [], s = [];
 	return e.traverse((e) => {
-		e.name === "fins" && i.push(e), e.name === "jet" && a.push(e);
+		e.name === "fins" && o.push(e), e.name === "jet" && s.push(e);
 	}), {
 		group: e,
-		fins: i,
-		jets: a,
+		fins: o,
+		jets: s,
 		umbrella: n.umbrella,
 		blooms: [],
 		lamps: n.lamps,
@@ -32548,16 +32677,16 @@ function yL() {
 		home: n
 	};
 }
-var bL;
-function xL() {
-	let e = TN([...qM, ...JM], 1.05), t = TN(YM, .6), n = e.toNonIndexed(), r = t.toNonIndexed(), i = new Mr(), a = (e, t) => {
+var CL;
+function wL() {
+	let e = EN([...JM, ...YM], 1.05), t = EN(XM, .6), n = e.toNonIndexed(), r = t.toNonIndexed(), i = new Mr(), a = (e, t) => {
 		let a = n.attributes[e].array, o = r.attributes[e].array, s = new Float32Array(a.length + o.length);
 		s.set(a), s.set(o, a.length), i.setAttribute(e, new br(s, t));
 	};
 	return a("position", 3), a("normal", 3), a("uv", 2), i;
 }
 // src/world-bots.ts
-var SL = [
+var TL = [
 	{
 		id: "tortoise",
 		name: "Tortoise Planter",
@@ -32621,14 +32750,14 @@ var SL = [
 		icon: "🦉",
 		price: 610
 	}
-], CL = (e) => SL.find((t) => t.id === e), wL = (e, t = 1, n = 1, r = 1, i = !1) => {
+], EL = (e) => TL.find((t) => t.id === e), DL = (e, t = 1, n = 1, r = 1, i = !1) => {
 	let a = new jo(e, 28, 18, 0, Math.PI * 2, 0, i ? Math.PI / 2 : Math.PI);
 	return a.scale(t, n, r), a;
-}, TL = (e, t, n, r = 14) => new k(t, e, n, r), $ = (e, t, n, r = 0, i = 0, a = 0, o = 0, s = 0, c = 0) => {
+}, OL = (e, t, n, r = 14) => new k(t, e, n, r), $ = (e, t, n, r = 0, i = 0, a = 0, o = 0, s = 0, c = 0) => {
 	let l = new Wr(t, n);
 	return l.position.set(r, i, a), l.rotation.set(o, s, c), l.castShadow = !0, e.add(l), l;
 };
-function EL(e, t, n, r, i, a) {
+function kL(e, t, n, r, i, a) {
 	let o = new Fo({
 		color: 9433343,
 		emissive: 6281456,
@@ -32637,25 +32766,25 @@ function EL(e, t, n, r, i, a) {
 	a?.push(o);
 	for (let a of [-1, 1]) {
 		let s = new ci();
-		s.position.set(t, n, a * r), s.rotation.y = -a * .35, $(s, wL(i), J.eye()), $(s, new Mo(i * .62, i * .09, 6, 24), o, i * .62, 0, 0, 0, Math.PI / 2), $(s, wL(i * .24), J.glint(), i * .78, i * .38, -a * i * .2), $(s, new Mo(i * 1.02, i * .16, 8, 28), J.wood(), i * .15, 0, 0, 0, Math.PI / 2), s.name = "eye", e.add(s);
+		s.position.set(t, n, a * r), s.rotation.y = -a * .35, $(s, DL(i), J.eye()), $(s, new Mo(i * .62, i * .09, 6, 24), o, i * .62, 0, 0, 0, Math.PI / 2), $(s, DL(i * .24), J.glint(), i * .78, i * .38, -a * i * .2), $(s, new Mo(i * 1.02, i * .16, 8, 28), J.wood(), i * .15, 0, 0, 0, Math.PI / 2), s.name = "eye", e.add(s);
 	}
 }
-function DL(e, t, n, r = 1, i = 1) {
+function AL(e, t, n, r = 1, i = 1) {
 	let a = $(e, new Mo(t, .011 + t * .012, 6, 48), J.ringActive(), 0, n, 0, Math.PI / 2);
 	return a.scale.set(r, i, 1), a.castShadow = !1, a.name = "ring", a;
 }
-function OL(e, t, n, r, i, a) {
+function jL(e, t, n, r, i, a) {
 	let o = new ci();
-	return o.position.set(t, n, r), $(o, wL(a * 1.25), J.brass()), $(o, TL(a, a * .9, i * .5), J.wood(), 0, -i * .25), $(o, wL(a * 1.05), J.brass(), 0, -i * .5), $(o, TL(a * .95, a * .8, i * .5), J.ceramic(), 0, -i * .75), $(o, wL(a * 1.5, 1.3, .55, 1.2), J.wood(), a * .3, -i), e.add(o), o;
+	return o.position.set(t, n, r), $(o, DL(a * 1.25), J.brass()), $(o, OL(a, a * .9, i * .5), J.wood(), 0, -i * .25), $(o, DL(a * 1.05), J.brass(), 0, -i * .5), $(o, OL(a * .95, a * .8, i * .5), J.ceramic(), 0, -i * .75), $(o, DL(a * 1.5, 1.3, .55, 1.2), J.wood(), a * .3, -i), e.add(o), o;
 }
-function kL(e) {
+function ML(e) {
 	let t = {
 		legs: [],
 		wings: [],
 		glow: [],
 		hover: 0
 	};
-	$(e, wL(.44, 1, .62, .8, !0), J.ceramic(), 0, .17), $(e, wL(.45, 1, .16, .82), J.wood(), 0, .17);
+	$(e, DL(.44, 1, .62, .8, !0), J.ceramic(), 0, .17), $(e, DL(.45, 1, .16, .82), J.wood(), 0, .17);
 	for (let [t, n, r] of [
 		[
 			0,
@@ -32682,30 +32811,30 @@ function kL(e) {
 			-.13,
 			.08
 		]
-	]) $(e, wL(r, 1, .25, 1), J.wood(), t, .17 + .27 * Math.sqrt(1 - (t * t + n * n) / .15), n);
-	$(e, TL(.1, .09, .07, 20), J.brass(), -.04, .47), $(e, wL(.08, 1, .8, 1, !0), J.glass(), -.04, .5);
+	]) $(e, DL(r, 1, .25, 1), J.wood(), t, .17 + .27 * Math.sqrt(1 - (t * t + n * n) / .15), n);
+	$(e, OL(.1, .09, .07, 20), J.brass(), -.04, .47), $(e, DL(.08, 1, .8, 1, !0), J.glass(), -.04, .5);
 	let n = new ci();
-	n.position.set(.47, .22, 0), $(n, TL(.06, .05, .14), J.wood(), -.06, 0, 0, 0, 0, Math.PI / 2), $(n, wL(.12, 1.2, .95, 1), J.ceramic(), .05, .04), EL(n, .13, .08, .065, .045, t.glow);
-	let r = $(n, TL(.012, .004, .22, 8), J.brass(), .1, -.1);
+	n.position.set(.47, .22, 0), $(n, OL(.06, .05, .14), J.wood(), -.06, 0, 0, 0, 0, Math.PI / 2), $(n, DL(.12, 1.2, .95, 1), J.ceramic(), .05, .04), kL(n, .13, .08, .065, .045, t.glow);
+	let r = $(n, OL(.012, .004, .22, 8), J.brass(), .1, -.1);
 	r.name = "dibber", t.tool = r, e.add(n), t.head = n;
 	for (let [n, r] of [
 		[.24, .23],
 		[.24, -.23],
 		[-.24, .23],
 		[-.24, -.23]
-	]) t.legs.push(OL(e, n, .17, r, .17, .045));
-	return DL(e, .45, .17, 1, .82), $(e, wL(.035), J.accent(), -.42, .22, 0), t;
+	]) t.legs.push(jL(e, n, .17, r, .17, .045));
+	return AL(e, .45, .17, 1, .82), $(e, DL(.035), J.accent(), -.42, .22, 0), t;
 }
-function AL(e) {
+function NL(e) {
 	let t = {
 		legs: [],
 		wings: [],
 		glow: [],
 		hover: 0
 	}, n = new ci();
-	n.position.y = 1, e.add(n), $(n, wL(.26, 1, .6, .55), J.ceramic());
+	n.position.y = 1, e.add(n), $(n, DL(.26, 1, .6, .55), J.ceramic());
 	for (let e of [-1, 1]) {
-		let r = $(n, wL(.22, 1.2, .45, .18), J.wood(), -.05, .03, e * .13, 0, 0, -.2);
+		let r = $(n, DL(.22, 1.2, .45, .18), J.wood(), -.05, .03, e * .13, 0, 0, -.2);
 		t.wings.push(r);
 	}
 	$(n, new aa(.08, .22, 12), J.wood(), -.3, .02, 0, 0, 0, Math.PI / 2 + .3);
@@ -32717,94 +32846,94 @@ function AL(e) {
 	];
 	for (let e = 0; e < r.length - 1; e++) {
 		let [t, i] = r[e], [a, o] = r[e + 1];
-		$(n, TL(.04, .035, Math.hypot(a - t, o - i)), J.ceramic(), (t + a) / 2, (i + o) / 2, 0, 0, 0, -Math.atan2(a - t, o - i)), $(n, wL(.045), J.brass(), a, o);
+		$(n, OL(.04, .035, Math.hypot(a - t, o - i)), J.ceramic(), (t + a) / 2, (i + o) / 2, 0, 0, 0, -Math.atan2(a - t, o - i)), $(n, DL(.045), J.brass(), a, o);
 	}
 	let i = new ci();
-	i.position.set(.27, .68, 0), $(i, wL(.08, 1.3, .85, .85), J.ceramic()), $(i, new aa(.025, .3, 10), J.brass(), .22, -.01, 0, 0, 0, -Math.PI / 2), EL(i, .06, .03, .05, .03, t.glow);
-	let a = $(i, wL(.03), J.accent(), .38, -.01);
+	i.position.set(.27, .68, 0), $(i, DL(.08, 1.3, .85, .85), J.ceramic()), $(i, new aa(.025, .3, 10), J.brass(), .22, -.01, 0, 0, 0, -Math.PI / 2), kL(i, .06, .03, .05, .03, t.glow);
+	let a = $(i, DL(.03), J.accent(), .38, -.01);
 	a.name = "mist", t.tool = a, n.add(i), t.head = i;
-	for (let n of [-1, 1]) t.legs.push(OL(e, 0, .92, n * .08, .92, .02));
-	return DL(n, .27, 0, 1, .6), t;
-}
-function jL(e) {
-	let t = {
-		legs: [],
-		wings: [],
-		glow: [],
-		hover: .35
-	};
-	$(e, wL(.3, 1, .42, .75), J.ceramic());
-	for (let t of [-1, 1]) $(e, wL(.27, 1, .42, .38, !0), J.wood(), -.04, .02, t * .11);
-	$(e, TL(.1, .1, .16, 20), J.glass(), -.02, .2), $(e, TL(.085, .085, .1, 16), new Fo({
-		color: 13148256,
-		roughness: .9
-	}), -.02, .17), $(e, TL(.11, .11, .025, 20), J.brass(), -.02, .29);
-	let n = new ci();
-	n.position.set(.27, .02, 0), $(n, wL(.1, 1, .8, 1.1), J.ceramic()), EL(n, .08, .04, .06, .04, t.glow);
-	for (let e of [-1, 1]) $(n, new Mo(.08, .008, 5, 16, Math.PI * .7), J.brass(), .05, .08, e * .04, 0, e * .3, 0);
-	return e.add(n), t.head = n, $(e, TL(.07, .07, .01, 20), J.accent(), 0, -.125), DL(e, .3, 0, 1, .75), t;
-}
-function ML(e, t, n) {
-	let r = new ci();
-	r.position.z = t, $(r, wL(.06, 1.2, .7, .9), J.ceramic(), 0, .06), $(r, wL(.04, 1, .5, 1.2), J.wood(), -.01, .09);
-	let i = new Fo({
-		color: 16187312,
-		emissive: 14221162,
-		emissiveIntensity: 1
-	});
-	n.glow.push(i), $(r, wL(.022), i, -.07, .06), EL(r, .06, .075, .025, .018);
-	for (let e of [-1, 1]) for (let t of [
-		-1,
-		0,
-		1
-	]) $(r, TL(.004, .003, .08, 4), J.brass(), t * .035, .03, e * .05, e * .9, 0, 0);
-	for (let e of [-1, 1]) $(r, TL(.004, .002, .05, 4), J.brass(), .09, .06, e * .012, 0, 0, -1);
-	DL(r, .065, .06, 1.2, .9), e.add(r), n.legs.push(r);
-}
-function NL(e) {
-	let t = {
-		legs: [],
-		wings: [],
-		glow: [],
-		hover: 0
-	};
-	return ML(e, -.16, t), ML(e, .16, t), t;
+	for (let n of [-1, 1]) t.legs.push(jL(e, 0, .92, n * .08, .92, .02));
+	return AL(n, .27, 0, 1, .6), t;
 }
 function PL(e) {
 	let t = {
 		legs: [],
 		wings: [],
 		glow: [],
+		hover: .35
+	};
+	$(e, DL(.3, 1, .42, .75), J.ceramic());
+	for (let t of [-1, 1]) $(e, DL(.27, 1, .42, .38, !0), J.wood(), -.04, .02, t * .11);
+	$(e, OL(.1, .1, .16, 20), J.glass(), -.02, .2), $(e, OL(.085, .085, .1, 16), new Fo({
+		color: 13148256,
+		roughness: .9
+	}), -.02, .17), $(e, OL(.11, .11, .025, 20), J.brass(), -.02, .29);
+	let n = new ci();
+	n.position.set(.27, .02, 0), $(n, DL(.1, 1, .8, 1.1), J.ceramic()), kL(n, .08, .04, .06, .04, t.glow);
+	for (let e of [-1, 1]) $(n, new Mo(.08, .008, 5, 16, Math.PI * .7), J.brass(), .05, .08, e * .04, 0, e * .3, 0);
+	return e.add(n), t.head = n, $(e, OL(.07, .07, .01, 20), J.accent(), 0, -.125), AL(e, .3, 0, 1, .75), t;
+}
+function FL(e, t, n) {
+	let r = new ci();
+	r.position.z = t, $(r, DL(.06, 1.2, .7, .9), J.ceramic(), 0, .06), $(r, DL(.04, 1, .5, 1.2), J.wood(), -.01, .09);
+	let i = new Fo({
+		color: 16187312,
+		emissive: 14221162,
+		emissiveIntensity: 1
+	});
+	n.glow.push(i), $(r, DL(.022), i, -.07, .06), kL(r, .06, .075, .025, .018);
+	for (let e of [-1, 1]) for (let t of [
+		-1,
+		0,
+		1
+	]) $(r, OL(.004, .003, .08, 4), J.brass(), t * .035, .03, e * .05, e * .9, 0, 0);
+	for (let e of [-1, 1]) $(r, OL(.004, .002, .05, 4), J.brass(), .09, .06, e * .012, 0, 0, -1);
+	AL(r, .065, .06, 1.2, .9), e.add(r), n.legs.push(r);
+}
+function IL(e) {
+	let t = {
+		legs: [],
+		wings: [],
+		glow: [],
+		hover: 0
+	};
+	return FL(e, -.16, t), FL(e, .16, t), t;
+}
+function LL(e) {
+	let t = {
+		legs: [],
+		wings: [],
+		glow: [],
 		hover: 0
 	}, n = new ci();
-	n.position.y = 1.75, e.add(n), $(n, wL(.3, 1, .7, .75), J.ceramic()), $(n, wL(.3, 1.02, .2, .77), J.wood());
+	n.position.y = 1.75, e.add(n), $(n, DL(.3, 1, .7, .75), J.ceramic()), $(n, DL(.3, 1.02, .2, .77), J.wood());
 	for (let e of [-1, 1]) {
 		let r = new ci();
-		r.position.set(.1, -.05, e * .24), $(r, TL(.025, .02, .45, 8), J.wood(), .12, -.2, 0, 0, 0, .5), $(r, wL(.035), J.brass(), .24, -.4);
+		r.position.set(.1, -.05, e * .24), $(r, OL(.025, .02, .45, 8), J.wood(), .12, -.2, 0, 0, 0, .5), $(r, DL(.035), J.brass(), .24, -.4);
 		let i = $(r, new k(.13, .09, .16, 16, 1, !0), J.wood(), .3, -.5);
 		i.material.side = 2, $(r, new Mo(.13, .012, 5, 20), J.brass(), .3, -.42, 0, Math.PI / 2), n.add(r), t.wings.push(r);
 	}
-	$(n, TL(.04, .035, .5), J.ceramic(), .25, .3, 0, 0, 0, -.5);
+	$(n, OL(.04, .035, .5), J.ceramic(), .25, .3, 0, 0, 0, -.5);
 	let r = new ci();
-	r.position.set(.38, .55, 0), $(r, wL(.09, 1.3, .9, .9), J.ceramic()), $(r, new aa(.02, .18, 8), J.brass(), .17, 0, 0, 0, 0, -Math.PI / 2), $(r, wL(.05, 1, .5, 1), new Fo({
+	r.position.set(.38, .55, 0), $(r, DL(.09, 1.3, .9, .9), J.ceramic()), $(r, new aa(.02, .18, 8), J.brass(), .17, 0, 0, 0, 0, -Math.PI / 2), $(r, DL(.05, 1, .5, 1), new Fo({
 		color: 13125178,
 		roughness: .5
-	}), -.02, .07), EL(r, .07, .03, .055, .032, t.glow), n.add(r), t.head = r;
+	}), -.02, .07), kL(r, .07, .03, .055, .032, t.glow), n.add(r), t.head = r;
 	for (let [n, r] of [
 		[.12, .2],
 		[.12, -.2],
 		[-.24, 0]
-	]) t.legs.push(OL(e, n, 1.65, r, 1.62, .028));
-	return DL(n, .31, -.02, 1, .75), t;
+	]) t.legs.push(jL(e, n, 1.65, r, 1.62, .028));
+	return AL(n, .31, -.02, 1, .75), t;
 }
-function FL(e) {
+function RL(e) {
 	let t = {
 		legs: [],
 		wings: [],
 		glow: [],
 		hover: 1.3
 	};
-	$(e, wL(.08, 1.4, .7, .7), J.ceramic()), $(e, wL(.06, 1.4, .4, .75), J.wood(), -.02, .03), $(e, new aa(.008, .16, 8), J.brass(), .17, .01, 0, 0, 0, -Math.PI / 2), $(e, new aa(.035, .1, 10), J.wood(), -.13, 0, 0, 0, 0, Math.PI / 2 + .2), EL(e, .08, .025, .035, .022, t.glow);
+	$(e, DL(.08, 1.4, .7, .7), J.ceramic()), $(e, DL(.06, 1.4, .4, .75), J.wood(), -.02, .03), $(e, new aa(.008, .16, 8), J.brass(), .17, .01, 0, 0, 0, -Math.PI / 2), $(e, new aa(.035, .1, 10), J.wood(), -.13, 0, 0, 0, 0, Math.PI / 2 + .2), kL(e, .08, .025, .035, .022, t.glow);
 	let n = new Io({
 		color: 16447730,
 		roughness: .25,
@@ -32815,22 +32944,22 @@ function FL(e) {
 	});
 	for (let r of [-1, 1]) {
 		let i = new ci();
-		i.position.set(.01, .04, r * .04), $(i, wL(.1, .45, .06, 1), n, 0, 0, r * .09), e.add(i), t.wings.push(i);
+		i.position.set(.01, .04, r * .04), $(i, DL(.1, .45, .06, 1), n, 0, 0, r * .09), e.add(i), t.wings.push(i);
 	}
-	return DL(e, .085, 0, 1.4, .75), t;
+	return AL(e, .085, 0, 1.4, .75), t;
 }
-function IL(e) {
+function zL(e) {
 	let t = {
 		legs: [],
 		wings: [],
 		glow: [],
 		hover: 0
 	}, n = new ci();
-	n.position.y = .24, e.add(n), $(n, wL(.2, 1.1, .95, .85), J.ceramic()), $(n, wL(.08), J.ceramic(), -.22, .04), $(n, wL(.2, .9, .5, .88), J.wood(), -.03, -.1);
+	n.position.y = .24, e.add(n), $(n, DL(.2, 1.1, .95, .85), J.ceramic()), $(n, DL(.08), J.ceramic(), -.22, .04), $(n, DL(.2, .9, .5, .88), J.wood(), -.03, -.1);
 	let r = new ci();
-	r.position.set(.17, .2, 0), $(r, wL(.12, 1.05, .95, 1), J.ceramic());
-	for (let e of [-1, 1]) $(r, wL(.05, .5, 2.6, .9), J.ceramic(), -.03, .2, e * .055, e * .15, 0, -.15), $(r, wL(.032, .3, 2.2, .6), J.wood(), -.005, .2, e * .058, e * .15, 0, -.15);
-	$(r, wL(.018), J.brass(), .12, -.02), EL(r, .08, .04, .065, .04, t.glow), n.add(r), t.head = r, t.tool = $(n, TL(.008, .008, .1, 6), J.brass(), .18, -.08, 0, 0, 0, 1.2);
+	r.position.set(.17, .2, 0), $(r, DL(.12, 1.05, .95, 1), J.ceramic());
+	for (let e of [-1, 1]) $(r, DL(.05, .5, 2.6, .9), J.ceramic(), -.03, .2, e * .055, e * .15, 0, -.15), $(r, DL(.032, .3, 2.2, .6), J.wood(), -.005, .2, e * .058, e * .15, 0, -.15);
+	$(r, DL(.018), J.brass(), .12, -.02), kL(r, .08, .04, .065, .04, t.glow), n.add(r), t.head = r, t.tool = $(n, OL(.008, .008, .1, 6), J.brass(), .18, -.08, 0, 0, 0, 1.2);
 	for (let [n, r, i] of [[
 		.1,
 		.07,
@@ -32839,43 +32968,43 @@ function IL(e) {
 		.1,
 		-.07,
 		.04
-	]]) t.legs.push($(e, wL(i, 1.3, .7, 1), J.wood(), n, .03, r));
-	for (let n of [-1, 1]) t.legs.push($(e, wL(.07, 1.6, .6, .9), J.wood(), -.12, .05, n * .1));
-	return DL(n, .21, -.04, 1.1, .85), t;
+	]]) t.legs.push($(e, DL(i, 1.3, .7, 1), J.wood(), n, .03, r));
+	for (let n of [-1, 1]) t.legs.push($(e, DL(.07, 1.6, .6, .9), J.wood(), -.12, .05, n * .1));
+	return AL(n, .21, -.04, 1.1, .85), t;
 }
-function LL(e) {
+function BL(e) {
 	let t = {
 		legs: [],
 		wings: [],
 		glow: [],
 		hover: 0
 	};
-	$(e, wL(.24, 1.15, .75, .9, !0), J.ceramic(), 0, .07);
+	$(e, DL(.24, 1.15, .75, .9, !0), J.ceramic(), 0, .07);
 	for (let t = 0; t < 26; t++) {
 		let n = t / 26 * Math.PI * 2 * 3, r = -.18 + t % 9 / 9 * .32, i = Math.sin(n) * .15, a = .07 + .18 * Math.sqrt(Math.max(0, 1 - r * r / .08 - i * i / .05));
 		$(e, new aa(.025, .09, 6), J.wood(), r, a + .03, i, i * 2, 0, .5 - r);
 	}
 	let n = new ci();
-	n.position.set(.24, .12, 0), $(n, new aa(.09, .2, 18), J.ceramic(), .06, 0, 0, 0, 0, -Math.PI / 2), $(n, wL(.022), J.brass(), .17, 0), EL(n, 0, .05, .06, .03, t.glow), e.add(n), t.head = n, t.tool = $(e, TL(.06, .07, .04, 16), J.wood(), .16, .02, 0, 0, 0, 0);
+	n.position.set(.24, .12, 0), $(n, new aa(.09, .2, 18), J.ceramic(), .06, 0, 0, 0, 0, -Math.PI / 2), $(n, DL(.022), J.brass(), .17, 0), kL(n, 0, .05, .06, .03, t.glow), e.add(n), t.head = n, t.tool = $(e, OL(.06, .07, .04, 16), J.wood(), .16, .02, 0, 0, 0, 0);
 	for (let [n, r] of [
 		[.12, .12],
 		[.12, -.12],
 		[-.12, .12],
 		[-.12, -.12]
-	]) t.legs.push(OL(e, n, .08, r, .08, .022));
-	return DL(e, .25, .075, 1.15, .9), t;
+	]) t.legs.push(jL(e, n, .08, r, .08, .022));
+	return AL(e, .25, .075, 1.15, .9), t;
 }
-function RL(e) {
+function VL(e) {
 	let t = {
 		legs: [],
 		wings: [],
 		glow: [],
 		hover: 0
 	};
-	$(e, wL(.15, .95, 1.4, 1), J.ceramic(), 0, .22);
-	for (let n of [-1, 1]) t.wings.push($(e, wL(.12, .6, 1.3, .3), J.wood(), -.02, .2, n * .13));
+	$(e, DL(.15, .95, 1.4, 1), J.ceramic(), 0, .22);
+	for (let n of [-1, 1]) t.wings.push($(e, DL(.12, .6, 1.3, .3), J.wood(), -.02, .2, n * .13));
 	let n = new ci();
-	n.position.set(0, .44, 0), $(n, wL(.14, .95, .85, 1.05), J.ceramic()), $(n, TL(.12, .12, .02, 24), J.wood(), .11, 0, 0, 0, 0, Math.PI / 2);
+	n.position.set(0, .44, 0), $(n, DL(.14, .95, .85, 1.05), J.ceramic()), $(n, OL(.12, .12, .02, 24), J.wood(), .11, 0, 0, 0, 0, Math.PI / 2);
 	for (let e of [-1, 1]) $(n, new aa(.035, .1, 8), J.wood(), 0, .12, e * .08, e * .4, 0, 0);
 	$(n, new aa(.015, .04, 6), J.brass(), .14, -.03, 0, 0, 0, -Math.PI / 2 - .4);
 	let r = new Fo({
@@ -32885,21 +33014,21 @@ function RL(e) {
 	});
 	t.glow.push(r);
 	for (let e of [-1, 1]) $(n, new Mo(.05, .008, 6, 24), r, .125, .01, e * .055, 0, Math.PI / 2);
-	EL(n, .12, .01, .055, .04), e.add(n), t.head = n;
-	for (let t of [-1, 1]) $(e, wL(.035, 1.4, .5, 1), J.brass(), .03, .02, t * .05);
-	return DL(e, .15, .1, .95, 1), t;
+	kL(n, .12, .01, .055, .04), e.add(n), t.head = n;
+	for (let t of [-1, 1]) $(e, DL(.035, 1.4, .5, 1), J.brass(), .03, .02, t * .05);
+	return AL(e, .15, .1, .95, 1), t;
 }
-var zL = {
-	tortoise: kL,
-	heron: AL,
-	beetle: jL,
-	firefly: NL,
-	crane: PL,
-	hummingbird: FL,
-	rabbit: IL,
-	hedgehog: LL,
-	owl: RL
-}, BL = {
+var HL = {
+	tortoise: ML,
+	heron: NL,
+	beetle: PL,
+	firefly: IL,
+	crane: LL,
+	hummingbird: RL,
+	rabbit: zL,
+	hedgehog: BL,
+	owl: VL
+}, UL = {
 	tortoise: .32,
 	heron: .45,
 	beetle: .6,
@@ -32909,7 +33038,7 @@ var zL = {
 	rabbit: .9,
 	hedgehog: .4,
 	owl: 1.2
-}, VL = class {
+}, WL = class {
 	kind;
 	zone;
 	ok;
@@ -32925,7 +33054,7 @@ var zL = {
 	seed = Math.random() * 100;
 	charging = !1;
 	constructor(e, t, n = () => !0, r) {
-		this.kind = e, this.zone = t, this.ok = n, this.perch = r, this.parts = zL[e](this.body), this.root.add(this.body), this.root.traverse((e) => {
+		this.kind = e, this.zone = t, this.ok = n, this.perch = r, this.parts = HL[e](this.body), this.root.add(this.body), this.root.traverse((e) => {
 			e.isMesh && (e.receiveShadow = !0);
 		});
 		let i = Math.random() * Math.PI * 2, a = Math.random() * t.r * .8;
@@ -32962,7 +33091,7 @@ var zL = {
 				for (; i > Math.PI;) i -= Math.PI * 2;
 				for (; i < -Math.PI;) i += Math.PI * 2;
 				this.heading += i * Math.min(1, e * 3);
-				let s = Math.max(.15, 1 - Math.abs(i)), c = Math.min(r, BL[a] * s * e);
+				let s = Math.max(.15, 1 - Math.abs(i)), c = Math.min(r, UL[a] * s * e);
 				this.pos.x += t / r * c, this.pos.y += n / r * c, this.phase += c * (a === "heron" || a === "crane" ? 4 : a === "rabbit" ? 5 : 14), o = !0;
 			}
 		}
@@ -32971,7 +33100,7 @@ var zL = {
 			let e = Math.cos(r.rotation.y), t = Math.sin(r.rotation.y);
 			c = r.position.x + this.pos.x * e + this.pos.y * t, l = r.position.z - this.pos.x * t + this.pos.y * e;
 		}
-		let u = _N(c, l);
+		let u = vN(c, l);
 		this.perch && !this.charging && Math.sin(t * .05 + this.seed) < .75 && (u = this.perch.y);
 		let d = i.hover;
 		if (a === "owl" && !(this.perch && Math.sin(t * .05 + this.seed) < .75) && (d = 2.4), d && (u += d + Math.sin(t * 2.1 + this.seed) * (a === "hummingbird" ? .06 : .03)), a === "rabbit" && o && (u += Math.abs(Math.sin(this.phase)) * .12), this.root.position.set(this.pos.x, u - (r ? r.position.y : 0), this.pos.y), this.root.rotation.y = this.heading, (a === "beetle" || a === "hummingbird") && (this.body.rotation.z = o ? -.15 : 0), i.legs.forEach((e, t) => {
@@ -32995,7 +33124,7 @@ var zL = {
 		}
 	}
 };
-function HL(e, t, n) {
+function GL(e, t, n) {
 	let r = [
 		["tortoise", {
 			x: -9.5,
@@ -33047,18 +33176,18 @@ function HL(e, t, n) {
 			z: 9,
 			r: 1
 		}]
-	].map(([t, n]) => new VL(t, n, t === "hedgehog" ? (e) => Math.abs(e) < .9 : e));
+	].map(([t, n]) => new WL(t, n, t === "hedgehog" ? (e) => Math.abs(e) < .9 : e));
 	r[r.length - 1].setZone({
 		x: 0,
 		z: 6,
 		r: 9
-	}), r.push(new VL("owl", {
+	}), r.push(new WL("owl", {
 		x: t.x,
 		z: t.z,
 		r: 6
 	}, e, t));
 	for (let [e, t] of ["tortoise", "hedgehog"].entries()) {
-		let i = n[e * 2], a = new VL(t, {
+		let i = n[e * 2], a = new WL(t, {
 			x: i.x,
 			z: i.z,
 			r: 0
@@ -33068,7 +33197,7 @@ function HL(e, t, n) {
 	return r;
 }
 // src/world.ts
-var UL = {
+var KL = {
 	spring: {
 		el: 38,
 		az: 30,
@@ -33173,7 +33302,7 @@ var UL = {
 		farLeaf: 8022616,
 		snow: .85
 	}
-}, WL = {
+}, qL = {
 	el: -3.2,
 	turbidity: 2,
 	rayleigh: 3,
@@ -33186,7 +33315,7 @@ var UL = {
 	fogD: 7e-4,
 	env: .35,
 	exposure: .95
-}, GL = (e) => new cr(e), KL = class {
+}, JL = (e) => new cr(e), YL = class {
 	host;
 	onPlace;
 	renderer;
@@ -33217,7 +33346,7 @@ var UL = {
 	particlePos = null;
 	particleVel = null;
 	fireflyHome = null;
-	lakeMat = Object.assign(wN(0, .05), {
+	lakeMat = Object.assign(TN(0, .05), {
 		roughness: .12,
 		clearcoat: .1,
 		specularIntensity: .3
@@ -33227,8 +33356,8 @@ var UL = {
 	smokePos;
 	theme = null;
 	night = !1;
-	look = { ...UL.spring };
-	want = { ...UL.spring };
+	look = { ...KL.spring };
+	want = { ...KL.spring };
 	blend = 1;
 	envDirty = !0;
 	lightDir = new D(0, 1, 0);
@@ -33269,6 +33398,7 @@ var UL = {
 	};
 	onSelect = () => {};
 	onInfo = () => {};
+	onStopPlacing = () => {};
 	infoTimer = 0;
 	onMove = () => {};
 	constructor(e, t) {
@@ -33277,7 +33407,7 @@ var UL = {
 			powerPreference: "high-performance"
 		}), this.renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1)), this.renderer.toneMapping = 4, this.renderer.toneMappingExposure = .62, this.renderer.shadowMap.enabled = !0, this.renderer.shadowMap.type = 2;
 		let n = this.renderer.domElement;
-		n.className = "ws-world-canvas", n.setAttribute("aria-label", "Your 3D garden. Drag to look around."), e.append(n), this.sky = new sI(), this.sky.scale.setScalar(5e3), this.sky.material.fog = !1, this.scene.add(this.sky), this.envSky = new sI(), this.envSky.scale.setScalar(4e3), this.scene.fog = new di(13293798, 45e-5), this.hemi = new is(14083839, 5925690, 1), this.scene.add(this.hemi), this.sun = new vs(16773856, 3), this.sun.castShadow = !0, this.sun.shadow.mapSize.set(2048, 2048), Object.assign(this.sun.shadow.camera, {
+		n.className = "ws-world-canvas", n.setAttribute("aria-label", "Your 3D garden. Drag to look around."), e.append(n), this.sky = new cI(), this.sky.scale.setScalar(5e3), this.sky.material.fog = !1, this.scene.add(this.sky), this.envSky = new cI(), this.envSky.scale.setScalar(4e3), this.scene.fog = new di(13293798, 45e-5), this.hemi = new is(14083839, 5925690, 1), this.scene.add(this.hemi), this.sun = new vs(16773856, 3), this.sun.castShadow = !0, this.sun.shadow.mapSize.set(2048, 2048), Object.assign(this.sun.shadow.camera, {
 			left: -32,
 			right: 32,
 			top: 32,
@@ -33285,20 +33415,20 @@ var UL = {
 			near: 1,
 			far: 160
 		}), this.sun.shadow.bias = -4e-4, this.sun.shadow.normalBias = .05, this.scene.add(this.sun, this.sun.target);
-		let r = SN();
-		this.ground = r.near, this.scene.add(r.near, r.far, CN());
+		let r = CN();
+		this.ground = r.near, this.scene.add(r.near, r.far, wN());
 		let i = new Wr(new Do(4e3, 4e3), this.lakeMat);
-		i.rotation.x = -Math.PI / 2, i.position.y = KM, i.receiveShadow = !0, this.scene.add(i), this.estate = yL(), this.scene.add(this.estate.group);
-		let a = SI();
+		i.rotation.x = -Math.PI / 2, i.position.y = qM, i.receiveShadow = !0, this.scene.add(i), this.estate = SL(), this.scene.add(this.estate.group);
+		let a = CI();
 		this.bedBlooms = a.blooms, this.scene.add(a.shrubs, a.blooms);
-		let o = wI();
-		this.meadowFlowers = o.wild, this.scene.add(o.leaves, o.wild, EI()), this.roofs = this.estate.home.cutaway, this.attic = this.estate.home.attic;
-		for (let e of DI()) {
-			let t = e.type === "cypress" || e.type === "spruce" || e.type === "yew" ? yI(e.type, e.seed, e.size) : vI(e.type, e.seed, e.size);
-			t.position.set(e.x, _N(e.x, e.z) - .05, e.z), t.rotation.y = e.seed, this.scene.add(t), this.trees.push(t);
+		let o = TI();
+		this.meadowFlowers = o.wild, this.scene.add(o.leaves, o.wild, DI()), this.roofs = this.estate.home.cutaway, this.attic = this.estate.home.attic;
+		for (let e of OI()) {
+			let t = e.type === "cypress" || e.type === "spruce" || e.type === "yew" ? bI(e.type, e.seed, e.size) : yI(e.type, e.seed, e.size);
+			t.position.set(e.x, vN(e.x, e.z) - .05, e.z), t.rotation.y = e.seed, this.scene.add(t), this.trees.push(t);
 		}
-		let s = X, c = GM, l = (e, t) => !(Math.hypot(e, t - 2) > 28 || Math.abs(e - s.x) < s.w / 2 + .8 && t > s.z - s.d / 2 - .8 && t < s.front + 4.2 + .6 || e > WM.x0 - .8 && e < WM.x1 + 1.8 && t > s.z - s.d / 2 - WM.d - .8 && t < s.z - s.d / 2 || Math.abs(e - c.x) < c.w / 2 + .5 && t > c.z - c.d / 2 - .5 && t < c.z + c.d / 2 - 1.2 || Math.hypot(e - tN.x, t - tN.z) < 1.6 || Math.hypot(e - XM.x, t - XM.z) < XM.r || ZM.some((n) => Math.hypot(e - n.x, t - n.z) < 1.6) || rN.some(([n, r, i, a]) => e > n - .2 && e < r + .2 && t > i - .2 && t < a + .2));
-		this.bots = HL((e, t) => l(e, t) && sN(e, t, qM) > .35 && sN(e, t, JM) > .35 && sN(e, t, QM) > 1.4 && lN(e, t) > 4, this.estate.home.perch, this.estate.home.pads);
+		let s = X, c = GM, l = (e, t) => !(Math.hypot(e, t - 2) > 28 || Math.abs(e - s.x) < s.w / 2 + .8 && t > s.z - s.d / 2 - .8 && t < s.front + 4.2 + .6 || e > WM.x0 - .8 && e < WM.x1 + 1.8 && t > s.z - s.d / 2 - WM.d - .8 && t < s.z - s.d / 2 || Math.abs(e - c.x) < c.w / 2 + .5 && t > c.z - c.d / 2 - .5 && t < c.z + c.d / 2 - 1.2 || Math.hypot(e - nN.x, t - nN.z) < 1.6 || Math.hypot(e - ZM.x, t - ZM.z) < ZM.r || QM.some((n) => Math.hypot(e - n.x, t - n.z) < 1.6) || iN.some(([n, r, i, a]) => e > n - .2 && e < r + .2 && t > i - .2 && t < a + .2));
+		this.bots = GL((e, t) => l(e, t) && cN(e, t, JM) > .35 && cN(e, t, YM) > .35 && cN(e, t, $M) > 1.4 && uN(e, t) > 4, this.estate.home.perch, this.estate.home.pads);
 		for (let e of this.bots) this.scene.add(e.root);
 		for (let e of this.estate.lamps.filter((e, t) => t % 2 == 0).slice(0, 4)) {
 			let t = new hs(16761466, 0, 10, 2);
@@ -33350,7 +33480,7 @@ var UL = {
 	}
 	setupPost() {
 		let e = new jj(this.renderer), t = iM(this.scene, this.camera).getTextureNode("output");
-		e.outputNode = t.add(oI(t, .16, .3, 1.15)), this.post = e;
+		e.outputNode = t.add(sI(t, .16, .3, 1.15)), this.post = e;
 	}
 	govern(e) {
 		if (this.frames.push(e), this.frames.length < 90) return;
@@ -33377,7 +33507,7 @@ var UL = {
 		};
 		switch (e.kind) {
 			case "tree":
-				n.add(vI([
+				n.add(yI([
 					"oak",
 					"maple",
 					"cherry",
@@ -33386,12 +33516,12 @@ var UL = {
 				][Math.floor(t() * 5)], Math.floor(t() * 1e3), .7));
 				break;
 			case "pine":
-				n.add(yI(t() < .5 ? "spruce" : "cypress", Math.floor(t() * 1e3), .6));
+				n.add(bI(t() < .5 ? "spruce" : "cypress", Math.floor(t() * 1e3), .6));
 				break;
 			case "flowers": {
 				let e = new BM();
 				e.add(new Mo(1.05, .13, 8, 40), J.stone(), Y(0, .06, 0, Math.PI / 2, 0, 0), 2), e.add(new k(1, 1, .12, 32), J.soil(), Y(0, .05, 0)), n.add(e.build());
-				let i = new Vi(new To(.22, 1), mI, 9), a = new Vi(new To(.07, 1), new Fo({ roughness: .6 }), 36), o = new gn(), s = new cr(), c = [
+				let i = new Vi(new To(.22, 1), hI, 9), a = new Vi(new To(.07, 1), new Fo({ roughness: .6 }), 36), o = new gn(), s = new cr(), c = [
 					13116474,
 					15975375,
 					16116440,
@@ -33431,25 +33561,28 @@ var UL = {
 				break;
 			}
 			case "bench":
-				n.add(cL());
+				n.add(uL());
 				break;
 			case "lamp":
-				n.add(lL());
+				n.add(dL());
 				break;
 			case "birdbath":
-				n.add(_L());
+				n.add(yL());
 				break;
 			case "pond":
-				n.add(vL(Math.floor(t() * 100)));
+				n.add(xL(Math.floor(t() * 100)));
 				break;
 			case "fountain":
-				n.add(uL(.55));
+				n.add(fL(.55));
+				break;
+			case "trampoline":
+				n.add(bL());
 				break;
 			case "cabin":
-				n.add(gL(Math.floor(t() * 100)));
+				n.add(vL(Math.floor(t() * 100)));
 				break;
 			case "waterair":
-				n.add(hL());
+				n.add(_L());
 				break;
 			case "pumpkin": {
 				let e = new Fo({
@@ -33496,7 +33629,7 @@ var UL = {
 				break;
 			}
 			case "bot": {
-				let t = CL(e.variant ?? "")?.id ?? "tortoise", i = new VL(t, {
+				let t = EL(e.variant ?? "")?.id ?? "tortoise", i = new WL(t, {
 					x: 0,
 					z: 0,
 					r: t === "hummingbird" || t === "owl" ? 3.5 : 2.4
@@ -33553,11 +33686,11 @@ var UL = {
 		for (let t of e) {
 			let e = this.objects.get(t.id);
 			if (e) {
-				e.o = t, t.kind !== "cup" && this.moving?.id !== t.id && (e.group.position.set(t.x, _N(t.x, t.z), t.z), e.rot = t.r);
+				e.o = t, t.kind !== "cup" && this.moving?.id !== t.id && (e.group.position.set(t.x, vN(t.x, t.z), t.z), e.rot = t.r);
 				continue;
 			}
 			let n = this.build(t), r = n.group, i = t.kind === "cup";
-			r.position.set(t.x, i ? _N(tN.x, tN.z) + .98 : _N(t.x, t.z), t.z), r.rotation.y = i ? 0 : t.r, r.userData.base = r.scale.x, r.userData.wid = t.id, r.scale.setScalar(.001), this.scene.add(r);
+			r.position.set(t.x, i ? vN(nN.x, nN.z) + .98 : vN(t.x, t.z), t.z), r.rotation.y = i ? 0 : t.r, r.userData.base = r.scale.x, r.userData.wid = t.id, r.scale.setScalar(.001), this.scene.add(r);
 			let a = Date.now() - t.at < 4e3;
 			n.born = a ? performance.now() : performance.now() - 5e3, this.objects.set(t.id, n), this.applyOnly(n), a && this.sparkle(r.position);
 		}
@@ -33583,12 +33716,12 @@ var UL = {
 		this.night = n;
 		let r = !this.theme;
 		this.theme = e, this.want = {
-			...UL[e.id] ?? UL.spring,
-			...n ? WL : {}
-		}, n && (this.want.snow = UL[e.id]?.snow ?? 0), this.blend = t || r ? 1 : 0, (t || r) && (this.look = { ...this.want }), this.applyLook(1);
-		let i = fI[e.id] ?? fI.spring;
-		for (let [e, t] of Object.entries(dI)) t.userData.want = GL(i[e] ?? 5208626);
-		if (t || r) for (let e of Object.values(dI)) e.color.copy(e.userData.want);
+			...KL[e.id] ?? KL.spring,
+			...n ? qL : {}
+		}, n && (this.want.snow = KL[e.id]?.snow ?? 0), this.blend = t || r ? 1 : 0, (t || r) && (this.look = { ...this.want }), this.applyLook(1);
+		let i = pI[e.id] ?? pI.spring;
+		for (let [e, t] of Object.entries(fI)) t.userData.want = JL(i[e] ?? 5208626);
+		if (t || r) for (let e of Object.values(fI)) e.color.copy(e.userData.want);
 		let a = e.world.bare, o = (e) => {
 			let t = e.getObjectByName("leaves"), n = e.userData.type;
 			t && (t.visible = !(a && n !== "conifer" && n !== "shrub"));
@@ -33597,10 +33730,10 @@ var UL = {
 		for (let e of this.objects.values()) e.group.traverse((e) => {
 			e.userData.type && o(e);
 		}), this.applyOnly(e);
-		let s = e.id === "spring" || e.id === "summer", c = n ? GL(e.world.water).multiplyScalar(.55) : GL(e.world.water).lerp(GL(1994676), .6);
-		this.lakeMat.color.copy(c), this.lakeMat.emissive.copy(n ? GL(0) : c.clone().multiplyScalar(.55)), this.meadowFlowers.visible = s, this.bedBlooms.visible = s;
+		let s = e.id === "spring" || e.id === "summer", c = n ? JL(e.world.water).multiplyScalar(.55) : JL(e.world.water).lerp(JL(1994676), .6);
+		this.lakeMat.color.copy(c), this.lakeMat.emissive.copy(n ? JL(0) : c.clone().multiplyScalar(.55)), this.meadowFlowers.visible = s, this.bedBlooms.visible = s;
 		for (let e of this.estate.blooms) e.visible = s;
-		this.estate.umbrella && (this.estate.umbrella.visible = s), FM().emissiveIntensity = n ? 2.4 : e.id === "winter" ? .5 : e.id === "fall" ? .3 : .05, zI().emissiveIntensity = n ? .5 : 0, nL.emissiveIntensity = n ? 3.2 : .15, iL.emissiveIntensity = n ? 2.6 : 1.2, J.accent().emissiveIntensity = n ? 2.4 : 1.2;
+		this.estate.umbrella && (this.estate.umbrella.visible = s), FM().emissiveIntensity = n ? 2.4 : e.id === "winter" ? .5 : e.id === "fall" ? .3 : .05, VI().emissiveIntensity = n ? .5 : 0, iL.emissiveIntensity = n ? 3.2 : .15, oL.emissiveIntensity = n ? 2.6 : 1.2, J.accent().emissiveIntensity = n ? 2.4 : 1.2;
 		for (let e of this.lampLights) e.intensity = n ? 7 : 0;
 		this.makeParticles(e), this.envDirty = !0;
 	}
@@ -33622,14 +33755,14 @@ var UL = {
 				"grassBase",
 				"grassTip",
 				"farLeaf"
-			].includes(r) ? GL(t[r]).lerp(GL(i), e).getHex() : t[r] + (i - t[r]) * e;
+			].includes(r) ? JL(t[r]).lerp(JL(i), e).getHex() : t[r] + (i - t[r]) * e;
 		}
 		let r = this.look, i = pt.degToRad(r.el), a = pt.degToRad(r.az), o = new D(Math.cos(i) * Math.sin(a), Math.sin(i), Math.cos(i) * Math.cos(a));
 		this.sky.sunPosition.value.copy(o), this.sky.turbidity.value = r.turbidity, this.sky.rayleigh.value = r.rayleigh, this.sky.mieCoefficient.value = r.mie, this.sky.mieDirectionalG.value = .82, this.lightDir.copy(this.night ? new D(-.4, .75, -.5).normalize() : o), this.sun.position.copy(this.sun.target.position).addScaledVector(this.lightDir, 70), this.sun.color.setHex(r.sun), this.sun.intensity = Math.max(0, r.sunI), this.hemi.color.setHex(r.hemiSky), this.hemi.groundColor.setHex(r.hemiGround), this.hemi.intensity = r.hemiI;
 		let s = this.scene.fog;
 		s.color.setHex(r.fog), s.density = r.fogD, this.scene.environmentIntensity = r.env, this.renderer.toneMappingExposure = r.exposure;
-		let c = yN;
-		c.lawn.value.setHex(r.lawn), c.lawnDry.value.setHex(r.lawnDry), c.meadow.value.setHex(r.meadow), c.gravel.value.setHex(r.gravel), c.soil.value.setHex(r.soil), c.forest.value.setHex(r.forest), c.snow.value = r.snow, TI.color.setHex(r.farLeaf), this.stars.visible = this.night;
+		let c = bN;
+		c.lawn.value.setHex(r.lawn), c.lawnDry.value.setHex(r.lawnDry), c.meadow.value.setHex(r.meadow), c.gravel.value.setHex(r.gravel), c.soil.value.setHex(r.soil), c.forest.value.setHex(r.forest), c.snow.value = r.snow, EI.color.setHex(r.farLeaf), this.stars.visible = this.night;
 	}
 	makeParticles(e) {
 		this.particles && (this.scene.remove(this.particles), this.particles.material.dispose());
@@ -33641,7 +33774,7 @@ var UL = {
 		this.fireflyHome = o.length ? new Float32Array(n * 3) : null;
 		for (let e = 0; e < n; e++) {
 			if (this.fireflyHome) {
-				let t = o[Math.floor(Math.random() * o.length)].position, n = Math.random() * Math.PI * 2, i = 1 + Math.random() * 4.5, a = t.x + Math.cos(n) * i, s = t.z + Math.sin(n) * i, c = _N(a, s) + .4 + Math.random() * 2.6;
+				let t = o[Math.floor(Math.random() * o.length)].position, n = Math.random() * Math.PI * 2, i = 1 + Math.random() * 4.5, a = t.x + Math.cos(n) * i, s = t.z + Math.sin(n) * i, c = vN(a, s) + .4 + Math.random() * 2.6;
 				this.fireflyHome.set([
 					a,
 					c,
@@ -33680,10 +33813,10 @@ var UL = {
 	};
 	move = (e) => {
 		if (this.moving && this.moving.pid === e.pointerId) {
-			let t = this.hit(e, !0);
+			let t = this.hit(e);
 			if (t) {
-				let e = t.x + this.moving.dx, n = t.z + this.moving.dz, r = Math.hypot(e, n);
-				r > 26 && (e *= 26 / r, n *= 26 / r), this.objects.get(this.moving.id)?.group.position.set(e, _N(e, n), n);
+				let e = Math.max(-118, Math.min(118, t.x + this.moving.dx)), n = Math.max(-118, Math.min(118, t.z + this.moving.dz));
+				this.objects.get(this.moving.id)?.group.position.set(e, vN(e, n), n);
 			}
 			this.lastInput = performance.now();
 		} else {
@@ -33693,7 +33826,7 @@ var UL = {
 			}
 			if (this.placing) {
 				let t = this.hit(e);
-				this.ghost.visible = !!t, t && this.ghost.position.set(t.x, _N(t.x, t.z) + .06, t.z);
+				this.ghost.visible = !!t, t && this.ghost.position.set(t.x, vN(t.x, t.z) + .06, t.z);
 			}
 		}
 	};
@@ -33708,8 +33841,13 @@ var UL = {
 		}
 		let t = this.drag;
 		if (this.drag = null, t && t.moved < 8 && this.placing) {
-			let t = this.hit(e);
-			t && this.onPlace(t.x, t.z);
+			let t = this.pick(e);
+			if (t && this.objects.get(t)?.o.kind === this.placing) {
+				this.onStopPlacing();
+				return;
+			}
+			let n = this.hit(e);
+			n && this.onPlace(n.x, n.z, e.metaKey || e.ctrlKey);
 		} else if (t && t.moved < 8) {
 			let t = this.pick(e), n = t ?? "ground", r = performance.now();
 			if (clearTimeout(this.infoTimer), n === this.tap.key && r - this.tap.at < 450) this.select(t), this.tap = {
@@ -33734,9 +33872,9 @@ var UL = {
 		this.pointer.set((e.clientX - t.left) / t.width * 2 - 1, -((e.clientY - t.top) / t.height) * 2 + 1), this.ray.setFromCamera(this.pointer, this.camera);
 		let n = [...this.objects.values()].filter((e) => !e.dying && e.o.kind !== "cup").map((e) => e.group);
 		for (let e of this.ray.intersectObjects(n, !0)) {
-			let t = e.object;
-			for (; t && !t.userData.wid;) t = t.parent;
-			if (t) return t.userData.wid;
+			let t = e.object, n = !0;
+			for (; t && !t.userData.wid;) n &&= t.visible, t = t.parent;
+			if (t && n && t.visible) return t.userData.wid;
 		}
 		return null;
 	}
@@ -33758,14 +33896,14 @@ var UL = {
 	wheel = (e) => {
 		e.preventDefault(), this.goal.radius = Math.max(9, Math.min(95, this.goal.radius * (1 + Math.sign(e.deltaY) * .08))), this.lastInput = performance.now();
 	};
-	hit(e, t = !1) {
-		let n = this.renderer.domElement.getBoundingClientRect();
-		this.pointer.set((e.clientX - n.left) / n.width * 2 - 1, -((e.clientY - n.top) / n.height) * 2 + 1), this.ray.setFromCamera(this.pointer, this.camera);
-		let r = this.ray.intersectObject(this.ground)[0];
-		return !r || !t && Math.hypot(r.point.x, r.point.z) > 26 ? null : {
-			x: r.point.x,
-			z: r.point.z
-		};
+	hit(e) {
+		let t = this.renderer.domElement.getBoundingClientRect();
+		this.pointer.set((e.clientX - t.left) / t.width * 2 - 1, -((e.clientY - t.top) / t.height) * 2 + 1), this.ray.setFromCamera(this.pointer, this.camera);
+		let n = this.ray.intersectObject(this.ground)[0];
+		return n ? {
+			x: n.point.x,
+			z: n.point.z
+		} : null;
 	}
 	setPlacing(e) {
 		e && this.selected && this.select(null), this.placing = e, this.ghost.visible = !1, this.renderer.domElement.style.cursor = e ? "copy" : "grab";
@@ -33808,10 +33946,10 @@ var UL = {
 		let e = Math.min(.05, this.clock.getDelta()), t = performance.now(), n = t / 1e3;
 		if (this.blend < 1) {
 			this.blend = Math.min(1, this.blend + e * .9), this.applyLook(.08);
-			for (let e of Object.values(dI)) e.userData.want && e.color.lerp(e.userData.want, .08);
+			for (let e of Object.values(fI)) e.userData.want && e.color.lerp(e.userData.want, .08);
 			if (this.blend >= 1) {
 				this.look = { ...this.want }, this.applyLook(1);
-				for (let e of Object.values(dI)) e.userData.want && e.color.copy(e.userData.want);
+				for (let e of Object.values(fI)) e.userData.want && e.color.copy(e.userData.want);
 				this.envDirty = !0;
 			}
 		}
@@ -33824,7 +33962,7 @@ var UL = {
 		}
 		let r = this.orbit, i = 1 - .02 ** e;
 		r.theta += (this.goal.theta - r.theta) * i, r.phi += (this.goal.phi - r.phi) * i, r.radius += (this.goal.radius - r.radius) * i, r.tx += (this.goal.tx - r.tx) * i, r.tz += (this.goal.tz - r.tz) * i;
-		let a = r.tx + r.radius * Math.sin(r.phi) * Math.sin(r.theta), o = r.tz + r.radius * Math.sin(r.phi) * Math.cos(r.theta), s = Math.max(r.ty + r.radius * Math.cos(r.phi), _N(a, o) + 1.6);
+		let a = r.tx + r.radius * Math.sin(r.phi) * Math.sin(r.theta), o = r.tz + r.radius * Math.sin(r.phi) * Math.cos(r.theta), s = Math.max(r.ty + r.radius * Math.cos(r.phi), vN(a, o) + 1.6);
 		this.camera.position.set(a, s, o), this.camera.lookAt(r.tx, r.ty, r.tz);
 		let c = Math.hypot(a - X.x, o - X.z) - 4, l = this.forceCut ?? (Math.hypot(r.tx - X.x, r.tz - X.z) < 9 ? r.radius < 11 || c < 6 ? 2 : +(r.radius < 16 || c < 10) : 0);
 		if (l !== this.cut) {
@@ -33908,9 +34046,9 @@ var UL = {
 			Array.isArray(n) ? n.forEach((e) => e.dispose()) : n?.dispose();
 		}), this.envRT?.dispose(), this.pmrem?.dispose(), this.renderer.dispose(), this.renderer.domElement.remove();
 	}
-}, qL = "#c9a663", JL = "#273935", YL = `
-.wsc-logo-btn { flex: none; display: grid; place-items: center; padding: 0; border: 1px solid #ffffff30; border-radius: 7px; background: ${JL}; cursor: pointer; overflow: hidden; line-height: 0; transition: border-color .15s, transform .15s; }
-.wsc-logo-btn:hover, .wsc-logo-btn:focus-visible { border-color: ${qL}; outline: none; transform: scale(1.04); }
+}, XL = "#c9a663", ZL = "#273935", QL = `
+.wsc-logo-btn { flex: none; display: grid; place-items: center; padding: 0; border: 1px solid #ffffff30; border-radius: 7px; background: ${ZL}; cursor: pointer; overflow: hidden; line-height: 0; transition: border-color .15s, transform .15s; }
+.wsc-logo-btn:hover, .wsc-logo-btn:focus-visible { border-color: ${XL}; outline: none; transform: scale(1.04); }
 .wsc-logo-btn img { display: block; width: auto; max-width: none; }
 .wsc-small img { height: 26px; }
 .wsc-badge { position: absolute; z-index: 6; border-radius: 12px; box-shadow: 0 6px 18px -8px #000c; opacity: .92; }
@@ -33918,7 +34056,7 @@ var UL = {
 .wsc-badge:hover, .wsc-badge:focus-visible { opacity: 1; }
 .wsc-pop { position: fixed; inset: 0; z-index: 2147483600; display: grid; place-items: center; padding: 16px; background: #0b120fa8; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: wsc-in .2s ease-out; }
 @keyframes wsc-in { from { opacity: 0; } }
-.wsc-card { position: relative; width: min(440px, 100%); max-height: 100%; overflow: auto; box-sizing: border-box; padding: 30px 34px 28px; border: 1px solid ${qL}55; border-radius: 22px; background: radial-gradient(90% 55% at 50% 118%, #bb975826, transparent 70%), ${JL}; color: #eef1ec; text-align: center; font: 400 15px/1.5 "Avenir Next", "Segoe UI", system-ui, sans-serif; box-shadow: 0 30px 70px -20px #000e, inset 0 1px 0 #ffffff14; animation: wsc-up .25s ease-out; }
+.wsc-card { position: relative; width: min(440px, 100%); max-height: 100%; overflow: auto; box-sizing: border-box; padding: 30px 34px 28px; border: 1px solid ${XL}55; border-radius: 22px; background: radial-gradient(90% 55% at 50% 118%, #bb975826, transparent 70%), ${ZL}; color: #eef1ec; text-align: center; font: 400 15px/1.5 "Avenir Next", "Segoe UI", system-ui, sans-serif; box-shadow: 0 30px 70px -20px #000e, inset 0 1px 0 #ffffff14; animation: wsc-up .25s ease-out; }
 @keyframes wsc-up { from { transform: translateY(12px) scale(.98); } }
 .wsc-card * { box-sizing: border-box; }
 .wsc-x { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: #ffffff12; color: #eef1ec; font: 20px/1 system-ui, sans-serif; cursor: pointer; }
@@ -33926,34 +34064,34 @@ var UL = {
 .wsc-card a.wsc-big { display: block; width: min(320px, 100%); margin: 0 auto; border: 0; border-radius: 12px; outline: none; }
 .wsc-card a.wsc-big:focus-visible { outline: 1px solid #c9a66388; outline-offset: 4px; }
 .wsc-big img { display: block; width: 100%; height: auto; }
-.wsc-intro { margin: 14px 0 0; padding-bottom: 18px; border-bottom: 1px solid ${qL}44; font-size: 15px; color: #d9e2dd; }
+.wsc-intro { margin: 14px 0 0; padding-bottom: 18px; border-bottom: 1px solid ${XL}44; font-size: 15px; color: #d9e2dd; }
 .wsc-person { margin: 18px 0 0; font: 400 25px/1.2 Georgia, "Times New Roman", serif; letter-spacing: .02em; color: #fff; }
 .wsc-role { margin: 5px 0 14px; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #a9bbb3; }
 /* The E and P lines: left-aligned with each other, the two as a block centered on the card */
 .wsc-lines { width: fit-content; margin: 0 auto; text-align: left; }
 .wsc-line { margin: 4px 0 0; font-size: 15px; color: #eef1ec; }
-.wsc-line b { display: inline-block; width: 1.4em; color: ${qL}; font-weight: 800; }
-.wsc-line i { padding: 0 .45em; font-style: normal; color: ${qL}aa; }
+.wsc-line b { display: inline-block; width: 1.4em; color: ${XL}; font-weight: 800; }
+.wsc-line i { padding: 0 .45em; font-style: normal; color: ${XL}aa; }
 .wsc-card a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
-.wsc-card a:hover, .wsc-card a:focus-visible { border-bottom-color: ${qL}; outline: none; }
-.wsc-motto { margin: 18px 0 0; font: italic 400 17px/1.3 Georgia, "Times New Roman", serif; letter-spacing: .01em; color: ${qL}; }
-`, XL = (e) => e.replace(/[&<>"']/g, (e) => `&#${e.charCodeAt(0)};`);
-function ZL(e) {
-	let t = e.site ? `<a href="${XL(e.link)}" target="_blank" rel="noopener">${XL(e.site)}</a>` : "", n = e.phone ? `<a href="tel:${XL(e.phone.replace(/[^\d+]/g, ""))}">${XL(e.phone)}</a>` : "";
-	return `<button type="button" class="wsc-x" aria-label="Close">×</button><a class="wsc-big" href="${XL(e.link)}" target="_blank" rel="noopener" title="${XL(e.name)}: ${XL(e.link.replace(/^https?:\/\//, ""))}"><img src="${e.logo}" alt="${XL(e.name)}"></a>` + (e.intro ? `<p class="wsc-intro">${XL(e.intro)}</p>` : "") + (e.person ? `<p class="wsc-person">${XL(e.person)}</p>` : "") + (e.role ? `<p class="wsc-role">${XL(e.role)}</p>` : "") + (e.email || n || t ? "<div class=\"wsc-lines\">" + (e.email ? `<p class="wsc-line"><b>E</b><a href="mailto:${XL(e.email)}">${XL(e.email)}</a></p>` : "") + (n || t ? `<p class="wsc-line"><b>P</b>${[n, t].filter(Boolean).join("<i>·</i>")}</p>` : "") + "</div>" : "") + (e.motto ? `<p class="wsc-motto">${XL(e.motto)}</p>` : "");
+.wsc-card a:hover, .wsc-card a:focus-visible { border-bottom-color: ${XL}; outline: none; }
+.wsc-motto { margin: 18px 0 0; font: italic 400 17px/1.3 Georgia, "Times New Roman", serif; letter-spacing: .01em; color: ${XL}; }
+`, $L = (e) => e.replace(/[&<>"']/g, (e) => `&#${e.charCodeAt(0)};`);
+function eR(e) {
+	let t = e.site ? `<a href="${$L(e.link)}" target="_blank" rel="noopener">${$L(e.site)}</a>` : "", n = e.phone ? `<a href="tel:${$L(e.phone.replace(/[^\d+]/g, ""))}">${$L(e.phone)}</a>` : "";
+	return `<button type="button" class="wsc-x" aria-label="Close">×</button><a class="wsc-big" href="${$L(e.link)}" target="_blank" rel="noopener" title="${$L(e.name)}: ${$L(e.link.replace(/^https?:\/\//, ""))}"><img src="${e.logo}" alt="${$L(e.name)}"></a>` + (e.intro ? `<p class="wsc-intro">${$L(e.intro)}</p>` : "") + (e.person ? `<p class="wsc-person">${$L(e.person)}</p>` : "") + (e.role ? `<p class="wsc-role">${$L(e.role)}</p>` : "") + (e.email || n || t ? "<div class=\"wsc-lines\">" + (e.email ? `<p class="wsc-line"><b>E</b><a href="mailto:${$L(e.email)}">${$L(e.email)}</a></p>` : "") + (n || t ? `<p class="wsc-line"><b>P</b>${[n, t].filter(Boolean).join("<i>·</i>")}</p>` : "") + "</div>" : "") + (e.motto ? `<p class="wsc-motto">${$L(e.motto)}</p>` : "");
 }
-function QL(e) {
+function tR(e) {
 	let t = e.getRootNode(), n = t instanceof Document ? t.head : t;
 	if (!n || n.querySelector?.("style[data-wsc]")) return;
 	let r = (e.ownerDocument ?? document).createElement("style");
-	r.dataset.wsc = "", r.textContent = YL, n.append(r);
+	r.dataset.wsc = "", r.textContent = QL, n.append(r);
 }
-function $L(e, t, n) {
-	QL(t);
+function nR(e, t, n) {
+	tR(t);
 	let r = t.ownerDocument, i = r.defaultView ?? window;
 	t.querySelector(".wsc-pop")?.remove();
 	let a = r.createElement("div"), o = r.createElement("div");
-	a.className = "wsc-pop", o.className = "wsc-card", o.setAttribute("role", "dialog"), o.setAttribute("aria-modal", "true"), o.setAttribute("aria-label", e.name), o.innerHTML = ZL(e), a.append(o);
+	a.className = "wsc-pop", o.className = "wsc-card", o.setAttribute("role", "dialog"), o.setAttribute("aria-modal", "true"), o.setAttribute("aria-label", e.name), o.innerHTML = eR(e), a.append(o);
 	let s = () => {
 		a.remove(), i.removeEventListener("keydown", c, !0), n?.focus?.();
 	}, c = (e) => {
@@ -33964,8 +34102,8 @@ function $L(e, t, n) {
 	}), o.querySelector(".wsc-x").addEventListener("click", s), t.append(a), o.querySelector(".wsc-big")?.focus();
 }
 // src/episodes.tsx
-var eR = "worldseasons-spring.episode";
-function tR(e) {
+var rR = "worldseasons-spring.episode";
+function iR(e) {
 	try {
 		let t = new URLSearchParams(location.hash.slice(1)), n = t.get("scene");
 		return n && e.worlds[n] ? {
@@ -33977,7 +34115,7 @@ function tR(e) {
 		return null;
 	}
 }
-function nR(e) {
+function aR(e) {
 	try {
 		let t = new URLSearchParams(location.hash.slice(1));
 		e ? t.set("scene", e.world) : t.delete("scene"), e?.tour ? t.set("tour", "1") : t.delete("tour");
@@ -33985,14 +34123,14 @@ function nR(e) {
 		n !== location.hash.slice(1) && history.replaceState(history.state, "", n ? `#${n}` : location.pathname + location.search);
 	} catch {}
 }
-function rR(e) {
+function oR(e) {
 	try {
-		let t = localStorage.getItem(eR);
+		let t = localStorage.getItem(rR);
 		if (t && e.worlds[t]) return t;
 	} catch {}
 	return e.order[0];
 }
-function iR(e) {
+function sR(e) {
 	let t = e.closest(".ws-root");
 	if (!t) return null;
 	let n = e.getBoundingClientRect(), r = (e) => {
@@ -34008,7 +34146,7 @@ function iR(e) {
 	for (let e in d) d[e] = Math.round(d[e]);
 	return d;
 }
-function aR({ spring: e, trip: t, onTrip: n, onHome: r, onFly: i, onPanel: a, flyAsk: o }) {
+function cR({ spring: e, trip: t, onTrip: n, onHome: r, onFly: i, onPanel: a, flyAsk: o }) {
 	let s = Z.useRef(null), c = Z.useRef(r);
 	c.current = r;
 	let [l, u] = Z.useState(null);
@@ -34024,12 +34162,12 @@ function aR({ spring: e, trip: t, onTrip: n, onHome: r, onFly: i, onPanel: a, fl
 			html: l
 		}), i("none"), a(!1);
 		try {
-			localStorage.setItem(eR, t.world);
+			localStorage.setItem(rR, t.world);
 		} catch {}
 		return () => n.forEach((e) => URL.revokeObjectURL(e));
 	}, [t]);
 	let d = Z.useRef(""), f = Z.useCallback((e = !1) => {
-		let t = s.current, n = t && iR(t);
+		let t = s.current, n = t && sR(t);
 		if (!t || !n) return;
 		let r = JSON.stringify(n);
 		(e || r !== d.current) && (d.current = r, t.contentWindow?.postMessage({ wsLayout: n }, "*"));
@@ -34061,7 +34199,7 @@ function aR({ spring: e, trip: t, onTrip: n, onHome: r, onFly: i, onPanel: a, fl
 			let r = t.data ?? {};
 			r.wsReady && f(!0);
 			let o = r.wsCreator ? e.creators?.creators[r.wsCreator] : void 0;
-			o && s.current ? $L(o, s.current.closest(".ws-root") ?? document.body, s.current) : r.wsHome ? c.current() : (r.wsFly && i(r.wsFly), typeof r.wsPanel == "boolean" && a(r.wsPanel), r.buzzWorld && e.worlds[r.buzzWorld] && n({
+			o && s.current ? nR(o, s.current.closest(".ws-root") ?? document.body, s.current) : r.wsHome ? c.current() : (r.wsFly && i(r.wsFly), typeof r.wsPanel == "boolean" && a(r.wsPanel), r.buzzWorld && e.worlds[r.buzzWorld] && n({
 				world: r.buzzWorld,
 				from: r.goalsFrom && e.worlds[r.goalsFrom] ? r.goalsFrom : null,
 				tour: !!r.goalsTour
@@ -34082,22 +34220,22 @@ function aR({ spring: e, trip: t, onTrip: n, onHome: r, onFly: i, onPanel: a, fl
 		}
 	}) : null;
 }
-var oR = {
+var lR = {
 	episodes: "Episodes",
 	interaction: "Interaction",
 	goals: "Goals"
-}, sR = "worldseasons-spring.episodes-tab";
-function cR({ spring: e, tools: t, at: n, onPick: r, onHome: i, onClose: a }) {
+}, uR = "worldseasons-spring.episodes-tab";
+function dR({ spring: e, tools: t, at: n, onPick: r, onHome: i, onClose: a }) {
 	let o = Z.useRef(null), [s, c] = Z.useState(() => {
 		try {
-			let e = sessionStorage.getItem(sR);
-			if (e && e in oR) return e;
+			let e = sessionStorage.getItem(uR);
+			if (e && e in lR) return e;
 		} catch {}
 		return "episodes";
 	}), l = (e) => {
 		c(e);
 		try {
-			sessionStorage.setItem(sR, e);
+			sessionStorage.setItem(uR, e);
 		} catch {}
 	};
 	return Z.useEffect(() => {
@@ -34106,7 +34244,7 @@ function cR({ spring: e, tools: t, at: n, onPick: r, onHome: i, onClose: a }) {
 		}, t = (e) => {
 			e.key === "Escape" && a();
 		};
-		return document.addEventListener("pointerdown", e), document.addEventListener("keydown", t), o.current?.querySelector("[role=tab][aria-selected=true]")?.focus(), o.current && QL(o.current), () => {
+		return document.addEventListener("pointerdown", e), document.addEventListener("keydown", t), o.current?.querySelector("[role=tab][aria-selected=true]")?.focus(), o.current && tR(o.current), () => {
 			document.removeEventListener("pointerdown", e), document.removeEventListener("keydown", t);
 		};
 	}, []), /* @__PURE__ */ Z.createElement("div", {
@@ -34128,10 +34266,10 @@ function cR({ spring: e, tools: t, at: n, onPick: r, onHome: i, onClose: a }) {
 		role: "tablist",
 		"aria-label": "Episodes, interaction and goals",
 		onKeyDown: (e) => {
-			let t = Object.keys(oR), n = t.indexOf(s), r = e.key === "ArrowRight" ? t[(n + 1) % t.length] : e.key === "ArrowLeft" ? t[(n + t.length - 1) % t.length] : e.key === "Home" ? t[0] : e.key === "End" ? t[t.length - 1] : null;
+			let t = Object.keys(lR), n = t.indexOf(s), r = e.key === "ArrowRight" ? t[(n + 1) % t.length] : e.key === "ArrowLeft" ? t[(n + t.length - 1) % t.length] : e.key === "Home" ? t[0] : e.key === "End" ? t[t.length - 1] : null;
 			r && (e.preventDefault(), l(r), o.current?.querySelector(`#ws-tab-${r}`)?.focus());
 		}
-	}, Object.entries(oR).map(([e, t]) => /* @__PURE__ */ Z.createElement("button", {
+	}, Object.entries(lR).map(([e, t]) => /* @__PURE__ */ Z.createElement("button", {
 		key: e,
 		type: "button",
 		role: "tab",
@@ -34160,16 +34298,16 @@ function cR({ spring: e, tools: t, at: n, onPick: r, onHome: i, onClose: a }) {
 		className: "ws-episodes-side",
 		role: "tabpanel",
 		"aria-labelledby": `ws-tab-${s}`
-	}, s === "episodes" && /* @__PURE__ */ Z.createElement(lR, {
+	}, s === "episodes" && /* @__PURE__ */ Z.createElement(fR, {
 		spring: e,
 		onPick: r,
 		onHome: i
-	}), s === "interaction" && /* @__PURE__ */ Z.createElement(fR, { tools: t }), s === "goals" && /* @__PURE__ */ Z.createElement(CR, {
+	}), s === "interaction" && /* @__PURE__ */ Z.createElement(hR, { tools: t }), s === "goals" && /* @__PURE__ */ Z.createElement(ER, {
 		spring: e,
 		onPick: r
 	})));
 }
-function lR({ spring: e, onPick: t, onHome: n }) {
+function fR({ spring: e, onPick: t, onHome: n }) {
 	return /* @__PURE__ */ Z.createElement(Z.Fragment, null, /* @__PURE__ */ Z.createElement("p", { className: "ws-episodes-hint" }, "Each episode is a world for one of the goals. Pick one to go there."), /* @__PURE__ */ Z.createElement("ol", null, /* @__PURE__ */ Z.createElement("li", null, /* @__PURE__ */ Z.createElement("button", {
 		type: "button",
 		className: "ws-episode-pick",
@@ -34210,7 +34348,7 @@ function lR({ spring: e, onPick: t, onHome: n }) {
 			className: "wsc-logo-btn wsc-small",
 			title: `${a.name}: who made this scene`,
 			"aria-label": `${a.name}: who made this scene`,
-			onClick: (e) => $L(a, e.currentTarget.closest(".ws-root") ?? document.body, e.currentTarget)
+			onClick: (e) => nR(a, e.currentTarget.closest(".ws-root") ?? document.body, e.currentTarget)
 		}, /* @__PURE__ */ Z.createElement("img", {
 			src: a.logo,
 			alt: ""
@@ -34225,15 +34363,15 @@ function lR({ spring: e, onPick: t, onHome: n }) {
 		})
 	}, "▶ Tour all episodes"));
 }
-var uR = (e) => e.charAt(0).toUpperCase() + e.slice(1), dR = (e) => uR(String(e).replace(/[-_]/g, " "));
-function fR({ tools: e }) {
-	return /* @__PURE__ */ Z.createElement(Z.Fragment, null, /* @__PURE__ */ Z.createElement("p", { className: "ws-episodes-hint" }, "Claude and the crew can run these too: ask by voice, or type it to the crew."), e.defs.map((t) => /* @__PURE__ */ Z.createElement(pR, {
+var pR = (e) => e.charAt(0).toUpperCase() + e.slice(1), mR = (e) => pR(String(e).replace(/[-_]/g, " "));
+function hR({ tools: e }) {
+	return /* @__PURE__ */ Z.createElement(Z.Fragment, null, /* @__PURE__ */ Z.createElement("p", { className: "ws-episodes-hint" }, "Claude and the crew can run these too: ask by voice, or type it to the crew."), e.defs.map((t) => /* @__PURE__ */ Z.createElement(gR, {
 		key: t.name,
 		tools: e,
 		def: t
 	})));
 }
-function pR({ tools: e, def: t }) {
+function gR({ tools: e, def: t }) {
 	let [n, r] = Z.useState(null), i = async (n) => {
 		try {
 			r({
@@ -34247,7 +34385,7 @@ function pR({ tools: e, def: t }) {
 			});
 		}
 	}, a = t.inputSchema;
-	return /* @__PURE__ */ Z.createElement("article", { className: "ws-command" }, /* @__PURE__ */ Z.createElement("h3", null, /* @__PURE__ */ Z.createElement("span", { "aria-hidden": "true" }, t.icon), " ", t.title, " ", /* @__PURE__ */ Z.createElement("code", null, t.name)), /* @__PURE__ */ Z.createElement("div", { className: "ws-command-run" }, /* @__PURE__ */ Z.createElement(mR, {
+	return /* @__PURE__ */ Z.createElement("article", { className: "ws-command" }, /* @__PURE__ */ Z.createElement("h3", null, /* @__PURE__ */ Z.createElement("span", { "aria-hidden": "true" }, t.icon), " ", t.title, " ", /* @__PURE__ */ Z.createElement("code", null, t.name)), /* @__PURE__ */ Z.createElement("div", { className: "ws-command-run" }, /* @__PURE__ */ Z.createElement(_R, {
 		schema: a,
 		run: i
 	})), n && /* @__PURE__ */ Z.createElement("p", {
@@ -34255,7 +34393,7 @@ function pR({ tools: e, def: t }) {
 		role: "status"
 	}, n.text), /* @__PURE__ */ Z.createElement("details", null, /* @__PURE__ */ Z.createElement("summary", null, "About"), /* @__PURE__ */ Z.createElement("p", null, t.description)));
 }
-function mR({ schema: e, run: t }) {
+function _R({ schema: e, run: t }) {
 	let n = Object.entries(e.properties ?? {}), r = e.required ?? [], [i, a] = Z.useState({}), [o, s] = Z.useState(() => {
 		let e = n[0]?.[1];
 		return e && e.type === "number" && e.minimum != null && e.maximum != null ? String(e.default ?? (e.minimum + e.maximum) / 2) : "";
@@ -34266,7 +34404,7 @@ function mR({ schema: e, run: t }) {
 			key: String(n),
 			type: "button",
 			onClick: () => t({ [e]: n })
-		}, dR(n))));
+		}, mR(n))));
 		if (r.type === "boolean") return /* @__PURE__ */ Z.createElement(Z.Fragment, null, /* @__PURE__ */ Z.createElement("button", {
 			type: "button",
 			onClick: () => t({ [e]: !0 })
@@ -34295,7 +34433,7 @@ function mR({ schema: e, run: t }) {
 			...n,
 			[e]: t
 		}));
-		return /* @__PURE__ */ Z.createElement("label", { key: e }, dR(e), " ", n ? /* @__PURE__ */ Z.createElement("select", {
+		return /* @__PURE__ */ Z.createElement("label", { key: e }, mR(e), " ", n ? /* @__PURE__ */ Z.createElement("select", {
 			value: i[e] ?? c(e, t),
 			onChange: (e) => o(e.target.value)
 		}, !r.includes(e) && /* @__PURE__ */ Z.createElement("option", { value: "" }), n.map((e) => /* @__PURE__ */ Z.createElement("option", {
@@ -34321,7 +34459,7 @@ function mR({ schema: e, run: t }) {
 		}
 	}, "Run"));
 }
-var hR = {
+var vR = {
 	bladerunner: "Blade Runner",
 	primaries: "Primaries",
 	utopia: "Utopia",
@@ -34329,7 +34467,7 @@ var hR = {
 	blueprint: "Blueprint",
 	goldenhour: "Golden Hour",
 	letterpress: "Letterpress"
-}, gR = "goals.world_style", _R = "goals.world_numbers", vR = "goals.world_checked", yR = {
+}, yR = "goals.world_style", bR = "goals.world_numbers", xR = "goals.world_checked", SR = {
 	"": {
 		label: "All Goals",
 		title: "Show all the goals",
@@ -34346,38 +34484,38 @@ var hR = {
 		next: ""
 	}
 };
-function bR(e, t) {
+function CR(e, t) {
 	try {
 		return JSON.parse(localStorage.getItem(e) || "null") ?? t;
 	} catch {
 		return t;
 	}
 }
-function xR(e, t) {
+function wR(e, t) {
 	try {
 		localStorage.setItem(e, JSON.stringify(t));
 	} catch {}
 	document.dispatchEvent(new CustomEvent("goals-world:changed"));
 }
-var SR = () => {
-	let e = bR(vR, []);
+var TR = () => {
+	let e = CR(xR, []);
 	return Array.isArray(e) ? e.filter((e) => typeof e == "string") : [];
 };
-function CR({ spring: e, onPick: t }) {
+function ER({ spring: e, onPick: t }) {
 	let [n, r] = Z.useState("grid"), [, i] = Z.useState(0);
 	Z.useEffect(() => {
 		let e = () => i((e) => e + 1), t = (t) => {
 			(t.key === null || [
-				gR,
-				_R,
-				vR
+				yR,
+				bR,
+				xR
 			].includes(t.key)) && e();
 		};
 		return document.addEventListener("goals-world:changed", e), window.addEventListener("storage", t), () => {
 			document.removeEventListener("goals-world:changed", e), window.removeEventListener("storage", t);
 		};
 	}, []);
-	let a = SR(), o = bR(gR, ""), s = !!bR(_R, !1), c = Object.hasOwn(hR, o) ? o : Object.keys(hR)[0], l = e.goals.filter((e) => n || a.includes(e.key)), u = e.goals.find((e) => e.story && a.includes(e.key))?.story ?? e.order[0], d = (n) => {
+	let a = TR(), o = CR(yR, ""), s = !!CR(bR, !1), c = Object.hasOwn(vR, o) ? o : Object.keys(vR)[0], l = e.goals.filter((e) => n || a.includes(e.key)), u = e.goals.find((e) => e.story && a.includes(e.key))?.story ?? e.order[0], d = (n) => {
 		n.story ? t({
 			world: n.story,
 			from: null,
@@ -34385,7 +34523,7 @@ function CR({ spring: e, onPick: t }) {
 		}) : window.open(`${e.site}/project/goals/world/${n.key}/`, "_blank", "noopener");
 	}, f = (e, t) => {
 		let n = a.filter((t) => t !== e);
-		xR(vR, t ? [...n, e] : n);
+		wR(xR, t ? [...n, e] : n);
 	}, p = [
 		"goals-world",
 		n === "grid" && "goals-world-rows",
@@ -34399,25 +34537,25 @@ function CR({ spring: e, onPick: t }) {
 	}, /* @__PURE__ */ Z.createElement("div", { className: "goals-world-head" }, /* @__PURE__ */ Z.createElement("label", { className: "goals-world-style" }, /* @__PURE__ */ Z.createElement("span", { className: "goals-sr" }, "Style"), /* @__PURE__ */ Z.createElement("select", {
 		value: a.length ? c : "",
 		onChange: (e) => {
-			xR(gR, e.target.value), !a.length && !n && r("grid");
+			wR(yR, e.target.value), !a.length && !n && r("grid");
 		}
 	}, /* @__PURE__ */ Z.createElement("option", {
 		value: "",
 		hidden: !0
-	}, "Choose your goals..."), Object.entries(hR).map(([e, t]) => /* @__PURE__ */ Z.createElement("option", {
+	}, "Choose your goals..."), Object.entries(vR).map(([e, t]) => /* @__PURE__ */ Z.createElement("option", {
 		key: e,
 		value: e
 	}, t)))), /* @__PURE__ */ Z.createElement("button", {
 		type: "button",
 		className: "goals-view",
 		"aria-pressed": !!n,
-		title: yR[n].title,
-		onClick: () => r(yR[n].next)
-	}, yR[n].label), /* @__PURE__ */ Z.createElement("button", {
+		title: SR[n].title,
+		onClick: () => r(SR[n].next)
+	}, SR[n].label), /* @__PURE__ */ Z.createElement("button", {
 		type: "button",
 		className: "goals-view",
 		"aria-pressed": s,
-		onClick: () => xR(_R, !s)
+		onClick: () => wR(bR, !s)
 	}, "Numbers"), a.length > 0 && /* @__PURE__ */ Z.createElement("a", {
 		className: "goals-view goals-world-go",
 		href: "#",
@@ -34458,7 +34596,7 @@ function CR({ spring: e, onPick: t }) {
 	}))))));
 }
 // src/app.tsx
-var wR = {
+var DR = {
 	spring: [
 		"🌸",
 		"🌷",
@@ -34488,13 +34626,13 @@ var wR = {
 		"✦"
 	]
 };
-function TR(e) {
+function OR(e) {
 	return {
 		s: Z.useSyncExternalStore(e.store.subscribe, e.store.get, e.store.get),
 		live: Z.useSyncExternalStore(e.store.subscribe, e.store.live, e.store.live)
 	};
 }
-var ER = () => /* @__PURE__ */ Z.createElement("svg", {
+var kR = () => /* @__PURE__ */ Z.createElement("svg", {
 	viewBox: "0 0 20 20",
 	"aria-hidden": "true"
 }, /* @__PURE__ */ Z.createElement("path", {
@@ -34502,7 +34640,7 @@ var ER = () => /* @__PURE__ */ Z.createElement("svg", {
 	strokeLinecap: "round",
 	strokeLinejoin: "round"
 }));
-function DR(e) {
+function AR(e) {
 	return e.onOpen ? /* @__PURE__ */ Z.createElement("li", null, /* @__PURE__ */ Z.createElement("div", { className: "ws-check" }, /* @__PURE__ */ Z.createElement("button", {
 		type: "button",
 		role: "checkbox",
@@ -34510,7 +34648,7 @@ function DR(e) {
 		className: "ws-check-box",
 		"aria-label": `${e.title} on`,
 		onClick: e.onChange
-	}, /* @__PURE__ */ Z.createElement("span", { className: "ws-box" }, /* @__PURE__ */ Z.createElement(ER, null))), /* @__PURE__ */ Z.createElement("button", {
+	}, /* @__PURE__ */ Z.createElement("span", { className: "ws-box" }, /* @__PURE__ */ Z.createElement(kR, null))), /* @__PURE__ */ Z.createElement("button", {
 		type: "button",
 		className: "ws-check-open",
 		onClick: e.onOpen,
@@ -34527,7 +34665,7 @@ function DR(e) {
 		"aria-checked": e.checked,
 		className: "ws-check",
 		onClick: e.onChange
-	}, /* @__PURE__ */ Z.createElement("span", { className: "ws-box" }, /* @__PURE__ */ Z.createElement(ER, null)), /* @__PURE__ */ Z.createElement("span", {
+	}, /* @__PURE__ */ Z.createElement("span", { className: "ws-box" }, /* @__PURE__ */ Z.createElement(kR, null)), /* @__PURE__ */ Z.createElement("span", {
 		className: "ws-check-icon",
 		"aria-hidden": "true"
 	}, e.icon), /* @__PURE__ */ Z.createElement("span", { className: "ws-check-text" }, /* @__PURE__ */ Z.createElement("b", null, e.title), e.detail && /* @__PURE__ */ Z.createElement("small", null, e.detail)), e.kbd ? /* @__PURE__ */ Z.createElement("span", {
@@ -34535,9 +34673,9 @@ function DR(e) {
 		"aria-hidden": "true"
 	}, e.kbd) : /* @__PURE__ */ Z.createElement("span", null)));
 }
-var OR = () => !!globalThis.matchMedia?.("(prefers-color-scheme: dark)").matches, kR = (e) => e === "dark" || e === "auto" && OR();
-function AR(e) {
-	let [t, n] = Z.useState(OR);
+var jR = () => !!globalThis.matchMedia?.("(prefers-color-scheme: dark)").matches, MR = (e) => e === "dark" || e === "auto" && jR();
+function NR(e) {
+	let [t, n] = Z.useState(jR);
 	return Z.useEffect(() => {
 		let e = globalThis.matchMedia?.("(prefers-color-scheme: dark)");
 		if (!e) return;
@@ -34545,7 +34683,7 @@ function AR(e) {
 		return e.addEventListener("change", t), () => e.removeEventListener("change", t);
 	}, []), e === "dark" || e === "auto" && t;
 }
-function jR() {
+function PR() {
 	let [e, t] = Z.useState(null);
 	return {
 		style: e ? {
@@ -34572,10 +34710,10 @@ function jR() {
 		reset: () => t(null)
 	};
 }
-function MR({ d: e, s: t, live: n, dark: r, panelPing: i, onTrip: a }) {
+function FR({ d: e, s: t, live: n, dark: r, panelPing: i, onTrip: a }) {
 	let o = Z.useRef(a);
 	o.current = a;
-	let s = Z.useRef(null), c = Z.useRef(null), [l, u] = Z.useState(null), [d, f] = Z.useState(null), p = d ? $N(d.kind)?.about : void 0;
+	let s = Z.useRef(null), c = Z.useRef(null), [l, u] = Z.useState(null), [d, f] = Z.useState(null), p = d ? eP(d.kind)?.about : void 0;
 	Z.useEffect(() => {
 		i && f(null);
 	}, [i]);
@@ -34599,12 +34737,12 @@ function MR({ d: e, s: t, live: n, dark: r, panelPing: i, onTrip: a }) {
 	}, [l]), Z.useEffect(() => {
 		let t;
 		try {
-			t = new KL(s.current, (t, n) => {
-				let r = e.store.live().placing;
-				r && (e.tools.addObject(r, "me", {
+			t = new YL(s.current, (t, n, r) => {
+				let i = e.store.live().placing;
+				i && (e.tools.addObject(i, "me", {
 					x: t,
 					z: n
-				}), e.store.link("you", "world", `${$N(r)?.icon ?? ""} Placed`));
+				}), r || e.store.setLive(() => ({ placing: null })), e.store.link("you", "world", `${eP(i)?.icon ?? ""} Placed`));
 			});
 		} catch {
 			e.store.toast("🧊", "This screen can't show the 3D world, so the garden stays in 2D.", "warn");
@@ -34612,17 +34750,17 @@ function MR({ d: e, s: t, live: n, dark: r, panelPing: i, onTrip: a }) {
 		}
 		c.current = t, t.onSelect = (e) => {
 			u(e), e && f(null);
-		}, t.onInfo = f, t.onMove = (t, n) => e.store.update((e) => ({ world: e.world.map((e) => e.id === t ? {
+		}, t.onInfo = f, t.onStopPlacing = () => e.store.setLive(() => ({ placing: null })), t.onMove = (t, n) => e.store.update((e) => ({ world: e.world.map((e) => e.id === t ? {
 			...e,
 			...n
 		} : e) })), e.scene.current = {
 			snapshot: () => t.snapshot(),
 			focus: (e, n) => t.focus(e, n),
-			room: (e) => kN(t, e)?.name ?? null
-		}, t.setSeason(tP[e.store.get().season], !0, r), t.sync(e.store.get().world), t.tour = e.store.get().settings.tour;
+			room: (e) => AN(t, e)?.name ?? null
+		}, t.setSeason(nP[e.store.get().season], !0, r), t.sync(e.store.get().world), t.tour = e.store.get().settings.tour;
 		let n = s.current.closest("#fullscreen"), i = () => {};
 		if (e.spring?.shared && n) try {
-			i = NN(n, t, e.spring, e.tools, (e) => o.current?.(e));
+			i = PN(n, t, e.spring, e.tools, (e) => o.current?.(e));
 		} catch (e) {
 			console.warn("WorldSeasons: the shared navigation couldn't start", e);
 		}
@@ -34630,7 +34768,7 @@ function MR({ d: e, s: t, live: n, dark: r, panelPing: i, onTrip: a }) {
 			i(), t.dispose(), c.current = null, e.scene.current = null, e.store.setLive(() => ({ placing: null }));
 		};
 	}, []), Z.useEffect(() => {
-		c.current?.setSeason(tP[t.season], !1, r);
+		c.current?.setSeason(nP[t.season], !1, r);
 	}, [t.season, r]), Z.useEffect(() => {
 		c.current?.sync(t.world);
 	}, [t.world]), Z.useEffect(() => {
@@ -34638,7 +34776,7 @@ function MR({ d: e, s: t, live: n, dark: r, panelPing: i, onTrip: a }) {
 	}, [n.placing]), Z.useEffect(() => {
 		c.current && (c.current.tour = t.settings.tour);
 	}, [t.settings.tour]);
-	let g = l ? $N(l.kind) : void 0, _ = (e) => c.current?.rotateSelected(e), [v, y] = Z.useState(!1);
+	let g = l ? eP(l.kind) : void 0, _ = (e) => c.current?.rotateSelected(e), [v, y] = Z.useState(!1);
 	return Z.useEffect(() => y(!1), [l?.id]), Z.useEffect(() => {
 		if (!v) return;
 		let e = setTimeout(() => y(!1), 4e3);
@@ -34646,8 +34784,16 @@ function MR({ d: e, s: t, live: n, dark: r, panelPing: i, onTrip: a }) {
 	}, [v]), /* @__PURE__ */ Z.createElement(Z.Fragment, null, /* @__PURE__ */ Z.createElement("div", {
 		className: "ws-world",
 		ref: s
-	}), d && p && !l && (() => {
-		let e = $N(d.kind);
+	}), n.placing && /* @__PURE__ */ Z.createElement("div", {
+		className: "ws-placing ws-glass",
+		role: "status"
+	}, /* @__PURE__ */ Z.createElement("span", null, eP(n.placing)?.icon, " Tap the ground to place the ", eP(n.placing)?.name.toLowerCase(), ". Hold ⌘ while tapping to place more than one."), /* @__PURE__ */ Z.createElement("button", {
+		type: "button",
+		className: "ws-btn",
+		"data-variant": "soft",
+		onClick: () => e.store.setLive(() => ({ placing: null }))
+	}, "Done")), d && p && !l && (() => {
+		let e = eP(d.kind);
 		return /* @__PURE__ */ Z.createElement("div", {
 			className: "ws-asset-pop ws-glass",
 			role: "dialog",
@@ -34739,7 +34885,7 @@ function MR({ d: e, s: t, live: n, dark: r, panelPing: i, onTrip: a }) {
 		onClick: () => c.current?.select(null)
 	}, "Done")));
 }
-function NR({ src: e, fallback: t }) {
+function IR({ src: e, fallback: t }) {
 	let [n, r] = Z.useState(!1);
 	return Z.useEffect(() => r(!1), [e]), n ? /* @__PURE__ */ Z.createElement(Z.Fragment, null, t) : /* @__PURE__ */ Z.createElement("img", {
 		src: e,
@@ -34747,7 +34893,7 @@ function NR({ src: e, fallback: t }) {
 		onError: () => r(!0)
 	});
 }
-function PR({ season: e }) {
+function LR({ season: e }) {
 	let t = Z.useMemo(() => Array.from({ length: 22 }, (e, t) => ({
 		i: t,
 		left: Math.random() * 100,
@@ -34770,10 +34916,10 @@ function PR({ season: e }) {
 			"--dx": `${t.dx}px`,
 			"--rot": `${t.rot}deg`
 		}
-	}, wR[e][t.i % wR[e].length])));
+	}, DR[e][t.i % DR[e].length])));
 }
-function FR({ id: e, size: t }) {
-	let n = qN(e);
+function RR({ id: e, size: t }) {
+	let n = JN(e);
 	return /* @__PURE__ */ Z.createElement("span", {
 		className: "ws-agent-face",
 		style: {
@@ -34784,18 +34930,18 @@ function FR({ id: e, size: t }) {
 		"aria-hidden": "true"
 	}, n?.icon ?? (e === "me" ? "🙂" : "🐝"));
 }
-function IR({ m: e, old: t }) {
-	let n = e.from === "me", r = qN(e.from), i = n ? "You" : r ? `${r.name} · ${r.role}` : e.from.startsWith("buzz:") ? `${e.from.slice(5)} · Buzz agent` : e.from;
+function zR({ m: e, old: t }) {
+	let n = e.from === "me", r = JN(e.from), i = n ? "You" : r ? `${r.name} · ${r.role}` : e.from.startsWith("buzz:") ? `${e.from.slice(5)} · Buzz agent` : e.from;
 	return /* @__PURE__ */ Z.createElement("div", {
 		className: "ws-bubble",
 		"data-me": n,
 		"data-old": t,
 		style: { "--a": r?.color ?? "#b8860b" }
-	}, /* @__PURE__ */ Z.createElement("p", null, !n && /* @__PURE__ */ Z.createElement(FR, { id: e.from }), /* @__PURE__ */ Z.createElement("span", null, /* @__PURE__ */ Z.createElement("b", null, i), e.text)));
+	}, /* @__PURE__ */ Z.createElement("p", null, !n && /* @__PURE__ */ Z.createElement(RR, { id: e.from }), /* @__PURE__ */ Z.createElement("span", null, /* @__PURE__ */ Z.createElement("b", null, i), e.text)));
 }
-function LR(e) {
+function BR(e) {
 	return function() {
-		let { s: t, live: n } = TR(e), r = Z.useRef(null), [i, a] = Z.useState(!1), [o, s] = Z.useState(!1), [c, l] = Z.useState(!1), [u, d] = Z.useState(!1), [f, p] = Z.useState(!1), m = () => {
+		let { s: t, live: n } = OR(e), r = Z.useRef(null), [i, a] = Z.useState(!1), [o, s] = Z.useState(!1), [c, l] = Z.useState(!1), [u, d] = Z.useState(!1), [f, p] = Z.useState(!1), m = () => {
 			h.current && g.current ? s(!1) : (l(!0), s(!0));
 		}, h = Z.useRef(!1), g = Z.useRef(!1);
 		h.current = o, g.current = c;
@@ -34807,7 +34953,7 @@ function LR(e) {
 			};
 			return document.addEventListener("keydown", e), () => document.removeEventListener("keydown", e);
 		}, [ee]);
-		let S = jR();
+		let S = PR();
 		Z.useEffect(() => {
 			ee || S.reset();
 		}, [ee]);
@@ -34893,13 +35039,13 @@ function LR(e) {
 				document.removeEventListener("pointerdown", e), document.removeEventListener("keydown", t);
 			};
 		}, [o]);
-		let [ce, le] = Z.useState(() => /* @__PURE__ */ new Date()), [ue, de] = Z.useState(""), [fe, pe] = Z.useState(!1), [me, he] = Z.useState(() => e.spring ? tR(e.spring) : null);
+		let [ce, le] = Z.useState(() => /* @__PURE__ */ new Date()), [ue, de] = Z.useState(""), [fe, pe] = Z.useState(!1), [me, he] = Z.useState(() => e.spring ? iR(e.spring) : null);
 		Z.useEffect(() => {
-			e.spring && nR(me);
+			e.spring && aR(me);
 		}, [me]), Z.useEffect(() => {
 			if (!e.spring) return;
 			let t = () => {
-				let t = tR(e.spring);
+				let t = iR(e.spring);
 				he((e) => e?.world === t?.world && e?.tour === t?.tour ? e : t);
 			};
 			return window.addEventListener("hashchange", t), () => window.removeEventListener("hashchange", t);
@@ -34964,11 +35110,11 @@ function LR(e) {
 		}, [n.focus]);
 		let [je, Me] = Z.useState(null), [Ne, Pe] = Z.useState(null), Fe = Z.useRef(null), Ie = Z.useRef(null), [Le, Re] = Z.useState(!1), ze = Z.useRef(!1), Be = (e) => {
 			ze.current = e, Re(e);
-		}, Ve = Z.useRef(!1), He = Z.useMemo(() => tF((t) => e.store.setLive(() => ({ speaking: t }))), []), Ue = tP[t.season], We = AR(t.settings.mode);
+		}, Ve = Z.useRef(!1), He = Z.useMemo(() => nF((t) => e.store.setLive(() => ({ speaking: t }))), []), Ue = nP[t.season], We = NR(t.settings.mode);
 		Z.useEffect(() => {
 			let t = setInterval(() => le(/* @__PURE__ */ new Date()), 15e3), n = !1, r = async () => {
 				if (!e.net || n) return;
-				let t = await EP(e.net);
+				let t = await DP(e.net);
 				n || e.store.setLive(() => ({ bridge: t ? "online" : "offline" }));
 			};
 			r(), e.store.get().settings.panel && e.store.update((e) => ({ settings: {
@@ -34979,9 +35125,9 @@ function LR(e) {
 				e.store.live().bridge !== "online" && r();
 			}, 45e3);
 			return e.store.get().chat.length || e.store.update((e) => ({ chat: [{
-				id: cP("a"),
+				id: lP("a"),
 				from: "sage",
-				text: `${nP()}! It's ${tP[e.season].name.toLowerCase()} in your garden. Tap the microphone or type, and the crew will help.`,
+				text: `${rP()}! It's ${nP[e.season].name.toLowerCase()} in your garden. Tap the microphone or type, and the crew will help.`,
 				at: Date.now()
 			}] })), () => {
 				n = !0, clearInterval(t), clearInterval(i), He.stop(), Fe.current?.stop();
@@ -34989,12 +35135,12 @@ function LR(e) {
 		}, []);
 		let Ge = (t) => e.store.update((e) => ({ chat: [...e.chat.slice(-80), {
 			...t,
-			id: cP("m"),
+			id: lP("m"),
 			at: Date.now()
 		}] })), Ke = async (t, n) => {
 			let r = t.trim();
 			if (!r) return;
-			VP.log("talk", `sending by ${n} to ${e.store.get().settings.target}: "${r.slice(0, 80)}"`), de(""), Ve.current = n === "voice";
+			HP.log("talk", `sending by ${n} to ${e.store.get().settings.target}: "${r.slice(0, 80)}"`), de(""), Ve.current = n === "voice";
 			let i = e.store.get().settings.target, a = i === "me" ? "all" : i;
 			if (Ge({
 				from: "me",
@@ -35010,27 +35156,27 @@ function LR(e) {
 					from: `buzz:${n}`,
 					text: t,
 					buzz: !0
-				}), Xe && RN(t);
+				}), Xe && zN(t);
 				return;
 			}
-			e.store.setLive(() => ({ thinking: a === "all" ? KN.map((e) => e.id) : [a] }));
-			let { replies: o } = await LP(e.net, e.store, e.tools, r, a);
+			e.store.setLive(() => ({ thinking: a === "all" ? qN.map((e) => e.id) : [a] }));
+			let { replies: o } = await RP(e.net, e.store, e.tools, r, a);
 			e.store.setLive(() => ({ thinking: [] }));
 			let s = e.store.get();
-			Xe && o.length && RN(o[o.length - 1].text);
+			Xe && o.length && zN(o[o.length - 1].text);
 			for (let [e, t] of o.entries()) setTimeout(() => Ge({
 				from: t.agent,
 				text: t.text
 			}), e * 420), s.settings.speak && He.say(t.agent, t.text, s.settings.rate);
 			!s.settings.speak && Ve.current && s.settings.handsFree && setTimeout(Ye, 900);
 		}, qe = () => {
-			VP.log("talk", "dictation: message box ready for the system's dictation"), He.stop(), de(""), Be(!0), requestAnimationFrame(() => Ie.current?.focus());
+			HP.log("talk", "dictation: message box ready for the system's dictation"), He.stop(), de(""), Be(!0), requestAnimationFrame(() => Ie.current?.focus());
 		}, Je = () => {
-			VP.log("talk", "dictation: stopped"), Be(!1), Ie.current?.blur();
+			HP.log("talk", "dictation: stopped"), Be(!1), Ie.current?.blur();
 		};
 		Z.useEffect(() => {
 			if (!Le || !ue.trim()) return;
-			VP.log("talk", `dictation: text in the box (${ue.trim().length} characters); sends after a pause`);
+			HP.log("talk", `dictation: text in the box (${ue.trim().length} characters); sends after a pause`);
 			let e = setTimeout(() => {
 				Je(), Ke(ue, "voice");
 			}, 2400);
@@ -35038,21 +35184,21 @@ function LR(e) {
 		}, [Le, ue]);
 		let Ye = () => {
 			let t = e.store.live().bridge;
-			if (VP.log("talk", `talk: ${ze.current ? "stop dictation" : Fe.current ? "stop listening" : `start, using ${qP(t === "online")} (bridge ${t})`}`), ze.current) return Je();
+			if (HP.log("talk", `talk: ${ze.current ? "stop dictation" : Fe.current ? "stop listening" : `start, using ${JP(t === "online")} (bridge ${t})`}`), ze.current) return Je();
 			if (Fe.current) Fe.current.stop();
 			else {
-				if (!KP(t === "online")) return qe();
+				if (!qP(t === "online")) return qe();
 				He.stop(), e.store.setLive(() => ({
 					listening: !0,
 					interim: ""
-				})), Fe.current = XP({
+				})), Fe.current = ZP({
 					onInterim: (t) => e.store.setLive(() => ({ interim: t })),
 					onFinal: (t) => {
 						e.store.setLive(() => ({ interim: "" })), Ke(t, "voice");
 					},
 					onLevel: (t) => e.store.setLive(() => ({ level: t })),
 					onEnd: (t, n) => {
-						if (VP.log("talk", `listening ended${t ? `: ${t}` : ""}${n ? " (refused; trying the next way)" : ""}`, t ? "error" : "info"), Fe.current = null, e.store.setLive(() => ({
+						if (HP.log("talk", `listening ended${t ? `: ${t}` : ""}${n ? " (refused; trying the next way)" : ""}`, t ? "error" : "info"), Fe.current = null, e.store.setLive(() => ({
 							listening: !1,
 							level: 0,
 							interim: ""
@@ -35064,16 +35210,16 @@ function LR(e) {
 		}, Xe = !!e.spring?.shared?.talkCss, Ze = t.settings.micSmall || Xe, Qe = Z.useRef(!1), $e = Z.useRef("idle"), et = Z.useRef((e) => {});
 		et.current = (t) => {
 			Fe.current?.stop(), He.stop();
-			let n = e.store.get(), r = KN.some((e) => e.id === n.settings.target) ? n.settings.target : KN[0].id;
+			let n = e.store.get(), r = qN.some((e) => e.id === n.settings.target) ? n.settings.target : qN[0].id;
 			Ge({
 				from: r,
 				text: t
-			}), n.settings.speak ? (Qe.current = !0, He.say(r, t, n.settings.rate)) : $P() ? Ye() : Ie.current?.focus();
+			}), n.settings.speak ? (Qe.current = !0, He.say(r, t, n.settings.rate)) : eF() ? Ye() : Ie.current?.focus();
 		}, Z.useEffect(() => {
-			if (Xe && r.current) return zN(r.current, {
+			if (Xe && r.current) return BN(r.current, {
 				ask: (e) => et.current(e),
 				get canListen() {
-					return $P();
+					return eF();
 				},
 				get state() {
 					return $e.current;
@@ -35090,7 +35236,7 @@ function LR(e) {
 		}, [n.speaking]), Z.useEffect(() => {
 			if (!Xe) return;
 			let e = n.listening ? "listening" : n.thinking.length ? "thinking" : n.speaking ? "speaking" : "idle";
-			e !== $e.current && ($e.current = e, LN(e));
+			e !== $e.current && ($e.current = e, RN(e));
 		}, [
 			n.listening,
 			n.thinking.length,
@@ -35114,7 +35260,7 @@ function LR(e) {
 			if (t === e.store.get().season) return;
 			let i = r.current?.getBoundingClientRect();
 			Me({
-				key: cP("w"),
+				key: lP("w"),
 				x: n && i ? n.clientX - i.left : (i?.width ?? 0) / 2,
 				y: n && i ? n.clientY - i.top : 120
 			}), e.tools.run("set_season", { season: t }, "me");
@@ -35144,18 +35290,18 @@ function LR(e) {
 						return;
 					}
 				}
-				let s = UN.find((e) => e.key === a);
+				let s = WN.find((e) => e.key === a);
 				if (s) tt(s.id), o(a);
 				else if (a === "M") Ye(), o(a);
 				else if (a === "S") {
-					let t = eP.indexOf(e.store.get().season);
-					rt(eP[(t + 1) % 4]), o(a);
+					let t = tP.indexOf(e.store.get().season);
+					rt(tP[(t + 1) % 4]), o(a);
 				} else a === "L" ? (e.store.update((e) => ({ settings: {
 					...e.settings,
 					panel: !e.settings.panel
 				} })), o(a)) : a === "F" ? (it(), o(a)) : a === "N" ? (e.store.update((e) => ({ settings: {
 					...e.settings,
-					mode: kR(e.settings.mode) ? "light" : "dark"
+					mode: MR(e.settings.mode) ? "light" : "dark"
 				} })), o(a)) : a === "Escape" && (e.store.setLive(() => ({ placing: null })), pe(!1), ze.current && Je());
 			};
 			return window.addEventListener("keydown", n), () => window.removeEventListener("keydown", n);
@@ -35182,13 +35328,13 @@ function LR(e) {
 			};
 			return document.addEventListener("pointerdown", n), () => document.removeEventListener("pointerdown", n);
 		}, [t.settings.panel, at]);
-		let lt = [...new Set(GN.filter((e) => t.goals.includes(e.id)).flatMap((e) => e.prompts))].slice(0, 6), ut = t.chat.slice(fe ? -40 : -8), dt = t.settings.target === "me" && !!n.me, w = t.settings.target === "me" ? "all" : t.settings.target, T = w === "all" ? "the crew" : qN(w)?.name ?? n.buzzAgents.find((e) => `buzz:${e.key}` === w)?.name ?? "the crew", ft = n.buzzAgents.find((e) => `buzz:${e.key}` === w), pt = dt ? n.me?.picture ? /* @__PURE__ */ Z.createElement(NR, {
+		let lt = [...new Set(KN.filter((e) => t.goals.includes(e.id)).flatMap((e) => e.prompts))].slice(0, 6), ut = t.chat.slice(fe ? -40 : -8), w = t.settings.target === "me" && !!n.me, T = t.settings.target === "me" ? "all" : t.settings.target, dt = T === "all" ? "the crew" : JN(T)?.name ?? n.buzzAgents.find((e) => `buzz:${e.key}` === T)?.name ?? "the crew", ft = n.buzzAgents.find((e) => `buzz:${e.key}` === T), pt = w ? n.me?.picture ? /* @__PURE__ */ Z.createElement(IR, {
 			src: n.me.picture,
 			fallback: "🙂"
-		}) : "🙂" : w === "all" ? null : qN(w)?.icon ?? (ft ? ft.picture ? /* @__PURE__ */ Z.createElement(NR, {
+		}) : "🙂" : T === "all" ? null : JN(T)?.icon ?? (ft ? ft.picture ? /* @__PURE__ */ Z.createElement(IR, {
 			src: ft.picture,
 			fallback: "🐝"
-		}) : "🐝" : null), E = w === "all" ? "The whole crew" : qN(w)?.role ?? (n.buzzAgents.some((e) => `buzz:${e.key}` === w) ? "Buzz agent" : "The whole crew"), mt = (t) => e.store.update((e) => ({ settings: {
+		}) : "🐝" : null), E = T === "all" ? "The whole crew" : JN(T)?.role ?? (n.buzzAgents.some((e) => `buzz:${e.key}` === T) ? "Buzz agent" : "The whole crew"), mt = (t) => e.store.update((e) => ({ settings: {
 			...e.settings,
 			target: t,
 			micSmall: !1
@@ -35213,7 +35359,7 @@ function LR(e) {
 			id: "fullscreen",
 			ref: r,
 			className: `ws-stage${i ? " ws-kiosk" : ""}`
-		}, e.spring && me ? /* @__PURE__ */ Z.createElement(aR, {
+		}, e.spring && me ? /* @__PURE__ */ Z.createElement(cR, {
 			spring: e.spring,
 			trip: me,
 			onTrip: he,
@@ -35221,14 +35367,14 @@ function LR(e) {
 			onFly: _e,
 			onPanel: ye,
 			flyAsk: be
-		}) : t.active.includes("world") ? /* @__PURE__ */ Z.createElement(MR, {
+		}) : t.active.includes("world") ? /* @__PURE__ */ Z.createElement(FR, {
 			d: e,
 			s: t,
 			live: n,
 			dark: We,
 			panelPing: ot,
 			onTrip: he
-		}) : /* @__PURE__ */ Z.createElement(PR, { season: t.season }), je && /* @__PURE__ */ Z.createElement("div", {
+		}) : /* @__PURE__ */ Z.createElement(LR, { season: t.season }), je && /* @__PURE__ */ Z.createElement("div", {
 			key: je.key,
 			className: "ws-wipe",
 			style: {
@@ -35245,7 +35391,7 @@ function LR(e) {
 			className: "ws-hello-seasons",
 			role: "group",
 			"aria-label": "Choose a season"
-		}, eP.map((e) => /* @__PURE__ */ Z.createElement("button", {
+		}, tP.map((e) => /* @__PURE__ */ Z.createElement("button", {
 			key: e,
 			type: "button",
 			className: "ws-hello-season",
@@ -35253,9 +35399,9 @@ function LR(e) {
 			onClick: (n) => {
 				e !== t.season && rt(e, n), v(!1), t.settings.helloHidden && D({ helloHidden: !1 });
 			},
-			"aria-label": tP[e].name,
-			title: tP[e].name
-		}, tP[e].icon)), /* @__PURE__ */ Z.createElement("button", {
+			"aria-label": nP[e].name,
+			title: nP[e].name
+		}, nP[e].icon)), /* @__PURE__ */ Z.createElement("button", {
 			type: "button",
 			className: "ws-hello-x",
 			onClick: () => {
@@ -35286,7 +35432,7 @@ function LR(e) {
 			onClick: () => v(!0),
 			"aria-label": `${Ue.name}: change season`,
 			title: "Change season"
-		}, Ue.icon), /* @__PURE__ */ Z.createElement("div", null, /* @__PURE__ */ Z.createElement("b", null, nP(ce), /* @__PURE__ */ Z.createElement("span", null, " – WorldSeasons ", "1.188")), /* @__PURE__ */ Z.createElement("small", null, Se ? `${Se.title} · Goal ${Se.goal}: ${Se.name}` : `${Ue.name} · ${Ue.tagline}`)), /* @__PURE__ */ Z.createElement("button", {
+		}, Ue.icon), /* @__PURE__ */ Z.createElement("div", null, /* @__PURE__ */ Z.createElement("b", null, rP(ce), /* @__PURE__ */ Z.createElement("span", null, " – WorldSeasons ", "1.188")), /* @__PURE__ */ Z.createElement("small", null, Se ? `${Se.title} · Goal ${Se.goal}: ${Se.name}` : `${Ue.name} · ${Ue.tagline}`)), /* @__PURE__ */ Z.createElement("button", {
 			type: "button",
 			className: "ws-hello-x ws-hello-corner-x",
 			onClick: () => D({ helloHidden: !0 }),
@@ -35429,13 +35575,13 @@ function LR(e) {
 			className: "ws-seasons",
 			role: "group",
 			"aria-label": "Season"
-		}, eP.map((e) => /* @__PURE__ */ Z.createElement("button", {
+		}, tP.map((e) => /* @__PURE__ */ Z.createElement("button", {
 			key: e,
 			type: "button",
 			className: "ws-season",
 			"aria-pressed": t.season === e,
 			onClick: (t) => rt(e, t)
-		}, /* @__PURE__ */ Z.createElement("span", { "aria-hidden": "true" }, tP[e].icon), tP[e].name))), /* @__PURE__ */ Z.createElement("div", {
+		}, /* @__PURE__ */ Z.createElement("span", { "aria-hidden": "true" }, nP[e].icon), nP[e].name))), /* @__PURE__ */ Z.createElement("div", {
 			className: "ws-modes",
 			role: "group",
 			"aria-label": "Day or night"
@@ -35483,7 +35629,7 @@ function LR(e) {
 			className: "ws-chip",
 			"aria-expanded": c,
 			onClick: () => l(!c)
-		}, /* @__PURE__ */ Z.createElement("span", { "aria-hidden": "true" }, "⌨️"), " ", c ? "Hide shortcut keys" : "Show shortcut keys")), c && /* @__PURE__ */ Z.createElement(RR, {
+		}, /* @__PURE__ */ Z.createElement("span", { "aria-hidden": "true" }, "⌨️"), " ", c ? "Hide shortcut keys" : "Show shortcut keys")), c && /* @__PURE__ */ Z.createElement(VR, {
 			s: t,
 			hot: Ne
 		})))), /* @__PURE__ */ Z.createElement("button", {
@@ -35513,11 +35659,11 @@ function LR(e) {
 			"aria-expanded": !1,
 			onClick: () => D({ agentsHidden: !1 }),
 			title: "Show everyone you can talk to",
-			"aria-label": `Talking to ${w === "all" ? "everyone" : T}: show everyone you can talk to`
+			"aria-label": `Talking to ${T === "all" ? "everyone" : dt}: show everyone you can talk to`
 		}, /* @__PURE__ */ Z.createElement("span", {
 			className: "ws-agent-face",
-			style: { "--a": t.settings.target === "me" ? "var(--ws-accent-2)" : qN(w)?.color ?? (ft ? "#d9a514" : "var(--ws-accent)") }
-		}, dt || w !== "all" && pt ? pt : "👥"), /* @__PURE__ */ Z.createElement("svg", {
+			style: { "--a": t.settings.target === "me" ? "var(--ws-accent-2)" : JN(T)?.color ?? (ft ? "#d9a514" : "var(--ws-accent)") }
+		}, w || T !== "all" && pt ? pt : "👥"), /* @__PURE__ */ Z.createElement("svg", {
 			className: "ws-agents-chev",
 			viewBox: "0 0 24 24",
 			width: "16",
@@ -35535,7 +35681,7 @@ function LR(e) {
 			onClick: () => mt("me"),
 			title: "You: your picture in the talk circle, talking to the whole crew",
 			"aria-label": `You, ${n.me.name}`
-		}, /* @__PURE__ */ Z.createElement("span", { className: "ws-agent-face" }, n.me.picture ? /* @__PURE__ */ Z.createElement(NR, {
+		}, /* @__PURE__ */ Z.createElement("span", { className: "ws-agent-face" }, n.me.picture ? /* @__PURE__ */ Z.createElement(IR, {
 			src: n.me.picture,
 			fallback: "🙂"
 		}) : "🙂"), /* @__PURE__ */ Z.createElement("span", { className: "ws-agent-name" }, n.me.name.split(/\s+/)[0])), /* @__PURE__ */ Z.createElement("button", {
@@ -35545,7 +35691,7 @@ function LR(e) {
 			onClick: () => mt("all"),
 			title: "The whole crew",
 			style: { "--a": "var(--ws-accent)" }
-		}, /* @__PURE__ */ Z.createElement("span", { className: "ws-agent-face" }, "👥"), /* @__PURE__ */ Z.createElement("span", { className: "ws-agent-name" }, "Everyone")), KN.map((e) => /* @__PURE__ */ Z.createElement("button", {
+		}, /* @__PURE__ */ Z.createElement("span", { className: "ws-agent-face" }, "👥"), /* @__PURE__ */ Z.createElement("span", { className: "ws-agent-name" }, "Everyone")), qN.map((e) => /* @__PURE__ */ Z.createElement("button", {
 			key: e.id,
 			type: "button",
 			className: "ws-agent",
@@ -35564,7 +35710,7 @@ function LR(e) {
 			title: "Buzz agent",
 			"aria-label": `${e.name}, Buzz agent`,
 			style: { "--a": "#d9a514" }
-		}, /* @__PURE__ */ Z.createElement("span", { className: "ws-agent-face" }, e.picture ? /* @__PURE__ */ Z.createElement(NR, {
+		}, /* @__PURE__ */ Z.createElement("span", { className: "ws-agent-face" }, e.picture ? /* @__PURE__ */ Z.createElement(IR, {
 			src: e.picture,
 			fallback: "🐝"
 		}) : "🐝"), /* @__PURE__ */ Z.createElement("span", { className: "ws-agent-name" }, e.name), n.thinking.includes(`buzz:${e.key}`) && /* @__PURE__ */ Z.createElement("span", { className: "ws-think" }, /* @__PURE__ */ Z.createElement("i", null), /* @__PURE__ */ Z.createElement("i", null), /* @__PURE__ */ Z.createElement("i", null)))), /* @__PURE__ */ Z.createElement("button", {
@@ -35606,7 +35752,7 @@ function LR(e) {
 			strokeLinecap: "round",
 			"aria-hidden": "true"
 		}, /* @__PURE__ */ Z.createElement("path", { d: "M4 7h16M4 12h16M4 17h16" }))), t.active.filter((e) => e !== "shortcuts").map((e) => {
-			let n = WN(e);
+			let n = GN(e);
 			return /* @__PURE__ */ Z.createElement("button", {
 				key: e,
 				type: "button",
@@ -35614,16 +35760,16 @@ function LR(e) {
 				className: `ws-tab${e === "caregiver" ? " ws-tab-care" : " ws-tab-extra"}`,
 				"aria-selected": t.settings.panel && at === e,
 				onClick: () => ct(e),
-				title: _F(n, gF(t))
-			}, /* @__PURE__ */ Z.createElement("span", { "aria-hidden": "true" }, n.icon), /* @__PURE__ */ Z.createElement("b", { className: "ws-tab-name" }, _F(n, gF(t))));
+				title: vF(n, _F(t))
+			}, /* @__PURE__ */ Z.createElement("span", { "aria-hidden": "true" }, n.icon), /* @__PURE__ */ Z.createElement("b", { className: "ws-tab-name" }, vF(n, _F(t))));
 		}), !t.active.includes("caregiver") && (() => {
-			let e = WN("caregiver");
+			let e = GN("caregiver");
 			return /* @__PURE__ */ Z.createElement("button", {
 				type: "button",
 				className: "ws-tab ws-tab-care ws-tab-narrow",
 				onClick: () => tt("caregiver"),
-				title: _F(e, gF(t))
-			}, /* @__PURE__ */ Z.createElement("span", { "aria-hidden": "true" }, e.icon), /* @__PURE__ */ Z.createElement("b", { className: "ws-tab-name" }, _F(e, gF(t))));
+				title: vF(e, _F(t))
+			}, /* @__PURE__ */ Z.createElement("span", { "aria-hidden": "true" }, e.icon), /* @__PURE__ */ Z.createElement("b", { className: "ws-tab-name" }, vF(e, _F(t))));
 		})(), (() => {
 			let e = t.active.filter((e) => e !== "shortcuts" && e !== "caregiver");
 			return e.length ? /* @__PURE__ */ Z.createElement("div", {
@@ -35661,7 +35807,7 @@ function LR(e) {
 				role: "menu",
 				"aria-label": "More panels"
 			}, e.map((e) => {
-				let n = WN(e);
+				let n = GN(e);
 				return /* @__PURE__ */ Z.createElement("button", {
 					key: e,
 					type: "button",
@@ -35670,7 +35816,7 @@ function LR(e) {
 					onClick: () => {
 						re(!1), ct(e);
 					}
-				}, /* @__PURE__ */ Z.createElement("span", { "aria-hidden": "true" }, n.icon), _F(n, gF(t)));
+				}, /* @__PURE__ */ Z.createElement("span", { "aria-hidden": "true" }, n.icon), vF(n, _F(t)));
 			}))) : null;
 		})(), e.spring && !me && /* @__PURE__ */ Z.createElement("button", {
 			type: "button",
@@ -35699,7 +35845,7 @@ function LR(e) {
 			fill: "none",
 			stroke: "currentColor",
 			strokeWidth: "1.4"
-		})))), e.spring && Ce && !me && /* @__PURE__ */ Z.createElement(cR, {
+		})))), e.spring && Ce && !me && /* @__PURE__ */ Z.createElement(dR, {
 			spring: e.spring,
 			tools: e.tools,
 			at: Ce,
@@ -35719,7 +35865,7 @@ function LR(e) {
 		}, at === "lists" ? f ? /* @__PURE__ */ Z.createElement("div", {
 			className: "ws-panel-scroll ws-panel-lists ws-panel-pos",
 			role: "tabpanel"
-		}, /* @__PURE__ */ Z.createElement(CF, {
+		}, /* @__PURE__ */ Z.createElement(wF, {
 			s: t,
 			live: n,
 			d: e,
@@ -35732,13 +35878,13 @@ function LR(e) {
 			goals: /* @__PURE__ */ Z.createElement("section", {
 				id: "ws-goals",
 				"aria-label": "My Goals"
-			}, ["production", "communication"].map((e) => /* @__PURE__ */ Z.createElement("div", { key: e }, /* @__PURE__ */ Z.createElement("div", { className: "ws-goal-group" }, e === "production" ? "What I'd like to make or get" : "How I'd like to stay in touch"), /* @__PURE__ */ Z.createElement("ul", { className: "ws-list" }, GN.filter((t) => t.group === e).map((e) => /* @__PURE__ */ Z.createElement(DR, {
+			}, ["production", "communication"].map((e) => /* @__PURE__ */ Z.createElement("div", { key: e }, /* @__PURE__ */ Z.createElement("div", { className: "ws-goal-group" }, e === "production" ? "What I'd like to make or get" : "How I'd like to stay in touch"), /* @__PURE__ */ Z.createElement("ul", { className: "ws-list" }, KN.filter((t) => t.group === e).map((e) => /* @__PURE__ */ Z.createElement(AR, {
 				key: e.id,
 				checked: t.goals.includes(e.id),
 				onChange: () => nt(e.id),
 				icon: e.icon,
 				title: e.name,
-				detail: e.modules.length ? `Opens ${e.modules.map((e) => WN(e).name).join(", ")} · ${qN(e.lead).name} leads` : `${qN(e.lead).name} leads`
+				detail: e.modules.length ? `Opens ${e.modules.map((e) => GN(e).name).join(", ")} · ${JN(e.lead).name} leads` : `${JN(e.lead).name} leads`
 			}))))))
 		})) : /* @__PURE__ */ Z.createElement("div", {
 			className: "ws-panel-scroll ws-panel-lists",
@@ -35761,7 +35907,7 @@ function LR(e) {
 			"aria-expanded": u,
 			"aria-controls": "ws-goals",
 			onClick: () => d(!u)
-		}, "🎯 My Goals ", /* @__PURE__ */ Z.createElement("span", { className: "ws-muted" }, GN.filter((e) => t.goals.includes(e.id)).length)), e.spring && /* @__PURE__ */ Z.createElement("button", {
+		}, "🎯 My Goals ", /* @__PURE__ */ Z.createElement("span", { className: "ws-muted" }, KN.filter((e) => t.goals.includes(e.id)).length)), e.spring && /* @__PURE__ */ Z.createElement("button", {
 			type: "button",
 			className: "ws-chip",
 			onClick: Te
@@ -35805,17 +35951,17 @@ function LR(e) {
 		}, "On first")), u && /* @__PURE__ */ Z.createElement("section", {
 			id: "ws-goals",
 			"aria-label": "My Goals"
-		}, ["production", "communication"].map((e) => /* @__PURE__ */ Z.createElement("div", { key: e }, /* @__PURE__ */ Z.createElement("div", { className: "ws-goal-group" }, e === "production" ? "What I'd like to make or get" : "How I'd like to stay in touch"), /* @__PURE__ */ Z.createElement("ul", { className: "ws-list" }, GN.filter((t) => t.group === e).map((e) => /* @__PURE__ */ Z.createElement(DR, {
+		}, ["production", "communication"].map((e) => /* @__PURE__ */ Z.createElement("div", { key: e }, /* @__PURE__ */ Z.createElement("div", { className: "ws-goal-group" }, e === "production" ? "What I'd like to make or get" : "How I'd like to stay in touch"), /* @__PURE__ */ Z.createElement("ul", { className: "ws-list" }, KN.filter((t) => t.group === e).map((e) => /* @__PURE__ */ Z.createElement(AR, {
 			key: e.id,
 			checked: t.goals.includes(e.id),
 			onChange: () => nt(e.id),
 			icon: e.icon,
 			title: e.name,
-			detail: e.modules.length ? `Opens ${e.modules.map((e) => WN(e).name).join(", ")} · ${qN(e.lead).name} leads` : `${qN(e.lead).name} leads`
+			detail: e.modules.length ? `Opens ${e.modules.map((e) => GN(e).name).join(", ")} · ${JN(e.lead).name} leads` : `${JN(e.lead).name} leads`
 		})))))), /* @__PURE__ */ Z.createElement("section", null, /* @__PURE__ */ Z.createElement("ul", {
 			className: "ws-list",
 			"data-view": vt
-		}, UN.filter((e) => e.id !== "shortcuts").sort((e, n) => t.settings.listOnFirst ? +t.active.includes(n.id) - t.active.includes(e.id) : 0).map((e) => /* @__PURE__ */ Z.createElement(DR, {
+		}, WN.filter((e) => e.id !== "shortcuts").sort((e, n) => t.settings.listOnFirst ? +t.active.includes(n.id) - t.active.includes(e.id) : 0).map((e) => /* @__PURE__ */ Z.createElement(AR, {
 			key: e.id,
 			checked: t.active.includes(e.id),
 			onChange: () => tt(e.id, !1),
@@ -35837,8 +35983,8 @@ function LR(e) {
 			className: "ws-panel-scroll",
 			role: "tabpanel"
 		}, (() => {
-			let r = $F[at];
-			return /* @__PURE__ */ Z.createElement(OF, {
+			let r = eI[at];
+			return /* @__PURE__ */ Z.createElement(kF, {
 				key: at,
 				id: at,
 				focus: !1,
@@ -35852,7 +35998,7 @@ function LR(e) {
 			className: "ws-ribbon",
 			"aria-live": "polite"
 		}, n.links.map((e) => {
-			let t = WN(e.from), n = WN(e.to), r = t ? `${t.icon} ${t.name}` : qN(e.from) ? `${qN(e.from).icon} ${qN(e.from).name}` : e.from === "you" ? "🙂 You" : e.from === "season" ? "🗓️ Season" : `🐝 ${e.from.replace(/^buzz:/, "")}`;
+			let t = GN(e.from), n = GN(e.to), r = t ? `${t.icon} ${t.name}` : JN(e.from) ? `${JN(e.from).icon} ${JN(e.from).name}` : e.from === "you" ? "🙂 You" : e.from === "season" ? "🗓️ Season" : `🐝 ${e.from.replace(/^buzz:/, "")}`;
 			return /* @__PURE__ */ Z.createElement("div", {
 				key: e.id,
 				className: "ws-link ws-glass"
@@ -35924,7 +36070,7 @@ function LR(e) {
 			onClick: () => {
 				D({ handsFree: !t.settings.handsFree }), b(!1);
 			}
-		}, /* @__PURE__ */ Z.createElement(DF, { size: 18 }), " Hands-free", t.settings.handsFree && /* @__PURE__ */ Z.createElement("span", { className: "ws-more-on" }, "On")), /* @__PURE__ */ Z.createElement("button", {
+		}, /* @__PURE__ */ Z.createElement(OF, { size: 18 }), " Hands-free", t.settings.handsFree && /* @__PURE__ */ Z.createElement("span", { className: "ws-more-on" }, "On")), /* @__PURE__ */ Z.createElement("button", {
 			type: "button",
 			role: "menuitemcheckbox",
 			"aria-checked": fe,
@@ -35982,18 +36128,18 @@ function LR(e) {
 			"data-hidden": o || t.settings.chatHidden,
 			"aria-live": "polite",
 			"aria-label": "Conversation"
-		}, ut.map((e, t) => /* @__PURE__ */ Z.createElement(IR, {
+		}, ut.map((e, t) => /* @__PURE__ */ Z.createElement(zR, {
 			key: e.id,
 			m: e,
 			old: !fe && t < ut.length - 3
 		})), n.thinking.length > 0 && /* @__PURE__ */ Z.createElement("div", {
 			className: "ws-bubble",
-			style: { "--a": qN(n.thinking[0])?.color ?? "#b8860b" }
-		}, /* @__PURE__ */ Z.createElement("p", null, /* @__PURE__ */ Z.createElement(FR, { id: n.thinking[0] }), /* @__PURE__ */ Z.createElement("span", { className: "ws-think" }, /* @__PURE__ */ Z.createElement("i", null), /* @__PURE__ */ Z.createElement("i", null), /* @__PURE__ */ Z.createElement("i", null))))), /* @__PURE__ */ Z.createElement("div", { className: "ws-toasts" }, n.toasts.map((e) => /* @__PURE__ */ Z.createElement("div", {
+			style: { "--a": JN(n.thinking[0])?.color ?? "#b8860b" }
+		}, /* @__PURE__ */ Z.createElement("p", null, /* @__PURE__ */ Z.createElement(RR, { id: n.thinking[0] }), /* @__PURE__ */ Z.createElement("span", { className: "ws-think" }, /* @__PURE__ */ Z.createElement("i", null), /* @__PURE__ */ Z.createElement("i", null), /* @__PURE__ */ Z.createElement("i", null))))), /* @__PURE__ */ Z.createElement("div", { className: "ws-toasts" }, n.toasts.map((e) => /* @__PURE__ */ Z.createElement("div", {
 			key: e.id,
 			className: "ws-toast ws-glass",
 			"data-tone": e.tone
-		}, /* @__PURE__ */ Z.createElement("span", null, e.icon), e.text))), n.shop.view === "photo" && t.active.includes("shop") && /* @__PURE__ */ Z.createElement(zF, {
+		}, /* @__PURE__ */ Z.createElement("span", null, e.icon), e.text))), n.shop.view === "photo" && t.active.includes("shop") && /* @__PURE__ */ Z.createElement(BF, {
 			s: t,
 			live: n,
 			d: e
@@ -36071,12 +36217,12 @@ function LR(e) {
 			type: "button",
 			className: "ws-mic",
 			"data-on": n.listening || Le,
-			onPointerDown: () => VP.log("talk", "talk button pressed"),
+			onPointerDown: () => HP.log("talk", "talk button pressed"),
 			onClick: () => {
-				oF(n.listening || Le ? "stop" : "start"), Ye();
+				sF(n.listening || Le ? "stop" : "start"), Ye();
 			},
-			disabled: !$P() && !Le,
-			"aria-label": n.listening ? "Stop listening" : Le ? "Stop dictation" : `Talk to ${T}`
+			disabled: !eF() && !Le,
+			"aria-label": n.listening ? "Stop listening" : Le ? "Stop dictation" : `Talk to ${dt}`
 		}, /* @__PURE__ */ Z.createElement("svg", {
 			className: "ws-mic-level",
 			viewBox: "0 0 100 100",
@@ -36192,7 +36338,7 @@ function LR(e) {
 			className: "ws-suggest-season ws-suggest-world",
 			tabIndex: t.settings.ideasHidden ? -1 : void 0,
 			onClick: () => he(me ? null : {
-				world: rR(e.spring),
+				world: oR(e.spring),
 				from: null,
 				tour: !1
 			})
@@ -36205,12 +36351,12 @@ function LR(e) {
 			type: "button",
 			className: "ws-talk-mic",
 			"data-on": n.listening || Le,
-			onPointerDown: () => VP.log("talk", "talk button pressed"),
+			onPointerDown: () => HP.log("talk", "talk button pressed"),
 			onClick: () => {
-				oF(n.listening || Le ? "stop" : "start"), Ye();
+				sF(n.listening || Le ? "stop" : "start"), Ye();
 			},
-			disabled: !$P() && !Le,
-			"aria-label": n.listening ? "Stop listening" : Le ? "Stop dictation" : `Talk to ${T}`,
+			disabled: !eF() && !Le,
+			"aria-label": n.listening ? "Stop listening" : Le ? "Stop dictation" : `Talk to ${dt}`,
 			title: n.listening ? "Stop listening" : "Tap to talk"
 		}, n.listening || Le ? /* @__PURE__ */ Z.createElement("svg", {
 			viewBox: "0 0 24 24",
@@ -36240,7 +36386,7 @@ function LR(e) {
 			height: "11",
 			rx: "3",
 			fill: "currentColor"
-		}), /* @__PURE__ */ Z.createElement("path", { d: "M5 11a7 7 0 0 0 14 0M12 18v3" }))), /* @__PURE__ */ Z.createElement("span", { className: "ws-talk-to" }, "Talk to ", /* @__PURE__ */ Z.createElement("b", null, w === "all" ? "everyone" : T), /* @__PURE__ */ Z.createElement("small", null, " – ", E))), /* @__PURE__ */ Z.createElement("form", {
+		}), /* @__PURE__ */ Z.createElement("path", { d: "M5 11a7 7 0 0 0 14 0M12 18v3" }))), /* @__PURE__ */ Z.createElement("span", { className: "ws-talk-to" }, "Talk to ", /* @__PURE__ */ Z.createElement("b", null, T === "all" ? "everyone" : dt), /* @__PURE__ */ Z.createElement("small", null, " – ", E))), /* @__PURE__ */ Z.createElement("form", {
 			className: "ws-compose",
 			onSubmit: (e) => {
 				e.preventDefault(), Ke(ue, "text");
@@ -36252,8 +36398,8 @@ function LR(e) {
 			value: n.listening ? n.interim || "Listening…" : ue,
 			readOnly: n.listening,
 			onChange: (e) => de(e.target.value),
-			placeholder: Le ? "Speak now…" : `Say or type to ${T}… “a tall hot cocoa”, “plant three trees”`,
-			"aria-label": `Message ${T}`
+			placeholder: Le ? "Speak now…" : `Say or type to ${dt}… “a tall hot cocoa”, “plant three trees”`,
+			"aria-label": `Message ${dt}`
 		}), /* @__PURE__ */ Z.createElement("button", {
 			className: "ws-send",
 			"aria-label": "Send"
@@ -36267,19 +36413,19 @@ function LR(e) {
 		}, /* @__PURE__ */ Z.createElement("path", { d: "M5 12h14M13 6l6 6-6 6" }))))))));
 	};
 }
-function RR({ s: e, hot: t }) {
+function VR({ s: e, hot: t }) {
 	let n = Object.values(e.keys).reduce((e, t) => e + t, 0);
 	return /* @__PURE__ */ Z.createElement(Z.Fragment, null, /* @__PURE__ */ Z.createElement("p", {
 		className: "ws-muted",
 		style: { marginTop: 0 }
-	}, "Press a key anywhere outside a text box. In the garden, 1 to 9 and 0 fly into the bungalow's rooms; with My Desktop's menu open, they open these.", n ? ` ${n} presses so far.` : ""), /* @__PURE__ */ Z.createElement("div", { className: "ws-keys" }, UF.map((n) => /* @__PURE__ */ Z.createElement("div", {
+	}, "Press a key anywhere outside a text box. In the garden, 1 to 9 and 0 fly into the bungalow's rooms; with My Desktop's menu open, they open these.", n ? ` ${n} presses so far.` : ""), /* @__PURE__ */ Z.createElement("div", { className: "ws-keys" }, WF.map((n) => /* @__PURE__ */ Z.createElement("div", {
 		key: n.key,
 		className: "ws-key",
 		"data-hot": t === n.key
 	}, /* @__PURE__ */ Z.createElement("kbd", null, n.key), /* @__PURE__ */ Z.createElement("b", null, n.label), e.keys[n.key] ? /* @__PURE__ */ Z.createElement("small", { className: "ws-muted" }, e.keys[n.key], "×") : null))));
 }
 // src/buzz.ts
-function zR(e, t, n) {
+function HR(e, t, n) {
 	let r = null, i = null, a = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Set(), s = null, c = (e) => {
 		if (typeof e == "string" && e) {
 			if (e.startsWith("data:image/")) return e.startsWith("data:image/svg") ? void 0 : e;
@@ -36352,7 +36498,7 @@ function zR(e, t, n) {
 	let u = (e, n, r, i) => {
 		o.has(n) || typeof e?.subscribeIncoming != "function" || (o.add(n), e.subscribeIncoming((e) => {
 			for (let a of e) a.channelId === n && a.authorId === r && t.update((e) => ({ chat: [...e.chat, {
-				id: cP("b"),
+				id: lP("b"),
 				from: `buzz:${i}`,
 				text: String(a.previewContent ?? ""),
 				at: Date.now(),
@@ -36377,17 +36523,17 @@ function zR(e, t, n) {
 	} };
 }
 // src/slots.ts
-var BR = {
+var UR = {
 	right: 56,
 	logo: 66,
 	gap: 12
-}, VR = () => ({
-	"--ws-slot-right": `${BR.right}px`,
-	"--ws-logo-h": `${BR.logo}px`,
-	"--ws-slot-gap": `${BR.gap}px`
-}), HR = `${`
-html.ws-spring { ${Object.entries(VR()).map(([e, t]) => `${e}: ${t};`).join(" ")} }
-.ws-root { ${Object.entries(VR()).map(([e, t]) => `${e}: ${t};`).join(" ")} --ws-top-b: 68px; }
+}, WR = () => ({
+	"--ws-slot-right": `${UR.right}px`,
+	"--ws-logo-h": `${UR.logo}px`,
+	"--ws-slot-gap": `${UR.gap}px`
+}), GR = `${`
+html.ws-spring { ${Object.entries(WR()).map(([e, t]) => `${e}: ${t};`).join(" ")} }
+.ws-root { ${Object.entries(WR()).map(([e, t]) => `${e}: ${t};`).join(" ")} --ws-top-b: 68px; }
 html.ws-spring, .ws-root { --ws-avatar-top: var(--ws-top-b, 68px); --ws-slot-w: min(210px, 22vw, calc((100vh - var(--ws-top-b, 68px) - var(--ws-fly-b, 140px) - 230px) * .75)); }
 html.ws-spring.ws-has-logo { --ws-avatar-top: calc(var(--ws-top-b, 68px) + var(--ws-logo-h) + var(--ws-slot-gap)); }
 html.ws-spring .wsc-badge { top: var(--ws-top-b, 68px); right: calc(var(--ws-slot-right) - 2px); width: calc(var(--ws-slot-w) + 4px); }
@@ -36412,6 +36558,8 @@ html.ws-spring .wsc-badge { top: var(--ws-top-b, 68px); right: calc(var(--ws-slo
 .ws-world-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 .ws-world-canvas:active { cursor: grabbing; }
 .ws-move-bar { position: absolute; z-index: 12; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 76px; display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 16px; border-radius: 999px; max-width: calc(100% - 32px); animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }
+.ws-placing { position: absolute; z-index: 12; top: 74px; right: 16px; display: flex; align-items: center; gap: 12px; max-width: min(420px, calc(100% - 32px)); padding: 8px 8px 8px 16px; border-radius: 22px; color: var(--ws-ink); font-weight: 600; font-size: .92em; line-height: 1.3; animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }
+.ws-placing .ws-btn { flex: none; }
 .ws-asset-pop { position: absolute; z-index: 12; left: 0; right: 0; margin: 0 auto; top: 76px; width: min(600px, calc(100% - 32px)); max-height: calc(100% - 96px); overflow-y: auto; scrollbar-width: thin; padding: 18px 22px 18px; border-radius: 24px; color: var(--ws-ink); animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }
 .ws-asset-pop-head { display: flex; align-items: center; gap: 12px; padding-right: 36px; }
 .ws-asset-pop-head > span { font-size: 38px; line-height: 1; }
@@ -37106,29 +37254,29 @@ button.ws-check { width: 100%; border: 0; background: none; font: inherit; color
   .ws-root *, .ws-root *::before, .ws-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
   .ws-drift { display: none; }
 }
-`, UR = [
+`, KR = [
 	"react",
 	"pages",
 	"host"
-], WR = "data:image/svg+xml;base64," + btoa("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"><style>svg{color:#525252}@media (prefers-color-scheme:dark){svg{color:#c7c7c7}}</style><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3a9 9 0 0 1 0 18\"/><path d=\"M12 7.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3\"/></svg>");
-function GR(e) {
-	KR(e, null);
+], qR = "data:image/svg+xml;base64," + btoa("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"><style>svg{color:#525252}@media (prefers-color-scheme:dark){svg{color:#c7c7c7}}</style><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3a9 9 0 0 1 0 18\"/><path d=\"M12 7.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3\"/></svg>");
+function JR(e) {
+	YR(e, null);
 }
-function KR(e, t) {
-	VN(e.react);
+function YR(e, t) {
+	HN(e.react);
 	let n = document.createElement("style");
 	n.dataset.plugin = t ? "earth.model.worldseasons.spring" : "earth.model.worldseasons", n.textContent = t ? [
-		HR,
+		GR,
 		t.goalsCss,
 		t.shared?.css ?? "",
-		t.shared ? PN : "",
-		t.shared?.talkCss ? t.shared.talkCss + "\n" + BN : ""
-	].join("\n") : HR, document.head.append(n), e.effect?.(() => () => n.remove());
-	let r = (e) => VP.log("page", `error: ${e.message}${e.filename ? ` (${e.filename.split("/").pop()}:${e.lineno})` : ""}`, "error"), i = (e) => VP.log("page", `unhandled rejection: ${HP(e.reason)}`, "error");
+		t.shared ? FN : "",
+		t.shared?.talkCss ? t.shared.talkCss + "\n" + VN : ""
+	].join("\n") : GR, document.head.append(n), e.effect?.(() => () => n.remove());
+	let r = (e) => HP.log("page", `error: ${e.message}${e.filename ? ` (${e.filename.split("/").pop()}:${e.lineno})` : ""}`, "error"), i = (e) => HP.log("page", `unhandled rejection: ${UP(e.reason)}`, "error");
 	window.addEventListener("error", r), window.addEventListener("unhandledrejection", i), e.effect?.(() => () => {
 		window.removeEventListener("error", r), window.removeEventListener("unhandledrejection", i);
-	}), VP.log("start", `WorldSeasons 1.188 started at ${location.protocol}//${location.host}`);
-	let a = dP(t ? "worldseasons-spring.v1" : void 0), o = { current: null }, s = SP(a, o), c = async (t) => {
+	}), HP.log("start", `WorldSeasons 1.188 started at ${location.protocol}//${location.host}`);
+	let a = fP(t ? "worldseasons-spring.v1" : void 0), o = { current: null }, s = CP(a, o), c = async (t) => {
 		let n = await e.host.request({
 			url: t.url,
 			method: t.method ?? "GET",
@@ -37144,7 +37292,7 @@ function KR(e, t) {
 		store: a,
 		tools: s,
 		net: c,
-		buzz: zR(e, a, s),
+		buzz: HR(e, a, s),
 		installer: typeof l?.requestInstall == "function" ? l : null,
 		scene: o,
 		spring: t,
@@ -37155,8 +37303,8 @@ function KR(e, t) {
 		title: "WorldSeasons 1.188",
 		layout: "workspace",
 		primary: !0,
-		icon: WR,
-		component: LR(u)
+		icon: qR,
+		component: BR(u)
 	});
 }
-export { GR as apply, UR as inject, KR as start };
+export { JR as apply, KR as inject, YR as start };

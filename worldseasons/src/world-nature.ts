@@ -3,7 +3,7 @@ import * as THREE from "three/webgpu";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { color, hash, instanceIndex, mix, normalWorld, positionLocal, sin, smoothstep, texture, time, uniform, uv, vec3, positionWorld } from "three/tsl";
 import { Batch, M, MAT, TEX, fbm, noise, rng } from "./world-kit";
-import { BACK_PORCH, BEDS, BORDERS, DRIVE, GARAGE, HOUSE, LAKE_Y, OUTFLOW, PATIO, PORCH, POND, RILL, STREAM, TOWERS, WALK, groundColors, heightAt, lineDist, roadDist, wildMask } from "./world-land";
+import { BACK_PORCH, BEDS, BORDERS, DRIVE, GARAGE, HOUSE, LAKE_Y, OUTFLOW, PATIO, PORCH, POND, RILL, STREAM, TOWERS, TRAMPOLINE, WALK, groundColors, heightAt, lineDist, roadDist, wildMask } from "./world-land";
 
 // The garden's plants: specimen and woodland trees built from limbs and sprays of leaf cards, spruces, drifts of
 // wildflowers in the meadows, the porch borders' roses and lavender, the kitchen garden's vegetables, and the
@@ -407,7 +407,7 @@ export function treePlan() {
   ];
   const clear = (x: number, z: number) =>
     Math.abs(x - HOUSE.x) > HOUSE.w / 2 + 3 || z < HOUSE.z - HOUSE.d / 2 - BACK_PORCH.d - 2.5 || z > HOUSE.front + PORCH + 2
-      ? !(Math.abs(x - GARAGE.x) < GARAGE.w / 2 + 2.5 && Math.abs(z - GARAGE.z) < GARAGE.d / 2 + 4) && lineDist(x, z, DRIVE) > 4 && lineDist(x, z, WALK) > 2.5 && roadDist(x, z) > 6 && Math.hypot(x - PATIO.x, z - PATIO.z) > 4.5 && Math.min(lineDist(x, z, STREAM), lineDist(x, z, OUTFLOW)) > 1.6 && TOWERS.every((t) => Math.hypot(x - t.x, z - t.z) > 3.5)
+      ? !(Math.abs(x - GARAGE.x) < GARAGE.w / 2 + 2.5 && Math.abs(z - GARAGE.z) < GARAGE.d / 2 + 4) && lineDist(x, z, DRIVE) > 4 && lineDist(x, z, WALK) > 2.5 && roadDist(x, z) > 6 && Math.hypot(x - PATIO.x, z - PATIO.z) > 4.5 && Math.min(lineDist(x, z, STREAM), lineDist(x, z, OUTFLOW)) > 1.6 && TOWERS.every((t) => Math.hypot(x - t.x, z - t.z) > 3.5) && Math.hypot(x - TRAMPOLINE.x, z - TRAMPOLINE.z) > TRAMPOLINE.r + 3
       : false;
   // The woods behind the house and up the hill, and stands along the sides, thinning toward the view south.
   const r = rng(303);

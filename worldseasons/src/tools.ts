@@ -4,7 +4,7 @@ import {
 } from "./catalog";
 import { SEASONS, THEMES, type Season } from "./seasons";
 import { uid, type Order, type Store, type WorldObject } from "./store";
-import { PATIO } from "./world-land";
+import { PATIO, TRAMPOLINE } from "./world-land";
 
 /** What the 3D world lends the tools, once it is showing. */
 /** The 3D garden, as the tools and the app reach it. room flies to one of the bungalow's rooms by its number key. */
@@ -31,6 +31,7 @@ const RESERVED = [
   { x: -3.2, z: -16, r: 6.4 },
   { x: 3.2, z: -16, r: 6.4 },
   { x: 0, z: -21.5, r: 3.8 },
+  { x: TRAMPOLINE.x, z: TRAMPOLINE.z, r: TRAMPOLINE.r + 0.6 }, // the trampoline in the backyard
   { x: 15.5, z: -12.5, r: 5.4 }, // the garage
   { x: 15.8, z: -3, r: 2.4 }, // the drive
   { x: 18.4, z: 6, r: 2.4 },
@@ -103,7 +104,7 @@ export function createTools(store: Store, scene: { current: SceneApi | null }) {
 
   const freeSpot = (kind: WorldKind): { x: number; z: number } => {
     const objs = store.get().world;
-    const spacing = kind === "waterair" ? 5.2 : kind === "pond" || kind === "cabin" || kind === "fountain" ? 3.4 : 2.2;
+    const spacing = kind === "waterair" ? 5.2 : kind === "pond" || kind === "cabin" || kind === "fountain" || kind === "trampoline" ? 3.4 : 2.2;
     for (let i = 0; i < 80; i++) {
       const a = Math.random() * Math.PI * 2;
       const d = 4 + Math.random() * 13;

@@ -137,10 +137,12 @@ function WorldLayer({ d, s, live, dark, panelPing, onTrip }: { d: Deps; s: State
   React.useEffect(() => {
     let sc: WorldScene;
     try {
-      sc = new WorldScene(host.current!, (x, z) => {
+      sc = new WorldScene(host.current!, (x, z, more) => {
         const k = d.store.live().placing;
         if (!k) return;
         d.tools.addObject(k, "me", { x, z });
+        // One at a time: placing stops after each, unless Cmd (or Ctrl) was held to place more of the same.
+        if (!more) d.store.setLive(() => ({ placing: null }));
         d.store.link("you", "world", `${worldKind(k)?.icon ?? ""} Placed`);
       });
     } catch {
@@ -150,6 +152,7 @@ function WorldLayer({ d, s, live, dark, panelPing, onTrip }: { d: Deps; s: State
     scene.current = sc;
     sc.onSelect = (x) => { setSel(x); if (x) setInfo(null); };
     sc.onInfo = setInfo;
+    sc.onStopPlacing = () => d.store.setLive(() => ({ placing: null }));
     sc.onMove = (id, patch) => d.store.update((st) => ({ world: st.world.map((o) => (o.id === id ? { ...o, ...patch } : o)) }));
     d.scene.current = { snapshot: () => sc.snapshot(), focus: (x, z) => sc.focus(x, z), room: (k) => goRoom(sc, k)?.name ?? null };
     sc.setSeason(THEMES[d.store.get().season], true, dark);
@@ -190,6 +193,12 @@ function WorldLayer({ d, s, live, dark, panelPing, onTrip }: { d: Deps; s: State
   return (
     <>
       <div className="ws-world" ref={host} />
+      {live.placing && (
+        <div className="ws-placing ws-glass" role="status">
+          <span>{worldKind(live.placing)?.icon} Tap the ground to place the {worldKind(live.placing)?.name.toLowerCase()}. Hold ⌘ while tapping to place more than one.</span>
+          <button type="button" className="ws-btn" data-variant="soft" onClick={() => d.store.setLive(() => ({ placing: null }))}>Done</button>
+        </div>
+      )}
       {info && about && !sel && (() => {
         const ik = worldKind(info.kind)!;
         return (

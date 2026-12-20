@@ -2,12 +2,12 @@ import * as THREE from "three/webgpu";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { Batch, M, MAT, TEX, canvasTex, curveTube, gable, hipRoof, lathe, rng, windowMat } from "./world-kit";
 import { HEDGE, broadleaf, snowable } from "./world-nature";
-import { OUTFLOW, POND, RILL, STREAM, TOWERS, heightAt, streamRibbon, waterMaterial } from "./world-land";
+import { OUTFLOW, POND, RILL, STREAM, TOWERS, TRAMPOLINE, heightAt, streamRibbon, waterMaterial } from "./world-land";
 import { buildHome, lanternPost, missionBench, type Home } from "./world-home";
 
 // The garden's structures: the home and its grounds (world-home.ts), the two air-to-water units that feed the stream and
 // the rill, and the Water from Air trailer, in a retro yet modern finish of ceramic, chrome, copper and glass. The pieces a person can
-// place (bench, lamp, fountain, summerhouse, bird bath, pond, the Water from Air stand) are here too.
+// place (bench, lamp, fountain, summerhouse, bird bath, pond, trampoline, the Water from Air stand) are here too.
 
 /** Lamp and lantern glass: warm, brighter at night (emissiveIntensity set by season). */
 export const GLOW = new THREE.MeshStandardMaterial({ color: 0xfff2d6, emissive: 0xffc46e, emissiveIntensity: 0.15, roughness: 0.3, transparent: true, opacity: 0.92 });
@@ -310,6 +310,61 @@ export function birdbath() {
   return g;
 }
 
+/** A round trampoline, 3.7 m across: a galvanized frame on three W-shaped legs, a black jumping mat under a blue pad
+ *  over the springs, a safety net on six foam-sleeved poles with a door opening toward +z, and a small ladder up to it.
+ *  `foot` gives the ground's height under a point, relative to the middle, so each leg reaches the ground on a slope. */
+export function trampoline(foot: (x: number, z: number) => number = () => 0) {
+  const b = new Batch();
+  const steel = new THREE.MeshStandardMaterial({ color: 0xb9c0c6, metalness: 0.8, roughness: 0.35 });
+  const foam = new THREE.MeshStandardMaterial({ color: 0x1e1f22, roughness: 0.85 });
+  const pad = new THREE.MeshStandardMaterial({ color: 0x2d6fd0, roughness: 0.6 });
+  const matM = new THREE.MeshStandardMaterial({ color: 0x18181a, roughness: 0.95 });
+  const up = new THREE.Vector3(0, 1, 0);
+  const bar = (a: THREE.Vector3, c: THREE.Vector3, r: number, mat: THREE.Material) => {
+    const d = c.clone().sub(a), len = d.length();
+    const m = new THREE.Matrix4().compose(a.clone().add(c).multiplyScalar(0.5), new THREE.Quaternion().setFromUnitVectors(up, d.normalize()), new THREE.Vector3(1, 1, 1));
+    b.add(new THREE.CylinderGeometry(r, r, len, 10), mat, m);
+  };
+  const R = 1.83, Y = 0.9, at = (a: number, r: number, y: number) => new THREE.Vector3(Math.sin(a) * r, y, Math.cos(a) * r);
+  // The frame, the mat and the pad over the springs.
+  b.add(new THREE.TorusGeometry(R, 0.03, 8, 64), steel, M(0, Y, 0, Math.PI / 2, 0, 0));
+  b.add(new THREE.CircleGeometry(1.58, 48), matM, M(0, Y - 0.01, 0, -Math.PI / 2, 0, 0));
+  b.add(lathe([[1.86, Y - 0.02], [1.87, Y + 0.02], [1.84, Y + 0.05], [1.58, Y + 0.05], [1.55, Y + 0.02], [1.56, Y - 0.02]], 64), pad);
+  // Three W-legs: two posts each, joined by a bar along the ground, and the enclosure's six poles rising from them.
+  for (let k = 0; k < 6; k++) {
+    const a = Math.PI / 6 + (k * Math.PI) / 3, g = foot(Math.sin(a) * R, Math.cos(a) * R);
+    bar(at(a, R, g - 0.1), at(a, R, Y), 0.024, steel);
+    if (k % 2 === 0) {
+      const a2 = a + Math.PI / 3, g2 = foot(Math.sin(a2) * R, Math.cos(a2) * R);
+      bar(at(a, R, g + 0.03), at(a2, R, g2 + 0.03), 0.022, steel);
+    }
+    bar(at(a, 1.9, Y - 0.15), at(a, 1.9, Y + 1.85), 0.035, foam);
+  }
+  // The net's top rim, open over the door.
+  const gap = 0.2;
+  b.add(new THREE.TorusGeometry(1.88, 0.014, 6, 64, Math.PI * 2 - 2 * gap).rotateX(Math.PI / 2).rotateY(-Math.PI / 2 - gap), foam, M(0, Y + 1.8, 0));
+  // A small ladder up to the door.
+  const lf = foot(0, 2.4);
+  for (const s of [-1, 1]) bar(new THREE.Vector3(s * 0.22, lf - 0.05, 2.42), new THREE.Vector3(s * 0.22, Y - 0.04, 2.0), 0.018, steel);
+  for (let i = 1; i <= 2; i++) { const t = i / 3; b.add(new THREE.BoxGeometry(0.44, 0.025, 0.1), steel, M(0, lf + (Y - lf) * t, 2.42 - 0.42 * t)); }
+  const g = b.build();
+  // The net: a fine black mesh, see-through, open at the door.
+  const net = canvasTex(64, 64, (c, w, h) => {
+    c.clearRect(0, 0, w, h);
+    c.strokeStyle = "rgba(20,20,22,0.95)";
+    c.lineWidth = 3;
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(w, h); c.moveTo(w, 0); c.lineTo(0, h); c.stroke();
+  });
+  net.wrapS = net.wrapT = THREE.RepeatWrapping;
+  net.repeat.set(90, 14);
+  const netM = new THREE.MeshStandardMaterial({ map: net, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, roughness: 0.9 });
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(1.88, 1.88, 1.75, 64, 1, true, gap, Math.PI * 2 - 2 * gap), netM);
+  mesh.position.y = Y + 0.93;
+  mesh.name = "net";
+  g.add(mesh);
+  return g;
+}
+
 /** A pond: still water reflecting the sky, edged with river stones, with lily pads and a duck. */
 export function pond(seed = 1) {
   const r = rng(seed);
@@ -371,6 +426,9 @@ export function buildEstate(): Estate {
   add(waterStand(), 38.5, 26.5, -0.35, heightAt(38.5, 26.5) + 0.02);
   add(pond(9), POND.x, POND.z, 0, heightAt(POND.x, POND.z) + 0.02);
   add(birdbath(), -7.6, 7.6, 0);
+  // The trampoline in the backyard, its door and ladder toward the house.
+  const T = TRAMPOLINE, ty = heightAt(T.x, T.z);
+  add(trampoline((x, z) => heightAt(T.x + x, T.z + z) - ty), T.x, T.z, 0, ty);
   const s1 = new THREE.Mesh((STREAM_GEO ??= streamGeometry()), waterMaterial(1));
   s1.receiveShadow = true;
   group.add(s1);

@@ -272,6 +272,13 @@ function wall(bt: Batch, along: "x" | "z", at: number, a: number, b: number, y0:
   piece(p, b, y0, y1);
 }
 
+/** A gable's bargeboards as one piece, so they meet at the peak with no gap: in its own plane, its middle line peaks
+ *  at (0, peak) and falls k for each unit out to ±L, each board 2h thick across its length. Extrude it for depth. */
+function bargeboard(L: number, peak: number, k: number, h: number) {
+  const v = h * Math.hypot(1, k), P = (x: number, y: number) => new THREE.Vector2(x, y);
+  return new THREE.Shape([P(0, peak + v), P(L, peak + v - L * k), P(L, peak - v - L * k), P(0, peak - v), P(-L, peak - v - L * k), P(-L, peak + v - L * k)]);
+}
+
 /** A craftsman window: a glass pane, its upper sash divided into three, and wide flat trim. */
 /** The windows' glass: clear, faintly tinted, so the rooms show through; a little warm at night (set by season). */
 export const GLASS = memo(() => phys({ color: 0xd6e6ea, roughness: 0.04, metalness: 0, transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide, emissive: 0xffbd6e, emissiveIntensity: 0 }));
@@ -477,21 +484,23 @@ function bungalow(home: Home) {
   const K = 0.62, eave = 0.7, run = HOUSE.w / 2 + eave, eaveY = top - eave * K, ridgeY = eaveY + run * K, slope = Math.atan(K), len = Math.hypot(run, run * K);
   const roofAt = (x: number) => ridgeY - Math.abs(x - HOUSE.x) * K;
   const rl = HOUSE.d + 1.2;
-  for (const s of [-1, 1]) roofB.add(new THREE.BoxGeometry(len, 0.16, rl), R, M(HOUSE.x + (s * run) / 2, (ridgeY + eaveY) / 2, zc, 0, 0, -s * slope), 2);
+  // The two roof slopes are laid below, with the dormers, so they can leave room for them.
   roofB.add(new THREE.BoxGeometry(0.3, 0.06, rl), R, M(HOUSE.x, ridgeY + 0.05, zc), 2); // the ridge, capped in shingles
   for (let z = zb - 0.3; z <= zf + 0.35; z += 0.6) for (const s of [-1, 1]) roofB.add(new THREE.BoxGeometry(0.55, 0.14, 0.07), MATS.rafter(), M(HOUSE.x + s * (run - 0.25), eaveY - 0.1, z, 0, 0, -s * slope));
   for (const s of [-1, 1]) roofB.add(new THREE.BoxGeometry(0.06, 0.2, rl), T, M(HOUSE.x + s * (run + 0.02), eaveY - 0.02, zc));
   for (const [ez, dir] of [[zf, 1], [zb, -1]] as const) {
     // The gable wall in siding, a ganged window into the upstairs hall, a vent, the bargeboards and the knee braces.
     const tri = new THREE.Shape([new THREE.Vector2(x0, top), new THREE.Vector2(x1, top), new THREE.Vector2(HOUSE.x, ridgeY - 0.1)]);
+    // Open through its two windows, so they show the upstairs hall and rooms rather than the siding.
+    for (const [wa, wb] of [[-1.45, -0.05], [0.05, 1.45]]) tri.holes.push(new THREE.Path([new THREE.Vector2(wa, top + 0.85), new THREE.Vector2(wb, top + 0.85), new THREE.Vector2(wb, top + 2.25), new THREE.Vector2(wa, top + 2.25)]));
     roofB.add(new THREE.ExtrudeGeometry(tri, { depth: 0.2, bevelEnabled: false }), S, M(0, 0, ez - 0.1), 0.5);
     window3(roofB, "x", ez + dir * 0.12, -0.75, top + 0.85, top + 2.25, 1.4, dir);
     window3(roofB, "x", ez + dir * 0.12, 0.75, top + 0.85, top + 2.25, 1.4, dir);
     roofB.add(new THREE.BoxGeometry(0.7, 0.36, 0.08), T, M(HOUSE.x, ridgeY - 0.85, ez + dir * 0.14));
     for (let i = 0; i < 3; i++) roofB.add(new THREE.BoxGeometry(0.56, 0.04, 0.05), MATS.bronze(), M(HOUSE.x, ridgeY - 0.95 + i * 0.1, ez + dir * 0.19));
     const gz = ez + dir * 0.6;
+    roofB.add(new THREE.ExtrudeGeometry(bargeboard(run + 0.05, ridgeY - 0.12, K, 0.15), { depth: 0.08, bevelEnabled: false }), T, M(HOUSE.x, 0, gz + dir * 0.02 - 0.04));
     for (const s of [-1, 1]) {
-      roofB.add(new THREE.BoxGeometry(len, 0.3, 0.08), T, M(HOUSE.x + (s * run) / 2, (ridgeY + eaveY) / 2 - 0.12, gz + dir * 0.02, 0, 0, -s * slope));
       for (const bx of [2.4, 5.4]) roofB.add(new THREE.BoxGeometry(0.12, 0.12, 0.85), T, M(HOUSE.x + s * bx, roofAt(bx) - 0.42, ez + dir * 0.32, dir * 0.7, 0, 0));
     }
   }
@@ -538,19 +547,48 @@ function bungalow(home: Home) {
   for (const s of [-1, 1]) for (const [za, zb2] of DS) {
     const dz = (za + zb2) / 2, DW = zb2 - za;
     const xi = (ridgeY - dy1) / K - 0.2, xr = (ridgeY - dy1 - dRise) / K;
-    dormers.add(new THREE.BoxGeometry(dFace - xi, dy1 - top - 0.1, DW), S, M(s * (xi + dFace) / 2, (top + 0.1 + dy1) / 2, dz), 0.5);
+    // Hollow, so its windows look into the room: a face open at its two windows, a cheek wall each side down to the
+    // roof's slope, plaster within, and a flat plaster ceiling.
+    const PL = MATS.plaster(), holes = [-0.75, 0.75].map((u) => ({ a: dz + u - 0.575, b: dz + u + 0.575, lo: top + 0.75, hi: dy1 - 0.2 }));
+    wall(dormers, "z", s * dFace, za - 0.07, zb2 + 0.07, top + 0.1, dy1, holes, S, 0.14, 0.5);
+    wall(dormers, "z", s * (dFace - 0.076), za + 0.07, zb2 - 0.07, top + 0.1, dy1, holes, PL, 0.01, 0.8);
+    const xc = (ridgeY - dy1) / K; // where the roof's slope rises to the dormer's ceiling
+    const cheek = new THREE.Shape([new THREE.Vector2(s * dFace, dy1), new THREE.Vector2(s * dFace, roofAt(dFace)), new THREE.Vector2(s * xc, dy1)]);
+    for (const [zw, k] of [[za, 1], [zb2, -1]] as const) {
+      dormers.add(new THREE.ExtrudeGeometry(cheek, { depth: 0.14, bevelEnabled: false }), S, M(0, 0, zw - 0.07), 0.5);
+      dormers.add(new THREE.ExtrudeGeometry(cheek, { depth: 0.01, bevelEnabled: false }), PL, M(0, 0, zw + k * 0.075 - (k < 0 ? 0.01 : 0)), 0.8);
+    }
+    dormers.add(new THREE.BoxGeometry(dFace - xi, 0.12, DW), PL, M(s * (xi + dFace) / 2, dy1 - 0.06, dz));
     for (const u of [-0.75, 0.75]) window3(dormers, "z", s * (dFace + 0.12), dz + u, top + 0.75, dy1 - 0.2, 1.15, s);
     const sh = new THREE.Shape([new THREE.Vector2(-DW / 2 - 0.25, 0), new THREE.Vector2(DW / 2 + 0.25, 0), new THREE.Vector2(0, dRise)]);
     dormers.add(new THREE.ExtrudeGeometry(sh, { depth: 0.14, bevelEnabled: false }), S, M(s * (dFace - 0.05), dy1, dz, 0, (s * Math.PI) / 2, 0), 0.5);
     const hs = DW / 2 + 0.3, da = Math.atan2(dRise + 0.05, hs), dl = Math.hypot(hs, dRise + 0.05), xo = dFace + 0.35;
     for (const k of [-1, 1]) {
       dormers.add(new THREE.BoxGeometry(xo - xr, 0.12, dl), R, M(s * (xo + xr) / 2, dy1 + dRise / 2 + 0.04, dz + (k * hs) / 2, k * da, 0, 0), 2);
-      dormers.add(new THREE.BoxGeometry(0.08, 0.22, dl), T, M(s * (xo + 0.02), dy1 + dRise / 2 - 0.06, dz + (k * hs) / 2, k * da, 0, 0));
       dormers.add(new THREE.BoxGeometry(0.12, 0.12, 0.6), T, M(s * (dFace + 0.2), dy1 - 0.25, dz + k * (DW / 2 - 0.15), 0, 0, -s * 0.7).multiply(M(0, 0, 0, 0, Math.PI / 2, 0)));
     }
+    // Its bargeboards, one piece, so they meet at the peak.
+    dormers.add(new THREE.ExtrudeGeometry(bargeboard(hs, dy1 + dRise - 0.035, (dRise + 0.05) / hs, 0.11), { depth: 0.08, bevelEnabled: false }), T, M(s * (xo + 0.02) - 0.04, 0, dz, 0, Math.PI / 2, 0));
     dormers.add(new THREE.BoxGeometry(0.14, 0.14, DW + 0.5), T, M(s * (dFace + 0.12), dy1 + 0.02, dz));
   }
   const dormerG = dormers.build();
+  // The roof's two slopes, whole but where each dormer stands: there only from the ridge down to its ceiling, and the
+  // eave below its face.
+  {
+    const slab = (s: number, xa: number, xb: number, z0: number, z1: number) =>
+      roofB.add(new THREE.BoxGeometry((xb - xa) / Math.cos(slope), 0.16, z1 - z0), R, M(HOUSE.x + (s * (xa + xb)) / 2, roofAt((xa + xb) / 2), (z0 + z1) / 2, 0, 0, -s * slope), 2);
+    const xc = (ridgeY - dy1) / K, spans = [...DS].sort((a, b) => a[0] - b[0]);
+    for (const s of [-1, 1]) {
+      let z = zc - rl / 2;
+      for (const [za, zb2] of spans) {
+        slab(s, 0, run, z, za);
+        slab(s, 0, xc, za, zb2);
+        slab(s, dFace - 0.1, run, za, zb2);
+        z = zb2;
+      }
+      slab(s, 0, run, z, zc + rl / 2);
+    }
+  }
 
   // ---- Inside, downstairs: an entrance room inside the front door, the hall from it to the back, the stair up along it, and three rooms each side:
   // front, center and back. West: the living room, the dining room, the kitchen. East: a study, the bedroom, and at the
@@ -1087,6 +1125,9 @@ function garage(home: Home) {
   for (const zz of [zb, zf]) {
     const sh = new THREE.Shape([new THREE.Vector2(-w / 2, 0), new THREE.Vector2(w / 2, 0), new THREE.Vector2(0, (w / 2) * 0.5)]);
     roof.add(new THREE.ExtrudeGeometry(sh, { depth: 0.2, bevelEnabled: false }), S, M(x, top, zz - 0.1), 0.5);
+    // Bargeboards across the end of the roof's overhang, its edge hidden behind them, meeting at the peak.
+    const out = zz === zf ? 1 : -1;
+    roof.add(new THREE.ExtrudeGeometry(bargeboard(run + 0.02, top + rise - 0.34, rise / run, 0.14), { depth: 0.08, bevelEnabled: false }), T, M(x, 0, zz + out * 0.64 - 0.04));
     for (const s of [-1, 1]) roof.add(new THREE.BoxGeometry(0.12, 0.12, 0.9), T, M(x + s * 2.4, top - 0.2, zz + (zz === zf ? 0.4 : -0.4), 0, Math.PI / 2, s * 0.7));
   }
   roof.add(new THREE.BoxGeometry(0.9, 0.7, 0.9), T, M(x, top + rise + 0.1, z));
@@ -1141,14 +1182,13 @@ function ribbon(line: readonly (readonly [number, number])[], width: number, ste
 
 /** A lantern post, craftsman style: a square post in dark bronze with a lantern of amber glass. */
 export function lanternPost() {
-  // A tall bronze post on a stone base, crossed below the lantern by two black bars with a black ball at each end.
+  // A tall bronze post on a stone base, crossed below the lantern by a black bar, east to west, with a black ball at each end.
   const b = new Batch(), up = 0.8, black = std({ color: 0x151515, roughness: 0.35, metalness: 0.4 });
   b.add(new THREE.BoxGeometry(0.3, 0.2, 0.3), MAT.stone(), M(0, 0.1, 0));
   b.add(new THREE.BoxGeometry(0.11, 1.7 + up, 0.11), MATS.bronze(), M(0, 1.05 + up / 2, 0));
-  const by = 2.4;
-  b.add(new THREE.BoxGeometry(0.9, 0.045, 0.045), black, M(0, by, 0));
-  b.add(new THREE.BoxGeometry(0.045, 0.045, 0.9), black, M(0, by, 0));
-  for (const [dx, dz] of [[-0.45, 0], [0.45, 0], [0, -0.45], [0, 0.45]]) b.add(new THREE.SphereGeometry(0.06, 12, 8), black, M(dx, by, dz));
+  const by = 2.4 - 0.2032, bh = 0.45 - 0.0762; // the bar's height, 8 in below where it first was, and its half-length, 3 in shorter each side
+  b.add(new THREE.BoxGeometry(2 * bh, 0.045, 0.045), black, M(0, by, 0));
+  for (const dx of [-bh, bh]) b.add(new THREE.SphereGeometry(0.0575, 12, 8), black, M(dx, by, 0)); // balls 11.5 cm across
   b.add(new THREE.BoxGeometry(0.3, 0.42, 0.3), MATS.amber(), M(0, 2.1 + up, 0));
   for (const [dx, dz] of [[-0.15, -0.15], [0.15, -0.15], [-0.15, 0.15], [0.15, 0.15]]) b.add(new THREE.BoxGeometry(0.03, 0.46, 0.03), MATS.bronze(), M(dx, 2.1 + up, dz));
   b.add(new THREE.ConeGeometry(0.3, 0.16, 4).rotateY(Math.PI / 4), MATS.bronze(), M(0, 2.4 + up, 0));
@@ -1240,7 +1280,7 @@ function roads() {
 export function buildHome(): Home {
   const home: Home = { group: new THREE.Group(), cutaway: [], attic: [], lamps: [], roomLights: [], chimneys: [], appliances: [], umbrella: null, pads: [], perch: new THREE.Vector3(), movers: [] };
   home.group.add(bungalow(home), garage(home), patio(home), raisedBeds(), roads());
-  for (const [x, z] of [[-1.9, 0.9], [1.9, 0.9], [9.2, 3.6], [17.8, -0.8], [19.6, 8.6], [26.6, 15.6], [35.2, 21.6], [42.4, 23.8], [-9.6, 4.3], [0.9, 13.6]] as const) {
+  for (const [x, z] of [[-1.9, 2.95], [1.9, 2.95], [9.2, 3.6], [13.9, 0.3], [18.1, 9.6], [25.4, 17.0], [33.5, 21.5], [42.4, 23.8], [-9.6, 4.3], [0.9, 13.6]] as const) {
     const l = lanternPost();
     l.position.set(x, heightAt(x, z), z);
     home.group.add(l);

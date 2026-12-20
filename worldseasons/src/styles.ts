@@ -22,6 +22,8 @@ export const styles = `${SLOT_CSS}
 .ws-world-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 .ws-world-canvas:active { cursor: grabbing; }
 .ws-move-bar { position: absolute; z-index: 12; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 76px; display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 16px; border-radius: 999px; max-width: calc(100% - 32px); animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }
+.ws-placing { position: absolute; z-index: 12; top: 74px; right: 16px; display: flex; align-items: center; gap: 12px; max-width: min(420px, calc(100% - 32px)); padding: 8px 8px 8px 16px; border-radius: 22px; color: var(--ws-ink); font-weight: 600; font-size: .92em; line-height: 1.3; animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }
+.ws-placing .ws-btn { flex: none; }
 .ws-asset-pop { position: absolute; z-index: 12; left: 0; right: 0; margin: 0 auto; top: 76px; width: min(600px, calc(100% - 32px)); max-height: calc(100% - 96px); overflow-y: auto; scrollbar-width: thin; padding: 18px 22px 18px; border-radius: 24px; color: var(--ws-ink); animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }
 .ws-asset-pop-head { display: flex; align-items: center; gap: 12px; padding-right: 36px; }
 .ws-asset-pop-head > span { font-size: 38px; line-height: 1; }

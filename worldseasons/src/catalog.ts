@@ -172,7 +172,7 @@ export const productById = (id: string) => PRODUCTS.find((p) => p.id === id);
 
 export type WorldKind =
   | "tree" | "pine" | "flowers" | "bench" | "lamp" | "birdbath" | "pond" | "sunflower"
-  | "snowman" | "pumpkin" | "cabin" | "fountain" | "cup" | "waterair" | "bot";
+  | "snowman" | "pumpkin" | "cabin" | "fountain" | "cup" | "waterair" | "bot" | "trampoline";
 
 /** What the pop-up says when someone taps a placed thing in the garden. */
 /** `picture`, when given, is shown in place of the live close-up of the thing in the garden. */
@@ -197,6 +197,10 @@ export const WORLD_KINDS: readonly Readonly<{ id: WorldKind; name: string; icon:
     text: ["Even a small pond draws dragonflies, frogs and ducks. Shallow edges and a few rocks help visitors climb in and out."],
   } },
   { id: "fountain", name: "Fountain", icon: "⛲", words: ["fountain"] },
+  { id: "trampoline", name: "Trampoline", icon: "🤸", words: ["trampoline", "bounce", "bouncing"], about: {
+    heading: "Bounce in the backyard",
+    text: ["A round trampoline with a padded frame and a safety net all around, and a little ladder up to its door. Zip the door shut before bouncing, and take turns: one jumper at a time is safest."],
+  } },
   { id: "cabin", name: "Cottage", icon: "🛖", words: ["cabin", "cottage", "house", "home", "shed"] },
   // DorDare's trailer-sized shed: makes drinking water from the air under a solar roof, and sells drinks from a lemonade stand on one side.
   { id: "waterair", name: "Water from Air", icon: "🚰", words: ["water from air", "dordare", "lemonade stand", "drink stand", "trailer"], about: {

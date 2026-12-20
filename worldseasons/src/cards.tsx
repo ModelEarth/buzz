@@ -92,7 +92,7 @@ export function WorldCard({ s, live, d }: CardProps) {
   return (
     <>
       <p className="ws-muted" style={{ margin: "0 0 10px" }}>
-        {live.placing ? `Tap the ground in your world to place the ${WORLD_KINDS.find((k) => k.id === live.placing)?.name.toLowerCase()}.` : "Choose something, then tap the ground to place it. Double-click anything in your garden to move or turn it."}
+        {live.placing ? `Tap the ground in your world to place the ${WORLD_KINDS.find((k) => k.id === live.placing)?.name.toLowerCase()}. Hold ⌘ while tapping to place more than one.` : "Choose something, then tap the ground to place it. Double-click anything in your garden to move or turn it."}
       </p>
       <div className="ws-grid">
         {kinds.map((k) => (

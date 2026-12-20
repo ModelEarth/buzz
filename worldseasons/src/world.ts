@@ -9,7 +9,7 @@ import { MAT, TEX, Batch, M, lathe, rng, windowMat, shadow } from "./world-kit";
 import { GLASS } from "./world-home";
 import { BACK_PORCH, DRIVE, GARAGE, HOUSE, PORCH, LAKE_Y, OUTFLOW, PATIO, POND, REACH, STREAM, TOWERS, BEDS, groundColors, heightAt, lineDist, makeGround, makeMountains, roadDist, waterMaterial } from "./world-land";
 import { FOLIAGE, FOLIAGE_SEASON, HEDGE, bedPlanting, broadleaf, conifer, farForest, farLeaf, meadow, treePlan, type TreeType } from "./world-nature";
-import { CONDENSE, GLOW, bench, birdbath, buildEstate, fountain, lamp, pond, summerhouse, waterStand, type Estate } from "./world-estate";
+import { CONDENSE, GLOW, bench, birdbath, buildEstate, fountain, lamp, pond, summerhouse, trampoline, waterStand, type Estate } from "./world-estate";
 import { Bot, botKind, fleet, type BotKind } from "./world-bots";
 
 export { heightAt } from "./world-land";
@@ -110,10 +110,13 @@ export class WorldScene {
   private tap = { at: 0, key: "" };
   onSelect: (sel: { id: string; kind: WorldKind } | null) => void = () => {};
   onInfo: (sel: { id: string; kind: WorldKind } | null) => void = () => {};
+  /** While placing, a tap on one of the same kind already in the garden stops placing, rather than adding another. */
+  onStopPlacing: () => void = () => {};
   private infoTimer = 0;
   onMove: (id: string, patch: { x?: number; z?: number; r?: number }) => void = () => {};
 
-  constructor(private host: HTMLElement, private onPlace: (x: number, z: number) => void) {
+  /** onPlace's more: Cmd (or Ctrl) was held, to keep placing more of the same; otherwise placing stops after one. */
+  constructor(private host: HTMLElement, private onPlace: (x: number, z: number, more: boolean) => void) {
     this.renderer = new THREE.WebGPURenderer({ antialias: true, powerPreference: "high-performance" });
     this.renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -366,6 +369,7 @@ export class WorldScene {
       case "birdbath": g.add(birdbath()); break;
       case "pond": g.add(pond(Math.floor(r() * 100))); break;
       case "fountain": g.add(fountain(0.55)); break;
+      case "trampoline": g.add(trampoline()); break;
       case "cabin": g.add(summerhouse(Math.floor(r() * 100))); break;
       case "waterair": g.add(waterStand()); break;
       case "pumpkin": {
@@ -633,12 +637,11 @@ export class WorldScene {
 
   private move = (e: PointerEvent) => {
     if (this.moving && this.moving.pid === e.pointerId) {
-      const hit = this.hit(e, true);
+      const hit = this.hit(e);
       if (hit) {
-        let x = hit.x + this.moving.dx;
-        let z = hit.z + this.moving.dz;
-        const d = Math.hypot(x, z);
-        if (d > REACH) { x *= REACH / d; z *= REACH / d; }
+        // Anywhere on the ground near the estate (its 240 m square), kept just inside its edge.
+        const x = Math.max(-118, Math.min(118, hit.x + this.moving.dx));
+        const z = Math.max(-118, Math.min(118, hit.z + this.moving.dz));
         this.objects.get(this.moving.id)?.group.position.set(x, heightAt(x, z), z);
       }
       this.lastInput = performance.now();
@@ -674,8 +677,12 @@ export class WorldScene {
     const d = this.drag;
     this.drag = null;
     if (d && d.moved < 8 && this.placing) {
+      // Tapping one of the kind being placed stops placing; anything else in the way (a tree between the camera and the
+      // ground) doesn't, and the new one goes where the ground was tapped.
+      const id = this.pick(e);
+      if (id && this.objects.get(id)?.o.kind === this.placing) { this.onStopPlacing(); return; }
       const hit = this.hit(e);
-      if (hit) this.onPlace(hit.x, hit.z);
+      if (hit) this.onPlace(hit.x, hit.z, e.metaKey || e.ctrlKey);
     } else if (d && d.moved < 8) {
       const id = this.pick(e);
       const key = id ?? "ground";
@@ -699,9 +706,10 @@ export class WorldScene {
     this.ray.setFromCamera(this.pointer, this.camera);
     const groups = [...this.objects.values()].filter((ob) => !ob.dying && ob.o.kind !== "cup").map((ob) => ob.group);
     for (const h of this.ray.intersectObjects(groups, true)) {
-      let n: THREE.Object3D | null = h.object;
-      while (n && !n.userData.wid) n = n.parent;
-      if (n) return n.userData.wid as string;
+      // Rays hit hidden meshes too (things out of season, a bot away from its spot): skip those.
+      let n: THREE.Object3D | null = h.object, shown = true;
+      while (n && !n.userData.wid) { shown &&= n.visible; n = n.parent; }
+      if (n && shown && n.visible) return n.userData.wid as string;
     }
     return null;
   }
@@ -734,12 +742,13 @@ export class WorldScene {
     this.lastInput = performance.now();
   };
 
-  private hit(e: PointerEvent, anywhere = false) {
+  /** Where on the ground a pointer is: anywhere on the near ground around the estate, not only the garden. */
+  private hit(e: PointerEvent) {
     const rect = this.renderer.domElement.getBoundingClientRect();
     this.pointer.set(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
     this.ray.setFromCamera(this.pointer, this.camera);
     const h = this.ray.intersectObject(this.ground)[0];
-    if (!h || (!anywhere && Math.hypot(h.point.x, h.point.z) > REACH)) return null;
+    if (!h) return null;
     return { x: h.point.x, z: h.point.z };
   }
 
