@@ -22,6 +22,9 @@ export const styles = `${SLOT_CSS}
 .ws-world-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 .ws-world-canvas:active { cursor: grabbing; }
 .ws-move-bar { position: absolute; z-index: 12; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 76px; display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 16px; border-radius: 999px; max-width: calc(100% - 32px); animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }
+.ws-legend-head { margin: 14px 0 6px; font-size: .86em; color: var(--ws-ink-soft); }
+.ws-legend { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: .84em; line-height: 1.35; }
+.ws-legend b { white-space: nowrap; }
 .ws-placing { position: absolute; z-index: 12; top: 74px; right: 16px; display: flex; align-items: center; gap: 12px; max-width: min(420px, calc(100% - 32px)); padding: 8px 8px 8px 16px; border-radius: 22px; color: var(--ws-ink); font-weight: 600; font-size: .92em; line-height: 1.3; animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }
 .ws-placing .ws-btn { flex: none; }
 .ws-asset-pop { position: absolute; z-index: 12; left: 0; right: 0; margin: 0 auto; top: 76px; width: min(600px, calc(100% - 32px)); max-height: calc(100% - 96px); overflow-y: auto; scrollbar-width: thin; padding: 18px 22px 18px; border-radius: 24px; color: var(--ws-ink); animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }
@@ -114,11 +117,17 @@ export const styles = `${SLOT_CSS}
   transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; }
 .ws-panel[data-open="false"] { transform: translateX(calc(-100% - 134px)); opacity: 0; pointer-events: none; }
 .ws-panel-scroll { overflow-y: auto; padding: 16px; display: grid; align-content: start; gap: 18px; scrollbar-width: thin; flex: 0 1 auto; min-height: 0; }
-.ws-tabs { position: absolute; z-index: 11; top: 18px; left: 16px; right: 260px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+/* The tabs row: its buttons 44px, as the buttons on the right (.ws-top's .ws-pill-icon), on the same middle line 38px down */
+.ws-tabs { position: absolute; z-index: 11; top: 38px; transform: translateY(-50%); left: 16px; right: 260px; display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; transition: left .3s ease; }
+/* The Talk Circle's icon (engine/css/talk-circle.css .talk-circle-dock, 52px), when it's moved to the upper left: first in
+   the row, a little larger than the buttons and on their middle line; the tabs move over for it, and the episode icons
+   after them (src/home-nav.ts measures the row) */
+.ws-root .talk-circle-dock[data-pos="upper-left"] { top: 12px; left: 16px; }
+.ws-root:has(.talk-circle-dock[data-pos="upper-left"]:not([hidden])) .ws-tabs { left: 74px; }
 /* Only its buttons take the pointer: past them, what's under the row does (an episode's own icons, in WorldSeasons Spring). */
 .ws-tabs { pointer-events: none; }
 .ws-tabs > * { pointer-events: auto; }
-.ws-tab { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ws-fill); font: inherit; font-size: .86em; font-weight: 700; color: var(--ws-ink); cursor: pointer; flex: none; white-space: nowrap; background: var(--ws-glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 8px 24px -14px var(--ws-shadow); }
+.ws-tab { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ws-fill); font: inherit; font-size: .86em; font-weight: 700; color: var(--ws-ink); cursor: pointer; flex: none; white-space: nowrap; background: var(--ws-glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 8px 24px -14px var(--ws-shadow); }
 .ws-tabs .ws-tab { border: 1px solid var(--ws-line); }
 .ws-tab span { font-size: 1.2em; }
 .ws-tab-name { font-weight: inherit; }
@@ -126,13 +135,19 @@ export const styles = `${SLOT_CSS}
 .ws-tabs-menu { position: absolute; z-index: 12; top: calc(100% + 8px); left: 2px; min-width: 230px; max-height: calc(100vh - 120px); overflow-y: auto; padding: 6px; border-radius: 18px; background: var(--ws-solid); box-shadow: 0 18px 40px -16px var(--ws-shadow); display: grid; gap: 2px; animation: ws-in .25s cubic-bezier(.2,.9,.25,1.15) both; }
 .ws-tabs-menu button { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border: 0; border-radius: 12px; background: none; font: inherit; font-size: .95em; font-weight: 700; color: var(--ws-ink); text-align: left; cursor: pointer; }
 .ws-tabs-menu button span { font-size: 1.3em; }
+.ws-tabs-menu .ws-menu-care { display: none; }
 .ws-tabs-menu button:hover { background: var(--ws-fill-hi); }
 .ws-tabs-menu button[aria-current="true"] { background: var(--ws-fill-hi); box-shadow: inset 0 0 0 2px var(--ws-accent); }
 .ws-tabs-more .ws-tab-menu[data-active="true"], .ws-tabs-more .ws-tab-menu[aria-expanded="true"] { box-shadow: 0 0 0 1.5px var(--ws-accent); }
 .ws-tab:hover { background: var(--ws-glass-strong); }
 .ws-tab[aria-selected="true"] { background: var(--ws-ink); color: var(--ws-on-ink); }
-.ws-tab.ws-tab-menu { width: 40px; min-height: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 50%; background: var(--ws-solid); color: var(--ws-ink); }
+.ws-tab.ws-tab-menu { width: 44px; min-height: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 50%; background: var(--ws-solid); color: var(--ws-ink); }
 .ws-tab.ws-tab-menu[aria-selected="true"] { box-shadow: 0 0 0 1.5px var(--ws-accent); }
+/* The arrow after My Desktop: folds the buttons after it away (pointing left), and back (pointing right) */
+.ws-tabs .ws-tab.ws-tab-fold { width: 44px; min-height: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 50%; color: var(--ws-ink); }
+.ws-tab-fold svg { margin: 0; flex: none; transition: transform .25s ease; }
+.ws-tab-fold[aria-expanded="false"] svg { transform: rotate(180deg); }
+.ws-tabs[data-folded="true"] > :not(.ws-tab-desk):not(.ws-tab-fold) { display: none; }
 .ws-root[data-mode="dark"] .ws-tab.ws-tab-menu { background: var(--ws-glass); color: var(--ws-ink); }
 .ws-root[data-mode="dark"] .ws-tab.ws-tab-menu:hover, .ws-root[data-mode="dark"] .ws-tab.ws-tab-menu[aria-selected="true"] { background: var(--ws-glass-strong); }
 .ws-panel .ws-card { padding: 0; background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; animation: none; }
@@ -260,6 +275,9 @@ button.ws-check { width: 100%; border: 0; background: none; font: inherit; color
 .ws-views .ws-views-sort[aria-pressed="true"] { border-style: solid; border-color: var(--ws-accent); }
 /* Tiles: a card per plugin, its on box in the corner. */
 .ws-list[data-view="tiles"] { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+/* The tiles in a row (and the icons) are as tall as its tallest, their icons at the same height across it. */
+.ws-list[data-view="tiles"] > li, .ws-list[data-view="icons"] > li { display: grid; }
+.ws-list[data-view="tiles"] .ws-check-open, .ws-list[data-view="icons"] .ws-check-open { height: 100%; justify-content: flex-start; }
 .ws-list[data-view="tiles"] .ws-check, .ws-list[data-view="icons"] .ws-check { position: relative; display: block; padding: 0; background: var(--ws-fill); border: 1px solid var(--ws-line); }
 .ws-list[data-view="tiles"] .ws-check-box, .ws-list[data-view="icons"] .ws-check-box { position: absolute; z-index: 1; top: 6px; left: 6px; }
 .ws-list[data-view="tiles"] .ws-box, .ws-list[data-view="icons"] .ws-box { width: 24px; height: 24px; border-radius: 8px; }
@@ -709,10 +727,34 @@ button.ws-check { width: 100%; border: 0; background: none; font: inherit; color
 @media (max-width: 820px) {
   .ws-mic-x { display: none; }
 }
-@media (max-width: 480px) {
-  .ws-top { gap: 8px; }
-  .ws-tabs .ws-tab-care { width: 40px; padding: 0; justify-content: center; }
+/* The Talk Circle's icon in the upper right or lower left (engine/css/talk-circle.css .talk-circle-dock, 52px, dragged or
+   moved there): in the corner, centered on the buttons there, which move over for it */
+.ws-root .talk-circle-dock[data-pos="upper-right"] { top: 12px; right: 16px; }
+.ws-root:has(.talk-circle-dock[data-pos="upper-right"]:not([hidden])) .ws-top { right: 80px; }
+.ws-root .talk-circle-dock[data-pos="lower-left"] { left: 10px; bottom: 14px; width: 52px; height: 52px; }
+.ws-root:has(.talk-circle-dock[data-pos="lower-left"]:not([hidden])) .ws-corner { left: 72px; }
+@media (max-width: 820px) {
+  /* where the ⓘ is in the lower left, under the Talk to box */
+  .ws-root:has(.talk-circle-dock[data-pos="lower-left"]:not([hidden])) .ws-suggest { padding-left: 62px; }
+}
+@media (max-width: 600px) {
+  /* closer, so My Desktop, the fold arrow and More clear the four buttons on the right */
+  .ws-top { gap: 6px; }
+  .ws-tabs { gap: 4px; }
+  .ws-tabs .ws-tab-care { width: 44px; padding: 0; justify-content: center; }
   .ws-tabs .ws-tab-care .ws-tab-name { display: none; }
+  /* With the More menu there, Customers (or Caregiver) is in it, so the row clears the buttons on the right */
+  .ws-tabs:has(> .ws-tabs-more) > .ws-tab-care { display: none; }
+  .ws-tabs-menu .ws-menu-care { display: flex; }
+  /* With the Talk Circle's icon in an upper corner as well, there's room only without the fold arrow (which here would only
+     fold the More button away) and with closer buttons; folded, the arrow stays, to unfold it */
+  .ws-root:has(.talk-circle-dock[data-pos="upper-left"]:not([hidden])) .talk-circle-dock[data-pos="upper-left"] { left: 12px; }
+  .ws-root:has(.talk-circle-dock[data-pos="upper-left"]:not([hidden])) .ws-tabs { left: 68px; }
+  .ws-root .talk-circle-dock[data-pos="upper-right"] { right: 12px; }
+  .ws-root:has(.talk-circle-dock[data-pos="upper-right"]:not([hidden])) .ws-top { right: 68px; }
+  .ws-root:has(.talk-circle-dock:is([data-pos="upper-left"], [data-pos="upper-right"]):not([hidden])) .ws-tabs { gap: 4px; }
+  .ws-root:has(.talk-circle-dock:is([data-pos="upper-left"], [data-pos="upper-right"]):not([hidden])) .ws-tabs:not([data-folded="true"]) > .ws-tab-fold { display: none; }
+  .ws-root:has(.talk-circle-dock:is([data-pos="upper-left"], [data-pos="upper-right"]):not([hidden])) .ws-top { gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ws-root *, .ws-root *::before, .ws-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }

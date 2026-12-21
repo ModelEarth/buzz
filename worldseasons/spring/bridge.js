@@ -3,8 +3,8 @@
 // them in --ws-<name> on <html>, which episode.css places the episode's own controls by. It tells that page whether the
 // fly-through controls (#flyThru) are in view, closed with their X, or neither, and whether its panel (#worldPanel: Episodes,
 // Hotspots or Assets) is open: { wsFly: "shown" | "closed" | "none", wsPanel: boolean }. It opens the fly-through controls
-// again when asked: { wsFlyShow: true }. Its Episodes tab (world/panels.js) gets a Home row above the five, which goes back to
-// the garden: { wsHome: true }. Where a scene's creator is known (window.WS_CREATORS, from build-world.mjs's CREATORS, which
+// again when asked: { wsFlyShow: true }. Its Episodes tab (world/panels.js) has Home Garden first, from world/episodes.js,
+// which goes back to the garden (nav.js posts it to src/episodes.tsx). Where a scene's creator is known (window.WS_CREATORS, from build-world.mjs's CREATORS, which
 // the page around it puts in its first script), its logo is on the right of each of its episodes in that tab, and in the
 // upper right of its own episode (episode.css places it); pressed, each asks that page for the creator's card (src/creators.ts),
 // so it's over WorldSeasons' controls too: { wsCreator: key }. The logo and the scene's avatar, where it has one, are in the
@@ -33,19 +33,6 @@ import { SLOT_CSS, placeAvatar } from "../src/slots.ts";
     const s = { wsFly: fly(), wsPanel: panel() }, key = JSON.stringify(s);
     if (key !== last) { last = key; parent.postMessage(s, "*"); }
   };
-  // Home, first in the Episodes tab's list, as the garden's own Episodes menu has it. Added whenever panels.js draws the list.
-  const home = () => {
-    const ol = document.querySelector("#worldPanel ol.wp-episodes");
-    if (!ol || ol.querySelector(".ws-home")) return;
-    const li = document.createElement("li"), b = document.createElement("button");
-    b.type = "button"; b.className = "wp-episode ws-home"; b.title = "Go back to your virtual garden";
-    b.style.setProperty("--goal-color", "#4f9d5d");
-    b.innerHTML = '<span class="wp-ep-num" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5"/></svg></span>'
-      + '<span class="wp-ep-icon" aria-hidden="true" style="font-size:22px;line-height:1">🏡</span>'
-      + '<span class="wp-ep-text"><b>Home</b><span>Visit your virtual garden</span></span>';
-    b.addEventListener("click", () => parent.postMessage({ wsHome: true }, "*"));
-    li.append(b); ol.prepend(li);
-  };
   // The scenes' creators: a logo on the right of each of their episodes in the Episodes tab, and in this one's upper right
   const made = window.WS_CREATORS || { creators: {}, by: {} }, creatorOf = (story) => made.creators[made.by[story]];
   const logo = (story, cls) => creatorButton(creatorOf(story), cls, document, () => parent.postMessage({ wsCreator: made.by[story] }, "*"));
@@ -73,7 +60,7 @@ import { SLOT_CSS, placeAvatar } from "../src/slots.ts";
   };
   if (document.body) badge(); else addEventListener("DOMContentLoaded", badge);
   let queued = false;
-  new MutationObserver(() => { home(); logos(); avatar(); if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; tell(); }); } })
+  new MutationObserver(() => { logos(); avatar(); if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; tell(); }); } })
     .observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "hidden"] });
   setInterval(tell, 1000); // and what a class change elsewhere shows or hides, as cinematic mode's fade
   parent.postMessage({ wsReady: true }, "*");

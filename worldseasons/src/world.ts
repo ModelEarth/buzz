@@ -5,6 +5,7 @@ import { SkyMesh } from "three/addons/objects/SkyMesh.js";
 import type { WorldKind } from "./catalog";
 import type { SeasonTheme } from "./seasons";
 import type { WorldObject } from "./store";
+import type { SharedKeys } from "./keys";
 import { MAT, TEX, Batch, M, lathe, rng, windowMat, shadow } from "./world-kit";
 import { GLASS } from "./world-home";
 import { BACK_PORCH, DRIVE, GARAGE, HOUSE, PORCH, LAKE_Y, OUTFLOW, PATIO, POND, REACH, STREAM, TOWERS, BEDS, groundColors, heightAt, lineDist, makeGround, makeMountains, roadDist, waterMaterial } from "./world-land";
@@ -20,6 +21,9 @@ export { heightAt } from "./world-land";
 // The detached garage is where the caretaker bots charge and are serviced; about twelve of them tend the garden. Sky, light, leaves, ground and weather follow the season. What the person, the
 // crew or a Buzz agent adds appears where it's put.
 
+
+/** A view the camera flies to: what it looks at, how far and high, from which side, and how far the bungalow opens. */
+export type View = { x: number; z: number; radius?: number; phi?: number; theta?: number; cut?: 0 | 1 | 2 | null };
 
 type Look = {
   el: number; az: number; turbidity: number; rayleigh: number; mie: number;
@@ -93,8 +97,17 @@ export class WorldScene {
   private envSky: SkyMesh;
   private frames: number[] = [];
   private quality = 2;
-  private orbit = { theta: 0.3, phi: 1.24, radius: 40, tx: 0, tz: 0, ty: 1.6 };
-  private goal = { theta: 0.3, phi: 1.24, radius: 40, tx: 0, tz: 0 };
+  /** The view as the garden loads, turned 15 degrees west (toward -x) of where it was (0.3), and what the idle sway swings round */
+  private static START_THETA = 0.3 + (15 * Math.PI) / 180;
+  /** Its tilt (0 overhead, pi/2 level): about 15 degrees down, from about 12m up, rather than 19 (1.24) */
+  private static START_PHI = 1.30;
+  private orbit = { theta: WorldScene.START_THETA, phi: WorldScene.START_PHI, radius: 40, tx: 0, tz: 0, ty: 1.6 };
+  private goal = { theta: WorldScene.START_THETA, phi: WorldScene.START_PHI, radius: 40, tx: 0, tz: 0, ty: 1.6 };
+  /** The keys the episodes share (project/goals/world/keymap.js, in WorldSeasons Spring), and those held that move and look. */
+  private keys: SharedKeys | null = null;
+  private held = new Set<string>();
+  /** T's fly-through: how far round its loop (0 to 1), and the way the camera faces, until a key, a drag or the wheel takes over. */
+  private guide: { u: number; theta: number; t: number; from: { theta: number; phi: number; radius: number; tx: number; tz: number; ty: number } } | null = null;
   /** The idle tour sways across the south lawn, so the house and the vista stay in view. */
   private tourT = 0;
   private focusUntil = 0;
@@ -612,6 +625,7 @@ export class WorldScene {
     while (theta - this.orbit.theta < -Math.PI) theta += Math.PI * 2;
     this.goal.tx = x;
     this.goal.tz = z;
+    this.goal.ty = 1.6;
     this.goal.radius = 11;
     this.goal.phi = 1.1;
     this.goal.theta = theta;
@@ -631,6 +645,7 @@ export class WorldScene {
       }
     }
     this.drag = { x: e.clientX, y: e.clientY, moved: 0, id: e.pointerId };
+    this.stopGuide();
     (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
     this.lastInput = performance.now();
   };
@@ -738,6 +753,7 @@ export class WorldScene {
 
   private wheel = (e: WheelEvent) => {
     e.preventDefault();
+    this.stopGuide();
     this.goal.radius = Math.max(9, Math.min(95, this.goal.radius * (1 + Math.sign(e.deltaY) * 0.08)));
     this.lastInput = performance.now();
   };
@@ -844,17 +860,20 @@ export class WorldScene {
     }
     if (this.envDirty && this.blend >= 1) this.updateEnv();
 
+    this.steer(dt, now);
+    if (this.guide) this.fly(dt, now);
     if (now > this.focusUntil && this.focusUntil !== 0) {
       this.focusUntil = 0;
       this.forceCut = null;
       this.goal.tx = 0;
       this.goal.tz = 0;
+      this.goal.ty = 1.6;
       this.goal.radius = 40;
-      this.goal.phi = 1.24;
+      this.goal.phi = WorldScene.START_PHI;
     }
     if (this.tour && !this.drag && !this.selected && this.focusUntil === 0 && now - this.lastInput > 5000) {
       this.tourT += dt * 0.045;
-      let aim = 0.3 + Math.sin(this.tourT) * 0.9;
+      let aim = WorldScene.START_THETA + Math.sin(this.tourT) * 0.9;
       while (aim - this.goal.theta > Math.PI) aim -= Math.PI * 2;
       while (aim - this.goal.theta < -Math.PI) aim += Math.PI * 2;
       this.goal.theta += (aim - this.goal.theta) * Math.min(1, dt * 0.25);
@@ -866,6 +885,7 @@ export class WorldScene {
     o.radius += (this.goal.radius - o.radius) * k;
     o.tx += (this.goal.tx - o.tx) * k;
     o.tz += (this.goal.tz - o.tz) * k;
+    o.ty += (this.goal.ty - o.ty) * k;
     const cx = o.tx + o.radius * Math.sin(o.phi) * Math.sin(o.theta), cz = o.tz + o.radius * Math.sin(o.phi) * Math.cos(o.theta);
     // Never below the ground (or the roofs' height near the house).
     const cy = Math.max(o.ty + o.radius * Math.cos(o.phi), heightAt(cx, cz) + 1.6);
@@ -983,9 +1003,10 @@ export class WorldScene {
   }
 
   /** Flies to a view of a place (instant jumps there), held for a while before the camera drifts back to the whole garden. */
-  view(v: { x: number; z: number; radius?: number; phi?: number; theta?: number; cut?: 0 | 1 | 2 | null }, instant = false, hold = 30000) {
+  view(v: View, instant = false, hold = 30000) {
     this.goal.tx = v.x;
     this.goal.tz = v.z;
+    this.goal.ty = 1.6;
     this.goal.radius = v.radius ?? 14;
     this.goal.phi = v.phi ?? 1.0;
     if (v.theta != null) this.goal.theta = v.theta;
@@ -993,6 +1014,101 @@ export class WorldScene {
     this.focusUntil = performance.now() + hold;
     this.lastInput = performance.now();
     if (instant) Object.assign(this.orbit, this.goal);
+  }
+
+  /** The keys the episodes share: the arrow keys move, W A S D turn and tilt (or swapped, with Z), Q and E go down and up,
+   *  Shift faster, as SceneNav does in the episodes (project/goals/world/scene-nav.js), on the garden's orbiting camera. */
+  useKeys(k: SharedKeys) {
+    if (this.keys) return;
+    this.keys = k;
+    const { move, look } = k.map, codes = new Set([...Object.values(move), ...Object.values(look)]);
+    const own = (e: KeyboardEvent) => e.metaKey || e.ctrlKey || e.altKey || !!(e.target as Element | null)?.closest?.("input, select, textarea, [contenteditable], [role=slider], [role=tablist], #worldPanel");
+    const down = (e: KeyboardEvent) => {
+      if (e.code === "ShiftLeft" || e.code === "ShiftRight") { this.held.add(e.code); return; }
+      if (!codes.has(e.code) || own(e) || !this.renderer.domElement.isConnected) return;
+      // the Shop's one-at-a-time view has the arrows itself
+      if (e.code.startsWith("Arrow")) { if (document.querySelector(".ws-photo")) return; e.preventDefault(); }
+      this.held.add(e.code);
+      this.stopGuide();
+    };
+    const up = (e: KeyboardEvent) => this.held.delete(e.code);
+    const blur = () => this.held.clear();
+    window.addEventListener("keydown", down);
+    window.addEventListener("keyup", up);
+    window.addEventListener("blur", blur);
+    this.unkeys = () => { window.removeEventListener("keydown", down); window.removeEventListener("keyup", up); window.removeEventListener("blur", blur); };
+  }
+  private unkeys = () => {};
+
+  /** Moves the camera by the keys held, dt seconds' worth: the target it orbits moves, and turning turns in place. */
+  private steer(dt: number, now: number) {
+    if (!this.keys || !this.held.size) return;
+    const h = (c: string) => (this.held.has(c) ? 1 : 0), m = this.keys.map.move, l = this.keys.map.look, sw = this.keys.mode.swapped;
+    const mv = sw ? [l.up, l.down, l.left, l.right] : [m.forward, m.back, m.left, m.right], tn = sw ? [m.forward, m.back, m.left, m.right] : [l.up, l.down, l.left, l.right];
+    const f = h(mv[0]) - h(mv[1]), r = h(mv[3]) - h(mv[2]), u = h(m.up) - h(m.down), yaw = h(tn[3]) - h(tn[2]), tilt = h(tn[0]) - h(tn[1]);
+    if (!f && !r && !u && !yaw && !tilt) return;
+    const fast = this.held.has("ShiftLeft") || this.held.has("ShiftRight"), g = this.goal;
+    this.focusUntil = 0;
+    this.forceCut = null;
+    this.lastInput = now;
+    if (yaw) {
+      // Turn in place: the camera stays, and what it looks at swings round it (positive yaw turns right).
+      const hz = g.radius * Math.sin(g.phi), cx = g.tx + hz * Math.sin(g.theta), cz = g.tz + hz * Math.cos(g.theta);
+      g.theta -= yaw * 1.0 * dt * (fast ? 2 : 1);
+      g.tx = cx - hz * Math.sin(g.theta);
+      g.tz = cz - hz * Math.cos(g.theta);
+    }
+    // Tilting up looks out more level, down looks down from higher.
+    if (tilt) g.phi = Math.max(0.5, Math.min(1.47, g.phi + tilt * 0.7 * dt * (fast ? 2 : 1)));
+    const v = 9 * dt * (fast ? 3.5 : 1);
+    if (f || r) {
+      const sn = Math.sin(g.theta), cs = Math.cos(g.theta);
+      g.tx = Math.max(-118, Math.min(118, g.tx + (-sn * f + cs * r) * v));
+      g.tz = Math.max(-118, Math.min(118, g.tz + (-cs * f - sn * r) * v));
+    }
+    if (u) g.ty = Math.max(0.5, Math.min(40, g.ty + u * v * 0.6));
+  }
+
+  /** T: a fly-through, high round the estate in one smooth loop, the camera outside it looking in across the bungalow, the
+   *  kitchen garden, the pond, the backyard, the garage and the drive, to the hills beyond. It starts from the side the view
+   *  is on and eases in. A key, a drag or the wheel takes over; T again stops it. */
+  startGuide() {
+    const path = WorldScene.FLIGHT, c = WorldScene.CENTER, o = this.orbit;
+    let u = 0, best = Infinity;
+    for (let i = 0; i < 240; i++) {
+      const p = path.getPointAt(i / 240);
+      let a = Math.atan2(p.x - c.x, p.z - c.z) - o.theta;
+      a -= Math.round(a / (Math.PI * 2)) * Math.PI * 2;
+      if (Math.abs(a) < best) { best = Math.abs(a); u = i / 240; }
+    }
+    this.guide = { u, theta: o.theta, t: 0, from: { theta: o.theta, phi: o.phi, radius: o.radius, tx: o.tx, tz: o.tz, ty: o.ty } };
+    this.focusUntil = 0;
+    this.forceCut = null;
+  }
+  get guiding() { return !!this.guide; }
+  stopGuide() { this.guide = null; }
+  /** The loop's places, round the estate's middle (CENTER). The camera looks from outside the loop toward a point a third of
+   *  the way out to where it is on it, from VIEW: how far back, how high (phi: 0 overhead, pi/2 level), and how high it looks. */
+  private static FLIGHT = new THREE.CatmullRomCurve3(
+    [[0, 16], [-11, 13], [-19, 2], [-17, -16], [-7, -31], [9, -30], [20, -16], [21, 2], [30, 14], [40, 22], [28, 27], [12, 22]].map(([x, z]) => new THREE.Vector3(x, 0, z)),
+    true, "centripetal");
+  private static CENTER = new THREE.Vector3(3, 0, -9); // by the bungalow, which the camera keeps looking toward
+  // Closer in than the garden's own view (40 back), so as it starts it moves in toward the house, not away from it
+  private static VIEW = { radius: 30, phi: 1.15, ty: 3, inward: 0.15 };
+  private fly(dt: number, now: number) {
+    const g = this.guide!, path = WorldScene.FLIGHT, c = WorldScene.CENTER, V = WorldScene.VIEW, len = path.getLength();
+    // Its first seconds ease it in: it gathers speed, and the view blends from where it was.
+    g.t += dt;
+    const k = ((x: number) => x * x * (3 - 2 * x))(Math.min(1, g.t / 6));
+    g.u = (g.u + (dt * 3.5 * k) / len) % 1; // up to 3.5 m a second along the loop
+    const p = path.getPointAt(g.u);
+    let want = Math.atan2(p.x - c.x, p.z - c.z); // the side the camera's on: out from the middle, through where it is
+    while (want - g.theta > Math.PI) want -= Math.PI * 2;
+    while (want - g.theta < -Math.PI) want += Math.PI * 2;
+    g.theta += (want - g.theta) * Math.min(1, dt * 0.6);
+    const tx = c.x + (p.x - c.x) * V.inward, tz = c.z + (p.z - c.z) * V.inward, f = g.from, mix = (a: number, b: number) => a + (b - a) * k;
+    Object.assign(this.goal, { tx: mix(f.tx, tx), tz: mix(f.tz, tz), ty: mix(f.ty, V.ty), radius: mix(f.radius, V.radius), phi: mix(f.phi, V.phi), theta: mix(f.theta, g.theta) });
+    this.lastInput = now;
   }
 
   /** Looks into the bungalow: 1 lifts the roofs to show the attic bedrooms, 2 the attic too for the rooms below,
@@ -1012,6 +1128,7 @@ export class WorldScene {
 
   dispose() {
     this.renderer.setAnimationLoop(null);
+    this.unkeys();
     this.resize.disconnect();
     this.scene.traverse((c) => {
       const m = c as THREE.Mesh;

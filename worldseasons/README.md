@@ -48,6 +48,11 @@ in a lawn that rolls out into wildflower meadows and woods, under a physical sky
   ridge; skylights light the center ones. Come in close, or pick a room from the hotspots, and the roof lifts away to
   show them. With My Desktop's menu closed, the number keys fly into the rooms (1 to 6 the rooms downstairs, 7 and 8
   the west and east sides upstairs, 9 the screened porch, 0 the front porch); with it open, they open its tabs.
+- Home Garden, the garden's name as the first of the episodes (world/episodes.js lists it first, in every episode's
+  menu too), has the keys every episode shares, from project/goals/world/keymap.js: the arrow keys move, W A S D turn and
+  tilt, Z swaps them, Q and E go down and up, Shift is faster, T is a smooth fly-through high over the estate, and
+  [ ], P, G, O and Shift T reach the episodes, the goals and the map. Big Keys lists them under the garden's own
+  shortcuts, which keep clear of them: V talk, Y next season, X full screen, C CareCraft, U plugins.
 - A long drive down to the road, which meets a crossroads, and a detached garage where the bots charge on their pads and
   are serviced at a workbench and lift.
 - A kitchen garden in the middle of the front yard: 24 raised beds, six across and four deep either side of a middle path,
@@ -59,7 +64,9 @@ in a lawn that rolls out into wildflower meadows and woods, under a physical sky
 - The same icons and panel as every episode (project/goals/world/panels.js): Episodes, Interaction (WorldSeasons' tools,
   which the crew and Buzz agents run) and Goals, and the garden's hotspots beside a floorplan of the yard. And the talk
   circle the site's scenes share (engine/js/talk-circle.js), in the season's colors with WorldSeasons' microphone: it asks
-  one question at a time, and your answer goes to the crew or the Buzz agent you're talking to.
+  one question at a time, and your answer goes to the crew or the Buzz agent you're talking to. Tapping someone in the
+  agents column on the left sends them to the circle: their face shows in it, behind the question, and the circle comes
+  back from its corner if it was there.
 - About 12 caretaker bots at work at once, bought from the shop: a tortoise planter, heron waterer, beetle feeder,
   firefly weeders, crane harvester, hummingbird drones, rabbit pruner, hedgehog sweeper and an owl on night watch.
   Every bot shares the ceramic caretaker finish: softly glossy white ceramic shells with warm wood panels, joints and

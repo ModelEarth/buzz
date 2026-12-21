@@ -10,7 +10,7 @@ import { canListen, canTranscribe, chime, createSpeaker, listen, talkPath } from
 import { WorldScene } from "./world";
 import { PosDesk, moduleName, personaOf } from "./pos";
 import { goRoom, mountHomeNav } from "./home-nav";
-import { mountTalkCircle, talkReply, talkState } from "./talk-circle";
+import { mountTalkCircle, talkAgent, talkOpen, talkReply, talkState, type TalkFace } from "./talk-circle";
 import { EpisodeLayer, EpisodesMenu, hashTrip, lastEpisode, setHashTrip, type Fly, type Trip } from "./episodes";
 
 const DRIFT: Record<Season, string[]> = {
@@ -154,7 +154,13 @@ function WorldLayer({ d, s, live, dark, panelPing, onTrip }: { d: Deps; s: State
     sc.onInfo = setInfo;
     sc.onStopPlacing = () => d.store.setLive(() => ({ placing: null }));
     sc.onMove = (id, patch) => d.store.update((st) => ({ world: st.world.map((o) => (o.id === id ? { ...o, ...patch } : o)) }));
-    d.scene.current = { snapshot: () => sc.snapshot(), focus: (x, z) => sc.focus(x, z), room: (k) => goRoom(sc, k)?.name ?? null };
+    // The keys the episodes share (WorldSeasons Spring): the arrows, W A S D, Z, Q and E, Shift, and T for a fly-through.
+    const keys = d.spring?.shared?.keys;
+    if (keys) sc.useKeys(keys);
+    d.scene.current = {
+      snapshot: () => sc.snapshot(), focus: (x, z) => sc.focus(x, z), room: (k) => goRoom(sc, k)?.name ?? null,
+      ...(keys ? { guide: () => { if (sc.guiding) sc.stopGuide(); else sc.startGuide(); return sc.guiding; } } : {}),
+    };
     sc.setSeason(THEMES[d.store.get().season], true, dark);
     sc.sync(d.store.get().world);
     sc.tour = d.store.get().settings.tour;
@@ -594,19 +600,23 @@ export function createApp(d: Deps) {
     // ---------- the site's talk circle (WorldSeasons Spring), in place of the large microphone circle ----------
     const engineCircle = !!d.spring?.shared?.talkCss;
     const micSmall = s.settings.micSmall || engineCircle;
-    const circleAsked = React.useRef(false);
     const talkNow = React.useRef("idle");
     const circleAsk = React.useRef((_q: string) => {});
     circleAsk.current = (q: string) => {
-      // The question is the crew's, in the conversation, spoken by whoever you're talking to; then it listens for your answer.
-      listener.current?.stop();
-      speaker.stop();
-      const st = d.store.get();
-      const by = CREW.some((a) => a.id === st.settings.target) ? st.settings.target : CREW[0].id;
-      push({ from: by, text: q });
-      if (st.settings.speak) { circleAsked.current = true; speaker.say(by, q, st.settings.rate); }
-      else if (canListen()) startListen();
-      else input.current?.focus();
+      // A tap on the circle is a tap on the talk mic (.ws-talk-mic): it chimes and listens at once, and the circle says
+      // "I'm listening…" (talkState); a tap while listening stops. The question goes into the conversation first, from
+      // whoever you're talking to, unspoken, so the crew knows what you're answering. Where the mic can't listen, the
+      // cursor goes in the typing box instead.
+      const on = !!listener.current || dictatingRef.current;
+      if (!on && !canListen()) { input.current?.focus(); return; }
+      if (!on) {
+        speaker.stop();
+        const st = d.store.get();
+        const by = CREW.some((a) => a.id === st.settings.target) ? st.settings.target : CREW[0].id;
+        if (st.chat[st.chat.length - 1]?.text !== q) push({ from: by, text: q }); // Once, when it's tapped again
+      }
+      chime(on ? "stop" : "start");
+      startListen();
     };
     React.useEffect(() => {
       if (!engineCircle || !stage.current) return;
@@ -617,21 +627,14 @@ export function createApp(d: Deps) {
         focusInput: () => input.current?.focus(),
       });
     }, []);
-    // Once the circle's question has been spoken, it listens.
-    React.useEffect(() => {
-      if (live.speaking !== null || !circleAsked.current) return;
-      circleAsked.current = false;
-      const t = setTimeout(() => { if (!listener.current && !speaker.busy) startListen(); }, 300);
-      return () => clearTimeout(t);
-    }, [live.speaking]);
     // What the voice is doing, for the circle's color and words.
     React.useEffect(() => {
       if (!engineCircle) return;
-      const now = live.listening ? "listening" : live.thinking.length ? "thinking" : live.speaking ? "speaking" : "idle";
+      const now = live.listening || dictating ? "listening" : live.thinking.length ? "thinking" : live.speaking ? "speaking" : "idle";
       if (now === talkNow.current) return;
       talkNow.current = now;
       talkState(now);
-    }, [live.listening, live.thinking.length, live.speaking]);
+    }, [live.listening, dictating, live.thinking.length, live.speaking]);
 
     React.useEffect(() => {
       if (live.speaking === null && voiceTurn.current && s.settings.handsFree && !listener.current && !speaker.busy) {
@@ -681,17 +684,21 @@ export function createApp(d: Deps) {
         if (!stage.current?.isConnected) return;
         const key = e.key.length === 1 ? e.key.toUpperCase() : e.key;
         const count = (k: string) => { d.store.update((st) => ({ keys: { ...st.keys, [k]: (st.keys[k] ?? 0) + 1 } })); setHotKey(k); setTimeout(() => setHotKey(null), 450); };
-        // The number keys open their tabs only while My Desktop's menu is open; otherwise they fly into the bungalow's rooms.
+        // The number keys open their tabs only while My Desktop's menu is open; otherwise they fly into the bungalow's rooms,
+        // quietly: no toast with the room's name.
         if (/^[0-9]$/.test(key) && !s.settings.panel && !trip && d.scene.current?.room) {
-          const name = d.scene.current.room(key);
-          if (name) { d.store.toast("🏠", name); count(key); return; }
+          if (d.scene.current.room(key)) { count(key); return; }
         }
+        // T, the garden's fly-through (Shift T, the tour of all the episodes, is the shared navigation's: src/home-nav.ts)
+        if (key === "T" && !e.shiftKey && !trip && d.scene.current?.guide) { d.scene.current.guide(); count(key); return; }
         const m = MODULES.find((x) => x.key === key);
         if (m) { toggleModule(m.id); count(key); return; }
-        if (key === "M") { startListen(); count(key); return; }
-        if (key === "S") { const i = SEASONS.indexOf(d.store.get().season); setSeason(SEASONS[(i + 1) % 4]); count(key); return; }
+        // These letters stay clear of the keys every episode shares (project/goals/world/keymap.js): W A S D turn and tilt,
+        // Q E, Z, T, F, P, G, O and M are theirs.
+        if (key === "V") { startListen(); count(key); return; }
+        if (key === "Y") { const i = SEASONS.indexOf(d.store.get().season); setSeason(SEASONS[(i + 1) % 4]); count(key); return; }
         if (key === "L") { d.store.update((st) => ({ settings: { ...st.settings, panel: !st.settings.panel } })); count(key); return; }
-        if (key === "F") { toggleKiosk(); count(key); return; }
+        if (key === "X") { toggleKiosk(); count(key); return; }
         if (key === "N") { d.store.update((st) => ({ settings: { ...st.settings, mode: isDark(st.settings.mode) ? "light" : "dark" } })); count(key); return; }
         if (key === "Escape") { d.store.setLive(() => ({ placing: null })); setChatOpen(false); if (dictatingRef.current) stopDictation(); }
       };
@@ -729,8 +736,20 @@ export function createApp(d: Deps) {
     const targetBuzz = live.buzzAgents.find((a) => `buzz:${a.key}` === routed);
     const targetIcon = meShown ? (live.me?.picture ? <FaceImg src={live.me.picture} fallback="🙂" /> : "🙂") : routed === "all" ? null : agentById(routed)?.icon ?? (targetBuzz ? (targetBuzz.picture ? <FaceImg src={targetBuzz.picture} fallback="🐝" /> : "🐝") : null);
     const targetRole = routed === "all" ? "The whole crew" : agentById(routed)?.role ?? (live.buzzAgents.some((a) => `buzz:${a.key}` === routed) ? "Buzz agent" : "The whole crew");
-    /** Picking someone in the agents column talks to them, and brings back the big talk circle if it was closed. */
-    const setTarget = (target: string) => d.store.update((st) => ({ settings: { ...st.settings, target, micSmall: false } }));
+    /** Picking someone in the agents column talks to them, and brings back the big talk circle if it was closed: the site's
+     *  circle (WorldSeasons Spring) comes back from its corner too, with them in it (talkFace). */
+    const setTarget = (target: string) => {
+      d.store.update((st) => ({ settings: { ...st.settings, target, micSmall: false } }));
+      if (engineCircle) talkOpen();
+    };
+    // Who's in the site's circle, as on the large microphone circle (targetIcon): you, the crew member or the Buzz agent
+    // you're talking to, or no one for Everyone.
+    const crewTarget = agentById(routed);
+    const talkFace: TalkFace | null = meShown && live.me ? { key: "me", name: live.me.name, icon: "🙂", picture: live.me.picture || undefined, color: "var(--ws-accent-2)" }
+      : crewTarget ? { key: crewTarget.id, name: crewTarget.name, icon: crewTarget.icon, color: crewTarget.color }
+      : targetBuzz ? { key: `buzz:${targetBuzz.key}`, name: targetBuzz.name, icon: "🐝", picture: targetBuzz.picture || undefined, color: "#d9a514" }
+      : null;
+    React.useEffect(() => { if (engineCircle) talkAgent(talkFace); }, [engineCircle, talkFace?.key, talkFace?.picture, talkFace?.color]);
     const settings = (patch: Partial<State["settings"]>) => d.store.update((st) => ({ settings: { ...st.settings, ...patch } }));
     // While the idea buttons are out, the greeting closes down to its season icon.
     const ideasOut = !s.settings.ideasHidden, helloSmall = s.settings.helloHidden || ideasOut;
@@ -832,12 +851,12 @@ export function createApp(d: Deps) {
                     <div className="ws-set-choices">
                       <button type="button" className="ws-chip" aria-expanded={keysOpen} onClick={() => setKeysOpen(!keysOpen)}><span aria-hidden="true">⌨️</span> {keysOpen ? "Hide shortcut keys" : "Show shortcut keys"}</button>
                     </div>
-                    {keysOpen && <ShortcutsLive s={s} hot={hotKey} />}
+                    {keysOpen && <ShortcutsLive s={s} hot={hotKey} legend={d.spring?.shared?.keys?.legend({ poses: 10, overview: true })} />}
                   </div>
                 </div>
               )}
             </div>
-            <button type="button" className="ws-pill ws-pill-icon" aria-pressed={kiosk} onClick={toggleKiosk} aria-label={kiosk ? "Exit full screen" : "Full screen"} title={kiosk ? "Exit full screen (F)" : "Full screen (F)"}>
+            <button type="button" className="ws-pill ws-pill-icon" aria-pressed={kiosk} onClick={toggleKiosk} aria-label={kiosk ? "Exit full screen" : "Full screen"} title={kiosk ? "Exit full screen (X)" : "Full screen (X)"}>
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d={kiosk ? "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" : "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"} />
               </svg>
@@ -883,10 +902,15 @@ export function createApp(d: Deps) {
             </>)}
           </nav>
 
-          <div className="ws-tabs" role="tablist" aria-label="Panel">
-            <button type="button" role="tab" className="ws-tab ws-tab-menu" aria-selected={s.settings.panel && tabNow === "lists"} onClick={() => pickTab("lists")} aria-label="My Desktop" title="My Desktop">
+          <div className="ws-tabs" role="tablist" aria-label="Panel" data-folded={!!s.settings.tabsHidden}>
+            <button type="button" role="tab" className="ws-tab ws-tab-menu ws-tab-desk" aria-selected={s.settings.panel && tabNow === "lists"} onClick={() => pickTab("lists")} aria-label="My Desktop" title="My Desktop">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
               </button>
+            {/* Folds the buttons after My Desktop away, and back: kept as it was left (settings.tabsHidden) */}
+            <button type="button" className="ws-tab ws-tab-fold" aria-expanded={!s.settings.tabsHidden} onClick={() => { setTabsMore(false); setEpMenu(null); d.store.update((st) => ({ settings: { ...st.settings, tabsHidden: !st.settings.tabsHidden } })); }}
+              aria-label={s.settings.tabsHidden ? "Show the buttons" : "Hide the buttons"} title={s.settings.tabsHidden ? "Show the buttons" : "Hide the buttons"}>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+            </button>
             {s.active.filter((id) => id !== "shortcuts").map((id) => {
               const m = moduleById(id)!;
               return (
@@ -913,6 +937,15 @@ export function createApp(d: Deps) {
                   </button>
                   {tabsMore && (
                     <div className="ws-tabs-menu" role="menu" aria-label="More panels">
+                      {/* Customers (or Caregiver), here only on a phone, where its tab is put away for room (styles.ts) */}
+                      {(() => {
+                        const m = moduleById("caregiver")!, on = s.active.includes("caregiver");
+                        return (
+                          <button type="button" role="menuitem" className="ws-menu-care" aria-current={s.settings.panel && tabNow === "caregiver"} onClick={() => { setTabsMore(false); if (on) pickTab("caregiver"); else toggleModule("caregiver"); }}>
+                            <span aria-hidden="true">{m.icon}</span>{moduleName(m, personaOf(s))}
+                          </button>
+                        );
+                      })()}
                       {extra.map((id) => {
                         const m = moduleById(id)!;
                         return (
@@ -927,7 +960,7 @@ export function createApp(d: Deps) {
               );
             })()}
             {d.spring && !trip && (
-              <button type="button" className="ws-tab ws-tab-menu ws-episodes-btn" aria-expanded={!!epMenu} aria-controls="ws-episodes" onClick={toggleEpMenu} aria-label="Episodes: the six worlds" title="Episodes">
+              <button type="button" className="ws-tab ws-tab-menu ws-episodes-btn" aria-expanded={!!epMenu} aria-controls="ws-episodes" onClick={toggleEpMenu} aria-label="Episodes: Home Garden and seven worlds" title="Episodes">
                 <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M1.5 6.5h13M6 2.5v4M10.5 2.5v4" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
               </button>
             )}
@@ -1178,7 +1211,9 @@ export function createApp(d: Deps) {
   };
 }
 
-function ShortcutsLive({ s, hot }: { s: State; hot: string | null }) {
+/** Big Keys: the garden's own shortcuts, counted, and below them the keys every episode shares (keymap.js's key list), where
+ *  WorldSeasons Spring has them. */
+function ShortcutsLive({ s, hot, legend }: { s: State; hot: string | null; legend?: readonly { keys: string; does: string }[] }) {
   const total = Object.values(s.keys).reduce((a, b) => a + b, 0);
   return (
     <>
@@ -1192,6 +1227,16 @@ function ShortcutsLive({ s, hot }: { s: State; hot: string | null }) {
           </div>
         ))}
       </div>
+      {legend?.length ? (
+        <>
+          <h4 className="ws-legend-head">Moving around, as in every episode</h4>
+          <div className="ws-legend">
+            {legend.map((r) => (
+              <React.Fragment key={r.keys}><b>{r.keys}</b><span>{r.does.split("\n").map((t, i) => <React.Fragment key={i}>{i ? <br /> : null}{t}</React.Fragment>)}</span></React.Fragment>
+            ))}
+          </div>
+        </>
+      ) : null}
     </>
   );
 }

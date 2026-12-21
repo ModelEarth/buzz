@@ -2,7 +2,7 @@ import * as THREE from "three/webgpu";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { Batch, M, MAT, canvasTex, lathe, rng, windowMat } from "./world-kit";
 import { snowable } from "./world-nature";
-import { BACK_PORCH, BEDS, CROSS_Z, DRIVE, GARAGE, HOUSE, PATIO, PORCH, PORCH_W, ROAD_X, heightAt } from "./world-land";
+import { BACK_PORCH, BEDS, CROSS_Z, DRIVE, GARAGE, HOUSE, PATIO, PORCH, PORCH_W, ROAD_X, heightAt, makeDriveway } from "./world-land";
 
 // The home: a craftsman bungalow, narrow and deep under a front-gabled roof, with a deep front porch set in under the
 // gable on stone piers and tapered columns, under a shed roof of its own; horizontal lap siding in a darker tan, cream trim and a
@@ -1251,9 +1251,10 @@ function raisedBeds() {
   return b.build();
 }
 
-/** The roads: the one the driveway meets, the one crossing it, a stop sign, a road sign, and a mailbox. */
+/** The driveway's gravel, and the roads: the one the driveway meets, the one crossing it, a stop sign, a road sign, and a mailbox. */
 function roads() {
   const g = new THREE.Group();
+  g.add(makeDriveway());
   g.add(ribbon([[ROAD_X, -700], [ROAD_X, 700]], 7, 3, 0.06, MATS.road(), 12));
   const cross = ribbon([[-700, CROSS_Z], [700, CROSS_Z]], 7, 3, 0.075, MATS.road(), 12);
   g.add(cross);
@@ -1277,17 +1278,21 @@ function roads() {
 }
 
 /** The home, the garage, the patio, the beds, the roads, and the lantern posts along the walk and the drive. */
+/** The lantern posts: by the porch steps, along the walk and the drive, by the patio, and at the kitchen garden's far end */
+export const LAMP_SPOTS = [[-1.9, 2.95], [1.9, 2.95], [9.2, 3.6], [13.9, 0.3], [18.1, 9.6], [25.4, 17.0], [33.5, 21.5], [42.4, 23.8], [-9.6, 4.3], [0.9, 13.6]] as const;
+/** Benches (x, z, turn): at the far end of the kitchen garden's middle path, looking back up it to the house; by the pond; and by the drive */
+export const BENCH_SPOTS = [[0, 14.4, Math.PI], [-12.6, 9.6, 0.9], [11.8, 6.2, -Math.PI / 2 + 0.2]] as const;
+
 export function buildHome(): Home {
   const home: Home = { group: new THREE.Group(), cutaway: [], attic: [], lamps: [], roomLights: [], chimneys: [], appliances: [], umbrella: null, pads: [], perch: new THREE.Vector3(), movers: [] };
   home.group.add(bungalow(home), garage(home), patio(home), raisedBeds(), roads());
-  for (const [x, z] of [[-1.9, 2.95], [1.9, 2.95], [9.2, 3.6], [13.9, 0.3], [18.1, 9.6], [25.4, 17.0], [33.5, 21.5], [42.4, 23.8], [-9.6, 4.3], [0.9, 13.6]] as const) {
+  for (const [x, z] of LAMP_SPOTS) {
     const l = lanternPost();
     l.position.set(x, heightAt(x, z), z);
     home.group.add(l);
     home.lamps.push(new THREE.Vector3(x, heightAt(x, z) + 2.9, z));
   }
-  // Benches: at the far end of the kitchen garden's middle path, looking back up it to the house; by the pond; and by the drive.
-  for (const [x, z, ry] of [[0, 14.4, Math.PI], [-12.6, 9.6, 0.9], [11.8, 6.2, -Math.PI / 2 + 0.2]] as const) {
+  for (const [x, z, ry] of BENCH_SPOTS) {
     const b = missionBench();
     b.position.set(x, heightAt(x, z), z);
     b.rotation.y = ry;

@@ -33,8 +33,8 @@ export const MODULES: readonly ModuleDef[] = [
   { id: "moments", name: "Photos", title: "Photo Album", icon: "📸", blurb: "Pictures of your world to share", from: "New for WorldSeasons", feeds: ["caregiver"], key: "9" },
   { id: "tools", name: "Agents", title: "Enable Agents", icon: "🧰", blurb: "What agents may do, and what they did", from: "Codex with MCP (panosdigital)", feeds: [], key: "0" },
   { id: "shortcuts", name: "Big Keys", icon: "⌨️", blurb: "Keyboard shortcuts and how often you use them", from: "Shortcut Counter (block/buzz-app)", feeds: [], key: "K" },
-  { id: "market", name: "Plugins", title: "Plugin Marketplace", icon: "🧩", blurb: "Every plugin in the Buzz directory", from: "Community Marketplace (this repo)", feeds: [], key: "P" },
-  { id: "diag", name: "CareCraft", icon: "🩺", blurb: "Checks, tests and a log, to find what isn't working", from: "New for WorldSeasons", feeds: [], key: "D" },
+  { id: "market", name: "Plugins", title: "Plugin Marketplace", icon: "🧩", blurb: "Every plugin in the Buzz directory", from: "Community Marketplace (this repo)", feeds: [], key: "U" },
+  { id: "diag", name: "CareCraft", icon: "🩺", blurb: "Checks, tests and a log, to find what isn't working", from: "New for WorldSeasons", feeds: [], key: "C" },
 ];
 
 export const moduleById = (id: string) => MODULES.find((m) => m.id === id);

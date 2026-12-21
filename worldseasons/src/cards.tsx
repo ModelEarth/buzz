@@ -456,10 +456,10 @@ export function CounterCard({ s, d }: CardProps) {
 
 export const SHORTCUTS: readonly { key: string; label: string }[] = [
   ...MODULES.map((m) => ({ key: m.key, label: m.keyLabel ?? m.name })),
-  { key: "M", label: "Talk" },
-  { key: "S", label: "Next season" },
+  { key: "V", label: "Talk" },
+  { key: "Y", label: "Next season" },
   { key: "L", label: "Lists" },
-  { key: "F", label: "Full screen" },
+  { key: "X", label: "Full screen" },
   { key: "N", label: "Day or night" },
 ];
 

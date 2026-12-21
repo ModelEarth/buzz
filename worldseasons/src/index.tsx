@@ -25,7 +25,7 @@ export function apply(ctx: Context) {
 }
 
 /** WorldSeasons, or with `spring` (src/spring.tsx, built by build-world.mjs), WorldSeasons Spring: the same intro, with the
- *  six Project Goals episodes it can open in place of the garden. Each saves its state under its own name. */
+ *  seven Project Goals episodes it can open in place of the garden. Each saves its state under its own name. */
 export function start(ctx: Context, spring: Spring | null) {
   bindReact(ctx.react);
 

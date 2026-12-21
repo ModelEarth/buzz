@@ -4,7 +4,7 @@
 // build-world.mjs builds its script from its src/ as its tools/build.mjs does (each .js file as written, so the names here are
 // the source's own), checks that unpatched it's index.html's, and applies these. A patch with script "html" is found in
 // index.html's markup instead. Each find has to be there exactly once, or the build stops and names it.
-import { patch } from '../../../worlds-plugin/goals/patch.js';
+import { keyList, patch } from '../../../worlds-plugin/goals/patch.js';
 
 // Its density for the fly-through's field and the floorplan (above 0 is solid, about a meter either way): the ground, the lake's
 // water, the house, carriage house and tea house (SD.house, to their roofs), the water towers, and the woods to their crowns
@@ -48,13 +48,16 @@ const READY = `const TAN0 = tan(cam.fov / 2);
   menuIcon();
   `;
 
+// Its key list, written by the build from the keys every episode shares (world/keymap.js) and these of its own: Rearrange is
+// R here, since G is Goals in every episode
+export const keys = keyList(/(<p id="k">)[^]*?(<\/p>)/, { poses: 6, fly: true, overview: true, sound: true, mouseLook: true, still: true,
+  own: [{ keys: 'R', does: 'Rearrange and resize' }, { keys: 'H', does: 'Stats' }] });
+
 export default [
   // ---- its markup
   patch('<body class="l m">', '<body class="l">',
     "no menu while it loads: nav.js presses its start (#d) when the menu shows, which is once it's ready", 'html'),
   patch('id="go"', 'id="d"', 'its start button is #d', 'html'),
-  patch('<b>G</b><span>Rearrange and resize</span>', '<b>R</b><span>Rearrange and resize</span><b>F</b><span>Fly-through</span><b>[ ]</b><span>Other episodes</span><b>P</b><span>Episodes</span><b>G</b><span>Goals</span><b>O</b><span>Overview: Map/Plans</span>',
-    "Rearrange is R (G is Goals in every episode), and the episodes' keys", 'html'),
   patch('G leaves.', 'R leaves.', 'Rearrange is R', 'html'),
 
   // ---- its script

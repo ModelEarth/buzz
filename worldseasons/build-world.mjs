@@ -32,6 +32,10 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const first = (...dirs) => dirs.map((d) => path.resolve(here, d)).find((d) => existsSync(d)) ?? path.resolve(here, dirs[0]);
 const WP = first('../../worlds-plugin', '../../../worlds-plugin'); // the scenes, their patches, and the navigation every episode has
 const GOALS = first('../../CloudRoot/project/goals', '../../project/goals'); // the Project Goals folder
+// The keys every episode shares (world/keymap.js), for each scene's key list (worlds-plugin's goals/patch.js writeKeys, with the
+// scene's own from its patches.js), read as text: the site's folder has no package.json that says its .js files are modules
+const KM = await import('data:text/javascript,' + encodeURIComponent(readFileSync(path.join(GOALS, 'world/keymap.js'), 'utf8')));
+const { writeKeys } = await import(pathToFileURL(path.join(WP, 'goals/patch.js')).href);
 const OUT = path.join(here, 'buzz-spring');
 const BASE = 'https://goals.buzz.invalid'; // the goals' files are fetched from here, and answered from the bundle (nav.js)
 const SITE = 'https://cloud.model.earth'; // where a goal without an episode opens, in a new tab
@@ -39,18 +43,22 @@ const TOUR_SECONDS = 60;
 // Where each episode comes from, as in build-goals.mjs. A world is a folder of the site's, with its world.js; a scene is an
 // .html file in worlds-plugin. A scene's light is for what's added to it (goals/scene.js), plan the heights of its
 // floorplan's two cuts, and flyKey says F starts the fly-through (canopy's F is its own).
-// A page is a scene that's a finished page of the site's (Heritage Grove: one file, its MIT notice at the top), with its own
-// folder here (dir) for its patches, hotspots, assets and floorplan, as a scene's are in worlds-plugin's goals/<story>/. Its
-// place, title and goal's number are in world/episodes.js, as every episode's are. ownTour: its T is its own guided tour.
-// label and line are its two lines in the Episodes tab here, in place of episodes.js's (or its story's name and "Goal n ·
-// goal's name"); the garden's Episodes menu shows its title in full, and its line. An episode episodes.js lists that has no
-// source here (such as economy, whose patches are worlds-plugin's) is left out of WorldSeasons Spring.
+// A page is a scene that's a finished page of the site's, a single file built by its own tools from a src/ folder: its goal's
+// folder's scene.html (page), joined from src (the folder that holds src/, from the Project Goals folder) as its tools do
+// (join: "wgsl", src/*.wgsl and *.js with the shaders in WGSL; "js", src/NN-*.js with the shaders inside), as in
+// worlds-plugin's build-goals.mjs. Its patches, hotspots, assets and floorplan are in dir here (Heritage Grove's, grove), or
+// else worlds-plugin's goals/<story>/ (Studio Square's), as a scene's are. mit: its MIT notice is at the top of its markup.
+// Its place, title and goal's number are in world/episodes.js, as every episode's are. ownTour: its T is its own guided tour.
+// Its name and second line in every episode list (label and line) are episodes.js's, as on the site and in the Goals plugin,
+// so every list is the same. An episode episodes.js lists that has no
+// source here is left out of WorldSeasons Spring.
 const SOURCES = {
-  biodiversity: { page: 'world/biodiversity', dir: 'grove', label: 'Grove', line: 'Goal 11 - Biodiverse Dev', ownTour: true, flyKey: true, plan: [1, 6], light: { dir: [-.8, .45, .36], sun: [1.15, 1, .85], sky: [.32, .36, .42], fog: [.55, .58, .62, .004] } },
+  biodiversity: { page: 'world/biodiversity', src: 'world/biodiversity', join: 'wgsl', mit: true, dir: 'grove', ownTour: true, flyKey: true, plan: [1, 6], light: { dir: [-.8, .45, .36], sun: [1.15, 1, .85], sky: [.32, .36, .42], fog: [.55, .58, .62, .004] } },
   cave: { world: 'world/groundwater', api: 'GroundwaterWorld', ownTour: true },
   kelp: { world: 'world/aquatic', api: 'AbyssWorld', license: 'abyssal-garden-license.md' },
   canopy: { file: 'jungle.html', creator: 'senara', avatar: '#cg', plan: [-38, -28], light: { dir: [.3, .9, .25], sun: [1.1, 1, .8], sky: [.25, .35, .2], fog: [.32, .42, .3, .006] } },
   meridian: { file: 'City.html', creator: 'senara', flyKey: true, plan: [4, 40], light: { dir: [.2, .7, .4], sun: [.35, .4, .6], sky: [.25, .25, .4], fog: [.06, .07, .14, .004] } },
+  economy: { page: 'world/economy', src: '../../scenes/location/studiosquare', join: 'js', ownTour: true, flyKey: true, plan: [1.5, 8], light: { dir: [.42, .5, -.76], sun: [.4, .42, .62], sky: [.2, .22, .36], fog: [.03, .03, .06, .004] } },
   mars: { file: 'Mars.html', creator: 'senara', flyKey: true, plan: [-38, -20], light: { dir: [.5, .6, -.3], sun: [.62, .46, .34], sky: [.3, .2, .15], fog: [.5, .32, .22, .006] } },
 };
 // The scenes' creators (creators/creators.mjs, shared with worlds-plugin's build-goals.mjs), which an episode names in SOURCES
@@ -73,8 +81,9 @@ console.log(`WorldSeasons Spring ${version}${was ? ` (was ${was[1]}.${was[2]})` 
 // stay in step with the site
 const episodesJs = read(GOALS, 'world/episodes.js'), list = /export const EPISODES = (\[[^]*?\]);/.exec(episodesJs);
 if (!list) throw new Error('EPISODES not found in world/episodes.js');
-// those with a source here
-const EPISODES = new Function('return ' + list[1])().filter((e) => SOURCES[e.story] || void console.log(`${e.story}: in episodes.js, with no source here, so left out`));
+// those with a source here, and the intro (Home Garden, the garden itself: intro in episodes.js), which isn't built as one
+const ALL_EPISODES = new Function('return ' + list[1])(), INTRO = ALL_EPISODES.find((e) => e.intro);
+const EPISODES = ALL_EPISODES.filter((e) => e.intro || SOURCES[e.story] || void console.log(`${e.story}: in episodes.js, with no source here, so left out`)).filter((e) => !e.intro);
 const worldGoalsJs = read(GOALS, 'js/world-goals.js'), csv = read(GOALS, 'world.csv');
 const parseCsv = (text) => { const [names, ...rows] = text.trim().split(/\r?\n/).map((l) => l.split(',')); return rows.map((r) => Object.fromEntries(names.map((n, i) => [n, r[i] || '']))); }; // world.csv has no quotes
 const ART = Object.fromEntries([...worldGoalsJs.matchAll(/(\d+): \{ name: "([\w-]+)", color: "(#[0-9a-fA-F]{3,8})"(?:, short: "([^"]+)")?/g)].map((m) => [m[1], { key: m[2], color: m[3], ...(m[4] ? { short: m[4] } : {}) }]));
@@ -85,7 +94,7 @@ for (const e of EPISODES) {
   const src = SOURCES[e.story];
   const g = e.goal != null ? GOAL_ROWS.find((r) => Number(r.Number) === e.goal) : GOAL_ROWS.find((r) => r.Story === e.story);
   if (!g || !ART[g.Number]) throw new Error(`${e.story}: no goal in world.csv ${e.goal != null ? 'numbered ' + e.goal : 'with this story'}`);
-  const label = src.label ?? e.label, line = src.line ?? e.line;
+  const { label, line } = e; // episodes.js's, as every list shows them
   EP[e.story] = { ...src, title: e.title, ...(label ? { label } : {}), ...(line ? { line } : {}), goal: Number(g.Number), name: e.name || g.Goal, ...ART[g.Number], icon: `/project/goals/world/img/icons/${ART[g.Number].key}.svg`, kind: src.file || src.page ? 'scene' : 'world' };
   console.log(`${e.story}: ${e.title}, goal ${g.Number}, ${g.Goal} (${ART[g.Number].key})`);
 }
@@ -106,7 +115,9 @@ for (const id of ORDER) {
 }
 
 // ---- The site's modules, bundled: import.meta.url becomes a URL under BASE, so what they fetch comes from FILES
-const config = { base: BASE, site: SITE, tourSeconds: TOUR_SECONDS, order: ORDER, files: FILES, episodes: Object.fromEntries(ORDER.map((id) => { const { file, world, license, page, dir, creator, avatar, ...e } = EP[id]; return [id, e]; })) };
+// Each episode's navigation (nav.js) lists the intro first, as a link: going there posts it to the garden, which goes home
+const introEp = INTRO && { kind: 'link', title: INTRO.title, ...(INTRO.label ? { label: INTRO.label } : {}), ...(INTRO.line ? { line: INTRO.line } : {}), goal: null, name: INTRO.title, key: INTRO.icon, color: INTRO.color, icon: `/project/goals/world/img/icons/${INTRO.icon}.svg` };
+const config = { base: BASE, site: SITE, tourSeconds: TOUR_SECONDS, order: INTRO ? [INTRO.story, ...ORDER] : ORDER, files: FILES, episodes: { ...(INTRO ? { [INTRO.story]: introEp } : {}), ...Object.fromEntries(ORDER.map((id) => { const { file, world, license, page, src, join, mit, dir, creator, avatar, ...e } = EP[id]; return [id, e]; })) } };
 const goalsPlugin = {
   name: 'goals',
   setup(b) {
@@ -161,38 +172,61 @@ for (const id of ORDER.filter((id) => EP[id].kind === 'world')) {
   console.log(`${id}: ${world}, ${(js.length / 1024).toFixed(0)} kB js, as window.${api}`);
 }
 
-// ---- Pages (Heritage Grove): a scene of the site's, which its tools/build.mjs joins from src/ (page.html, *.wgsl, *.js) into
-// scene.html. Its script is joined here the same way, with each .js file as it's written (what <dir>/patches.js is written
-// against), after checking that minified as there it's scene.html's own, so what's built is scene.html. Then <dir>/patches.js
-// (script "html": in scene.html's markup), the CSS the scenes share before its </head>, and minified again. Its MIT notice
-// stays at the top of its markup.
-const minWgsl = (s) => s.replace(/\/\/[^\n]*/g, '').replace(/\s+/g, ' ').replace(/\s*([{}();,:=])\s*/g, '$1').trim(); // as tools/build.mjs
+// ---- Pages (Heritage Grove, Studio Square): a scene of the site's, which its tools/build.mjs joins from src/ into scene.html.
+// Its script is joined here the same way (JOIN, as in worlds-plugin's build-goals.mjs), with each .js file as it's written
+// (what its patches.js is written against), after checking that minified as there it's scene.html's own, so what's built is
+// scene.html. Then its patches.js (script "html": in scene.html's markup), the CSS the scenes share before its </head>, and
+// minified again. An MIT notice (mit) stays at the top of its markup.
+const minify = async (code) => (await transform(code, { loader: 'js', minify: true, target: 'es2022', legalComments: 'none' })).code.trim();
+// The Scene Builder's shared navigation (world/scene-nav.js), for the pages that load it
+const SCENE_NAV = (await minify(read(GOALS, 'world/scene-nav.js'))).replace(/<\/script/gi, '<\\/script');
+const JOIN = {
+  // src/*.wgsl (comments and spaces taken out) as WGSL, then src/*.js
+  wgsl: (srcDir) => {
+    const files = readdirSync(srcDir).sort(), wgsl = {}, minWgsl = (s) => s.replace(/\/\/[^\n]*/g, '').replace(/\s+/g, ' ').replace(/\s*([{}();,:=])\s*/g, '$1').trim();
+    for (const f of files) if (f.endsWith('.wgsl')) wgsl[f.replace('.wgsl', '')] = minWgsl(read(srcDir, f));
+    const js = `(()=>{"use strict";\nconst WGSL=${JSON.stringify(wgsl)};\n${files.filter((f) => f.endsWith('.js')).map((f) => `// ---- ${f}\n` + read(srcDir, f)).join('\n')}\n})();`;
+    return { js, built: js, ship: (code) => code };
+  },
+  // src/NN-*.js, the shaders inside them, whose spaces are taken out only for the minified page
+  js: (srcDir) => {
+    const shrink = (s) => s.replace(/(const (?:UDECL|WCOMMON|WSCENE|WPOST) = (?:\w+ \+ )?)`([\s\S]*?)`/g, (_, h, w) => h + '`' + w.replace(/\n\s*/g, '\n').replace(/[ \t]*([{}(),;:=<>+\-*/&|!?])[ \t]*/g, '$1') + '`');
+    const js = `(()=>{${readdirSync(srcDir).filter((f) => /^\d\d-.*\.js$/.test(f)).sort().map((f) => `// ---- ${f} ----\n` + read(srcDir, f)).join('\n')}\n})();`;
+    return { js, built: shrink(js), ship: shrink };
+  },
+};
 for (const id of ORDER.filter((id) => EP[id].page)) {
-  const { page, dir } = EP[id], srcDir = path.join(GOALS, page, 'src'), html = read(GOALS, page, 'scene.html');
-  const doctype = html.search(/<!doctype/i);
-  if (doctype < 0 || !/MIT License/.test(html.slice(0, doctype))) throw new Error(`${id}: ${page}/scene.html has no MIT License above its <!doctype>`);
+  const { page, src, join, mit } = EP[id], html = read(GOALS, page, 'scene.html'), doctype = html.search(/<!doctype/i);
+  const dir = EP[id].dir ? path.join(here, EP[id].dir) : path.join(WP, 'goals', id), where = EP[id].dir || `worlds-plugin's goals/${id}`;
+  if (mit && (doctype < 0 || !/MIT License/.test(html.slice(0, doctype)))) throw new Error(`${id}: ${page}/scene.html has no MIT License above its <!doctype>`);
   const o = html.indexOf('<script>'), c = html.indexOf('</script>', o);
   if (o < 0 || c < 0 || html.indexOf('<script', c) >= 0) throw new Error(`${id}: ${page}/scene.html should have one inline <script>, at the end of its body`);
-  const files = readdirSync(srcDir).sort(), wgsl = {};
-  for (const f of files) if (f.endsWith('.wgsl')) wgsl[f.replace('.wgsl', '')] = minWgsl(read(srcDir, f));
-  let js = `(()=>{"use strict";\nconst WGSL=${JSON.stringify(wgsl)};\n${files.filter((f) => f.endsWith('.js')).map((f) => `// ---- ${f}\n` + read(srcDir, f)).join('\n')}\n})();`;
-  const minify = async (code) => (await transform(code, { loader: 'js', minify: true, target: 'es2022', legalComments: 'none' })).code.trim();
-  if (await minify(js) !== html.slice(o + 8, c)) throw new Error(`${id}: ${page}/src isn't what ${page}/scene.html was built from. Run node tools/build.mjs in ${page}, or change src back.`);
+  if (!JOIN[join]) throw new Error(`${id}: join is ${join}, not one of ${Object.keys(JOIN).join(', ')}`);
+  let { js, built, ship } = JOIN[join](path.join(GOALS, src, 'src'));
+  if (await minify(built) !== html.slice(o + 8, c).trim()) throw new Error(`${id}: ${src}/src isn't what ${page}/scene.html was built from. Run node tools/build.mjs in ${src} (and copy its page to ${page}/scene.html), or change src back.`);
   let before = html.slice(0, o);
-  // its patches.js imports worlds-plugin's goals/patch.js by a path from ~/GitHub/buzz: it's WP's, wherever this runs from
-  const text = read(here, dir, 'patches.js').replace(/(from\s*['"])[^'"]*\bpatch\.js(['"])/g, (_, a, b) => a + pathToFileURL(path.join(WP, 'goals', 'patch.js')).href + b);
-  const { default: patches } = await import('data:text/javascript,' + encodeURIComponent(text));
+  // its patches.js imports worlds-plugin's goals/patch.js by a relative path: it's WP's, wherever this runs from
+  const text = read(dir, 'patches.js').replace(/(from\s*['"])[^'"]*\bpatch\.js(['"])/g, (_, a, b) => a + pathToFileURL(path.join(WP, 'goals', 'patch.js')).href + b);
+  const { default: patches, keys } = await import('data:text/javascript,' + encodeURIComponent(text));
   for (const p of patches) {
     const n = count(p.script === 'html' ? before : js, p.find);
-    if (n !== 1) throw new Error(`${id} patch "${p.why}": found ${n} times in its ${p.script === 'html' ? 'markup' : 'script'}, not once. See ${dir}/patches.js.`);
+    if (n !== 1) throw new Error(`${id} patch "${p.why}": found ${n} times in its ${p.script === 'html' ? 'markup' : 'script'}, not once. See ${where}/patches.js.`);
     if (p.script === 'html') before = before.replace(p.find, p.replace); else js = js.replace(p.find, p.replace);
   }
+  // its key list, from the keys every episode shares and its own (keys in its patches.js)
+  if (!keys) throw new Error(`${id}: ${where}/patches.js has no keys (its key list): see worlds-plugin's goals/patch.js keyList`);
+  before = writeKeys(before, keys, KM, id);
   const head = before.indexOf('</head>');
   if (head < 0) throw new Error(`${id}: </head> not found in ${page}/scene.html`);
   before = before.slice(0, head) + sceneCss + before.slice(head);
-  const code = (await minify(js)).replace(/<\/script/gi, '<\\/script');
-  worlds[id] = { chunks: [before, html.slice(c + 9)], scripts: [code] };
-  console.log(`${id}: ${page}/scene.html, ${patches.length} patch(es), ${(code.length / 1024).toFixed(0)} kB js`);
+  const code = (await minify(ship(js))).replace(/<\/script/gi, '<\\/script');
+  // A scene from the Scene Builder loads the shared navigation, world/scene-nav.js, by a <script src> before its own: here that
+  // tag is taken out and the file inlined as a script of its own, just before the scene's (the plugin fetches nothing from the site)
+  const navTag = /<script src="\/project\/goals\/world\/scene-nav\.js"><\/script>/, navs = count(before, navTag);
+  if (navs > 1) throw new Error(`${id}: ${page}/scene.html loads world/scene-nav.js ${navs} times`);
+  if (navs) worlds[id] = { chunks: [before.replace(navTag, ''), '', html.slice(c + 9)], scripts: [SCENE_NAV, code] };
+  else worlds[id] = { chunks: [before, html.slice(c + 9)], scripts: [code] };
+  console.log(`${id}: ${page}/scene.html, ${patches.length} patch(es), ${(code.length / 1024).toFixed(0)} kB js${navs ? ', with world/scene-nav.js' : ''}`);
 }
 
 // ---- The three scenes: printed readably, then the changes, then minified again
@@ -222,8 +256,10 @@ for (const id of ORDER.filter((id) => EP[id].file)) {
   chunks[0] = removeDiscarded(id, chunks[0]);
   // 2. The patches (worlds-plugin's goals/<story>/patches.js), each found exactly once
   const patchFile = path.join(WP, 'goals', id, 'patches.js');
+  let keys = null;
   if (existsSync(patchFile)) {
-    const { default: patches } = await import(pathToFileURL(patchFile).href);
+    const { default: patches, keys: k } = await import(pathToFileURL(patchFile).href);
+    keys = k;
     for (const p of patches) {
       const k = p.script ?? 0, n = count(scripts[k], p.find);
       if (n !== 1) throw new Error(`${id} patch "${p.why}": found ${n} times in script ${k}, not once. Run build-goals.mjs in worlds-plugin and compare its unminified/${file} with the last one.`);
@@ -231,16 +267,14 @@ for (const id of ORDER.filter((id) => EP[id].file)) {
     }
     console.log(`${id}: ${patches.length} patch(es)`);
   }
-  // 3. The page's other changes: the CSS before its own </head>, and the new keys in its key list (#k)
+  // 3. The page's other changes: the CSS before its own </head>, and its key list (#k)
   const head = chunks[0].indexOf('</head>');
   if (head < 0) throw new Error(id + ': </head> not found before the scripts');
   chunks[0] = chunks[0].slice(0, head) + sceneCss + chunks[0].slice(head);
-  const keyList = /(<div id=k>[^]*?)(<\/p>\s*<\/div>)/;
-  once(chunks[0], keyList, id + ' key list');
-  chunks[0] = chunks[0].replace(keyList, `$1<i><b>←</b><b>↑</b><b>↓</b><b>→</b></i>As W A S D <i><b>Double-click</b></i>Stop all motion and sound <i><b>Shift</b></i>Faster tour and fly-through ${EP[id].flyKey ? '<i><b>F</b></i>Fly-through ' : ''}<i><b>[</b><b>]</b></i>Other episodes <i><b>P</b></i>Episodes <i><b>G</b></i>Goals <i><b>Shift</b><b>T</b></i>Tour all episodes $2`);
-  // its cinematic mode is T, as every scene's tour is (worlds-plugin's goals/nav.js presses its own C for it, which still works)
-  if (chunks[0].split('<i><b>C</b></i>Cinematic mode').length !== 2) throw new Error(id + ': its key list has no C for its cinematic mode');
-  chunks[0] = chunks[0].replace('<i><b>C</b></i>Cinematic mode', '<i><b>T</b></i>Cinematic tour');
+  // its key list, from the keys every episode shares and its own (keys in goals/<story>/patches.js): the arrow keys move, W A S
+  // D turn and tilt (world/controls.js), and T is its cinematic mode (goals/nav.js presses its own C for it)
+  if (!keys) throw new Error(`${id}: worlds-plugin's goals/${id}/patches.js has no keys (its key list): see goals/patch.js keyList`);
+  chunks[0] = writeKeys(chunks[0], keys, KM, id);
   // 4. The ring page: NAME = `<!doctype ...` inside one of the scripts, its three.js bundled from worlds-plugin's node_modules
   let ring = null;
   for (let k = 0; k < scripts.length; k++) {
@@ -291,7 +325,7 @@ const goalsForVite = {
 await viteBuild({
   configFile: path.join(here, 'vite.config.ts'),
   logLevel: 'warn',
-  resolve: { alias: { '@goals': GOALS, '@engine': path.resolve(GOALS, '../../engine') } },
+  resolve: { alias: { '@goals': GOALS, '@engine': path.resolve(GOALS, '../../engine'), '@localsite': path.resolve(GOALS, '../../localsite') } },
   plugins: [goalsForVite],
   define: { __WS_VERSION__: JSON.stringify(`Spring ${version}`), __WS_GOALS_BASE__: JSON.stringify(BASE) },
   build: { outDir: OUT, lib: { entry: path.join(here, 'src/spring.tsx'), formats: ['es'], fileName: () => 'plugin.js' } },
@@ -302,7 +336,9 @@ const q = (x) => JSON.stringify(x).replace(/\u2028/g, '\\u2028').replace(/\u2029
 const spring = {
   order: ORDER,
   // with its goal's icon (an .svg, white on the goal's color), for the garden's Episodes menu
-  episodes: Object.fromEntries(ORDER.map((id) => [id, { title: EP[id].title, ...(EP[id].line ? { line: EP[id].line } : {}), ...(EP[id].avatar ? { avatar: EP[id].avatar } : {}), goal: EP[id].goal, name: EP[id].name, color: EP[id].color, key: EP[id].key, icon: FILES[EP[id].icon].replace(/<!--[^]*?-->/g, '').trim() }])),
+  episodes: Object.fromEntries(ORDER.map((id) => [id, { title: EP[id].title, ...(EP[id].label ? { label: EP[id].label } : {}), ...(EP[id].line ? { line: EP[id].line } : {}), ...(EP[id].avatar ? { avatar: EP[id].avatar } : {}), goal: EP[id].goal, name: EP[id].name, color: EP[id].color, key: EP[id].key, icon: FILES[EP[id].icon].replace(/<!--[^]*?-->/g, '').trim() }])),
+  // the garden itself as the first episode (episodes.js's intro): Home Garden, with its icon
+  ...(INTRO ? { home: { story: INTRO.story, title: INTRO.title, ...(INTRO.line ? { line: INTRO.line } : {}), color: INTRO.color, icon: FILES[introEp.icon].replace(/<!--[^]*?-->/g, '').trim() } } : {}),
   worlds, rings, nav: NAV, bridge: BRIDGE,
   // the scenes' creators (creators/creators.mjs), and which is each episode's
   creators,
@@ -319,7 +355,7 @@ const spring = {
   site: SITE,
 };
 const kelp = EP.kelp?.license ? `// Abyssal Garden (the kelp episode) is MIT licensed: its notice is at the top of its script in __WS_SPRING__.worlds.kelp.\n` : '';
-const pages = ORDER.filter((id) => EP[id].page).map((id) => `// ${EP[id].title} (the ${id} episode) is MIT licensed: its notice is at the top of its page in __WS_SPRING__.worlds.${id}.chunks[0].\n`).join('');
+const pages = ORDER.filter((id) => EP[id].mit).map((id) => `// ${EP[id].title} (the ${id} episode) is MIT licensed: its notice is at the top of its page in __WS_SPRING__.worlds.${id}.chunks[0].\n`).join('');
 const NUMBER = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][ORDER.length] ?? String(ORDER.length);
 const pluginJs = `// WorldSeasons Spring ${version}, made by build-world.mjs in buzz/worldseasons. Don't edit it: each build overwrites it.
 // The ${NUMBER} Project Goals episodes come first, then WorldSeasons (src/spring.tsx), which opens them in place of its garden.

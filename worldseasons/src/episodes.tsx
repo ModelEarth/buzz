@@ -1,6 +1,7 @@
 import { React } from "./react";
 import { addCreatorStyle, showCreator, type Creators } from "./creators";
 import type { Tools } from "./tools";
+import type { SharedKeys } from "./keys";
 
 // WorldSeasons Spring's episodes: the six Project Goals worlds (Heritage Grove first), built by build-world.mjs from worlds-plugin's build-goals.mjs
 // sources. Each is a page of its own in an iframe in place of the garden, under WorldSeasons' controls. In each page, before
@@ -8,12 +9,14 @@ import type { Tools } from "./tools";
 // (the Episodes tab, travel between them, the tour, keys and tools).
 
 /** icon: its goal's icon, an <svg> in white. line, where it has one, is its second line in the menu, in place of its goal. The menu shows each title in full. */
-export type Episode = Readonly<{ title: string; line?: string; /** Its avatar's selector, put in the upper-right column (src/slots.ts). */ avatar?: string; goal: number; name: string; color: string; key: string; icon: string }>;
+export type Episode = Readonly<{ title: string; /** Its name in the episode lists (world/episodes.js), where it isn't its story's */ label?: string; line?: string; /** Its avatar's selector, put in the upper-right column (src/slots.ts). */ avatar?: string; goal: number; name: string; color: string; key: string; icon: string }>;
 import type { WorldPanels } from "./home-nav";
 export type Spring = Readonly<{
   /** The episodes' ids (their goal's story), in world/episodes.js's order. */
   order: readonly string[];
   episodes: Readonly<Record<string, Episode>>;
+  /** The garden itself, the first episode (world/episodes.js's intro): Home Garden, its line, color and icon. */
+  home?: Readonly<{ story: string; title: string; line?: string; color: string; icon: string }>;
   /** Each page's html between its scripts, the scripts, and which ring script it loads. */
   worlds: Readonly<Record<string, Readonly<{ chunks: readonly string[]; scripts: readonly string[]; ring?: string }>>>;
   rings: Readonly<Record<string, string>>;
@@ -31,7 +34,7 @@ export type Spring = Readonly<{
   /** What the garden's shared panel fetches (src/home-nav.ts), by its path under the goals' BASE */
   homeFiles?: Readonly<Record<string, string>>;
   /** The episodes' shared navigation, bundled in by build-world.mjs for the garden (src/home-nav.ts) */
-  shared?: Readonly<{ worldPanels: WorldPanels; css: string; talkCss?: string }>;
+  shared?: Readonly<{ worldPanels: WorldPanels; css: string; talkCss?: string; /** The keys the episodes share (src/keys.ts) */ keys?: SharedKeys }>;
 }>;
 /** Which episode is open, the one before it (for the iris and card on arriving), and whether the tour goes on there. */
 export type Trip = Readonly<{ world: string; from: string | null; tour: boolean }>;
@@ -88,8 +91,17 @@ function measure(frame: HTMLElement): Record<string, number> | null {
   const tabs = tabEls.length ? tabEls.map((el) => el.getBoundingClientRect()).reduce((u, r) => new DOMRect(u.left, Math.min(u.top, r.top), Math.max(u.right, r.right) - u.left, Math.max(u.bottom, r.bottom) - Math.min(u.top, r.top))) : null;
   const agents = box(".ws-agents"), hello = box(".ws-hello"), talk = box(".ws-talk"), top = box(".ws-top"), chat = box(".ws-chat");
   const v: Record<string, number> = {};
-  // Its Episodes, Hotspots and Assets icons: just right of the tabs row, centered on it. Its panel opens below them.
-  if (tabs) { v["icons-left"] = tabs.right - f.left + 10; v["icons-top"] = tabs.top - f.top + (tabs.height - 40) / 2; }
+  // Its Episodes, Hotspots and Assets icons (44px circles in 54px buttons, spring/episode.css): 8px right of the tabs row, on its
+  // middle line. Where the three would reach the buttons on the right (a narrow window), a row lower, right of the agents
+  // column. Its panel opens below them.
+  if (tabs) {
+    v["icons-left"] = tabs.right - f.left + 8 - 5; v["icons-top"] = tabs.top - f.top + tabs.height / 2 - 27;
+    const pills = [...root.querySelectorAll<HTMLElement>(".ws-top > .ws-pill, .ws-top > .ws-settings-wrap")].filter((el) => el.getClientRects().length).map((el) => el.getBoundingClientRect().left);
+    if (pills.length && tabs.right + 8 + 3 * 54 - 10 > Math.min(...pills) - 8) {
+      v["icons-left"] = (agents ? agents.right - f.left : 16) + 8 - 5;
+      v["icons-top"] = agents ? agents.top - f.top - 5 : tabs.bottom - f.top + 8 - 5;
+    }
+  }
   // The panel stops short of the conversation column.
   if (chat) v["right"] = chat.left - f.left - 16;
   // Its menu (in the three scenes), right of the agents column.
@@ -166,7 +178,7 @@ export function EpisodeLayer({ spring, trip, onTrip, onHome, onFly, onPanel, fly
       // a creator's logo, pressed in the episode: its card, here, over everything (src/creators.ts)
       const maker = d.wsCreator ? spring.creators?.creators[d.wsCreator] : undefined;
       if (maker && frame.current) { showCreator(maker, frame.current.closest<HTMLElement>(".ws-root") ?? document.body, frame.current); return; }
-      if (d.wsHome) { home.current(); return; }
+      if (d.wsHome || (d.buzzWorld && d.buzzWorld === spring.home?.story)) { home.current(); return; }
       if (d.wsFly) onFly(d.wsFly);
       if (typeof d.wsPanel === "boolean") onPanel(d.wsPanel);
       if (d.buzzWorld && spring.worlds[d.buzzWorld]) onTrip({ world: d.buzzWorld, from: d.goalsFrom && spring.worlds[d.goalsFrom] ? d.goalsFrom : null, tour: !!d.goalsTour });
@@ -193,7 +205,7 @@ export function EpisodeLayer({ spring, trip, onTrip, onHome, onFly, onPanel, fly
 }
 
 /** The garden's Episodes menu (WorldSeasons Spring), with the tabs each episode's panel has (project/goals/world/panels.js):
- *  Episodes, the six as the Episodes tab in each episode lists them (picking one opens it in place of the garden, and "Tour
+ *  Episodes, the seven as the Episodes tab in each episode lists them (picking one opens it in place of the garden, and "Tour
  *  all episodes" starts at the first and goes on through them); Interaction, the garden's own tools, which Claude and the
  *  crew run too; and Goals, every goal's square as js/world-goals.js draws them in the episodes. */
 const TABS = { episodes: "Episodes", interaction: "Interaction", goals: "Goals" } as const;
@@ -249,6 +261,9 @@ export function EpisodesMenu({ spring, tools, at, onPick, onHome, onClose }: { s
   );
 }
 
+/** An episode's name in the lists, as world/panels.js shows it everywhere: its label, or its story's name. */
+const epLabel = (id: string, e: Episode) => e.label ?? id.charAt(0).toUpperCase() + id.slice(1);
+
 function EpisodeList({ spring, onPick, onHome }: { spring: Spring; onPick(t: Trip): void; onHome(): void }) {
   return (
     <>
@@ -257,11 +272,11 @@ function EpisodeList({ spring, onPick, onHome }: { spring: Spring; onPick(t: Tri
         {/* Home first: the garden, where this menu is (so it just closes the menu) */}
         <li>
           <button type="button" className="ws-episode-pick" aria-current="true" onClick={onHome}>
-            <span className="ws-episode-num" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5" /></svg>
-            </span>
-            <span className="ws-episode-icon ws-episode-home" aria-hidden="true">🏡</span>
-            <span><b>Home</b><small>Visit your virtual garden</small></span>
+            <span className="ws-episode-num">1</span>
+            {spring.home
+              ? <span className="ws-episode-icon" style={{ background: spring.home.color }} aria-hidden="true" dangerouslySetInnerHTML={{ __html: spring.home.icon }} />
+              : <span className="ws-episode-icon ws-episode-home" aria-hidden="true">🏡</span>}
+            <span><b>{spring.home?.title ?? "Home Garden"}</b><small>{spring.home?.line ?? "Visit your virtual garden"}</small></span>
             <em className="ws-episode-here">You're here</em>
           </button>
         </li>
@@ -270,9 +285,9 @@ function EpisodeList({ spring, onPick, onHome }: { spring: Spring; onPick(t: Tri
           return (
             <li key={id}>
               <button type="button" className="ws-episode-pick" onClick={() => onPick({ world: id, from: null, tour: false })}>
-                <span className="ws-episode-num">{i + 1}</span>
+                <span className="ws-episode-num">{i + 2}</span>
                 <span className="ws-episode-icon" style={{ background: e.color }} aria-hidden="true" dangerouslySetInnerHTML={{ __html: e.icon }} />
-                <span><b>{e.title}</b><small>{e.line ?? `Goal ${e.goal} · ${e.name}`}</small></span>
+                <span><b>{epLabel(id, e)}</b><small>{e.line ?? `Goal ${e.goal} · ${e.name}`}</small></span>
               </button>
               {maker && (
                 <button type="button" className="wsc-logo-btn wsc-small" title={`${maker.name}: who made this scene`} aria-label={`${maker.name}: who made this scene`}

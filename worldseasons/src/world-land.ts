@@ -70,9 +70,19 @@ export function pavingMask(x: number, z: number) {
   d = Math.min(d, box(x, z, -1.7, 1.7, -1.4, 0.4), box(x, z, BACK_PORCH.x1 - 0.2, BACK_PORCH.x1 + 1.4, HOUSE.z - HOUSE.d / 2 - BACK_PORCH.d + 0.2, HOUSE.z - HOUSE.d / 2 - 0.8));
   return 1 - smooth(-0.1, 0.1, d);
 }
-/** The driveway's crushed stone. */
+/** The driveway's line as a smooth curve through DRIVE, sampled about every step meters: what the gravel is laid along. */
+export function drivePath(step = 1) {
+  const curve = new THREE.CatmullRomCurve3(DRIVE.map(([x, z]) => new THREE.Vector3(x, 0, z)), false, "centripetal");
+  const n = Math.max(2, Math.round(curve.getLength() / step));
+  return curve.getSpacedPoints(n).map((p) => [p.x, p.z] as P2);
+}
+const DRIVE_PATH = drivePath(1.5);
+/** The driveway's width, and the apron of gravel before the garage doors. */
+export const DRIVE_W = 3.4;
+export const APRON = { x0: GARAGE.x - 3.6, x1: GARAGE.x + 3.6, z0: GARAGE.z + GARAGE.d / 2, z1: GARAGE.z + GARAGE.d / 2 + 3 };
+/** The driveway's crushed stone (the gravel itself is laid as its own smooth mesh: makeDriveway). */
 export function gravelMask(x: number, z: number) {
-  const d = Math.min(lineDist(x, z, DRIVE) - 1.7, box(x, z, GARAGE.x - 3.6, GARAGE.x + 3.6, GARAGE.z + GARAGE.d / 2, GARAGE.z + GARAGE.d / 2 + 3));
+  const d = Math.min(lineDist(x, z, DRIVE_PATH) - DRIVE_W / 2, box(x, z, APRON.x0, APRON.x1, APRON.z0, APRON.z1));
   return 1 - smooth(-0.15, 0.15, d);
 }
 export function bedMask(x: number, z: number) {
@@ -172,33 +182,40 @@ function groundMaterial() {
   return m;
 }
 
+/** What the ground is at a point, as shares that add to 1 (and how dry the lawn is, 0 to 1): the ground's colors here, and the
+ *  garden's floorplan (src/home-nav.ts). y is the ground's height there; near, the fine ground by the garden. */
+export function groundZones(x: number, z: number, y: number, near = true) {
+  const d = Math.hypot(x, z);
+  let gravel = 0, paving = 0, soil = 0, forest = 0, rock = 0;
+  const wild = wildMask(x, z);
+  if (near && d < 70) {
+    // The drive's gravel is its own mesh (makeDriveway), with a smooth edge the ground's vertices can't draw: lawn under it.
+    const under = gravelMask(x, z);
+    paving = pavingMask(x, z) * (1 - under);
+    soil = bedMask(x, z) * (1 - under - paving) * 0.9;
+    const sd = Math.min(lineDist(x, z, STREAM), lineDist(x, z, OUTFLOW), lineDist(x, z, RILL));
+    soil = Math.max(soil, (1 - smooth(0.3, 0.75, sd)) * 0.9); // wet earth in the channels
+  }
+  // The woods, on the hills and in stands across the valley: from noise, never in a ring.
+  const f = smooth(0.5, 0.62, fbm(x * 0.018 + 3, z * 0.018 - 7, 4)) * smooth(34, 70, d) * smooth(7, 14, roadDist(x, z));
+  forest = f;
+  rock = smooth(30, 60, y) * smooth(0.55, 0.75, noise(x * 0.01, z * 0.01));
+  if (y < LAKE_Y + 0.4) { rock = Math.max(rock, 0.4); forest = 0; }
+  const rest = Math.max(0, 1 - gravel - paving - soil);
+  const meadow = rest * wild * (1 - forest);
+  const lawn = rest * (1 - wild) * (1 - forest);
+  const dry = smooth(0.3, 0.8, fbm(x * 0.06, z * 0.06, 3));
+  const sum = lawn + meadow + gravel + soil + paving + forest * rest + rock || 1;
+  return { lawn: lawn / sum, meadow: meadow / sum, gravel: gravel / sum, soil: soil / sum, paving: paving / sum, forest: (forest * rest) / sum, rock: rock / sum, dry };
+}
+
 function zoneAttrs(g: THREE.BufferGeometry, near: boolean) {
   const p = g.attributes.position as THREE.BufferAttribute;
   const A = new Float32Array(p.count * 4), B = new Float32Array(p.count * 4);
   for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i), z = p.getZ(i), y = p.getY(i);
-    const d = Math.hypot(x, z);
-    let gravel = 0, paving = 0, soil = 0, forest = 0, rock = 0;
-    const wild = wildMask(x, z);
-    if (near && d < 70) {
-      gravel = gravelMask(x, z);
-      paving = pavingMask(x, z) * (1 - gravel);
-      soil = bedMask(x, z) * (1 - gravel - paving) * 0.9;
-      const sd = Math.min(lineDist(x, z, STREAM), lineDist(x, z, OUTFLOW), lineDist(x, z, RILL));
-      soil = Math.max(soil, (1 - smooth(0.3, 0.75, sd)) * 0.9); // wet earth in the channels
-    }
-    // The woods, on the hills and in stands across the valley: from noise, never in a ring.
-    const f = smooth(0.5, 0.62, fbm(x * 0.018 + 3, z * 0.018 - 7, 4)) * smooth(34, 70, d) * smooth(7, 14, roadDist(x, z));
-    forest = f;
-    rock = smooth(30, 60, y) * smooth(0.55, 0.75, noise(x * 0.01, z * 0.01));
-    if (y < LAKE_Y + 0.4) { rock = Math.max(rock, 0.4); forest = 0; }
-    const rest = Math.max(0, 1 - gravel - paving - soil);
-    const meadow = rest * wild * (1 - forest);
-    const lawn = rest * (1 - wild) * (1 - forest);
-    const dry = smooth(0.3, 0.8, fbm(x * 0.06, z * 0.06, 3));
-    const sum = lawn + meadow + gravel + soil + paving + forest * rest + rock || 1;
-    A.set([lawn / sum, meadow / sum, gravel / sum, soil / sum], i * 4);
-    B.set([paving / sum, (forest * rest) / sum, rock / sum, dry], i * 4);
+    const q = groundZones(p.getX(i), p.getZ(i), p.getY(i), near);
+    A.set([q.lawn, q.meadow, q.gravel, q.soil], i * 4);
+    B.set([q.paving, q.forest, q.rock, q.dry], i * 4);
   }
   g.setAttribute("zoneA", new THREE.BufferAttribute(A, 4));
   g.setAttribute("zoneB", new THREE.BufferAttribute(B, 4));
@@ -274,6 +291,60 @@ export function waterMaterial(flow = 0, scale = 0.35) {
   const st = flow ? vec2(uv().x.mul(flow).sub(time.mul(0.35)), uv().y.mul(0.8)) : positionWorld.xz.mul(scale).add(vec2(t, t.mul(0.6)));
   m.normalNode = normalMap(texture(TEX.ripple(), st), vec2(flow ? 0.5 : 0.28));
   return m;
+}
+
+/** The driveway's gravel, laid over the ground along a smooth curve with a soft, slightly ragged edge, and the apron before
+ *  the garage doors: their own mesh, since the ground's vertices (about 0.67 m apart) draw a stair-stepped edge. */
+export function makeDriveway() {
+  const g = groundColors;
+  const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.8, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const fine = texture(TEX.detail(), positionWorld.xz.mul(1.7)).r;
+  const detail = texture(TEX.detail(), positionWorld.xz.mul(0.45)).r.mul(0.55).add(0.62);
+  const broad = texture(TEX.detail(), positionWorld.xz.mul(0.021)).r.mul(0.5).add(0.72);
+  // Crushed stone: speckled at two sizes, a shade deeper than the ground's own gravel so it doesn't read as snow.
+  const grit = texture(TEX.detail(), positionWorld.xz.mul(4.3).add(vec2(0.37, 0.71))).r;
+  const c = g.gravel.mul(detail).mul(broad).mul(fine.mul(0.36).add(0.8)).mul(grit.mul(0.3).add(0.82)).mul(vec3(0.95, 0.92, 0.86));
+  m.colorNode = mix(c, vec3(0.93, 0.95, 0.99), g.snow.mul(smoothstep(0.55, 0.9, normalWorld.y)));
+  // How far inside the edge (meters), roughened a little by the stone so the edge isn't ruled.
+  const edge = attribute("edge", "float");
+  m.opacityNode = smoothstep(0, 0.32, edge.add(fine.sub(0.5).mul(0.16)));
+  const lift = 0.035, pos: number[] = [], edges: number[] = [], idx: number[] = [];
+  const quad = (a: number, b: number, c2: number, d: number) => idx.push(a, b, c2, b, d, c2);
+  // The drive: across, 9 points from edge to edge; along, every half meter, on past the road's edge (the road covers it).
+  const curve = new THREE.CatmullRomCurve3([...DRIVE, [44.8, 21.9] as P2].map(([x, z]) => new THREE.Vector3(x, 0, z)), false, "centripetal");
+  const n = Math.round(curve.getLength() / 0.5), A = 9;
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, p = curve.getPointAt(t), tan = curve.getTangentAt(t);
+    for (let j = 0; j < A; j++) {
+      const s = (j / (A - 1) - 0.5) * DRIVE_W, x = p.x - tan.z * s, z = p.z + tan.x * s;
+      pos.push(x, heightAt(x, z) + lift, z);
+      edges.push(DRIVE_W / 2 - Math.abs(s));
+    }
+    if (i < n) for (let j = 0; j < A - 1; j++) { const a = i * A + j; quad(a, a + 1, a + A, a + A + 1); }
+  }
+  // The apron: rounded at its two front corners, and square against the garage's doors.
+  const base = pos.length / 3, S = 0.25, R = 1.2, { x0, x1, z0, z1 } = APRON;
+  const nx = Math.round((x1 - x0) / S), nz = Math.round((z1 - z0) / S);
+  for (let k = 0; k <= nz; k++) {
+    for (let i = 0; i <= nx; i++) {
+      const x = x0 + (i / nx) * (x1 - x0), z = z0 + (k / nz) * (z1 - z0);
+      const qx = Math.abs(x - (x0 + x1) / 2) - ((x1 - x0) / 2 - R), qz = z - (z1 - R);
+      const out = qz > 0 && qx > 0 ? Math.hypot(qx, qz) - R : Math.max(qx - R, qz - R);
+      pos.push(x, heightAt(x, z) + lift, z);
+      edges.push(-out);
+    }
+  }
+  for (let k = 0; k < nz; k++) for (let i = 0; i < nx; i++) { const a = base + k * (nx + 1) + i; quad(a, a + nx + 1, a + 1, a + nx + 2); }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute("edge", new THREE.Float32BufferAttribute(edges, 1));
+  geo.setIndex(idx);
+  geo.computeVertexNormals();
+  const mesh = new THREE.Mesh(geo, m);
+  mesh.name = "driveway";
+  mesh.receiveShadow = true;
+  mesh.renderOrder = -1;
+  return mesh;
 }
 
 /** A ribbon of water along a line, following the channel down to the slope (where it becomes a cascade). */

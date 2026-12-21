@@ -8,7 +8,7 @@ import { PATIO, TRAMPOLINE } from "./world-land";
 
 /** What the 3D world lends the tools, once it is showing. */
 /** The 3D garden, as the tools and the app reach it. room flies to one of the bungalow's rooms by its number key. */
-export type SceneApi = { snapshot(): string | null; focus(x: number, z: number): void; room?(key: string): string | null };
+export type SceneApi = { snapshot(): string | null; focus(x: number, z: number): void; room?(key: string): string | null; /** T: the fly-through, on or off (only with the shared keys) */ guide?(): boolean };
 
 export type ToolDef = Readonly<{
   name: string;
