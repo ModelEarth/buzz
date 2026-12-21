@@ -246,6 +246,36 @@ async function editEpisode({ list, story, name, line, page, icon: pick, iconText
   throw new Error('No such list.');
 }
 
+/** Puts a list's episodes in a new order: order, every episode's story, each once. list "content" (episodes.json) or "goals"
+ *  (episodes.js, one line each: the lines move, comments and all; its intro stays first). */
+async function orderEpisodes({ list, order }) {
+  if (!Array.isArray(order) || !order.every((x) => typeof x === 'string')) throw new Error('Give the new order as a list of stories.');
+  const same = (have) => have.length === order.length && new Set(order).size === order.length && have.every((x) => order.includes(x));
+  if (list === 'content') {
+    const { data, save } = await readContent();
+    if (!same(data.episodes.map((e) => e.story))) throw new Error('The list has changed since the page loaded: reload it and try again.');
+    data.episodes.sort((a, b) => order.indexOf(a.story) - order.indexOf(b.story));
+    await save();
+    return { order };
+  }
+  if (list === 'goals') {
+    const file = path.join(GOALS, 'episodes.js');
+    const src = await readFile(file, 'utf8');
+    const block = src.match(/^export const EPISODES = \[\n([\s\S]*?)^\];/m);
+    if (!block) throw new Error("episodes.js doesn't have its EPISODES list where it's expected.");
+    const lines = block[1].split('\n'), storyOf = (l) => l.match(/^\s*\{\s*story:\s*"([^"]+)"/)?.[1];
+    const slots = lines.map((l, i) => (storyOf(l) ? i : -1)).filter((i) => i >= 0);
+    const rows = new Map(slots.map((i) => [storyOf(lines[i]), lines[i]]));
+    if (!same([...rows.keys()])) throw new Error('The list has changed since the page loaded: reload it and try again.');
+    const intros = [...rows].filter(([, l]) => /\bintro:\s*true\b/.test(l)).map(([k]) => k);
+    if (intros.some((k, i) => order[i] !== k)) throw new Error('The intro (Home Garden) stays first.');
+    slots.forEach((at, i) => { lines[at] = rows.get(order[i]); });
+    await writeFile(file, src.replace(block[1], () => lines.join('\n')));
+    return { order };
+  }
+  throw new Error('No such list.');
+}
+
 /** Rewrites one entry of EPISODES in project/goals/world/episodes.js, which is one line each: its label (the name in the list),
  *  line (removed when empty, so the list shows its goal), creator (its studio, removed for none) and page (written relative
  *  to episodes.js, as the others are). */
@@ -326,6 +356,10 @@ http.createServer(async (req, res) => {
       } finally { busy = false; }
     }
     if (req.method === 'GET' && p === '/api/icons') return send(res, 200, { icons: await goalIcons() });
+    if (req.method === 'POST' && p === '/api/episodes/order') {
+      try { return send(res, 200, { ok: true, ...(await orderEpisodes(await readBody(req))) }); }
+      catch (e) { return send(res, 400, { error: String(e.message || e) }); }
+    }
     if (req.method === 'POST' && (p === '/api/episodes/add' || p === '/api/episodes/edit')) {
       try { return send(res, 200, { ok: true, ...(await (p.endsWith('add') ? addEpisode : editEpisode)(await readBody(req))) }); }
       catch (e) { return send(res, 400, { error: String(e.message || e) }); }

@@ -47,6 +47,7 @@ Status: **draft for review**. Phases 1 and 2 are done: `buzz/movies/` (git-ignor
 - **External episodes:** an episode can be another website. Its `page` is a full URL, so the list opens it in a new tab. The first is Georgia Tech Buzz (`https://ramblin-ten.vercel.app/`), in ModelEarth/content's `episodes.json`.
 - **Adding to the content list:** the My Desktop card has a blue Add button that opens a form: a name, a link (a path on this site or a full URL) and an optional second line. The bridge appends the episode to `content/episodes.json` with an icon, and the change stays uncommitted until it's pushed.
 - **Studios:** `studios.json` lists the studios that make scenes (name, link, icon, logo, logoDark). The Studio dropdown in each form, right of the icon, sets an episode's `creator`, and its row shows that studio's logo.
+- **Order:** rows in both lists can be dragged to change the order, which the bridge saves (`/api/episodes/order`); the goals list's intro stays first.
 - **Icons:** each added episode gets an icon as a full URL or a `data:` URL: the site's favicon where it has one, otherwise one the agent draws. generate/AGENTS.md has the steps.
 - **Converting the goals list:** the producer reads episodes.js as it is and turns it into this format, so the goals list itself doesn't have to change.
 - Each Buzz version records which list it was built from.

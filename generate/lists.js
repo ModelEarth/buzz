@@ -148,6 +148,8 @@ function draw(list, got) {
   ol.className = "wp-episodes";
   got.episodes.forEach((e, i) => {
     const li = document.createElement("li"), a = document.createElement("a");
+    li.dataset.story = e.story;
+    if (e.intro) li.dataset.fixed = "intro"; // an intro (Home Garden) stays first
     fillRow(a, e, i + 1, got.url(e.story));
     li.append(a);
     addCreator(li, e.creator);
@@ -155,8 +157,81 @@ function draw(list, got) {
     ol.append(li);
   });
   box.append(ol);
+  if (list.edit) makeSortable(ol, list);
   if (add) box.append(add.el);
   return col || box;
+}
+
+// ---- Dragging rows to change a list's order. A short move starts it, so a plain click still opens the scene; Escape puts the
+// row back. The new order is saved through the bridge (bridge.mjs orderEpisodes); an intro (Home Garden) stays first.
+const renumber = (ol) => ol.querySelectorAll(":scope > li").forEach((x, i) => { const n = x.querySelector(".wp-ep-num"); if (n) n.textContent = i + 1; });
+
+function makeSortable(ol, list) {
+  ol.classList.add("gen-sortable");
+  const say = Object.assign(document.createElement("p"), { className: "gen-hint gen-order-say" });
+  ol.after(say);
+  ol.addEventListener("dragstart", (ev) => ev.preventDefault()); // the rows' links and images aren't dragged as links
+  ol.addEventListener("pointerdown", (ev) => {
+    if (ev.button !== 0 || !ev.isPrimary) return;
+    const li = ev.target.closest("li");
+    if (!li || li.parentElement !== ol || li.dataset.fixed || li.classList.contains("editing") || ev.target.closest(".gen-dots, .gen-menu, .wsc-small, form")) return;
+    const startY = ev.pageY, startX = ev.pageX, before = [...ol.children];
+    let dragging = false, base = 0;
+    const move = (e) => {
+      if (!dragging) {
+        if (Math.abs(e.pageY - startY) < 6 && Math.abs(e.pageX - startX) < 6) return;
+        dragging = true; base = li.offsetTop;
+        closeMenu();
+        li.classList.add("gen-dragging"); ol.classList.add("gen-drag-on"); document.documentElement.classList.add("gen-grabbing");
+      }
+      e.preventDefault();
+      // The row goes before the first other row whose middle is below the pointer, and never above an intro
+      const others = [...ol.children].filter((x) => x !== li);
+      let next = others.find((x) => { const r = x.getBoundingClientRect(); return e.clientY < r.top + r.height / 2; }) || null;
+      if (next?.dataset.fixed) next = others.find((x) => !x.dataset.fixed) || null;
+      if (li.nextElementSibling !== next) {
+        const was = new Map(others.map((x) => [x, x.getBoundingClientRect().top]));
+        ol.insertBefore(li, next);
+        others.forEach((x) => { const dy = was.get(x) - x.getBoundingClientRect().top; if (dy) x.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 160, easing: "ease-out" }); });
+        renumber(ol);
+      }
+      li.style.transform = `translateY(${e.pageY - startY - (li.offsetTop - base)}px)`;
+    };
+    const stopClick = (c) => { c.preventDefault(); c.stopPropagation(); };
+    const end = (cancel) => {
+      removeEventListener("pointermove", move);
+      removeEventListener("pointerup", up);
+      removeEventListener("pointercancel", lost);
+      removeEventListener("keydown", key, true);
+      if (!dragging) return;
+      // The click that ends a drag doesn't open the scene
+      addEventListener("click", stopClick, true);
+      setTimeout(() => removeEventListener("click", stopClick, true), 0);
+      const at = li.style.transform;
+      li.style.transform = "";
+      li.classList.remove("gen-dragging"); ol.classList.remove("gen-drag-on"); document.documentElement.classList.remove("gen-grabbing");
+      if (cancel) { ol.append(...before); renumber(ol); return; }
+      if (at) li.animate([{ transform: at }, { transform: "none" }], { duration: 160, easing: "ease-out" });
+      const order = [...ol.children].map((x) => x.dataset.story);
+      if (order.join("\n") !== before.map((x) => x.dataset.story).join("\n")) saveOrder(ol, list, order, before, say);
+    };
+    const up = () => end(false), lost = () => end(true);
+    const key = (e) => { if (e.key === "Escape" && dragging) { e.preventDefault(); end(true); } };
+    addEventListener("pointermove", move, { passive: false });
+    addEventListener("pointerup", up);
+    addEventListener("pointercancel", lost);
+    addEventListener("keydown", key, true);
+  });
+}
+
+let saidAt = 0;
+async function saveOrder(ol, list, order, before, say) {
+  const r = await bridge("/api/episodes/order", { list: list.edit, order });
+  const now = ++saidAt;
+  say.classList.toggle("gen-err", !r?.ok);
+  if (r?.ok) say.textContent = `Saved the new order to ${list.edit === "goals" ? "project/goals/world/episodes.js" : "content/episodes.json"}.`;
+  else { ol.append(...before); renumber(ol); say.textContent = r ? r.error : "The Generate bridge isn't answering, so the order wasn't saved."; }
+  setTimeout(() => { if (now === saidAt) say.textContent = ""; }, 5000);
 }
 
 // ---- Each row's 3-dot menu, with Edit: the episode's form, opened in its own row (several rows can be open at once)
@@ -198,7 +273,7 @@ function toggleEdit(li, a, e, n, list) {
       // The row shows what was saved; the goals list's rows keep their goal's icon, color and name
       Object.assign(e, list.edit === "goals" ? { label: r.episode.label, line: r.episode.line || undefined } : r.episode);
       e.creator = r.episode.creator || undefined;
-      fillRow(a, e, n, new URL(r.href, location.href).href);
+      fillRow(a, e, [...li.parentElement.children].indexOf(li) + 1, new URL(r.href, location.href).href); // its place now, if it was dragged
       addCreator(li, e.creator);
       f.remove(); li.classList.remove("editing");
     },

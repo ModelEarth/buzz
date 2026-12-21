@@ -57,6 +57,8 @@ Each row in both lists has a 3-dot menu with **Edit**, which opens the same form
 - **My Desktop:** it rewrites the episode in `content/episodes.json`, and can keep its icon or change it.
 - **Goal Episodes:** it rewrites that episode's one-line entry in `project/goals/world/episodes.js`: its `label`, its `line` (removed when empty, so the list shows its goal), its `creator` (removed for Studio..., the dropdown's first choice) and its `page`, written relative to episodes.js. Its icon and color stay its goal's. That list feeds the world pages' Episodes tab, the Goals plugin and WorldSeasons Spring, so check them after an edit.
 
+Rows in both lists can also be dragged to change the order. A short move starts the drag, so a plain click still opens the scene, and Escape puts the row back. The bridge (`/api/episodes/order`) saves the new order: it reorders `content/episodes.json`, or moves the one-line entries in `episodes.js`, keeping its intro (Home Garden) first. The order of episodes.js is the episodes' numbering everywhere, so a scene that reads it, such as Cave's "Go to episode n", follows it at once; the Goals plugin follows it once it's rebuilt.
+
 The Generate bridge (`/api/episodes/add` in bridge.mjs) then:
 
 - checks that the path exists in the webroot, adding a trailing `/` to a folder;

@@ -150,7 +150,7 @@
 .gen-list .gen-studio-badge.gen-wordmark { height: 36px; padding: 0 9px; }
 .gen-list .gen-studio-badge.gen-wordmark img { height: auto; max-height: 18px; max-width: 104px; }
 .gen-list .gen-studio-badge.gen-studio-name { display: flex; align-items: center; justify-content: flex-start; gap: 7px; height: 36px; padding: 0 10px 0 11px; line-height: 1; color: #eef1ec; font: 600 11.5px/1 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
-.gen-list .gen-studio-badge.gen-studio-name img { height: 20px; width: 20px; object-fit: cover; border-radius: 6px; }
+.gen-list .gen-studio-badge.gen-studio-name img { height: 20px; width: 20px; object-fit: cover; border-radius: 50%; }
 /* A short name (six characters or fewer) spaced out, as SENARA is in its logo */
 .gen-list .gen-studio-badge.gen-studio-name.gen-short span { letter-spacing: .24em; margin-right: -.24em; }
 /* As wide as Senara's badge at least, so the studios' badges line up; a name's icon starts where Senara's mark does (11px in) */
@@ -159,3 +159,12 @@
 .gen-add-form .gen-studio { display: flex; align-items: center; gap: 6px; }
 .gen-studio select { padding: 6px 8px; border: 1px solid #ffffff33; border-radius: 8px; background: #0f1820; color: #e8f0f6; font: inherit; font-size: 13.5px; max-width: 150px; }
 .gen-studio select:focus { border-color: #7fd3f0; outline: none; }
+
+/* Dragging rows to change the order (lists.js makeSortable) */
+.gen-sortable > li > .wp-episode { -webkit-user-select: none; user-select: none; }
+.gen-sortable > li.gen-dragging { position: relative; z-index: 5; }
+.gen-sortable > li.gen-dragging > .wp-episode { box-shadow: 0 10px 26px -8px #000c, 0 0 0 1px #7fd3f088; }
+.gen-grabbing, .gen-grabbing * { cursor: grabbing !important; }
+.gen-order-say { min-height: 0; margin: 6px 2px 0; }
+.gen-order-say:empty { display: none; }
+.gen-order-say.gen-err { color: #f0a58f; }
