@@ -1,6 +1,6 @@
 // lists.js: the episode lists Generate can build from, drawn as the Episodes tab draws them (project/goals/world/panels.js
 // drawEpisodes, panels.css .wp-episode), each with a link to its source. Used by index.html and movie/index.html.
-import { contentGuide, showContentSource } from "./content.js";
+import { repoGuide, showRepoSource, bridge } from "./repos.js";
 // Each episode list Generate can build from (PLAN.md, Episode lists). The goals list is the default. A content repo's list,
 // in the user's fork of desktopFolders/content cloned to the webroot's content/ folder, shows once it has one there.
 export const LISTS = [
@@ -9,15 +9,17 @@ export const LISTS = [
     module: "/project/goals/world/episodes.js",
     source: "https://github.com/ModelEarth/project/blob/main/goals/world/episodes.js",
     sourceLabel: "project/goals/world/episodes.js",
+    edit: "goals", // its rows' Edit saves to episodes.js, through the bridge
     // Each episode's creator, as SOURCES gives it in buzz/worldseasons/build-world.mjs (creator)
     creators: { canopy: "senara", meridian: "senara", mars: "senara" },
   },
   {
-    title: "Content Episodes",
+    title: "My Desktop",
     json: "/content/episodes.json", // proposed in PLAN.md, not yet in desktopFolders/content
     source: "https://github.com/DesktopFolders/content",
     sourceLabel: "DesktopFolders/content",
-    guide: true, // the steps to fork and clone it (content.js), above the list
+    guide: true, // the steps to fork and clone it (repos.js), above the list
+    edit: "content", // its rows' Edit saves to content/episodes.json, through the bridge
     // An episode there names its creator itself (creator), a key in creators.json
     missing: "No episode list in content/ yet: add an episodes.json there to use your own list.",
   },
@@ -84,44 +86,261 @@ async function load(list) {
   return { episodes, url: (story) => new URL(episodes.find((e) => e.story === story)?.page || ".", base).href };
 }
 
+/** Fills a row's link (a) for episode e, number n, opening href: its icon, name and second line. An external episode (a scene
+ *  that's another website) opens in a tab of its own and is marked with ↗. */
+function fillRow(a, e, n, href) {
+  a.className = "wp-episode";
+  a.href = href;
+  const site = new URL(a.href).origin !== location.origin ? new URL(a.href).host : null;
+  a.classList.toggle("wp-ep-external", !!site);
+  if (site) { a.target = "_blank"; a.rel = "noopener"; } else { a.removeAttribute("target"); a.removeAttribute("rel"); }
+  a.style.setProperty("--goal-color", e.color || "#4a6a82");
+  a.title = site ? `Open ${e.title || e.label} at ${site}` : `Open ${e.title || e.label}`;
+  a.innerHTML = `<span class="wp-ep-num">${n}</span><span class="wp-ep-icon" aria-hidden="true"></span><span class="wp-ep-text"><b>${esc(e.label || cap(e.story))}</b><span>${esc(e.line || (e.goal != null ? `Goal ${e.goal} · ${e.name}` : site ? `Website · ${site}` : e.title))}</span></span>${site ? '<span class="wp-ep-out" aria-hidden="true">↗</span>' : ""}`;
+  const art = a.querySelector(".wp-ep-icon");
+  if (!e.icon) return;
+  // The site's own SVG icons are drawn inline, in the icon's white; anything else (another site's favicon, a data: URL, a
+  // PNG) as an image, in its own colors
+  const inline = new URL(e.icon).origin === location.origin && /\.svg$/i.test(new URL(e.icon).pathname);
+  if (!inline) art.innerHTML = `<img src="${esc(e.icon)}" alt="" loading="lazy">`;
+  else {
+    if (!icons.has(e.icon)) icons.set(e.icon, fetch(e.icon).then((r) => (r.ok ? r.text() : "")).catch(() => ""));
+    icons.get(e.icon).then((t) => { art.innerHTML = t; });
+  }
+}
+/** A link as the form shows it: a path on this site, or a full URL for another site */
+const sitePath = (href) => { const u = new URL(href, location.href); return u.origin === location.origin ? u.pathname : u.href; };
+
 function draw(list, got) {
   const box = document.createElement("section");
   box.className = "gen-list";
-  box.innerHTML = `<header><h2>${esc(list.title)}</h2><a href="${esc(list.source)}" target="_blank" rel="noopener" title="The list's source"${list.guide != null ? " data-content-source" : ""}>${esc(list.sourceLabel)} ↗</a></header>`;
-  if (list.guide) box.append(contentGuide());
+  // The content list goes in a column of its own, so its status (On this computer) can sit under its panel once cloned
+  const col = list.guide ? Object.assign(document.createElement("div"), { className: "gen-col" }) : null;
+  col?.append(box);
+  box.innerHTML = `<header><h2>${esc(list.title)}</h2><a href="${esc(list.source)}" target="_blank" rel="noopener" title="The list's source"${list.guide != null ? ' data-repo-source="content"' : ""}>${esc(list.sourceLabel)} ↗</a></header>`;
+  // The content list can be added to (addForm), once the bridge answers and content/ is a clone
+  const add = list.guide ? addForm() : null;
+  if (list.guide) box.append(repoGuide("content", { doneAfter: box, onStatus: (local) => add.ready(!!local?.cloned, !!local) }));
   if (!got) {
     box.insertAdjacentHTML("beforeend", `<p class="gen-hint">${esc(list.missing || "This list couldn't be loaded.")}</p>`);
-    return box;
+    if (add) box.append(add.el);
+    return col || box;
   }
   const ol = document.createElement("ol");
   ol.className = "wp-episodes";
   got.episodes.forEach((e, i) => {
     const li = document.createElement("li"), a = document.createElement("a");
-    a.className = "wp-episode";
-    a.href = got.url(e.story);
-    // An external episode: a scene that's another website (its page on another site), opened in a tab of its own
-    const site = new URL(a.href).origin !== location.origin ? new URL(a.href).host : null;
-    if (site) { a.target = "_blank"; a.rel = "noopener"; a.classList.add("wp-ep-external"); }
-    a.style.setProperty("--goal-color", e.color || "#4a6a82");
-    a.title = site ? `Open ${e.title} at ${site}` : `Open ${e.title}`;
-    a.innerHTML = `<span class="wp-ep-num">${i + 1}</span><span class="wp-ep-icon" aria-hidden="true"></span><span class="wp-ep-text"><b>${esc(e.label || cap(e.story))}</b><span>${esc(e.line || (e.goal != null ? `Goal ${e.goal} · ${e.name}` : site ? `Website · ${site}` : e.title))}</span></span>${site ? '<span class="wp-ep-out" aria-hidden="true">↗</span>' : ""}`;
-    const art = a.querySelector(".wp-ep-icon");
-    if (e.icon) {
-      // The site's own SVG icons are drawn inline, in the icon's white; anything else (another site's favicon, a data: URL,
-      // a PNG) as an image, in its own colors
-      const inline = new URL(e.icon).origin === location.origin && /\.svg$/i.test(new URL(e.icon).pathname);
-      if (!inline) art.innerHTML = `<img src="${esc(e.icon)}" alt="" loading="lazy">`;
-      else {
-        if (!icons.has(e.icon)) icons.set(e.icon, fetch(e.icon).then((r) => (r.ok ? r.text() : "")).catch(() => ""));
-        icons.get(e.icon).then((t) => { art.innerHTML = t; });
-      }
-    }
+    fillRow(a, e, i + 1, got.url(e.story));
     li.append(a);
     addCreator(li, e.creator || list.creators?.[e.story]);
+    if (list.edit) addMenu(li, a, e, i + 1, list);
     ol.append(li);
   });
   box.append(ol);
-  return box;
+  if (add) box.append(add.el);
+  return col || box;
+}
+
+// ---- Each row's 3-dot menu, with Edit: the episode's form, opened in its own row (several rows can be open at once)
+let menuOpen = null;
+const closeMenu = () => { menuOpen?.parentElement?.querySelector(":scope > .gen-dots")?.setAttribute("aria-expanded", "false"); menuOpen?.remove(); menuOpen = null; };
+addEventListener("pointerdown", (e) => { if (menuOpen && !e.target.closest(".gen-menu, .gen-dots")) closeMenu(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
+
+function addMenu(li, a, e, n, list) {
+  const dots = document.createElement("button");
+  dots.type = "button"; dots.className = "gen-dots"; dots.title = `More for ${e.label || e.title}`; dots.setAttribute("aria-label", dots.title); dots.setAttribute("aria-haspopup", "menu");
+  dots.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="3.2" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="8" cy="12.8" r="1.5"/></svg>';
+  li.classList.add("has-menu");
+  li.append(dots);
+  dots.addEventListener("click", () => {
+    const was = menuOpen?.parentElement === li;
+    closeMenu();
+    if (was) return;
+    const menu = document.createElement("div");
+    menu.className = "gen-menu"; menu.setAttribute("role", "menu");
+    const edit = Object.assign(document.createElement("button"), { type: "button", textContent: li.classList.contains("editing") ? "Close the form" : "Edit" });
+    edit.setAttribute("role", "menuitem");
+    edit.addEventListener("click", () => { closeMenu(); toggleEdit(li, a, e, n, list); });
+    menu.append(edit);
+    li.append(menu);
+    menuOpen = menu;
+    dots.setAttribute("aria-expanded", "true");
+    edit.focus();
+  });
+}
+
+function toggleEdit(li, a, e, n, list) {
+  const open = li.querySelector(":scope > .gen-add-form");
+  if (open) { open.remove(); li.classList.remove("editing"); return; }
+  const f = episodeForm({
+    mode: "edit", list: list.edit, episode: e, link: sitePath(a.href),
+    onCancel() { f.remove(); li.classList.remove("editing"); },
+    onSaved(r) {
+      // The row shows what was saved; the goals list's rows keep their goal's icon, color and name
+      Object.assign(e, list.edit === "goals" ? { label: r.episode.label, line: r.episode.line || undefined } : r.episode);
+      fillRow(a, e, n, new URL(r.href, location.href).href);
+      f.remove(); li.classList.remove("editing");
+    },
+  });
+  li.classList.add("editing");
+  li.append(f);
+  f.elements.name.focus();
+}
+
+// ---- The episode form: adding to the content list, or editing a row of either list
+let iconNames = null; // the goals' icons the bridge offers to pick from (bridge.mjs goalIcons)
+const ICON_AT = "/project/goals/world/img/icons/";
+const LETTER_SIZE = [, "27px", "21px", "17px"]; // the typed characters on their tile and the icon button, by how many there are
+let formN = 0;
+
+/** The characters an icon was typed as (bridge.mjs lettersIcon: an SVG data: URL holding one <text>), else "" */
+function iconLetters(icon) {
+  if (!/^data:image\/svg\+xml,/i.test(icon || "")) return "";
+  let svg;
+  try { svg = decodeURIComponent(icon.slice(icon.indexOf(",") + 1)); } catch { return ""; }
+  const t = svg.match(/<text\b[^>]*>([^<]*)<\/text>/g);
+  if (t?.length !== 1 || /<(path|rect|circle|polygon|image|g)\b/i.test(svg)) return "";
+  const txt = t[0].replace(/^<text\b[^>]*>|<\/text>$/g, "").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").trim();
+  return Array.from(txt).length <= 3 ? txt : "";
+}
+
+/** mode "add" (the content list) or "edit" (list "content" or "goals", episode e, link as the form shows it). onSaved(result)
+ *  gets the bridge's answer; onCancel closes it. Its icon picker: Auto (the page's own icon, else its topic's), or one of the
+ *  goals' icons; editing a content episode starts on Keep (its icon as it is). A goals episode's icon is its goal's. */
+function episodeForm({ mode, list = "content", episode: e = {}, link = "", onSaved, onCancel }) {
+  const n = ++formN, goals = list === "goals", f = document.createElement("form");
+  f.className = "gen-add-form";
+  f.innerHTML = `<label>Scene name<input name="name" required maxlength="80" autocomplete="off"></label>`
+    + `<label>Link<input name="page" required list="genPages${n}" placeholder="/scenes/water/... or https://..." autocomplete="off" spellcheck="false"></label>`
+    + `<label><span>Second line <i>(optional)</i></span><input name="line" maxlength="120" autocomplete="off"></label>`
+    + `<datalist id="genPages${n}"></datalist>`
+    + (goals ? `<p class="gen-hint">Its icon and color are its goal's.${e.goal != null ? ` With no second line, the list shows "Goal ${e.goal} · ${esc(e.name)}".` : ""}</p>` : "")
+    + (goals ? "" : `<fieldset class="gen-icons" hidden><legend>Icon</legend><div class="gen-icon-row"></div>`
+      + `<label class="gen-icon-letters"><span>Or type up to three characters</span><input name="iconText" maxlength="6" autocomplete="off" spellcheck="false"></label></fieldset>`)
+    + `<div class="cg-row"><button type="submit" class="cg-btn cg-go">${mode === "add" ? "Add" : "Save"}</button><button type="button" class="cg-btn cg-quiet gen-add-cancel">Cancel</button><span class="cg-say"></span>`
+    + (goals ? (e.icon ? `<span class="gen-icon-now gen-icon-fixed" title="Its goal's icon" style="--goal-color:${esc(e.color || "#4a6a82")}"><img src="${esc(e.icon)}" alt=""></span>` : "")
+      : `<button type="button" class="gen-icon-now" aria-expanded="false" style="--goal-color:${esc(e.color || "#4a6a82")}"></button>`)
+    + `</div>`;
+  f.elements.name.value = mode === "edit" ? e.label || e.title || "" : "";
+  f.elements.page.value = link;
+  f.elements.line.value = e.line || "";
+  if (goals && e.goal != null && !e.intro) f.elements.line.placeholder = `Goal ${e.goal} · ${e.name}`;
+  const say = f.querySelector(".cg-say");
+
+  // The links offered: the scene pages the movie index knows (movie/movies.json, from movies.mjs)
+  fetch(new URL("movie/movies.json", import.meta.url), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+    f.querySelector("datalist").replaceChildren(...(d?.movies || []).filter((m) => m.page && !m.archived).map((m) => Object.assign(document.createElement("option"), { value: m.page.replace(/\/$/, ""), label: m.title })));
+  }).catch(() => {});
+
+  // The icon picker: the icon in use sits at the right of Save and Cancel; pressing it shows the choices (Keep, Auto, the
+  // goals' icons) and a field for up to three characters, drawn as the icon (bridge.mjs lettersIcon)
+  const row = f.querySelector(".gen-icon-row");
+  if (row) {
+    const now = f.querySelector(".gen-icon-now"), set = f.querySelector(".gen-icons"), typed = f.elements.iconText;
+    const color = `--goal-color:${esc(e.color || "#4a6a82")}`;
+    const choice = (value, inner, title, on) => `<label class="gen-icon-pick" title="${esc(title)}"><input type="radio" name="icon" value="${esc(value)}"${on ? " checked" : ""}><span style="${color}">${inner}</span></label>`;
+    const first = (mode === "edit" && e.icon ? choice("keep", `<img src="${esc(e.icon)}" alt="">`, "Keep its icon", true) : "")
+      + choice("auto", "Auto", "Auto: the page's own icon, else one for its kind of scene", !(mode === "edit" && e.icon))
+      + choice("text", "", "The characters typed below", false);
+    row.innerHTML = first;
+    const textPick = row.querySelector("input[value=text]");
+    const letters = () => Array.from(typed.value.trim()).slice(0, 3).join("");
+    const show = () => {
+      const on = set.querySelector("input[name=icon]:checked");
+      const tile = textPick.nextElementSibling, v = letters();
+      tile.textContent = v || "Abc";
+      tile.style.fontSize = v ? LETTER_SIZE[Array.from(v).length] : ""; // typed characters as large as the tile takes
+      now.innerHTML = on.nextElementSibling.innerHTML;
+      now.style.fontSize = on === textPick && v ? LETTER_SIZE[Array.from(v).length] : "";
+      now.title = `${on.closest("label").title}. Press to change the icon.`;
+      now.setAttribute("aria-label", now.title);
+    };
+    now.addEventListener("click", () => {
+      set.hidden = !set.hidden;
+      now.setAttribute("aria-expanded", String(!set.hidden));
+    });
+    set.addEventListener("change", show);
+    typed.addEventListener("input", () => {
+      const v = letters();
+      if (typed.value.trim() !== v && Array.from(typed.value.trim()).length > 3) typed.value = v; // at most three characters
+      textPick.checked = !!v || textPick.checked;
+      show();
+    });
+    textPick.addEventListener("change", () => { if (!letters()) typed.focus(); });
+    if (mode === "edit") typed.value = iconLetters(e.icon); // an icon of typed characters starts with them in the field
+    show();
+    (iconNames ||= bridge("/api/icons").then((r) => r?.icons || [])).then((names) => {
+      row.insertAdjacentHTML("beforeend", names.map((name) => choice(name, `<img src="${ICON_AT}${esc(name)}.svg" alt="">`, `The ${name} icon`, false)).join(""));
+    });
+  }
+
+  f.querySelector(".gen-add-cancel").addEventListener("click", () => onCancel?.());
+  f.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const go = f.querySelector("button[type=submit]"), label = go.textContent;
+    go.disabled = true; go.textContent = mode === "add" ? "Adding…" : "Saving…"; say.textContent = "";
+    const body = { ...Object.fromEntries(new FormData(f)), ...(mode === "edit" ? { list, story: e.story } : {}) };
+    const r = await bridge(mode === "add" ? "/api/episodes/add" : "/api/episodes/edit", body);
+    go.disabled = false; go.textContent = label;
+    if (r?.ok) onSaved?.(r);
+    else say.textContent = r ? r.error : "The Generate bridge isn't answering.";
+  });
+  return f;
+}
+
+/** Add an episode to the content repo's list: collapsed to a blue Add button until it's pressed. The bridge writes it to
+ *  content/episodes.json (bridge.mjs addEpisode), then the page reloads. */
+function addForm() {
+  const el = document.createElement("div");
+  el.className = "gen-add";
+  el.innerHTML = `<button type="button" class="gen-add-open" disabled title="Add an episode to My Desktop" aria-expanded="false">Add</button><p class="gen-hint gen-add-why" hidden></p>`;
+  const open = el.querySelector(".gen-add-open"), why = el.querySelector(".gen-add-why");
+  open.addEventListener("click", () => {
+    const f = episodeForm({
+      mode: "add",
+      onCancel() { f.remove(); open.hidden = false; open.setAttribute("aria-expanded", "false"); open.focus(); },
+      onSaved() { location.reload(); },
+    });
+    open.hidden = true; open.setAttribute("aria-expanded", "true");
+    el.append(f);
+    f.elements.name.focus();
+  });
+  return {
+    el,
+    /** Whether adding works: content/ is a clone (cloned) and the bridge answers (answers) */
+    ready(cloned, answers) {
+      open.disabled = !cloned;
+      why.hidden = cloned;
+      why.textContent = answers ? "Adding needs your content repo cloned (above)." : "Adding needs the Generate bridge (above).";
+    },
+  };
+}
+
+/** The Buzz Studio card (in `host`): the user's fork of DreamStudioCode/buzz-studio, cloned beside buzz, where Push to Buzz
+ *  puts each built Buzz app (PLAN.md, Pushing to Buzz). Its apps are listed, then the steps to fork and clone it, or its status. */
+export function drawBuzzStudio(host) {
+  const box = document.createElement("section");
+  box.className = "gen-list";
+  box.innerHTML = `<header><h2>Buzz Studio</h2><a href="https://github.com/DreamStudioCode/buzz-studio" target="_blank" rel="noopener" data-repo-source="buzz-studio">DreamStudioCode/buzz-studio ↗</a>`
+    + `<p class="gen-hint gen-head-hint">Built Buzz apps go here, one folder each, for the Buzz directory to list.</p></header>`;
+  const ol = document.createElement("ol");
+  ol.className = "wp-episodes";
+  const guide = repoGuide("buzz-studio", {
+    onStatus(local) {
+      if (!local?.cloned) { ol.remove(); return; }
+      const apps = local.apps || [];
+      ol.replaceChildren(...(apps.length ? apps.map((a, i) => {
+        const li = document.createElement("li");
+        li.innerHTML = `<div class="wp-episode" style="--goal-color:#5a4a9a"><span class="wp-ep-num">${i + 1}</span><span class="wp-ep-text"><b>${esc(a.name)}</b><span>${esc([`${local.path}/${a.folder}`, a.version && `version ${a.version}`].filter(Boolean).join(" · "))}</span></span></div>`;
+        return li;
+      }) : [Object.assign(document.createElement("li"), { className: "gen-hint", textContent: "No Buzz apps yet: Push to Buzz (PLAN.md, phase 6) puts each built app here." })]));
+      if (!ol.isConnected) guide.before(ol);
+    },
+  });
+  box.append(guide);
+  host.append(box);
+  showRepoSource("buzz-studio", host);
 }
 
 /** Draws each episode list into `host`, in LISTS' order, as cards in the Episodes tab's style. guide: false leaves out the
@@ -129,5 +348,5 @@ function draw(list, got) {
 export async function drawEpisodeLists(host, { guide = true } = {}) {
   const got = await Promise.all(LISTS.map((list) => load(list).catch((err) => { console.warn(list.title, err); return null; })));
   LISTS.forEach((list, i) => host.append(draw(guide || !list.guide ? list : { ...list, guide: false }, got[i])));
-  showContentSource(host); // the content list's link: the user's fork, where it's known
+  showRepoSource("content", host); // the content list's link: the user's fork, where it's known
 }

@@ -40,7 +40,7 @@ Voice answers come from the voice bridge on port 3703, which lives in CloudRoot.
 
 buzz/generate is where Buzz versions are put together from movies and episode lists. Its plan is generate/PLAN.md. Follow generate/AGENTS.md there, which says how to add an episode and make its icon. Its pages are generate/index.html and generate/movie/index.html (the Movies page). Run `node movies.mjs` in generate/ to index the movies the Movies page lists.
 
-"Start the Generate bridge" starts the bridge the pages use to clone the user's content repo, so the user doesn't have to run the command in another terminal. First check whether it's already listening with `lsof -iTCP:8788 -sTCP:LISTEN`, and if so, just say it's ready. Otherwise start it from generate/ as a background process: `node bridge.mjs`. Check that it answers (`curl -s -H "X-Generate: 1" http://127.0.0.1:8788/api/health`), then tell the user to press Check again on the page. "Stop the Generate bridge" stops only that process.
+"Start the Generate bridge" starts the bridge the pages use to clone the user's forks of the content repo and buzz-studio into the webroot, so the user doesn't have to run the command in another terminal. First check whether it's already listening with `lsof -iTCP:8788 -sTCP:LISTEN`, and if so, just say it's ready. Otherwise start it from generate/ as a background process: `node bridge.mjs`. Check that it answers (`curl -s -H "X-Generate: 1" http://127.0.0.1:8788/api/health`), then tell the user to press Check again on the page. "Stop the Generate bridge" stops only that process.
 
 ## Pull
 

@@ -23,10 +23,11 @@ Status: **draft for review**. Phases 1 and 2 are done: `buzz/movies/` (git-ignor
 | `scenes/<topic>/<movie>/` | ModelEarth/scenes | tracked | Goal Scenes, written by the builder (`topic` = goal or theme: water, location, garden, ancient, city, holiday…) |
 | `scenes/garden/craftsman/` | ModelEarth/scenes | tracked | The Home Garden scene (from buzz/worldseasons) |
 | `scenes/producer/` | ModelEarth/scenes | tracked | The episode flow: turns an episode list into the sequence the world pages and Buzz app play |
-| `content/` | the user's fork of [desktopFolders/content](https://github.com/desktopFolders/content) | ignored in CloudRoot | Desktop Content movies and the user's own episode lists |
+| `content/` | the user's fork of [DesktopFolders/content](https://github.com/DesktopFolders/content) | ignored in CloudRoot | Desktop Content movies and the user's own episode lists |
+| `buzz-studio/` | the user's fork of [DreamStudioCode/buzz-studio](https://github.com/DreamStudioCode/buzz-studio) | ignored in CloudRoot | Built Buzz apps, one folder each, the folders the Buzz directory lists (see Pushing to Buzz) |
 | `../buzz-delete/` | none | n/a | Discarded files, moved here rather than deleted (CloudRoot/buzz-delete) |
 
-`content/` sits in CloudRoot the way `scenes/` does, and CloudRoot's `.gitignore` leaves it out (`/content`). The pages walk the user through getting it (`content.js`). It appears in the content column of the Generate page and in Desktop Content on the Movies page, as two steps:
+`content/` sits in CloudRoot the way `scenes/` does, and CloudRoot's `.gitignore` leaves it out (`/content`). The pages walk the user through getting it (`repos.js`). It appears in the content column of the Generate page and in Desktop Content on the Movies page, as two steps:
 
 1. **Your fork.** The page loads the forks of DesktopFolders/content from GitHub's public API. The user's fork is chosen in this order:
    - the account picked on the page, which the browser remembers;
@@ -44,6 +45,7 @@ Status: **draft for review**. Phases 1 and 2 are done: `buzz/movies/` (git-ignor
   - `source`: `scenes`, `content` or `movies`
   - `path`: the movie folder
 - **External episodes:** an episode can be another website. Its `page` is a full URL, so the list opens it in a new tab. The first is Georgia Tech Buzz (`https://ramblin-ten.vercel.app/`), in ModelEarth/content's `episodes.json`.
+- **Adding to the content list:** the My Desktop card has a blue Add button that opens a form: a name, a link (a path on this site or a full URL) and an optional second line. The bridge appends the episode to `content/episodes.json` with an icon, and the change stays uncommitted until it's pushed.
 - **Icons:** each added episode gets an icon as a full URL or a `data:` URL: the site's favicon where it has one, otherwise one the agent draws. generate/AGENTS.md has the steps.
 - **Converting the goals list:** the producer reads episodes.js as it is and turns it into this format, so the goals list itself doesn't have to change.
 - Each Buzz version records which list it was built from.
@@ -83,7 +85,7 @@ Home Garden (`buzz/worldseasons/spring`) is listed with In production until it m
 ## Driving it: browser + local agent CLI
 
 - **The Generate bridge, for now.** `buzz/generate/bridge.mjs` (port 8788, open to local pages that send `X-Generate`) runs git and `movies.mjs` with fixed arguments.
-  - Its routes are `/api/health`, `/api/content` (the clone's status and the GitHub account signed in here), `/api/content/clone` and `/api/index`.
+  - Its routes are `/api/health`, `/api/repo?id=` (a clone's status, buzz-studio's apps, and the GitHub account signed in here), `/api/repo/clone` and `/api/index`, for the repos `content` and `buzz-studio`.
   - It's kept apart so Generate works without restarting the builder's bridge. Its routes move into the one bridge below once that hook exists.
 - **One bridge.** The pages talk to one local bridge, which runs the agent CLI and `.mjs` scripts on this computer. The builder already has one (`project/builder/bridge.mjs`, port 8787, open only to localhost and *.localhost origins), so Generate builds on it rather than starting a second.
 - **Proposed split:**
@@ -106,14 +108,16 @@ Built files go under `buzz/generate/output/`, which is git-ignored. Each kind of
 | `output/buzz-app/<app>/` | `manifest.json`, `plugin.js` and a zip | The Buzz online system (below) | the Buzz App listing, plus a model.earth preview |
 | `output/web/goals/<movie>/` | A static page for a goals scene | cloud.model.earth (CloudRoot) | `https://cloud.model.earth/…` |
 | `output/web/neighborhood/<movie>/` | City, building and holiday scenes | neighborhood.org (CloudRoot) | `https://neighborhood.org/…` |
-| `output/web/dreamstudio/<movie>/` | Ancient World scenes | the DreamStudio Cloudflare webroot (`../cloudflare`) | the DreamStudio URL |
+| `output/web/dreamstudio/<movie>/` | Ancient World scenes | `scenes/world/<movie>/` in the DreamStudio Cloudflare webroot (`../cloudflare`) | the DreamStudio URL |
 
 **Which site a movie goes to** follows its topic: goals → cloud.model.earth; city, building and holiday → neighborhood.org; ancient → DreamStudio.
 
 **Pushing to Buzz.** Buzz lists a plugin from a public GitHub repo, a branch and a folder, named in the directory's `sources.txt` (see `../PUBLISHING.md`).
 
-- `output/` stays ignored, as you asked. "Push to Buzz" then copies a built app from `output/buzz-app/<app>/` into a tracked folder in ModelEarth/buzz, proposed `buzz/apps/<app>/`.
-- It runs `pnpm run check-plugin` on that folder, then commits and pushes it after you confirm.
+- **Where built apps go:** `output/` stays ignored. "Push to Buzz" copies a built app from `output/buzz-app/<app>/` into `buzz-studio/<app>/`. That folder sits beside buzz in the webroot, outside the buzz repo, so our fork of buzz-plugins isn't cluttered with built files.
+- **What buzz-studio is:** the user's fork of DreamStudioCode/buzz-studio, which so far holds only a README. CloudRoot's `.gitignore` will leave it out (`/buzz-studio`), as it does `content/`.
+- **Getting it** (done): the Generate page's Buzz Studio card guides the user through forking DreamStudioCode/buzz-studio and cloning the fork, the same two steps as the content repo's (`repos.js`, and the bridge's `/api/repo/clone`). Once it's cloned, the card lists the apps in it: each folder with a `manifest.json`.
+- **Checking and pushing:** Push to Buzz runs `pnpm run check-plugin buzz-studio/<app>` from the buzz checkout, then commits and pushes in buzz-studio after you confirm.
 - Each app is added to `sources.txt` once, through a pull request to the directory. After that, each push updates the listing on the next crawl.
 
 **Deploying the sites.**
@@ -170,16 +174,21 @@ The 3D scene moves, and the app shell stays in buzz (under generate). Proposed p
 5. **Producer:** move the episode flow out of build-world.mjs into `scenes/producer/`.
 6. **Outputs and publishing:**
    - build `output/buzz-app` and `output/web/*`
-   - Push to Buzz, push to scenes or content, and the CloudRoot deploy checkout of scenes
+   - the buzz-studio fork-and-clone steps, Push to Buzz into `buzz-studio/<app>/`, and the push to DreamStudio's `scenes/world/`
+   - push to scenes or content, and the CloudRoot deploy checkout of scenes
    - links to each live result
 7. **Retire buzz/worldseasons:** move what's left to `../buzz-delete/`, and leave the redirect behind.
 
+## Decided
+
+- **Built Buzz apps** go in `buzz-studio/<app>/`, the user's fork of DreamStudioCode/buzz-studio, cloned beside buzz in the webroot (see Pushing to Buzz). They aren't committed to the buzz repo.
+- **Ancient World scenes** go in `scenes/world/<movie>/` in the DreamStudio webroot (`../cloudflare`). That folder doesn't exist yet: the first upload makes it. Pushing there is outside the CloudRoot webroot, so it needs your OK each time.
+- **The content repo's episode list** is `episodes.json` at its top (ModelEarth/content has the first, with Georgia Tech Buzz).
+
 ## Open questions
 
-1. **Content repo layout.** Where should movies and episode lists sit in desktopFolders/content? Is there already an episode list format there, or should `episodes.json` (above) be added?
-2. **Buzz push folder.** Should built apps be committed under `buzz/apps/<app>/`, or somewhere else, given that `output/` stays ignored?
-3. **Buzz App links.** Is there a public URL or deep link for a listed plugin in the Buzz App, or should links go to the directory listing?
-4. **Topic for buildings.** "Building" isn't one of the builder's themes yet (ancient, garden, city, holiday). Should it be added, and should "garden" go to neighborhood.org or cloud.model.earth?
-5. **DreamStudio path.** Which folder in `../cloudflare` should receive Ancient World scenes (e.g. `dreamstudio/`)? Pushing there is outside the CloudRoot webroot, so it needs your OK each time.
-6. **Editing an uploaded movie.** Is editing in place in `scenes`/`content` right, or should Edit move it back into `buzz/movies` until the next Upload Changes?
-7. **Old URL.** Keep a redirect at model.earth/buzz/worldseasons/spring/, or let it go?
+1. **Content repo movies.** Where should movies sit in DesktopFolders/content: at its top, as `<movie>/`, or under a folder such as `movies/<movie>/`?
+2. **Buzz App links.** Is there a public URL or deep link for a listed plugin in the Buzz App, or should links go to the directory listing?
+3. **Topic for buildings.** "Building" isn't one of the builder's themes yet (ancient, garden, city, holiday). Should it be added, and should "garden" go to neighborhood.org or cloud.model.earth?
+4. **Editing an uploaded movie.** Is editing in place in `scenes`/`content` right, or should Edit move it back into `buzz/movies` until the next Upload Changes?
+5. **Old URL.** Keep a redirect at model.earth/buzz/worldseasons/spring/, or let it go?

@@ -24,12 +24,14 @@ loadMarkdown("PLAN.md", "readmeDiv", "_parent");
     <a class="gen-github" href="https://github.com/ModelEarth/buzz/tree/main/generate" target="_blank" rel="noopener" title="buzz/generate on GitHub"><img src="/localsite/img/icon/github/github.png" alt="GitHub"></a>
   </nav>
   <div id="episodeLists" class="gen-lists"></div>
+  <div id="buzzStudio" class="gen-lists gen-half"></div>
   <div id="readmeDiv"></div>
 </div>
 
 <script type="module">
-import { drawEpisodeLists } from "./lists.js";
+import { drawEpisodeLists, drawBuzzStudio } from "./lists.js";
 drawEpisodeLists(document.getElementById("episodeLists"));
+drawBuzzStudio(document.getElementById("buzzStudio"));
 </script>
 </body>
 </html>

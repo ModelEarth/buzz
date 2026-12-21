@@ -84,12 +84,12 @@
 // and the content repo. Without it (a live site, or not indexed yet), the scenes and content repos are listed from GitHub.
 // Edit, Copy and Upload Changes come with the bridge's routes (PLAN.md, phase 3): until then they're shown, but off.
 import { drawEpisodeLists } from "../lists.js";
-import { contentGuide, showContentSource } from "../content.js";
+import { repoGuide, showRepoSource } from "../repos.js";
 
 const SOURCES = [
   { id: "movies", label: "In production", dir: "buzz/movies", empty: "No movies in production. Add New starts one in the scene builder." },
   { id: "scenes", label: "Goal Scenes", dir: "scenes", repo: "https://github.com/ModelEarth/scenes", github: "ModelEarth/scenes", empty: "The scenes repo isn't here. The scene builder's bridge clones it into the webroot's scenes folder." },
-  { id: "content", label: "Desktop Content", dir: "content", repo: "https://github.com/DesktopFolders/content", github: (localStorage.getItem("generate.contentOwner") || "DesktopFolders") + "/content", guide: true, empty: "No movies in your content repo yet." },
+  { id: "content", label: "Desktop Content", dir: "content", repo: "https://github.com/DesktopFolders/content", github: (localStorage.getItem("generate.owner.content") || "DesktopFolders") + "/content", guide: true, empty: "No movies in your content repo yet." },
 ];
 const TOPIC_COLORS = { water: "#2f6f9f", location: "#7a4fa0", garden: "#4f8a3c", ancient: "#9a6a2f", city: "#556677", holiday: "#a33a3a", new: "#355a73" };
 const LATER = "Comes with the bridge's routes (PLAN.md, phase 3)";
@@ -147,7 +147,7 @@ if (index) {
 }
 
 let show = "all";
-const guide = contentGuide(); // made once, so redrawing the sections doesn't check GitHub again
+const guide = repoGuide("content"); // made once, so redrawing the sections doesn't check GitHub again
 const chips = document.getElementById("mvChips"), arch = document.getElementById("mvArchive"), box = document.getElementById("mvSources");
 function draw() {
   const withArch = arch.checked, list = movies.filter((m) => withArch || !m.archived);
@@ -160,7 +160,7 @@ function draw() {
   box.replaceChildren(...SOURCES.filter((s) => show === "all" || show === s.id).map((s) => {
     const mine = list.filter((m) => m.source === s.id), sec = document.createElement("section");
     sec.className = "mv-source";
-    sec.innerHTML = `<header><h2>${esc(s.label)}</h2><span>${esc(s.dir)}/</span>${s.repo ? `<a href="${esc(s.repo)}" target="_blank" rel="noopener"${s.guide ? " data-content-source" : ""}>${esc(s.repo.replace("https://github.com/", ""))} ↗</a>` : ""}</header>`;
+    sec.innerHTML = `<header><h2>${esc(s.label)}</h2><span>${esc(s.dir)}/</span>${s.repo ? `<a href="${esc(s.repo)}" target="_blank" rel="noopener"${s.guide ? ' data-repo-source="content"' : ""}>${esc(s.repo.replace("https://github.com/", ""))} ↗</a>` : ""}</header>`;
     const below = guide.classList.contains("cg-below"); // the content repo's status goes under its movies once it's cloned
     if (s.guide && !below) sec.append(guide);
     if (!mine.length) sec.insertAdjacentHTML("beforeend", `<p class="mv-empty">${esc(s.id === "content" || s.id === "movies" || here[s.id] === false ? s.empty : "Nothing here yet.")}</p>`);
@@ -168,7 +168,7 @@ function draw() {
     if (s.guide && below) sec.append(guide);
     return sec;
   }));
-  showContentSource(box); // the Desktop Content link: the user's fork, where it's known
+  showRepoSource("content", box); // the Desktop Content link: the user's fork, where it's known
 }
 arch.addEventListener("change", draw);
 draw();

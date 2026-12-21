@@ -26,6 +26,29 @@ The pages draw both with lists.js.
 
 **External episodes.** An external episode is a scene that is actually another website. Its `page` is a full URL on another site, such as Georgia Tech Buzz at `https://ramblin-ten.vercel.app/`. The list opens it in a new tab and marks it with ↗.
 
+## Adding and editing an episode
+
+The My Desktop list on the Generate page has an **Add** button (blue) that opens a form, which the user fills in. It takes:
+
+- a scene name;
+- a link, either a path on this site (`/scenes/water/carlsbad-desalination-plant`) or a full URL for an external episode;
+- an optional second line;
+- an icon: Auto, or one of the goals' icons (project/goals/world/img/icons).
+
+Each row in both lists has a 3-dot menu with **Edit**, which opens the same form inside that row; several rows can be open at once. Saving goes through the bridge (`/api/episodes/edit`):
+
+- **My Desktop:** it rewrites the episode in `content/episodes.json`, and can keep its icon or change it.
+- **Goal Episodes:** it rewrites that episode's one-line entry in `project/goals/world/episodes.js`: its `label`, its `line` (removed when empty, so the list shows its goal) and its `page`, written relative to episodes.js. Its icon and color stay its goal's. That list feeds the world pages' Episodes tab, the Goals plugin and WorldSeasons Spring, so check them after an edit.
+
+The Generate bridge (`/api/episodes/add` in bridge.mjs) then:
+
+- checks that the path exists in the webroot, adding a trailing `/` to a folder;
+- gives the episode a `story` from its name;
+- finds or makes its icon and color, following the steps below;
+- appends it to `content/episodes.json`, uncommitted.
+
+The form's icon in use sits at the right of its Save and Cancel buttons. Pressing it shows the choices: Keep (when editing), Auto, the goals' icons, and a field for up to three characters, which the bridge draws in white as the icon. With Auto, the bridge uses the page's own icon; for a scene on this site without one, the goal icon for its topic (water scenes get the water icon), else a scene icon (a framed landscape). It uses letters only when they're typed there.
+
 ## An icon for each added episode
 
 Every episode you add needs an `icon`. Always give it as a full, non-relative URL or as a `data:` URL, never as a relative path, because the list is read from pages in other folders and on other sites. For an external episode, try these in order:
@@ -34,7 +57,7 @@ Every episode you add needs an `icon`. Always give it as a full, non-relative UR
    - Resolve its `href` against the page's URL to get the full URL, such as `https://example.org/static/icon.svg`.
    - If the `href` is already a `data:` URL, use it as it is. Georgia Tech Buzz's icon is one.
 2. **`/favicon.ico` at the site's root.** Use `https://<host>/favicon.ico`, but only if it answers 200 with an image content type.
-3. **A simple SVG icon you make.** If the site has neither, draw one in the site's colors: a shape, or one or two letters of its name. Give it as a `data:image/svg+xml,...` URL with `#` written as `%23`.
+3. **A simple SVG icon you make.** If the site has neither, draw a pictogram of what it shows, in white on its color, as the goals' icons are, not letters. Give it as a `data:image/svg+xml,...` URL with `#` written as `%23`.
    - Keep it legible at 26 px.
    - Use the box's full `viewBox`, so it fills the icon square.
 
@@ -42,4 +65,4 @@ Before using an icon, check that the URL loads. A dead icon leaves an empty squa
 
 **For `color`:** use the site's `<meta name="theme-color">` if it has one, otherwise the main color of its logo or header. The icon has to stand out on it.
 
-**For a scene in the content repo** (not an external one): use step 3. The content repo isn't served from a fixed site yet, so a file in it has no full URL to point to.
+**For a scene on this site** (a path such as `/scenes/...`), or one in the content repo: use the page's own icon only if it's a `data:` URL, otherwise the goal icon that fits it best (as a `data:` URL made from project/goals/world/img/icons), otherwise step 3. These pages aren't served from one fixed site, so a file in them has no full URL to point to. A scene page with `<link rel="icon" href="data:,">` has no icon. For `color`, use its topic's color, as bridge.mjs does (`TOPIC_COLORS`: water is `#2f6f9f`).
