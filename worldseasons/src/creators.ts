@@ -1,13 +1,14 @@
 // The scenes' creators (creators/creators.mjs, for build-world.mjs and worlds-plugin's build-goals.mjs; an episode names its
-// creator in SOURCES): a creator's logo, small, on the right of each of its episodes in the Episodes lists (the garden's menu,
+// creator in project/goals/world/episodes.js, a studio in buzz/generate/studios.json): a creator's logo, small, on the right of each of its episodes in the Episodes lists (the garden's menu,
 // src/episodes.tsx, and each episode's Episodes tab: spring/bridge.js here, goals/nav.js in the Goals plugin), and in the upper
 // right of its episodes. Pressing the logo opens its card: the logo large, linked to the creator's site, then its lines. Here
 // the card is always opened by the page around the episodes (src/episodes.tsx), over everything; the bridge, which
 // build-world.mjs bundles this into, makes the logos in the episode and asks it. In the Goals plugin it opens in the episode.
 
-/** A creator: the logo (a data: URL, made from creators/<file> by build-world.mjs), the site the logo links to, and the card's
- *  lines: intro (what to contact them for), person and role, email, phone, site (as shown) and motto. */
-export type Creator = Readonly<{ name: string; logo: string; link: string; intro?: string; person?: string; role?: string; email?: string; phone?: string; site?: string; motto?: string }>;
+/** A creator: the logo (a data: URL, made by creators.mjs; '' for a studio with none, which shows its icon, if any, and its
+ *  name instead), the site the logo links to, and the card's lines: intro (what to contact them for), person and role, email,
+ *  phone, site (as shown) and motto. */
+export type Creator = Readonly<{ name: string; logo: string; icon?: string; link: string; intro?: string; person?: string; role?: string; email?: string; phone?: string; site?: string; motto?: string }>;
 /** What each episode gets: the creators, and which is each episode's. */
 export type Creators = Readonly<{ creators: Readonly<Record<string, Creator>>; by: Readonly<Record<string, string>> }>;
 
@@ -18,6 +19,15 @@ export const CREATOR_CSS = `
 .wsc-logo-btn:hover, .wsc-logo-btn:focus-visible { border-color: ${GOLD}; outline: none; transform: scale(1.04); }
 .wsc-logo-btn img { display: block; width: auto; max-width: none; }
 .wsc-small img { height: 26px; }
+/* A studio with no logo: its icon, a circle, and its name in capitals */
+.wsc-name { display: inline-flex; align-items: center; gap: 7px; padding: 0 10px 0 8px; color: #eef1ec; font: 700 11px/1 "Avenir Next", "Segoe UI", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.wsc-name.wsc-short { letter-spacing: .24em; }
+.wsc-logo-btn .wsc-name img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
+.wsc-small .wsc-name { height: 26px; min-width: 99px; box-sizing: border-box; }
+.wsc-badge .wsc-name { height: 44px; padding: 0 16px 0 12px; gap: 10px; font-size: 15px; }
+.wsc-badge .wsc-name img { width: 28px; height: 28px; }
+.wsc-card .wsc-title { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 6px 0 0; font: 700 26px/1.2 "Avenir Next", "Segoe UI", system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #fff; }
+.wsc-card .wsc-title img { width: 48px; height: 48px; border-radius: 50%; }
 .wsc-badge { position: absolute; z-index: 6; border-radius: 12px; box-shadow: 0 6px 18px -8px #000c; opacity: .92; }
 .wsc-badge img { width: 100%; height: auto; }
 .wsc-badge:hover, .wsc-badge:focus-visible { opacity: 1; }
@@ -46,12 +56,19 @@ export const CREATOR_CSS = `
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
+/** What a creator's button shows: its logo, or its icon and name (in capitals, spaced wider when it's short). */
+export function creatorFace(c: Creator): string {
+  if (c.logo) return `<img src="${c.logo}" alt="">`;
+  return `<span class="wsc-name${c.name.length <= 6 ? " wsc-short" : ""}">${c.icon ? `<img src="${c.icon}" alt="">` : ""}${esc(c.name)}</span>`;
+}
+
 /** The card's contents: the logo large (a link to the creator's site), then its lines, each only where it's given. */
 export function creatorCard(c: Creator): string {
+  const big = c.logo ? `<img src="${c.logo}" alt="${esc(c.name)}">` : `<span class="wsc-title">${c.icon ? `<img src="${c.icon}" alt="">` : ""}${esc(c.name)}</span>`;
   const site = c.site ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.site)}</a>` : "";
   const phone = c.phone ? `<a href="tel:${esc(c.phone.replace(/[^\d+]/g, ""))}">${esc(c.phone)}</a>` : "";
   return `<button type="button" class="wsc-x" aria-label="Close">×</button>`
-    + `<a class="wsc-big" href="${esc(c.link)}" target="_blank" rel="noopener" title="${esc(c.name)}: ${esc(c.link.replace(/^https?:\/\//, ""))}"><img src="${c.logo}" alt="${esc(c.name)}"></a>`
+    + (c.link ? `<a class="wsc-big" href="${esc(c.link)}" target="_blank" rel="noopener" title="${esc(c.name)}: ${esc(c.link.replace(/^https?:\/\//, ""))}">${big}</a>` : big)
     + (c.intro ? `<p class="wsc-intro">${esc(c.intro)}</p>` : "")
     + (c.person ? `<p class="wsc-person">${esc(c.person)}</p>` : "")
     + (c.role ? `<p class="wsc-role">${esc(c.role)}</p>` : "")
@@ -97,7 +114,7 @@ export function creatorButton(c: Creator, cls: string, doc: Document, open: (fro
   const b = doc.createElement("button");
   addCreatorStyle(doc.body);
   b.type = "button"; b.className = `wsc-logo-btn ${cls}`; b.title = `${c.name}: who made this scene`; b.setAttribute("aria-label", b.title);
-  b.innerHTML = `<img src="${c.logo}" alt="">`;
+  b.innerHTML = creatorFace(c);
   b.addEventListener("pointerdown", (e) => e.stopPropagation());
   b.addEventListener("click", (e) => { e.stopPropagation(); e.preventDefault(); open(b); });
   return b;

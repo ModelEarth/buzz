@@ -140,9 +140,12 @@ export function repoGuide(id, { onStatus, doneAfter } = {}) {
     if (done) box.replaceChildren(clone);
     else box.replaceChildren(fork, clone);
     if (done && doneAfter) { if (doneAfter.nextElementSibling !== box) doneAfter.after(box); }
-    else if (box.parentElement && (done ? box.parentElement.lastElementChild !== box : box.previousElementSibling?.tagName !== "HEADER")) {
-      if (done) box.parentElement.append(box);
-      else (doneAfter || box.parentElement).querySelector(":scope > header")?.after(box);
+    else if (box.parentElement) {
+      // Until then: under the list's header, or under the default list a list without its own shows first
+      const head = (doneAfter || box.parentElement).querySelector(":scope > header");
+      const at = head?.nextElementSibling?.classList.contains("gen-default") ? head.nextElementSibling : head;
+      if (done) { if (box.parentElement.lastElementChild !== box) box.parentElement.append(box); }
+      else if (at && box.previousElementSibling !== at) at.after(box);
     }
   }
 

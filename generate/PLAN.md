@@ -1,6 +1,6 @@
 # Buzz Generate: plan
 
-Status: **draft for review**. Phases 1 and 2 are done: `buzz/movies/` (git-ignored, apart from its README and index.html), the Generate page with its episode lists, and the read-only Movies page. Nothing has been moved yet.
+Status: **draft for review**. Phases 1 to 3 are done: `buzz/movies/` (git-ignored, apart from its README and index.html), the Generate page with its episode lists, and the Movies page with Add New, Edit, Copy and Upload Changes through the scene builder's bridge. Nothing has been uploaded yet.
 
 ## What this is for
 
@@ -59,7 +59,7 @@ The page lists all the episode lists, plus every movie in each of three sources:
 
 1. `buzz/movies/*`: In production
 2. `scenes/<topic>/*`: Goal Scenes (the archive hidden by default)
-3. `content/…`: Desktop Content (folder layout to be confirmed from the content repo)
+3. `content/movies/*`: Desktop Content, the movies folder of the user's content fork
 
 Home Garden (`buzz/worldseasons/spring`) is listed with In production until it moves to `scenes/garden/craftsman`.
 
@@ -68,7 +68,7 @@ Home Garden (`buzz/worldseasons/spring`) is listed with In production until it m
 - `node buzz/generate/movies.mjs` indexes all three sources into `movie/movies.json`. That file belongs to one computer, so it's git-ignored.
 - The script reads each movie's title, a line about it and a picture, plus its theme and location, from its `movie.json`, `README.md`, `index.html`, `config.json` and `screenshots/`/`mockups/` folders.
 - Without the index, as on a live site, the page lists the scenes and content repos from GitHub's file tree.
-- Phase 3's bridge routes will rerun the script after each Add New, Copy or Upload Changes.
+- With the scene builder's bridge running, the page asks it for the list (`/api/movies`), which reruns the script first, and the bridge reruns it after each Copy, Edit and Upload Changes.
 
 **Shared code:** the episode lists are drawn by `lists.js` with `generate.css`, which both pages share.
 
@@ -76,12 +76,12 @@ Home Garden (`buzz/worldseasons/spring`) is listed with In production until it m
 
 - **Edit.** For a movie in production, this opens it in the builder with its folder chosen, or starts an agent session in that folder. A movie that has already been uploaded is edited where it now lives, in `scenes` or `content`. It isn't copied back into `buzz/movies`.
 - **Copy.** Copies the movie into a new folder in `buzz/movies/`.
-- **Add New.** Opens the builder (`/project/builder`), set to write into `buzz/movies/<new>`.
+- **Add New.** Opens the builder (`/project/builder/#out=movies`) with its Output set to In production, so it writes into `buzz/movies/<new>`.
 - **Upload Changes.** Asks for a destination:
   - **Goal Scene** moves the folder to `scenes/<topic>/<movie>`.
-  - **Desktop Content** moves it into `content/`.
+  - **Desktop Content** moves it to `content/movies/<movie>`.
   
-  Either way, the bridge then commits and pushes in that repo after showing what will be committed and waiting for the user to confirm. The folder is removed from `buzz/movies` once the move succeeds.
+  Either way, Review first shows what would be committed (the destination, the repo and branch, the commit message and the files, less what the repo ignores and the local-only logs, agent session and node_modules), and nothing moves until the user presses Upload and push. Then the bridge moves the folder, commits that folder alone (`git commit --only`, so the repo's other changes stay out), and pushes. A movie already in scenes or content isn't uploaded again: it's edited there, and its changes are committed in that repo.
 
 **Metadata:** each movie has a small `movie.json` with its id, title, topic, destination (`goal-scene` or `desktop-content`), which outputs it goes to, and its links once published.
 
@@ -168,11 +168,18 @@ The 3D scene moves, and the app shell stays in buzz (under generate). Proposed p
 - **What it holds:** the per-episode extras that aren't part of a movie (Grove's patches, the creators' cards).
 - **What it doesn't do:** it doesn't build Buzz plugins. That's buzz/generate's job, so another app could use the producer too.
 
+## Phase 3 as built
+
+- **Routes:** `buzz/generate/bridge-routes.mjs`, which the scene builder's bridge (`project/builder/bridge.mjs`, port 8787) loads when it's in the webroot: `/api/movies`, `/api/movie/copy`, `/api/movie/edit`, `/api/movie/attach`, `/api/movie/stop` and `/api/movie/upload`. They act only on movies the index lists, in the three sources, not archived. The Generate bridge (port 8788) keeps the episode lists and the content repo's clone.
+- **Edit:** the bridge adds the request, dated, to the movie's `AGENTS.md`, then runs the agent in its folder, resuming the folder's session when it has one. The Movies page streams the log, as the builder shows a build's.
+- **Agent:** `AGENT` (`claude`, the default, or `codex`) and `AGENT_BIN` (falling back to `CLAUDE_BIN`, then the agent's name). Codex's arguments (`codex exec --json --full-auto`) are untested here, since Codex isn't installed on this computer.
+- **Builder output:** the builder's Output choice: Goal scene (`scenes/<topic>`, still the default) or In production (`buzz/movies`, the bridge's folder `movies/<name>`, with earlier builds in `buzz/movies/archive/`).
+
 ## Phases
 
 1. **Scaffold** (done): `buzz/movies/`, the `.gitignore` entries, and this plan.
 2. **Movies page, read-only** (done): lists the episode lists and the movies from all three sources (`movies.mjs`, `movie/index.html`), and links to `/project/builder`. Edit, Copy and Upload Changes show but are off until phase 3.
-3. **Bridge routes:** Add New, Copy and Edit, using the generic agent setting, plus the builder's option to write into `buzz/movies`.
+3. **Bridge routes** (done): Add New, Copy, Edit and Upload Changes, using the generic agent setting, plus the builder's option to write into `buzz/movies`.
 4. **Move Craftsman:** add the scene's settings interface, move the files, and build the scene from `scenes/garden/craftsman`. Check that it matches today's Spring page.
 5. **Producer:** move the episode flow out of build-world.mjs into `scenes/producer/`.
 6. **Outputs and publishing:**
@@ -187,11 +194,12 @@ The 3D scene moves, and the app shell stays in buzz (under generate). Proposed p
 - **Built Buzz apps** go in `buzz-studio/<app>/`, the user's fork of DreamStudioCode/buzz-studio, cloned beside buzz in the webroot (see Pushing to Buzz). They aren't committed to the buzz repo.
 - **Ancient World scenes** go in `scenes/world/<movie>/` in the DreamStudio webroot (`../cloudflare`). That folder doesn't exist yet: the first upload makes it. Pushing there is outside the CloudRoot webroot, so it needs your OK each time.
 - **The content repo's episode list** is `episodes.json` at its top (ModelEarth/content has the first, with Georgia Tech Buzz).
+- **Content repo movies** go in its `movies/` folder, as `movies/<movie>/`.
+- **An uploaded movie is edited where it is**, in `scenes` or `content`. Edit doesn't move it back into `buzz/movies`.
+- **Studios on the Goals plugin and WorldSeasons Spring:** both builds read each episode's `creator` from episodes.js, with each studio from `studios.json` (`../worldseasons/creators/creators.mjs`), so they show the same studios as the Generate page after their next build.
 
 ## Open questions
 
-1. **Content repo movies.** Where should movies sit in DesktopFolders/content: at its top, as `<movie>/`, or under a folder such as `movies/<movie>/`?
-2. **Buzz App links.** Is there a public URL or deep link for a listed plugin in the Buzz App, or should links go to the directory listing?
-3. **Topic for buildings.** "Building" isn't one of the builder's themes yet (ancient, garden, city, holiday). Should it be added, and should "garden" go to neighborhood.org or cloud.model.earth?
-4. **Editing an uploaded movie.** Is editing in place in `scenes`/`content` right, or should Edit move it back into `buzz/movies` until the next Upload Changes?
-5. **Old URL.** Keep a redirect at model.earth/buzz/worldseasons/spring/, or let it go?
+1. **Buzz App links.** Is there a public URL or deep link for a listed plugin in the Buzz App, or should links go to the directory listing?
+2. **Topic for buildings.** "Building" isn't one of the builder's themes yet (ancient, garden, city, holiday). Should it be added, and should "garden" go to neighborhood.org or cloud.model.earth?
+3. **Old URL.** Keep a redirect at model.earth/buzz/worldseasons/spring/, or let it go?

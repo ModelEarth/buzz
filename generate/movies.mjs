@@ -1,14 +1,16 @@
 // movies.mjs: indexes the movies Generate can list (PLAN.md, The Movies page) into movie/movies.json, which movie/index.html
 // reads. A static site can't list folders, so this does it on this computer: run "node movies.mjs" in buzz/generate after a
-// movie is added, copied or moved. The bridge's routes (PLAN.md phase 3) will run it too.
+// movie is added, copied or moved. The bridge's Movies routes (bridge-routes.mjs) run it before and after each change.
 //
 // Sources, each a folder of the webroot (the folder that holds buzz):
-//   buzz/movies     In production: movies in their first round, here until Upload Changes moves them
+//   buzz/movies     In production: movies in their first round, as <movie>, here until Upload Changes moves them, with
+//                   earlier builds (the scene builder's Regenerate) in archive/
 //   scenes          Goal Scenes: the scenes repo (ModelEarth/scenes), as <topic>/<movie>, with earlier builds in archive/
-//   content         Desktop Content: the user's fork of DesktopFolders/content, cloned to the webroot as content/
+//   content/movies  Desktop Content: the movies folder of the user's fork of DesktopFolders/content (cloned to the webroot
+//                   as content/), as <movie>
 //   buzz/worldseasons/spring   Home Garden, until it moves to scenes/garden/craftsman (PLAN.md)
 //
-// A movie is a folder with index.html, movie.json or prompt.md in it, one or two levels down (<movie> or <topic>/<movie>).
+// A movie is a folder with index.html, movie.json or prompt.md in it, at its source's depth (<movie> or <topic>/<movie>).
 // What's listed: its title (movie.json, else README.md's first heading, else index.html's <title>), a line about it (README.md's
 // first paragraph), its page, a picture (from screenshots/, mockups/ or report/), its theme and location (config.json, as the
 // scene builder writes it) and when it last changed. Only reads: it writes movie/movies.json and nothing else.
@@ -22,9 +24,9 @@ const WEBROOT = path.resolve(HERE, '..', '..');
 const OUT = path.join(HERE, 'movie', 'movies.json');
 
 const SOURCES = [
-  { id: 'movies', label: 'In production', dir: 'buzz/movies', depth: 2 },
+  { id: 'movies', label: 'In production', dir: 'buzz/movies', depth: 1, archive: 'archive' },
   { id: 'scenes', label: 'Goal Scenes', dir: 'scenes', depth: 2, repo: 'https://github.com/ModelEarth/scenes', archive: 'archive' },
-  { id: 'content', label: 'Desktop Content', dir: 'content', depth: 2, repo: 'https://github.com/DesktopFolders/content' },
+  { id: 'content', label: 'Desktop Content', dir: 'content/movies', depth: 1, repo: 'https://github.com/DesktopFolders/content' },
 ];
 // Movies that aren't in a source's folder yet, listed with it
 const EXTRA = [

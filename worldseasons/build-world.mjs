@@ -56,13 +56,13 @@ const SOURCES = {
   biodiversity: { page: 'world/biodiversity', src: 'world/biodiversity', join: 'wgsl', mit: true, dir: 'grove', ownTour: true, flyKey: true, plan: [1, 6], light: { dir: [-.8, .45, .36], sun: [1.15, 1, .85], sky: [.32, .36, .42], fog: [.55, .58, .62, .004] } },
   cave: { world: 'world/groundwater', api: 'GroundwaterWorld', ownTour: true },
   kelp: { world: 'world/aquatic', api: 'AbyssWorld', license: 'abyssal-garden-license.md' },
-  canopy: { file: 'jungle.html', creator: 'senara', avatar: '#cg', plan: [-38, -28], light: { dir: [.3, .9, .25], sun: [1.1, 1, .8], sky: [.25, .35, .2], fog: [.32, .42, .3, .006] } },
-  meridian: { file: 'City.html', creator: 'senara', flyKey: true, plan: [4, 40], light: { dir: [.2, .7, .4], sun: [.35, .4, .6], sky: [.25, .25, .4], fog: [.06, .07, .14, .004] } },
+  canopy: { file: 'jungle.html', avatar: '#cg', plan: [-38, -28], light: { dir: [.3, .9, .25], sun: [1.1, 1, .8], sky: [.25, .35, .2], fog: [.32, .42, .3, .006] } },
+  meridian: { file: 'City.html', flyKey: true, plan: [4, 40], light: { dir: [.2, .7, .4], sun: [.35, .4, .6], sky: [.25, .25, .4], fog: [.06, .07, .14, .004] } },
   economy: { page: 'world/economy', src: '../../scenes/location/studiosquare', join: 'js', ownTour: true, flyKey: true, plan: [1.5, 8], light: { dir: [.42, .5, -.76], sun: [.4, .42, .62], sky: [.2, .22, .36], fog: [.03, .03, .06, .004] } },
-  mars: { file: 'Mars.html', creator: 'senara', flyKey: true, plan: [-38, -20], light: { dir: [.5, .6, -.3], sun: [.62, .46, .34], sky: [.3, .2, .15], fog: [.5, .32, .22, .006] } },
+  mars: { file: 'Mars.html', flyKey: true, plan: [-38, -20], light: { dir: [.5, .6, -.3], sun: [.62, .46, .34], sky: [.3, .2, .15], fog: [.5, .32, .22, .006] } },
 };
-// The scenes' creators (creators/creators.mjs, shared with worlds-plugin's build-goals.mjs), which an episode names in SOURCES
-// (creator). An episode's avatar (a selector, such as Canopy's guide, #cg) is put in the upper-right column, under the logo
+// The scenes' creators (creators/creators.mjs, shared with worlds-plugin's build-goals.mjs), which an episode names in
+// world/episodes.js (creator, a studio in buzz/generate/studios.json). An episode's avatar (a selector, such as Canopy's guide, #cg) is put in the upper-right column, under the logo
 // (src/slots.ts), as the home page's avatar is.
 for (const dir of [WP, GOALS]) if (!existsSync(dir)) throw new Error('Not found: ' + dir);
 const read = (...p) => readFileSync(path.join(...p), 'utf8');
@@ -89,6 +89,7 @@ const parseCsv = (text) => { const [names, ...rows] = text.trim().split(/\r?\n/)
 const ART = Object.fromEntries([...worldGoalsJs.matchAll(/(\d+): \{ name: "([\w-]+)", color: "(#[0-9a-fA-F]{3,8})"(?:, short: "([^"]+)")?/g)].map((m) => [m[1], { key: m[2], color: m[3], ...(m[4] ? { short: m[4] } : {}) }]));
 const GOAL_ROWS = parseCsv(csv);
 const ORDER = EPISODES.map((e) => e.story);
+const EPISODE = Object.fromEntries(EPISODES.map((e) => [e.story, e]));
 const EP = {};
 for (const e of EPISODES) {
   const src = SOURCES[e.story];
@@ -100,7 +101,7 @@ for (const e of EPISODES) {
 }
 for (const s of Object.keys(SOURCES)) if (!EP[s]) throw new Error(`${s}: in SOURCES but not in episodes.js`);
 // The creators the episodes name, each logo as a data: URL
-const creators = creatorsFor(ORDER, (id) => EP[id].creator);
+const creators = await creatorsFor(ORDER, (id) => EPISODE[id].creator); // episodes.js's creator, a studio in buzz/generate/studios.json
 
 // ---- Files nav.js answers fetch() with
 const FILES = { '/project/goals/world.csv': csv, '/project/goals/world/plan.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"></svg>', '/project/goals/world/trees.csv': read(GOALS, 'world/trees.csv') };

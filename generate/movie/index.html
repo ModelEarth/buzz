@@ -50,7 +50,32 @@
   .mv-acts { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px 14px; }
   .mv-acts a, .mv-acts button { padding: 5px 11px; border: 1px solid #ffffff2e; border-radius: 8px; background: transparent; color: #d7e4ee; font: inherit; font-size: 13px; text-decoration: none; cursor: pointer; }
   .mv-acts a:hover, .mv-acts a:focus-visible { border-color: #7fd3f0; color: #fff; text-decoration: none; }
+  .mv-acts button:not(:disabled):hover, .mv-acts button:not(:disabled):focus-visible { border-color: #7fd3f0; color: #fff; }
   .mv-acts button:disabled { opacity: .45; cursor: not-allowed; }
+  .mv-acts .mv-up { border-color: #2f8f5b; }
+  /* Edit, Copy and Upload Changes: one dialog */
+  .mv-dlg { width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid #ffffff2e; border-radius: 16px; background: #17222d; color: #e8f0f6; box-shadow: 0 30px 70px -20px #000; }
+  .mv-dlg::backdrop { background: #0b120fa8; }
+  .mv-dlg form { display: grid; gap: 12px; padding: 20px 22px; }
+  .mv-dlg h2 { margin: 0; padding: 0; border: 0; font-size: 19px; color: #fff; }
+  .mv-dlg .mv-where { margin-top: -6px; }
+  .mv-dlg label { display: grid; gap: 5px; font-size: 13px; color: #c8d5df; }
+  .mv-dlg textarea, .mv-dlg input[type=text], .mv-dlg select { padding: 8px 10px; border: 1px solid #ffffff2e; border-radius: 8px; background: #0f1820; color: #fff; font: inherit; font-size: 14px; }
+  .mv-dlg textarea { min-height: 96px; resize: vertical; }
+  .mv-dlg .mv-pick { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .mv-dlg .mv-pick label { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #e8f0f6; }
+  .mv-dlg .mv-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  .mv-dlg button { padding: 7px 14px; border: 1px solid #ffffff2e; border-radius: 8px; background: transparent; color: #d7e4ee; font: inherit; font-size: 14px; cursor: pointer; }
+  .mv-dlg button.mv-go { border-color: #2f8f5b; background: #2f8f5b; color: #fff; font-weight: 600; }
+  .mv-dlg button.mv-go:hover { background: #37a86b; }
+  .mv-dlg button:disabled { opacity: .5; cursor: not-allowed; }
+  .mv-dlg pre { max-height: 300px; margin: 0; padding: 10px 12px; overflow: auto; border-radius: 10px; background: #0b1218; color: #cfe0ea; font-size: 12px; line-height: 1.45; white-space: pre-wrap; }
+  .mv-dlg .mv-say { margin: 0; font-size: 13px; color: #c8d5df; }
+  .mv-dlg .mv-say.bad { color: #f0a58a; }
+  .mv-dlg .mv-files { max-height: 180px; margin: 0; padding: 8px 12px 8px 28px; overflow: auto; border-radius: 10px; background: #0b1218; font-size: 12px; color: #cfe0ea; }
+  .mv-dlg dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; font-size: 13px; }
+  .mv-dlg dt { color: #9fb3c2; }
+  .mv-dlg dd { margin: 0; overflow-wrap: anywhere; }
   .mv-lists-head { margin: 8px 0 12px; padding: 0; border: 0; font-size: 20px; }
 </style>
 </head>
@@ -66,7 +91,7 @@
 
   <div class="mv-head">
     <h1>Movies</h1>
-    <a class="mv-add" href="/project/builder/" title="Generate a new scene with the scene builder">+ Add New</a>
+    <a class="mv-add" href="/project/builder/#out=movies" title="Generate a new movie with the scene builder, written to buzz/movies (its Output: In production)">+ Add New</a>
   </div>
   <div class="mv-bar">
     <div class="mv-chips" id="mvChips" role="group" aria-label="Show movies from"></div>
@@ -82,17 +107,26 @@
 <script type="module">
 // The movies, from movies.json beside this page, which ../movies.mjs writes on this computer from buzz/movies, the scenes repo
 // and the content repo. Without it (a live site, or not indexed yet), the scenes and content repos are listed from GitHub.
-// Edit, Copy and Upload Changes come with the bridge's routes (PLAN.md, phase 3): until then they're shown, but off.
+// Edit, Copy and Upload Changes ask the scene builder's bridge (port 8787), which loads ../bridge-routes.mjs: Edit runs the
+// agent in the movie's folder, where it is; Copy copies it into buzz/movies; Upload Changes moves a movie in production to
+// the scenes repo or the content repo's movies folder and, once you confirm what it shows, commits and pushes it there.
 import { drawEpisodeLists } from "../lists.js";
 import { repoGuide, showRepoSource } from "../repos.js";
 
 const SOURCES = [
   { id: "movies", label: "In production", dir: "buzz/movies", empty: "No movies in production. Add New starts one in the scene builder." },
   { id: "scenes", label: "Goal Scenes", dir: "scenes", repo: "https://github.com/ModelEarth/scenes", github: "ModelEarth/scenes", empty: "The scenes repo isn't here. The scene builder's bridge clones it into the webroot's scenes folder." },
-  { id: "content", label: "Desktop Content", dir: "content", repo: "https://github.com/DesktopFolders/content", github: (localStorage.getItem("generate.owner.content") || "DesktopFolders") + "/content", guide: true, empty: "No movies in your content repo yet." },
+  { id: "content", label: "Desktop Content", dir: "content/movies", sub: "movies", repo: "https://github.com/DesktopFolders/content", github: (localStorage.getItem("generate.owner.content") || "DesktopFolders") + "/content", guide: true, empty: "No movies in your content repo yet. Upload Changes on a movie in production puts one in its movies folder." },
 ];
 const TOPIC_COLORS = { water: "#2f6f9f", location: "#7a4fa0", garden: "#4f8a3c", ancient: "#9a6a2f", city: "#556677", holiday: "#a33a3a", new: "#355a73" };
-const LATER = "Comes with the bridge's routes (PLAN.md, phase 3)";
+const TOPICS = ["water", "location", "garden", "ancient", "city", "holiday", "new"];
+// A movie's topic folder, as the scene builder picks it: its own, else its first theme's (ancient, gardens, cities, holidays)
+const THEME_TOPIC = { ancient: "ancient", gardens: "garden", cities: "city", holidays: "holiday" };
+const topicFor = (m) => (TOPICS.includes(m.topic) ? m.topic : ["ancient", "gardens", "cities", "holidays"].map((t) => (m.theme || []).includes(t) && THEME_TOPIC[t]).find(Boolean) || "new");
+// The scene builder's bridge: the address its page saved (Config), or its default
+const BRIDGE = (() => { try { return (JSON.parse(localStorage.getItem("sceneAssetBuilder.v1") || "{}").ccUrl || "http://localhost:8787").replace(/\/+$/, ""); } catch { return "http://localhost:8787"; } })();
+const HDR = { "X-Scene-Builder": "1" };
+let bridge = { ok: false, why: "Checking for the scene builder's bridge…" };
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const title = (folder) => folder.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
@@ -108,11 +142,12 @@ async function fromGitHub(s) {
   const r = await fetch(`https://api.github.com/repos/${s.github}/git/trees/HEAD?recursive=1`);
   if (!r.ok) return null;
   const { tree = [] } = await r.json();
-  return tree.filter((t) => t.type === "blob" && /^(?:[^/]+\/){1,3}index\.html$/.test(t.path)).map((t) => {
-    const dir = t.path.replace(/\/index\.html$/, ""), parts = dir.split("/"), archived = parts[0] === "archive";
+  const pre = s.sub ? s.sub + "/" : "";
+  return tree.filter((t) => t.type === "blob" && t.path.startsWith(pre) && /^(?:[^/]+\/){1,3}index\.html$/.test(t.path.slice(pre.length))).map((t) => {
+    const dir = t.path.slice(pre.length).replace(/\/index\.html$/, ""), parts = dir.split("/"), archived = parts[0] === "archive";
     const inner = archived ? parts.slice(1) : parts;
     if (inner.length > 2 || ["src", "tools", "tests", "report", "mockups"].includes(inner.at(-1))) return null;
-    return { source: s.id, path: `${s.dir}/${dir}`, folder: inner.at(-1), topic: inner.length > 1 ? inner[0] : null, title: title(inner.at(-1)), about: null, page: `${s.repo}/tree/HEAD/${dir}`, picture: null, theme: [], location: null, updated: null, archived, note: null, remote: true };
+    return { source: s.id, path: `${s.dir}/${dir}`, folder: inner.at(-1), topic: inner.length > 1 ? inner[0] : null, title: title(inner.at(-1)), about: null, page: `${s.repo}/tree/HEAD/${pre}${dir}`, picture: null, theme: [], location: null, updated: null, archived, note: null, remote: true };
   }).filter(Boolean);
 }
 
@@ -121,7 +156,11 @@ function card(m) {
   const el = document.createElement("article");
   el.className = "mv-card" + (m.archived ? " archived" : "");
   const open = m.page ? `<a href="${esc(m.page)}"${m.remote ? ' target="_blank" rel="noopener"' : ""}>${m.remote ? "On GitHub ↗" : "Open"}</a>` : "";
-  const upload = m.source === "movies" ? `<button type="button" disabled title="${LATER}: moves it to the scenes repo (Goal Scene) or your content repo (Desktop Content)">Upload Changes</button>` : "";
+  // What the bridge can act on: a movie listed on this computer, in one of the three sources, not an archived build
+  const local = !m.remote && /^(buzz\/movies|scenes|content\/movies)\//.test(m.path), off = !bridge.ok ? bridge.why : !local ? (m.remote ? "Listed from GitHub: it isn't on this computer" : `${m.title} is built elsewhere: ${m.note || m.path}`) : "";
+  const dis = (t) => (off ? `disabled title="${esc(off)}"` : `title="${esc(t)}"`);
+  const upload = m.source === "movies" && !m.archived && (local || m.remote) ? `<button type="button" class="mv-up" data-act="upload" ${dis("Moves it to the scenes repo (Goal Scene) or your content repo (Desktop Content), then commits and pushes it there once you confirm")}>Upload Changes</button>` : "";
+  const edit = m.archived ? "" : `<button type="button" data-act="edit" ${dis(`Runs the agent in ${m.path} with what you ask for`)}>Edit</button>`;
   const tags = [...new Set([m.location, ...(m.theme || [])].filter(Boolean))];
   el.innerHTML = `<a class="mv-pic" style="--topic:${color}" ${m.page ? `href="${esc(m.page)}"` : ""} tabindex="-1" aria-hidden="true">${m.picture ? `<img src="${esc(m.picture)}" alt="" loading="lazy">` : `<span>${esc(m.topic || "movie")}</span>`}</a>`
     + `<div class="mv-body"><h3>${m.page ? `<a href="${esc(m.page)}">${esc(m.title)}</a>` : esc(m.title)}</h3>`
@@ -129,16 +168,31 @@ function card(m) {
     + (m.about ? `<p class="mv-about">${esc(m.about)}</p>` : "")
     + (m.note ? `<p class="mv-note">${esc(m.note)}</p>` : "")
     + (tags.length ? `<div class="mv-tags">${tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : "")
-    + `</div><div class="mv-acts">${open}<button type="button" disabled title="${LATER}">Edit</button><button type="button" disabled title="${LATER}: copies it into buzz/movies">Copy</button>${upload}</div>`;
+    + `</div><div class="mv-acts">${open}${edit}<button type="button" data-act="copy" ${dis("Copies it into a new folder in buzz/movies")}>Copy</button>${upload}</div>`;
+  el.querySelectorAll("button[data-act]").forEach((b) => b.addEventListener("click", () => ACTS[b.dataset.act](m)));
   return el;
 }
 
-const index = await local();
-let movies = index?.movies, here = Object.fromEntries((index?.sources || []).map((s) => [s.id, s.here]));
+// The bridge, with the Movies routes: it reindexes the movies, so the list is current
+async function checkBridge() {
+  try {
+    const r = await fetch(BRIDGE + "/api/movies", { headers: HDR, cache: "no-store" });
+    if (r.ok) { bridge = { ok: true }; return await r.json(); }
+    bridge = { ok: false, why: r.status === 404 ? "Restart the scene builder's bridge so it loads the Movies routes (buzz/generate/bridge-routes.mjs)" : `The bridge answered ${r.status}` };
+  } catch { bridge = { ok: false, why: `Start the scene builder's bridge to Edit, Copy and Upload: ask Claude Code to "Start the builder bridge" (${BRIDGE})` }; }
+  return null;
+}
 const status = document.getElementById("mvStatus");
-if (index) {
-  status.innerHTML = `Indexed on this computer ${esc(new Date(index.made).toLocaleString())}. After adding or moving a movie, run <code>node buzz/generate/movies.mjs</code> to list it.`;
-} else {
+const fromBridge = await checkBridge();
+const index = fromBridge || (await local());
+let movies = index?.movies, here = Object.fromEntries((index?.sources || []).map((s) => [s.id, s.here]));
+function sayStatus(idx) {
+  status.innerHTML = bridge.ok
+    ? `Listed through the scene builder's bridge ${esc(new Date(idx.made).toLocaleTimeString())}: Edit, Copy and Upload Changes run on this computer.`
+    : `Indexed on this computer ${esc(new Date(idx.made).toLocaleString())}. After adding or moving a movie, run <code>node buzz/generate/movies.mjs</code> to list it. ${esc(bridge.why)}.`;
+}
+if (index) sayStatus(index);
+else {
   const got = await Promise.all(SOURCES.filter((s) => s.github).map((s) => fromGitHub(s).catch(() => null)));
   movies = got.flat().filter(Boolean);
   SOURCES.forEach((s) => { if (s.github) here[s.id] = got[SOURCES.filter((x) => x.github).indexOf(s)] != null; });
@@ -172,6 +226,115 @@ function draw() {
 }
 arch.addEventListener("change", draw);
 draw();
+
+// ---- Edit, Copy and Upload Changes: one dialog
+const dlg = document.createElement("dialog");
+dlg.className = "mv-dlg";
+document.body.append(dlg);
+dlg.addEventListener("close", () => { if (dlg.dataset.changed) { delete dlg.dataset.changed; refresh(); } });
+async function refresh() {
+  const idx = await checkBridge();
+  if (idx) { movies = idx.movies; here = Object.fromEntries(idx.sources.map((s) => [s.id, s.here])); sayStatus(idx); }
+  draw();
+}
+function openDlg(html) {
+  dlg.innerHTML = `<form method="dialog">${html}</form>`;
+  dlg.showModal();
+  return dlg.querySelector("form");
+}
+const head = (verb, m) => `<h2>${esc(verb)}: ${esc(m.title)}</h2><div class="mv-where">${esc(m.path)}</div>`;
+const say = (f, text, bad) => { const p = f.querySelector(".mv-say"); p.textContent = text; p.classList.toggle("bad", !!bad); };
+async function post(route, body) {
+  const r = await fetch(BRIDGE + route, { method: "POST", headers: { ...HDR, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({ error: `The bridge answered ${r.status}` }));
+  if (!r.ok && !j.committed) throw Object.assign(new Error(j.error || `The bridge answered ${r.status}`), { reply: j });
+  return j;
+}
+/** Streams a run's log into the dialog's pre, as the scene builder shows a build's */
+async function stream(f, res) {
+  const pre = f.querySelector("pre"), dec = new TextDecoder(), rd = res.body.getReader();
+  pre.hidden = false;
+  for (;;) {
+    const { value, done } = await rd.read();
+    if (done) break;
+    const end = pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 8;
+    pre.textContent += dec.decode(value, { stream: true });
+    if (end) pre.scrollTop = pre.scrollHeight;
+  }
+}
+
+const ACTS = {
+  edit(m) {
+    const f = openDlg(head("Edit", m) + `<label>What to change<textarea name="note" required placeholder="For example: make the sky at dusk warmer, and add a bench by the fountain"></textarea></label>`
+      + `<p class="mv-say">The agent works in ${esc(m.path)}, where the movie is${m.source === "movies" ? "" : ": its changes stay uncommitted in that repo until you commit them there"}. What you ask is added to the folder's AGENTS.md, so a later build keeps it.</p>`
+      + `<pre hidden></pre><div class="mv-btns"><button type="button" class="mv-stop" hidden>Stop</button><button value="cancel">Close</button><button type="button" class="mv-go">Run the agent</button></div>`);
+    const go = f.querySelector(".mv-go"), stop = f.querySelector(".mv-stop");
+    stop.addEventListener("click", () => post("/api/movie/stop", { path: m.path }).catch((e) => say(f, e.message, true)));
+    go.addEventListener("click", async () => {
+      const note = f.elements.note.value.trim();
+      if (!note) return f.elements.note.focus();
+      go.disabled = true; f.elements.note.readOnly = true; stop.hidden = false; dlg.dataset.changed = "1";
+      say(f, `Running in ${m.path}. It keeps going if you close this.`);
+      try {
+        const r = await fetch(BRIDGE + "/api/movie/edit", { method: "POST", headers: { ...HDR, "Content-Type": "application/json" }, body: JSON.stringify({ path: m.path, note }) });
+        if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `The bridge answered ${r.status}`);
+        await stream(f, r);
+        say(f, "Done. Open the movie to see the change, or ask for another below.");
+        f.elements.note.value = "";
+      } catch (e) { say(f, e.message, true); }
+      go.disabled = false; f.elements.note.readOnly = false;
+      stop.hidden = true;
+    });
+  },
+  copy(m) {
+    const f = openDlg(head("Copy", m) + `<label>New folder in buzz/movies<input type="text" name="name" maxlength="60" value="${esc(m.folder)}-copy" pattern="[a-z0-9_\-]+" title="Lowercase letters, numbers, - and _"></label>`
+      + `<p class="mv-say">Copies the movie's files (not its logs or agent session) into a new movie in production.</p><div class="mv-btns"><button value="cancel">Cancel</button><button type="button" class="mv-go">Copy</button></div>`);
+    const go = f.querySelector(".mv-go");
+    go.addEventListener("click", async () => {
+      go.disabled = true;
+      try { const j = await post("/api/movie/copy", { path: m.path, name: f.elements.name.value.trim() }); dlg.dataset.changed = "1"; say(f, `Copied to ${j.path}.`); go.hidden = true; f.querySelector("button[value]").textContent = "Close"; }
+      catch (e) { say(f, e.message, true); go.disabled = false; }
+    });
+  },
+  upload(m) {
+    const topic = topicFor(m);
+    const f = openDlg(head("Upload Changes", m) + `<div class="mv-pick"><label><input type="radio" name="to" value="goal-scene" checked>Goal Scene</label><label><input type="radio" name="to" value="desktop-content">Desktop Content</label></div>`
+      + `<label class="mv-topic">Topic folder in scenes<select name="topic">${TOPICS.map((t) => `<option${t === topic ? " selected" : ""}>${t}</option>`).join("")}</select></label>`
+      + `<p class="mv-say">Moves the movie to scenes/&lt;topic&gt;/${esc(m.folder)} (ModelEarth/scenes) or content/movies/${esc(m.folder)} (your content fork). First you see what would be committed; nothing moves until you confirm.</p>`
+      + `<div class="mv-plan"></div><div class="mv-btns"><button value="cancel">Cancel</button><button type="button" class="mv-go">Review</button></div>`);
+    const go = f.querySelector(".mv-go"), plan = f.querySelector(".mv-plan"), tp = f.querySelector(".mv-topic");
+    let shown = null;
+    const reset = () => { tp.hidden = f.elements.to.value !== "goal-scene"; shown = null; plan.replaceChildren(); go.textContent = "Review"; go.disabled = false; };
+    f.querySelectorAll("input[name=to], select").forEach((x) => x.addEventListener("change", reset));
+    go.addEventListener("click", async () => {
+      const body = { path: m.path, to: f.elements.to.value, topic: f.elements.topic.value };
+      go.disabled = true;
+      try {
+        if (!shown) {
+          const j = await post("/api/movie/upload", body);
+          shown = j;
+          const kb = (n) => (n > 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB");
+          plan.innerHTML = `<dl><dt>Moves to</dt><dd>${esc(j.to)}</dd><dt>Repo</dt><dd>${esc(j.remote)} · ${esc(j.branch)}</dd><dt>Commit</dt><dd>${esc(j.message)}</dd>`
+            + `<dt>Files</dt><dd>${j.files.length} (${kb(j.bytes)})${j.left ? `, and ${j.left} the repo ignores, which move but aren't committed` : ""}</dd>`
+            + (j.otherChanges ? `<dt>Also there</dt><dd>${j.otherChanges} other uncommitted change${j.otherChanges > 1 ? "s" : ""} in ${esc(j.repo)}/, left out of this commit</dd>` : "") + `</dl>`
+            + `<ol class="mv-files">${j.files.slice(0, 200).map((x) => `<li>${esc(x.path)}</li>`).join("")}${j.files.length > 200 ? `<li>…and ${j.files.length - 200} more</li>` : ""}</ol>`;
+          say(f, `Upload and push publishes it to ${j.remote.replace(/\.git$/, "")} on GitHub.`);
+          go.textContent = "Upload and push";
+        } else {
+          say(f, "Moving, committing and pushing…");
+          const j = await post("/api/movie/upload", { ...body, confirm: true });
+          dlg.dataset.changed = "1";
+          plan.insertAdjacentHTML("beforeend", `<pre>${esc(j.steps.map((x) => `$ ${x.cmd}\n${x.out}`).join("\n\n"))}</pre>`);
+          say(f, j.ok ? `Uploaded: ${j.to}, pushed to ${j.remote.replace(/\.git$/, "")}.` : j.error, !j.ok);
+          go.hidden = true; f.querySelector("button[value]").textContent = "Close";
+          return;
+        }
+      } catch (e) { say(f, e.message, true); if (e.reply?.moved) dlg.dataset.changed = "1"; }
+      go.disabled = false;
+    });
+    reset();
+  },
+};
 
 drawEpisodeLists(document.getElementById("episodeLists"), { guide: false }); // the content repo's steps are in Desktop Content
 </script>

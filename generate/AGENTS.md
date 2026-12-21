@@ -40,7 +40,7 @@ The pages draw both with lists.js.
 
 A row shows the studio's logo; without one, its icon and name; without either, its name. A badge-shaped logo (Senara's) fills the badge, and a wordmark sits inside it. A studio with a card in ../worldseasons/creators/creators.json (Senara) opens that card when its logo is pressed. To add a studio, add an entry here; leave a field empty ("") until it's known.
 
-The Goals plugin (worlds-plugin) and WorldSeasons Spring show their own logos from their builds' SOURCES, so a studio set on the Generate page shows there only after those builds follow `creator` too.
+The Goals plugin (worlds-plugin's build-goals.mjs) and WorldSeasons Spring (../worldseasons/build-world.mjs) read `creator` from episodes.js too, through ../worldseasons/creators/creators.mjs, which takes each studio from studios.json (logoDark first, or its icon and name) and its card from creators.json. A studio set here shows in their Episodes lists after their next build; icons and logos given as web addresses are fetched and built in.
 
 ## Adding and editing an episode
 
@@ -57,7 +57,7 @@ Each row in both lists has a 3-dot menu with **Edit**, which opens the same form
 - **My Desktop:** it rewrites the episode in `content/episodes.json`, and can keep its icon or change it.
 - **Goal Episodes:** it rewrites that episode's one-line entry in `project/goals/world/episodes.js`: its `label`, its `line` (removed when empty, so the list shows its goal), its `creator` (removed for Studio..., the dropdown's first choice) and its `page`, written relative to episodes.js. Its icon and color stay its goal's. That list feeds the world pages' Episodes tab, the Goals plugin and WorldSeasons Spring, so check them after an edit.
 
-Until the user's content repo has its own `episodes.json`, My Desktop shows the default list, ModelEarth/content's (read from GitHub, without menus or dragging), above the line saying there's no list yet. Pressing Add then first offers to copy that list into `content/episodes.json` (the bridge's `/api/episodes/copy-default`, which writes it only when there's none yet), or the form starts a new list with one episode.
+Until the user's content repo has its own `episodes.json`, My Desktop shows the default list, ModelEarth/content's (read from GitHub, without menus or dragging), first, under its header and above the content repo's two steps. Until the Generate bridge answers and `content/` is a clone, Add says what it needs when pressed (the bridge, with a link to clone CloudRoot to run locally, or the content clone) instead of opening the form. Pressing Add then first offers to copy that list into `content/episodes.json` (the bridge's `/api/episodes/copy-default`, which writes it only when there's none yet), or the form starts a new list with one episode.
 
 Rows in both lists can also be dragged to change the order. A short move starts the drag, so a plain click still opens the scene, and Escape puts the row back. The bridge (`/api/episodes/order`) saves the new order: it reorders `content/episodes.json`, or moves the one-line entries in `episodes.js`, keeping its intro (Home Garden) first. The order of episodes.js is the episodes' numbering everywhere, so a scene that reads it, such as Cave's "Go to episode n", follows it at once; the Goals plugin follows it once it's rebuilt.
 
@@ -69,6 +69,10 @@ The Generate bridge (`/api/episodes/add` in bridge.mjs) then:
 - appends it to `content/episodes.json`, uncommitted.
 
 The form's icon in use sits at the right of its Save and Cancel buttons. Pressing it shows the choices: Keep (when editing), Auto, the goals' icons, and a field for up to three characters, which the bridge draws in white as the icon. With Auto, the bridge uses the page's own icon; for a scene on this site without one, the goal icon for its topic (water scenes get the water icon), else a scene icon (a framed landscape). It uses letters only when they're typed there.
+
+## The Movies page's routes
+
+The Movies page (`movie/`) asks the scene builder's bridge (`project/builder/bridge.mjs`, port 8787, at the address the builder page saved), not the Generate bridge. That bridge loads `bridge-routes.mjs` here when it's in the webroot, so restart it after editing this file. The routes (each described at the top of the file) list the movies (`movies.mjs` first), Copy into `buzz/movies/<name>`, Edit (the request goes dated into the movie's `AGENTS.md`, then the agent runs in its folder, where it lives) and Upload Changes (a preview without `confirm`; with it, the move, a commit of that folder alone, and a push). An upload always shows its preview first and waits for the user to press Upload and push, since a push publishes. Movies go to `scenes/<topic>/<movie>` or `content/movies/<movie>`; one already there is edited in place and isn't uploaded again.
 
 ## An icon for each added episode
 

@@ -173,9 +173,9 @@ function draw(list, got) {
   box.innerHTML = `<header><h2>${esc(list.title)}</h2><a href="${esc(list.source)}" target="_blank" rel="noopener" title="The list's source"${list.guide != null ? ' data-repo-source="content"' : ""}>${esc(list.sourceLabel)} ↗</a></header>`;
   // The content list can be added to (addForm), once the bridge answers and content/ is a clone
   const add = list.guide ? addForm({ hasList: !!got, fallback: list.fallback, json: list.json }) : null;
+  if (!got && list.fallback) box.append(drawFallback(list.fallback)); // the default list first, above the content repo's steps
   if (list.guide) box.append(repoGuide("content", { doneAfter: box, onStatus: (local) => add.ready(!!local?.cloned, !!local) }));
   if (!got) {
-    if (list.fallback) box.append(drawFallback(list.fallback));
     box.insertAdjacentHTML("beforeend", `<p class="gen-hint">${esc(list.missing || "This list couldn't be loaded.")}</p>`);
     if (add) box.append(add.el);
     return col || box;
@@ -442,9 +442,17 @@ async function reloadWhenServed(url) {
 function addForm({ hasList = true, fallback = null, json = null } = {}) {
   const el = document.createElement("div");
   el.className = "gen-add";
-  el.innerHTML = `<button type="button" class="gen-add-open" disabled title="Add an episode to My Desktop" aria-expanded="false">Add</button><p class="gen-hint gen-add-why" hidden></p>`;
+  el.innerHTML = `<button type="button" class="gen-add-open" title="Add an episode to My Desktop" aria-expanded="false">Add</button><p class="gen-hint gen-add-why" role="status" hidden></p>`;
   const open = el.querySelector(".gen-add-open"), why = el.querySelector(".gen-add-why");
+  // Until the bridge answers and content/ is a clone, Add says what it needs instead of opening the form
+  let state = { cloned: false, answers: false };
   open.addEventListener("click", () => {
+    if (!state.cloned) {
+      why.innerHTML = state.answers ? "Adding needs your content repo cloned (above)."
+        : `Adding needs the Generate bridge. Clone the <a href="https://github.com/modelearth/CloudRoot" target="_blank" rel="noopener">CloudRoot</a> repo to run locally.`;
+      why.hidden = false;
+      return;
+    }
     const f = episodeForm({
       mode: "add",
       onCancel() { f.remove(); open.hidden = false; open.setAttribute("aria-expanded", "false"); open.focus(); },
@@ -459,9 +467,8 @@ function addForm({ hasList = true, fallback = null, json = null } = {}) {
     el,
     /** Whether adding works: content/ is a clone (cloned) and the bridge answers (answers) */
     ready(cloned, answers) {
-      open.disabled = !cloned;
-      why.hidden = cloned;
-      why.textContent = answers ? "Adding needs your content repo cloned (above)." : "Adding needs the Generate bridge (above).";
+      state = { cloned, answers };
+      if (cloned) why.hidden = true;
     },
   };
 }

@@ -102,6 +102,7 @@
 .gen-add-form input { width: 100%; box-sizing: border-box; padding: 6px 9px; border: 1px solid #ffffff33; border-radius: 8px; background: #0f1820; color: #e8f0f6; font: inherit; font-size: 14px; }
 .gen-add-form input:focus { border-color: #7fd3f0; outline: none; }
 .gen-add-why { margin: 6px 2px 0; }
+.gen-add-why a { color: #7fd3f0; font-weight: 600; }
 .gen-add .gen-add-form { margin-top: 0; }
 
 /* Each row's 3-dot menu (lists.js addMenu), and the row expanded to its Edit form; the dots and a creator's logo stay level

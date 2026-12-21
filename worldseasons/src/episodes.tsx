@@ -1,5 +1,5 @@
 import { React } from "./react";
-import { addCreatorStyle, showCreator, type Creators } from "./creators";
+import { addCreatorStyle, creatorFace, showCreator, type Creators } from "./creators";
 import type { Tools } from "./tools";
 import type { SharedKeys } from "./keys";
 
@@ -291,9 +291,8 @@ function EpisodeList({ spring, onPick, onHome }: { spring: Spring; onPick(t: Tri
               </button>
               {maker && (
                 <button type="button" className="wsc-logo-btn wsc-small" title={`${maker.name}: who made this scene`} aria-label={`${maker.name}: who made this scene`}
-                  onClick={(ev) => showCreator(maker, ev.currentTarget.closest<HTMLElement>(".ws-root") ?? document.body, ev.currentTarget)}>
-                  <img src={maker.logo} alt="" />
-                </button>
+                  onClick={(ev) => showCreator(maker, ev.currentTarget.closest<HTMLElement>(".ws-root") ?? document.body, ev.currentTarget)}
+                  dangerouslySetInnerHTML={{ __html: creatorFace(maker) }} />
               )}
             </li>
           );
