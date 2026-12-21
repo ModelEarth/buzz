@@ -13,6 +13,7 @@ export const LISTS = [
   },
   {
     title: "My Desktop",
+    titleDefault: "Desktop", // its title while it shows the default list
     json: "/content/episodes.json", // proposed in PLAN.md, not yet in desktopFolders/content
     source: "https://github.com/DesktopFolders/content",
     sourceLabel: "DesktopFolders/content",
@@ -105,13 +106,15 @@ function loadFallback(fb) {
   }).catch(() => null));
   return fallbacks.get(fb.json);
 }
-/** The default list, read-only (no menus or dragging), under a line naming where it's from */
-function drawFallback(fb) {
+/** The default list, read-only (no menus or dragging), with a line under it naming where it's from, and then `after` (the
+ *  Add button), so Add is at the end of the list */
+function drawFallback(fb, after) {
   const div = document.createElement("div");
   div.className = "gen-default";
   div.innerHTML = `<p class="gen-hint gen-default-head">Until you have your own, the default list from <a href="${esc(fb.source)}" target="_blank" rel="noopener">${esc(fb.label)} ↗</a></p>`;
+  if (after) div.append(after);
   loadFallback(fb).then((episodes) => {
-    if (!episodes?.length) { div.remove(); return; }
+    if (!episodes?.length) { div.firstElementChild.remove(); return; }
     const ol = document.createElement("ol");
     ol.className = "wp-episodes";
     episodes.forEach((e, i) => {
@@ -121,7 +124,7 @@ function drawFallback(fb) {
       addCreator(li, e.creator);
       ol.append(li);
     });
-    div.append(ol);
+    div.prepend(ol);
   });
   return div;
 }
@@ -170,14 +173,17 @@ function draw(list, got) {
   // The content list goes in a column of its own, so its status (On this computer) can sit under its panel once cloned
   const col = list.guide ? Object.assign(document.createElement("div"), { className: "gen-col" }) : null;
   col?.append(box);
-  box.innerHTML = `<header><h2>${esc(list.title)}</h2><a href="${esc(list.source)}" target="_blank" rel="noopener" title="The list's source"${list.guide != null ? ' data-repo-source="content"' : ""}>${esc(list.sourceLabel)} ↗</a></header>`;
+  // My Desktop is just Desktop while it shows the default list, until the user starts their own
+  const title = !got && list.fallback && list.titleDefault ? list.titleDefault : list.title;
+  box.innerHTML = `<header><h2>${esc(title)}</h2><a href="${esc(list.source)}" target="_blank" rel="noopener" title="The list's source"${list.guide != null ? ' data-repo-source="content"' : ""}>${esc(list.sourceLabel)} ↗</a></header>`;
   // The content list can be added to (addForm), once the bridge answers and content/ is a clone
   const add = list.guide ? addForm({ hasList: !!got, fallback: list.fallback, json: list.json }) : null;
-  if (!got && list.fallback) box.append(drawFallback(list.fallback)); // the default list first, above the content repo's steps
-  if (list.guide) box.append(repoGuide("content", { doneAfter: box, onStatus: (local) => add.ready(!!local?.cloned, !!local) }));
+  const fallback = !got && list.fallback ? drawFallback(list.fallback, add?.el) : null; // the default list first, with Add at its end
+  if (fallback) box.append(fallback);
+  if (list.guide) box.append(repoGuide("content", { doneAfter: box, title: "Local Setup", onStatus: (local) => add.ready(!!local?.cloned, !!local) }));
   if (!got) {
     box.insertAdjacentHTML("beforeend", `<p class="gen-hint">${esc(list.missing || "This list couldn't be loaded.")}</p>`);
-    if (add) box.append(add.el);
+    if (add && !fallback) box.append(add.el);
     return col || box;
   }
   const ol = document.createElement("ol");
@@ -442,15 +448,19 @@ async function reloadWhenServed(url) {
 function addForm({ hasList = true, fallback = null, json = null } = {}) {
   const el = document.createElement("div");
   el.className = "gen-add";
-  el.innerHTML = `<button type="button" class="gen-add-open" title="Add an episode to My Desktop" aria-expanded="false">Add</button><p class="gen-hint gen-add-why" role="status" hidden></p>`;
+  el.innerHTML = `<button type="button" class="gen-add-open" title="Add an episode to My Desktop" aria-expanded="false">Add</button>`
+    + `<div class="gen-add-why" role="status" hidden><p></p><div class="cg-row"><a class="cg-btn cg-go" href="https://github.com/modelearth/CloudRoot" target="_blank" rel="noopener">Get CloudRoot ↗</a><button type="button" class="cg-btn cg-quiet">Close</button></div></div>`;
   const open = el.querySelector(".gen-add-open"), why = el.querySelector(".gen-add-why");
-  // Until the bridge answers and content/ is a clone, Add says what it needs instead of opening the form
+  // Until the bridge answers and content/ is a clone, Add gives way to a panel saying what it needs instead of the form
   let state = { cloned: false, answers: false };
+  const closeWhy = () => { why.hidden = true; open.hidden = false; };
+  why.querySelector(".cg-quiet").addEventListener("click", () => { closeWhy(); open.focus(); });
   open.addEventListener("click", () => {
     if (!state.cloned) {
-      why.innerHTML = state.answers ? "Adding needs your content repo cloned (above)."
+      why.querySelector("p").innerHTML = state.answers ? "Adding needs your content repo cloned: see Local Setup."
         : `Adding needs the Generate bridge. Clone the <a href="https://github.com/modelearth/CloudRoot" target="_blank" rel="noopener">CloudRoot</a> repo to run locally.`;
-      why.hidden = false;
+      why.querySelector(".cg-go").hidden = state.answers;
+      why.hidden = false; open.hidden = true;
       return;
     }
     const f = episodeForm({
@@ -468,7 +478,7 @@ function addForm({ hasList = true, fallback = null, json = null } = {}) {
     /** Whether adding works: content/ is a clone (cloned) and the bridge answers (answers) */
     ready(cloned, answers) {
       state = { cloned, answers };
-      if (cloned) why.hidden = true;
+      if (cloned && !why.hidden) closeWhy();
     },
   };
 }

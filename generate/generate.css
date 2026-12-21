@@ -101,8 +101,13 @@
 .gen-add-form label i { font-style: normal; color: #8299aa; }
 .gen-add-form input { width: 100%; box-sizing: border-box; padding: 6px 9px; border: 1px solid #ffffff33; border-radius: 8px; background: #0f1820; color: #e8f0f6; font: inherit; font-size: 14px; }
 .gen-add-form input:focus { border-color: #7fd3f0; outline: none; }
-.gen-add-why { margin: 6px 2px 0; }
-.gen-add-why a { color: #7fd3f0; font-weight: 600; }
+.gen-add-why { padding: 10px 12px; border: 1px solid #ffffff1f; border-radius: 12px; background: #ffffff0a; color: #b4c4d1; font-size: 13px; }
+.gen-add-why[hidden] { display: none; }
+.gen-add-why p { margin: 0; }
+.gen-add-why p a { color: #7fd3f0; font-weight: 600; }
+.gen-add-why .cg-row { margin-top: 8px; }
+.gen-add-why .cg-btn[hidden] { display: none; }
+.cg-title { margin: 6px 2px 0; padding: 0; border: 0; color: #e8f0f6; font-size: 14px; font-weight: 600; }
 .gen-add .gen-add-form { margin-top: 0; }
 
 /* Each row's 3-dot menu (lists.js addMenu), and the row expanded to its Edit form; the dots and a creator's logo stay level
@@ -174,7 +179,8 @@
 
 /* My Desktop with no list of its own yet: the default list (ModelEarth/content's), and Add's offer to copy it */
 .gen-default { margin: 4px 0 6px; }
-.gen-default-head { margin: 4px 2px 6px; }
+.gen-default-head { margin: 6px 2px 8px; }
+.gen-default .gen-add { margin: 0 0 4px; }
 .gen-copy-offer { display: grid; gap: 6px; margin-bottom: 8px; padding: 10px; border: 1px solid #7fd3f044; border-radius: 12px; background: #7fd3f00d; }
 .gen-copy-offer p { margin: 0; font-size: 13.5px; color: #d6e2ea; }
 .gen-copy-offer .gen-hint { font-size: 12.5px; color: #8299aa; }

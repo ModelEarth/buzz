@@ -64,8 +64,9 @@ export async function bridge(pathname, body) {
 
 /** The guide for repo `id`, as an element that redraws itself as the steps change. onStatus(local) gets the bridge's answer
  *  each time (null when it isn't running), for a page that shows what's in the clone. doneAfter: the element the one status
- *  panel goes after once it's cloned (such as the list's own panel), in place of the end of the guide's panel. */
-export function repoGuide(id, { onStatus, doneAfter } = {}) {
+ *  panel goes after once it's cloned (such as the list's own panel), in place of the end of the guide's panel. title: a
+ *  heading over the two steps while they show (until it's cloned). */
+export function repoGuide(id, { onStatus, doneAfter, title } = {}) {
   const { upstream: UP, what, fork: FORK = "Your fork", clone: CLONE = "On this computer", manual } = REPOS[id];
   const by = (html) => (manual ? `${manual} ${html}` : html); // step 2's text, after the line on getting it by hand
   const box = document.createElement("div");
@@ -138,7 +139,7 @@ export function repoGuide(id, { onStatus, doneAfter } = {}) {
     const done = !!local?.cloned;
     box.classList.toggle("cg-below", done);
     if (done) box.replaceChildren(clone);
-    else box.replaceChildren(fork, clone);
+    else box.replaceChildren(...(title ? [Object.assign(document.createElement("h3"), { className: "cg-title", textContent: title })] : []), fork, clone);
     if (done && doneAfter) { if (doneAfter.nextElementSibling !== box) doneAfter.after(box); }
     else if (box.parentElement) {
       // Until then: under the list's header, or under the default list a list without its own shows first

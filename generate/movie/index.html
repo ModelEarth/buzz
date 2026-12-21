@@ -201,7 +201,7 @@ else {
 }
 
 let show = "all";
-const guide = repoGuide("content"); // made once, so redrawing the sections doesn't check GitHub again
+const guide = repoGuide("content", { title: "Local Setup" }); // made once, so redrawing the sections doesn't check GitHub again
 const chips = document.getElementById("mvChips"), arch = document.getElementById("mvArchive"), box = document.getElementById("mvSources");
 function draw() {
   const withArch = arch.checked, list = movies.filter((m) => withArch || !m.archived);
