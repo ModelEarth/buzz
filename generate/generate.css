@@ -74,6 +74,7 @@
 .cg-mark { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border: 2px solid #ffffff40; border-radius: 50%; color: #fff; font-size: 12px; font-weight: 700; }
 .cg-done .cg-mark { border-color: #4fb477; background: #4fb477; }
 .cg-todo .cg-mark { border-color: #e6c27a; }
+.cg-wait .cg-mark { color: #ffffff80; }
 .cg-text { display: grid; gap: 3px; flex: 1; min-width: 0; line-height: 1.45; }
 .cg-text b { color: #fff; font-size: 13.5px; font-weight: 600; }
 .cg-text code { font-size: 12px; }

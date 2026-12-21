@@ -86,9 +86,9 @@ export function repoGuide(id, { onStatus, doneAfter, title } = {}) {
 
     // 1. The fork
     let fork;
-    if (!all) fork = step("wait", FORK, `GitHub's list of forks couldn't be loaded. <a href="${gh(UP)}/forks" target="_blank" rel="noopener">See the forks ↗</a>`);
-    else if (mine) fork = step("done", FORK, `<a href="${esc(mine.url)}" target="_blank" rel="noopener">${esc(mine.repo)} ↗</a>, forked from ${esc(UP)}`);
-    else fork = step("todo", FORK, owner ? `${esc(owner)} has no fork of ${esc(UP)} yet. Fork it on GitHub, then press Check again.` : `Fork ${esc(UP)} on GitHub, then choose your account here.`);
+    if (!all) fork = step("wait", FORK, `GitHub's list of forks couldn't be loaded. <a href="${gh(UP)}/forks" target="_blank" rel="noopener">See the forks ↗</a>`, 1);
+    else if (mine) fork = step("done", FORK, `<a href="${esc(mine.url)}" target="_blank" rel="noopener">${esc(mine.repo)} ↗</a>, forked from ${esc(UP)}`, 1);
+    else fork = step("todo", FORK, owner ? `${esc(owner)} has no fork of ${esc(UP)} yet. Fork it on GitHub, then press Check again.` : `Fork ${esc(UP)} on GitHub, then choose your account here.`, 1);
     const pick = document.createElement("div");
     pick.className = "cg-row";
     const owners = [...new Set([...(all || []).map((f) => f.owner), ...(owner ? [owner] : [])])];
@@ -101,7 +101,7 @@ export function repoGuide(id, { onStatus, doneAfter, title } = {}) {
     // 2. The clone
     let clone;
     if (!local) {
-      clone = step("todo", CLONE, by(`${manual ? "Or have the Generate bridge clone it: ask" : "Cloning needs the Generate bridge. Ask"} your agent to <i>start the Generate bridge</i>, or run <code>${START}</code> in the webroot.`));
+      clone = step("todo", CLONE, by(`${manual ? "Or have the Generate bridge clone it: ask" : "Cloning needs the Generate bridge. Ask"} your agent to <i>start the Generate bridge</i>, or run <code>${START}</code> in the webroot.`), 2);
       const row = document.createElement("div");
       row.className = "cg-row";
       row.innerHTML = `<button type="button" class="cg-btn">Copy the command</button><button type="button" class="cg-btn cg-quiet">Check again</button>`;
@@ -111,12 +111,12 @@ export function repoGuide(id, { onStatus, doneAfter, title } = {}) {
     } else if (local.cloned) {
       const other = mine && local.origin && local.origin.toLowerCase() !== mine.repo.toLowerCase();
       clone = step("done", "On this computer", `Cloned to <code>${esc(local.path)}/</code> from ${esc(local.origin || "?")}${local.branch ? `, on ${esc(local.branch)}` : ""}${local.changes ? `, ${local.changes} changed file${local.changes > 1 ? "s" : ""}` : ""}.`
-        + (other ? ` <b>It's not ${esc(mine.repo)}</b>: move ${esc(local.path)}/ aside to clone that one instead.` : ""));
+        + (other ? ` <b>It's not ${esc(mine.repo)}</b>: move ${esc(local.path)}/ aside to clone that one instead.` : ""), 2);
     } else if (local.here) {
-      clone = step("todo", CLONE, `<code>${esc(local.path)}/</code> is here, but isn't a git clone. Move it aside to clone your fork.`);
+      clone = step("todo", CLONE, `<code>${esc(local.path)}/</code> is here, but isn't a git clone. Move it aside to clone your fork.`, 2);
     } else {
       clone = step(mine ? "todo" : "wait", CLONE, manual ? by(mine ? "Or press Clone to have the bridge do it." : "")
-        : mine ? `Not cloned yet. It goes in the webroot's <code>${esc(local.path)}/</code> folder, which CloudRoot doesn't commit.` : `Fork ${esc(what)} first, then clone it here.`);
+        : mine ? `Not cloned yet. It goes in the webroot's <code>${esc(local.path)}/</code> folder, which CloudRoot doesn't commit.` : `Fork ${esc(what)} first, then clone it here.`, 2);
       if (mine) {
         const row = document.createElement("div");
         row.className = "cg-row";
@@ -150,10 +150,11 @@ export function repoGuide(id, { onStatus, doneAfter, title } = {}) {
     }
   }
 
-  function step(state, title, html) {
+  /** A step: its number (n), a check once it's done */
+  function step(state, title, html, n) {
     const el = document.createElement("div");
     el.className = `cg-step cg-${state}`;
-    el.innerHTML = `<span class="cg-mark" aria-hidden="true">${state === "done" ? "✓" : ""}</span><div class="cg-text"><b>${esc(title)}</b><div>${html}</div></div>`;
+    el.innerHTML = `<span class="cg-mark" aria-hidden="true">${state === "done" ? "✓" : n}</span><div class="cg-text"><b>${esc(title)}</b><div>${html}</div></div>`;
     return el;
   }
 
