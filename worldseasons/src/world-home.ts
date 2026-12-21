@@ -2,7 +2,7 @@ import * as THREE from "three/webgpu";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { Batch, M, MAT, canvasTex, lathe, rng, windowMat } from "./world-kit";
 import { snowable } from "./world-nature";
-import { BACK_PORCH, BEDS, CROSS_Z, DRIVE, GARAGE, HOUSE, PATIO, PORCH, PORCH_W, ROAD_X, heightAt, makeDriveway } from "./world-land";
+import { BACK_PORCH, BEDS, CROSS_Z, DOCK, DRIVE, GARAGE, HOUSE, LAKE_Y, PATIO, PORCH, PORCH_W, ROAD_X, heightAt, makeDriveway } from "./world-land";
 
 // The home: a craftsman bungalow, narrow and deep under a front-gabled roof, with a deep front porch set in under the
 // gable on stone piers and tapered columns, under a shed roof of its own; horizontal lap siding in a darker tan, cream trim and a
@@ -282,18 +282,40 @@ function bargeboard(L: number, peak: number, k: number, h: number) {
 /** A craftsman window: a glass pane, its upper sash divided into three, and wide flat trim. */
 /** The windows' glass: clear, faintly tinted, so the rooms show through; a little warm at night (set by season). */
 export const GLASS = memo(() => phys({ color: 0xd6e6ea, roughness: 0.04, metalness: 0, transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide, emissive: 0xffbd6e, emissiveIntensity: 0 }));
-function window3(bt: Batch, along: "x" | "z", at: number, c: number, lo: number, hi: number, w: number, out: number) {
+/** The ganged pair of windows in each gable (their openings, across from the house's middle), into the upstairs hall:
+ *  inside its walls (at about 1.24 either side), with a little wall beyond each. */
+const GABLE_WINS = [[-1.0, -0.05], [0.05, 1.0]] as const;
+/** The windows' and doorways' trim inside the house: white. */
+const INSIDE_TRIM = memo(() => std({ color: 0xf8f6f0, roughness: 0.5 }));
+/** A window's trim inside, at the depth inner behind its glass (the room's face of the wall): jambs and a head lining the
+ *  opening through the wall, so it shows no siding, a stool standing into the room with an apron under it, and casings.
+ *  pos is the window's frame (u along the wall, y, d out from the glass). */
+function insideTrim(bt: Batch, pos: (u: number, y: number, d: number) => THREE.Matrix4, lo: number, hi: number, w: number, inner: number) {
+  const I = INSIDE_TRIM(), h = hi - lo;
+  for (const k of [-1, 1]) bt.add(new THREE.BoxGeometry(0.024, h, inner), I, pos(k * (w / 2 - 0.012), (lo + hi) / 2, -inner / 2));
+  bt.add(new THREE.BoxGeometry(w, 0.024, inner), I, pos(0, hi - 0.012, -inner / 2));
+  bt.add(new THREE.BoxGeometry(w + 0.16, 0.035, inner + 0.06), I, pos(0, lo, -inner / 2 - 0.03));
+  bt.add(new THREE.BoxGeometry(w + 0.08, 0.1, 0.02), I, pos(0, lo - 0.068, -inner - 0.01));
+  for (const k of [-1, 1]) bt.add(new THREE.BoxGeometry(0.09, h + 0.1, 0.02), I, pos(k * (w / 2 + 0.045), (lo + hi + 0.1) / 2, -inner - 0.01));
+  bt.add(new THREE.BoxGeometry(w + 0.18, 0.1, 0.02), I, pos(0, hi + 0.05, -inner - 0.01));
+}
+/** A window, its glass at at (1 cm out from the wall's face), out the way it faces. inner, where given, is how far behind the
+ *  glass the room's face of the wall is: the window is trimmed inside too (insideTrim). */
+function window3(bt: Batch, along: "x" | "z", at: number, c: number, lo: number, hi: number, w: number, out: number, inner?: number) {
   const pos = (u: number, y: number, d = 0) => (along === "x" ? M(c + u, y, at + d * out) : M(at + d * out, y, c + u, 0, Math.PI / 2));
   const h = hi - lo;
   bt.add(new THREE.BoxGeometry(w, h, 0.02), GLASS(), pos(0, (lo + hi) / 2));
+  // The trim sits back against the wall, whose face is 1 cm behind the glass (at): head, cap and casings flat on the
+  // siding, the sill standing out a little more.
   const T = MATS.trim();
-  bt.add(new THREE.BoxGeometry(w + 0.36, 0.16, 0.08), T, pos(0, hi + 0.08, 0.13));
-  bt.add(new THREE.BoxGeometry(w + 0.5, 0.06, 0.12), T, pos(0, hi + 0.19, 0.15));
-  bt.add(new THREE.BoxGeometry(w + 0.3, 0.07, 0.18), T, pos(0, lo - 0.03, 0.15));
-  for (const s of [-1, 1]) bt.add(new THREE.BoxGeometry(0.16, h + 0.1, 0.08), T, pos(s * (w / 2 + 0.08), (lo + hi) / 2, 0.13));
+  bt.add(new THREE.BoxGeometry(w + 0.36, 0.16, 0.08), T, pos(0, hi + 0.08, 0.03));
+  bt.add(new THREE.BoxGeometry(w + 0.5, 0.06, 0.12), T, pos(0, hi + 0.19, 0.05));
+  bt.add(new THREE.BoxGeometry(w + 0.3, 0.07, 0.18), T, pos(0, lo - 0.03, 0.06));
+  for (const s of [-1, 1]) bt.add(new THREE.BoxGeometry(0.16, h + 0.1, 0.08), T, pos(s * (w / 2 + 0.08), (lo + hi) / 2, 0.03));
   const split = lo + h * 0.62;
-  bt.add(new THREE.BoxGeometry(w, 0.06, 0.07), T, pos(0, split, 0.05));
-  for (const s of [-1, 1]) bt.add(new THREE.BoxGeometry(0.04, hi - split, 0.06), T, pos((s * w) / 6, (split + hi) / 2, 0.05));
+  bt.add(new THREE.BoxGeometry(w, 0.06, 0.05), T, pos(0, split, 0.025));
+  for (const s of [-1, 1]) bt.add(new THREE.BoxGeometry(0.04, hi - split, 0.04), T, pos((s * w) / 6, (split + hi) / 2, 0.02));
+  if (inner) insideTrim(bt, pos, lo, hi, w, inner);
 }
 
 export type Home = {
@@ -383,34 +405,38 @@ function bungalow(home: Home) {
   walled(shell, "x", zb, x0, x1, fl, top, [{ a: -4.8, b: -3.8, lo: fl + 0.95, hi: fl + 2.3 }, { a: -3.6, b: -2.8, lo: fl + 0.95, hi: fl + 2.3 }, { a: -2.5, b: -1.7, lo: fl + 0.95, hi: fl + 2.3 }, { a: -0.5, b: 0.5, lo: fl, hi: fl + 2.2 }, { a: 2.2, b: 3.2, lo: fl + 1.2, hi: fl + 2.3 }, { a: 4.6, b: 5.6, lo: fl + 1.1, hi: fl + 2.3 }], S);
   walled(shell, "z", x0, zb, zf, fl, top, [{ a: -18.05, b: -16.85, lo: fl + 0.95, hi: fl + 2.3 }, { a: -14.45, b: -13.55, lo: fl + 0.7, hi: fl + 2.4 }, { a: -12.45, b: -11.55, lo: fl + 0.7, hi: fl + 2.4 }, { a: -8.8, b: -7.6, lo: fl + 0.7, hi: fl + 2.4 }], S);
   walled(shell, "z", x1, zb, zf, fl, top, [{ a: -17.1, b: -15.9, lo: fl + 1.2, hi: fl + 2.3 }, { a: -13.6, b: -12.4, lo: fl + 1, hi: fl + 2.4 }, { a: -9.8, b: -8.0, lo: fl + 0.9, hi: fl + 2.4 }], S);
-  window3(shell, "x", zb - 0.12, -4.3, fl + 0.95, fl + 2.3, 1.0, -1);
-  window3(shell, "x", zb - 0.12, -3.2, fl + 0.95, fl + 2.3, 0.8, -1);
-  window3(shell, "x", zb - 0.12, -2.1, fl + 0.95, fl + 2.3, 0.8, -1);
-  window3(shell, "z", x0 - 0.12, -17.45, fl + 0.95, fl + 2.3, 1.2, -1);
-  window3(shell, "z", x0 - 0.12, -14.0, fl + 0.7, fl + 2.4, 0.9, -1);
-  window3(shell, "z", x0 - 0.12, -12.0, fl + 0.7, fl + 2.4, 0.9, -1);
-  window3(shell, "z", x1 + 0.12, -13.0, fl + 1, fl + 2.4, 1.2, 1);
-  window3(shell, "x", zb - 0.12, 2.7, fl + 1.2, fl + 2.3, 1.0, -1);
-  window3(shell, "x", zb - 0.12, 5.1, fl + 1.1, fl + 2.3, 1.0, -1);
-  window3(shell, "z", x0 - 0.12, -8.2, fl + 0.7, fl + 2.4, 1.2, -1);
-  window3(shell, "z", x1 + 0.12, -16.5, fl + 1.2, fl + 2.3, 1.2, 1);
-  window3(shell, "z", x1 + 0.12, -8.9, fl + 0.9, fl + 2.4, 1.8, 1);
+  window3(shell, "x", zb - 0.12, -4.3, fl + 0.95, fl + 2.3, 1.0, -1, 0.241);
+  window3(shell, "x", zb - 0.12, -3.2, fl + 0.95, fl + 2.3, 0.8, -1, 0.241);
+  window3(shell, "x", zb - 0.12, -2.1, fl + 0.95, fl + 2.3, 0.8, -1, 0.241);
+  window3(shell, "z", x0 - 0.12, -17.45, fl + 0.95, fl + 2.3, 1.2, -1, 0.241);
+  window3(shell, "z", x0 - 0.12, -14.0, fl + 0.7, fl + 2.4, 0.9, -1, 0.241);
+  window3(shell, "z", x0 - 0.12, -12.0, fl + 0.7, fl + 2.4, 0.9, -1, 0.241);
+  window3(shell, "z", x1 + 0.12, -13.0, fl + 1, fl + 2.4, 1.2, 1, 0.241);
+  window3(shell, "x", zb - 0.12, 2.7, fl + 1.2, fl + 2.3, 1.0, -1, 0.241);
+  window3(shell, "x", zb - 0.12, 5.1, fl + 1.1, fl + 2.3, 1.0, -1, 0.241);
+  window3(shell, "z", x0 - 0.12, -8.2, fl + 0.7, fl + 2.4, 1.2, -1, 0.241);
+  window3(shell, "z", x1 + 0.12, -16.5, fl + 1.2, fl + 2.3, 1.2, 1, 0.241);
+  window3(shell, "z", x1 + 0.12, -8.9, fl + 0.9, fl + 2.4, 1.8, 1, 0.241);
   shell.add(new THREE.BoxGeometry(0.95, 2.15, 0.06), MATS.door(), M(0, fl + 1.08, zb - 0.03));
   shell.add(new THREE.BoxGeometry(0.6, 0.8, 0.03), windowMat(), M(0, fl + 1.55, zb - 0.07));
   for (const s of [-1, 1]) shell.add(new THREE.BoxGeometry(0.14, 2.3, 0.1), T, M(s * 0.56, fl + 1.15, zb - 0.1));
   shell.add(new THREE.BoxGeometry(1.3, 0.2, 0.12), T, M(0, fl + 2.32, zb - 0.1));
   // Corner boards and a water table along the bottom.
   for (const [x, z] of [[x0, zb], [x1, zb], [x0, zf], [x1, zf]]) shell.add(new THREE.BoxGeometry(0.3, 3.0, 0.3), T, M(x, fl + 1.5, z));
+  // The water table front and back stops at the doors, between their casings: none across their feet.
+  const wt0 = HOUSE.x - HOUSE.w / 2 - 0.17, wt1 = HOUSE.x + HOUSE.w / 2 + 0.17;
+  const doorGaps = { [-1]: [-0.49, 0.49], [1]: [0.06, 1.18] } as Record<number, [number, number]>; // the back door's; the front door's (DPOST / 2 to its outer casing)
   for (const s of [-1, 1]) {
-    shell.add(new THREE.BoxGeometry(HOUSE.w + 0.34, 0.18, 0.12), T, M(HOUSE.x, fl + 0.09, zc + s * (HOUSE.d / 2 + 0.11)));
+    const [g0, g1] = doorGaps[s];
+    for (const [a, b] of [[wt0, g0], [g1, wt1]]) shell.add(new THREE.BoxGeometry(b - a, 0.18, 0.12), T, M((a + b) / 2, fl + 0.09, zc + s * (HOUSE.d / 2 + 0.11)));
     shell.add(new THREE.BoxGeometry(0.12, 0.18, HOUSE.d + 0.34), T, M(HOUSE.x + s * (HOUSE.w / 2 + 0.11), fl + 0.09, zc));
   }
   // The front wall: the living room's window; the door, and to its left a square of stained glass as wide as the door,
   // the pair centered under one head and sharing the post between them; the study's window. Both fit within the entrance.
   const DWD = 1.06, DPOST = 0.12, dcx = (DPOST + DWD) / 2, doorTop = fl + 2.2; // the door's width, the shared post's, the door's center
   walled(front, "x", zf, x0, x1, fl, top, [{ a: -4.35, b: -3.25, lo: fl + 0.6, hi: fl + 2.4 }, { a: -dcx - DWD / 2, b: -DPOST / 2, lo: doorTop - DWD, hi: doorTop }, { a: DPOST / 2, b: dcx + DWD / 2, lo: fl, hi: doorTop }, { a: 3.15, b: 4.25, lo: fl + 0.75, hi: fl + 2.4 }], S);
-  window3(front, "x", zf + 0.12, -3.8, fl + 0.6, fl + 2.4, 1.1, 1);
-  window3(front, "x", zf + 0.12, 3.7, fl + 0.75, fl + 2.4, 1.1, 1);
+  window3(front, "x", zf + 0.12, -3.8, fl + 0.6, fl + 2.4, 1.1, 1, 0.241);
+  window3(front, "x", zf + 0.12, 3.7, fl + 0.75, fl + 2.4, 1.1, 1, 0.241);
   front.add(new THREE.BoxGeometry(DWD, 2.2, 0.08), MATS.door(), M(dcx, fl + 1.1, zf + 0.04));
   for (let i = -1; i <= 1; i++) front.add(new THREE.BoxGeometry(0.2, 0.34, 0.03), windowMat(), M(dcx + i * 0.24, fl + 1.86, zf + 0.09));
   front.add(new THREE.SphereGeometry(0.04, 8, 6), MAT.brass(), M(dcx + DWD / 2 - 0.1, fl + 1.05, zf + 0.12));
@@ -455,15 +481,19 @@ function bungalow(home: Home) {
     const y = fl - 0.155 * (i + 1), z = pz1 + 0.3 + i * 0.32;
     front.add(new THREE.BoxGeometry(3.2, Math.max(0.1, y - ground + 0.25), 0.34), MAT.stone(), M(0, (y + ground - 0.25) / 2, z), 0.6);
   }
-  // The porch roof: a shed from the front wall down to the beam, its ceiling of beadboard, rafter tails along its edge.
+  // The porch roof: a shed from the front wall down to the beam, open beneath to its rafters and the boards they carry.
   // Its pitch is low, so where it meets the house it tucks in under the front gable's bargeboards. It lifts away with the
   // house's roof, so the front rooms show from the front too.
   const KP = 0.17, over = 0.45, prun = PORCH + over, pyA = fl + 2.83 + KP * (PORCH - 0.4), pslope = Math.atan(KP);
   roofB.add(new THREE.BoxGeometry(PW + 0.8, 0.14, Math.hypot(prun, prun * KP)), R, M(HOUSE.x, pyA - (KP * prun) / 2, zf + prun / 2, pslope, 0, 0), 2);
-  roofB.add(new THREE.BoxGeometry(PW, 0.04, PORCH - 0.55), MATS.rafter(), M(HOUSE.x, fl + 2.62, zf + (PORCH - 0.55) / 2));
-  roofB.add(new THREE.BoxGeometry(PW + 0.8, 0.2, 0.06), T, M(HOUSE.x, pyA - KP * prun - 0.06, zf + prun + 0.02));
-  for (const s of [-1, 1]) roofB.add(new THREE.BoxGeometry(0.06, 0.2, prun), T, M(s * (PW / 2 + 0.4), pyA - (KP * prun) / 2 - 0.06, zf + prun / 2, pslope, 0, 0));
-  for (let x = -PW / 2 - 0.1; x <= PW / 2 + 0.15; x += 0.6) roofB.add(new THREE.BoxGeometry(0.07, 0.12, 0.5), MATS.rafter(), M(x, pyA - KP * (prun - 0.25) - 0.12, zf + prun - 0.25, pslope, 0, 0));
+  roofB.add(new THREE.BoxGeometry(PW + 0.8, 0.02, Math.hypot(prun, prun * KP)), MAT.wood(), M(HOUSE.x, pyA - (KP * prun) / 2 - 0.08, zf + prun / 2, pslope, 0, 0));
+  // Its trim: across the front, out to the side boards' outer faces, and up each side from the front board's outer face to
+  // the house, so they meet at the corners.
+  roofB.add(new THREE.BoxGeometry(PW + 0.86, 0.2, 0.06), T, M(HOUSE.x, pyA - KP * prun - 0.06, zf + prun + 0.02));
+  const prs = prun + 0.05;
+  for (const s of [-1, 1]) roofB.add(new THREE.BoxGeometry(0.06, 0.2, Math.hypot(prs, prs * KP)), T, M(s * (PW / 2 + 0.4), pyA - (KP * prs) / 2 - 0.06, zf + prs / 2, pslope, 0, 0));
+  // The rafters, from the front wall over the beam and out past it to their tails.
+  for (let x = -PW / 2 - 0.1; x <= PW / 2 + 0.15; x += 0.6) roofB.add(new THREE.BoxGeometry(0.07, 0.12, Math.hypot(prun, prun * KP)), MATS.rafter(), M(x, pyA - (KP * prun) / 2 - 0.15, zf + prun / 2, pslope, 0, 0));
   // Porch furniture: two rockers and a little table, a swing hung from the ceiling, and a doormat.
   for (const [x, ry] of [[-3.65, 0.4], [-2.35, -0.3]] as const) {
     front.add(new THREE.BoxGeometry(0.62, 0.06, 0.6), MAT.darkWood(), M(x, fl + 0.45, pz0 + 1.8, 0, ry));
@@ -475,8 +505,10 @@ function bungalow(home: Home) {
   front.add(new THREE.CylinderGeometry(0.07, 0.06, 0.14, 12), ENAMEL.aqua, M(-2.92, fl + 0.65, pz0 + 2.7));
   front.add(new THREE.BoxGeometry(1.8, 0.07, 0.55), MAT.wood(), M(3.0, fl + 0.5, pz0 + 1.0));
   front.add(new THREE.BoxGeometry(1.8, 0.55, 0.06), MAT.wood(), M(3.0, fl + 0.8, pz0 + 0.76, -0.15));
-  for (const s of [-1, 1]) front.add(new THREE.CylinderGeometry(0.008, 0.008, 2.1, 4), MAT.brass(), M(3.0 + s * 0.85, fl + 1.57, pz0 + 1.0));
-  front.add(new THREE.BoxGeometry(1.1, 0.02, 0.6), MATS.fabric(), M(0, fl + 0.01, pz0 + 0.55));
+  // Its chains, up to the roof's boards between the rafters.
+  const chainTop = pyA - KP * 1.0 - 0.09;
+  for (const s of [-1, 1]) front.add(new THREE.CylinderGeometry(0.008, 0.008, chainTop - fl - 0.52, 4), MAT.brass(), M(3.0 + s * 0.85, (chainTop + fl + 0.52) / 2, pz0 + 1.0));
+  front.add(new THREE.BoxGeometry(1.1, 0.02, 0.6), MATS.fabric(), M(dcx, fl + 0.01, pz0 + 0.55)); // the doormat, centered on the door
 
   // The roof: a front gable, its ridge running front to back, at the old pitch, with wide eaves on rafter tails, and
   // bargeboards and knee braces at each gable end. Over the attic floor, four rooms, each lit by a wide gabled dormer:
@@ -492,16 +524,16 @@ function bungalow(home: Home) {
     // The gable wall in siding, a ganged window into the upstairs hall, a vent, the bargeboards and the knee braces.
     const tri = new THREE.Shape([new THREE.Vector2(x0, top), new THREE.Vector2(x1, top), new THREE.Vector2(HOUSE.x, ridgeY - 0.1)]);
     // Open through its two windows, so they show the upstairs hall and rooms rather than the siding.
-    for (const [wa, wb] of [[-1.45, -0.05], [0.05, 1.45]]) tri.holes.push(new THREE.Path([new THREE.Vector2(wa, top + 0.85), new THREE.Vector2(wb, top + 0.85), new THREE.Vector2(wb, top + 2.25), new THREE.Vector2(wa, top + 2.25)]));
+    for (const [wa, wb] of GABLE_WINS) tri.holes.push(new THREE.Path([new THREE.Vector2(wa, top + 0.85), new THREE.Vector2(wb, top + 0.85), new THREE.Vector2(wb, top + 2.25), new THREE.Vector2(wa, top + 2.25)]));
     roofB.add(new THREE.ExtrudeGeometry(tri, { depth: 0.2, bevelEnabled: false }), S, M(0, 0, ez - 0.1), 0.5);
-    window3(roofB, "x", ez + dir * 0.12, -0.75, top + 0.85, top + 2.25, 1.4, dir);
-    window3(roofB, "x", ez + dir * 0.12, 0.75, top + 0.85, top + 2.25, 1.4, dir);
+    for (const [wa, wb] of GABLE_WINS) window3(roofB, "x", ez + dir * 0.11, (wa + wb) / 2, top + 0.85, top + 2.25, wb - wa, dir);
     roofB.add(new THREE.BoxGeometry(0.7, 0.36, 0.08), T, M(HOUSE.x, ridgeY - 0.85, ez + dir * 0.14));
     for (let i = 0; i < 3; i++) roofB.add(new THREE.BoxGeometry(0.56, 0.04, 0.05), MATS.bronze(), M(HOUSE.x, ridgeY - 0.95 + i * 0.1, ez + dir * 0.19));
     const gz = ez + dir * 0.6;
     roofB.add(new THREE.ExtrudeGeometry(bargeboard(run + 0.05, ridgeY - 0.12, K, 0.15), { depth: 0.08, bevelEnabled: false }), T, M(HOUSE.x, 0, gz + dir * 0.02 - 0.04));
     for (const s of [-1, 1]) {
-      for (const bx of [2.4, 5.4]) roofB.add(new THREE.BoxGeometry(0.12, 0.12, 0.85), T, M(HOUSE.x + s * bx, roofAt(bx) - 0.42, ez + dir * 0.32, dir * 0.7, 0, 0));
+      // Rising from the wall up and out to the bargeboard's underside, its outer end the higher
+      for (const bx of [2.4, 5.4]) roofB.add(new THREE.BoxGeometry(0.12, 0.12, 0.85), T, M(HOUSE.x + s * bx, roofAt(bx) - 0.42, ez + dir * 0.32, -dir * 0.7, 0, 0));
     }
   }
   // The two chimneys of red brick, one each side of the hall in the wall between the front rooms and the center ones,
@@ -559,17 +591,28 @@ function bungalow(home: Home) {
       dormers.add(new THREE.ExtrudeGeometry(cheek, { depth: 0.01, bevelEnabled: false }), PL, M(0, 0, zw + k * 0.075 - (k < 0 ? 0.01 : 0)), 0.8);
     }
     dormers.add(new THREE.BoxGeometry(dFace - xi, 0.12, DW), PL, M(s * (xi + dFace) / 2, dy1 - 0.06, dz));
-    for (const u of [-0.75, 0.75]) window3(dormers, "z", s * (dFace + 0.12), dz + u, top + 0.75, dy1 - 0.2, 1.15, s);
+    for (const u of [-0.75, 0.75]) window3(dormers, "z", s * (dFace + 0.08), dz + u, top + 0.75, dy1 - 0.2, 1.15, s, 0.161);
     const sh = new THREE.Shape([new THREE.Vector2(-DW / 2 - 0.25, 0), new THREE.Vector2(DW / 2 + 0.25, 0), new THREE.Vector2(0, dRise)]);
     dormers.add(new THREE.ExtrudeGeometry(sh, { depth: 0.14, bevelEnabled: false }), S, M(s * (dFace - 0.05), dy1, dz, 0, (s * Math.PI) / 2, 0), 0.5);
     const hs = DW / 2 + 0.3, da = Math.atan2(dRise + 0.05, hs), dl = Math.hypot(hs, dRise + 0.05), xo = dFace + 0.35;
     for (const k of [-1, 1]) {
       dormers.add(new THREE.BoxGeometry(xo - xr, 0.12, dl), R, M(s * (xo + xr) / 2, dy1 + dRise / 2 + 0.04, dz + (k * hs) / 2, k * da, 0, 0), 2);
-      dormers.add(new THREE.BoxGeometry(0.12, 0.12, 0.6), T, M(s * (dFace + 0.2), dy1 - 0.25, dz + k * (DW / 2 - 0.15), 0, 0, -s * 0.7).multiply(M(0, 0, 0, 0, Math.PI / 2, 0)));
+      // The trim along the roof's edge each side, as along the main roof's eaves: from where it meets the main roof out to
+      // the bargeboard, its top and bottom edges level with the bargeboard's at the eave
+      const bv = 0.11 * Math.hypot(1, (dRise + 0.05) / hs), fTop = dy1 - 0.085 + bv, fBot = dy1 - 0.085 - bv;
+      dormers.add(new THREE.BoxGeometry(xo + 0.02 - xc, fTop - fBot, 0.06), T, M((s * (xo + 0.02 + xc)) / 2, (fTop + fBot) / 2, dz + k * (hs + 0.02)));
+      // A knee brace, rising from the face up and out to the bargeboard at 40 degrees, cut plumb at both ends: against
+      // the face, and at its outer end inside the bargeboard's front, its top tucked up behind the bargeboard.
+      const bu = DW / 2 - 0.15, bLow = dy1 - 0.085 - bv + (hs - bu) * ((dRise + 0.05) / hs); // the bargeboard's bottom there
+      const bxF = dFace + 0.07, bxO = dFace + 0.385, bRise = (bxO - bxF) * Math.tan(0.7), bT = 0.11 / Math.cos(0.7), yT = bLow + 0.15;
+      const brace = new THREE.Shape([
+        new THREE.Vector2(s * bxF, yT - bRise - bT), new THREE.Vector2(s * bxO, yT - bT),
+        new THREE.Vector2(s * bxO, yT), new THREE.Vector2(s * bxF, yT - bRise),
+      ]);
+      dormers.add(new THREE.ExtrudeGeometry(brace, { depth: 0.11, bevelEnabled: false }), T, M(0, 0, dz + k * bu - 0.055));
     }
     // Its bargeboards, one piece, so they meet at the peak.
     dormers.add(new THREE.ExtrudeGeometry(bargeboard(hs, dy1 + dRise - 0.035, (dRise + 0.05) / hs, 0.11), { depth: 0.08, bevelEnabled: false }), T, M(s * (xo + 0.02) - 0.04, 0, dz, 0, Math.PI / 2, 0));
-    dormers.add(new THREE.BoxGeometry(0.14, 0.14, DW + 0.5), T, M(s * (dFace + 0.12), dy1 + 0.02, dz));
   }
   const dormerG = dormers.build();
   // The roof's two slopes, whole but where each dormer stands: there only from the ridge down to its ceiling, and the
@@ -670,7 +713,7 @@ function bungalow(home: Home) {
   ], fl, top);
   // Every doorway off the hall and the entrance is cased in white, both faces: jambs and a head standing proud of the
   // wall.
-  const casing = std({ color: 0xf8f6f0, roughness: 0.5 });
+  const casing = INSIDE_TRIM();
   const cased = (along: "x" | "z", w: number, a: number, b: number, hi: number, jw = 0.08, deep = 0.22) => {
     const box = (len: number, h: number, c: number, y: number) =>
       inside.add(along === "x" ? new THREE.BoxGeometry(len, h, deep) : new THREE.BoxGeometry(deep, h, len), casing, along === "x" ? M(c, y, w) : M(w, y, c));
@@ -891,7 +934,7 @@ function bungalow(home: Home) {
     if (xa < 0 && xb > 0) pts.push(new THREE.Vector2(0, ceil(0)));
     pts.push(new THREE.Vector2(xa, ceil(Math.abs(xa))));
     const sh = new THREE.Shape(pts);
-    for (const [wa, wb] of [[-1.45, -0.05], [0.05, 1.45]]) {
+    for (const [wa, wb] of GABLE_WINS) {
       const a = Math.max(wa, xa + 0.02), b = Math.min(wb, xb - 0.02);
       if (b - a > 0.05) sh.holes.push(new THREE.Path([new THREE.Vector2(a, top + 0.85), new THREE.Vector2(b, top + 0.85), new THREE.Vector2(b, top + 2.25), new THREE.Vector2(a, top + 2.25)]));
     }
@@ -904,6 +947,23 @@ function bungalow(home: Home) {
   const PZ = -16.3, PX = 4.0;
   gableSkin(-1.25, 1.25, zf - 0.111, hallUp);
   gableSkin(-1.25, 1.25, zb + 0.101, hallUp);
+  // The hall's gable windows, trimmed inside rather than showing the siding: jambs and a head lining each opening through
+  // the wall to the glass, a stool standing into the hall with an apron under it, and casings on the hall's side, one
+  // between the pair.
+  for (const [ez, dir] of [[zf, 1], [zb, -1]] as const) {
+    const zin = ez - dir * 0.111, lo = top + 0.85, hi = top + 2.25, h = hi - lo, TR = INSIDE_TRIM();
+    const at = (x: number, y: number, d: number) => M(x, y, zin + dir * d); // d: out from the hall's face toward the glass
+    const W0 = GABLE_WINS[0][0], W1 = GABLE_WINS[GABLE_WINS.length - 1][1];
+    for (const [wa, wb] of GABLE_WINS) {
+      for (const x of [wa + 0.012, wb - 0.012]) attic.add(new THREE.BoxGeometry(0.024, h, 0.215), TR, at(x, (lo + hi) / 2, 0.1075));
+      attic.add(new THREE.BoxGeometry(wb - wa, 0.024, 0.215), TR, at((wa + wb) / 2, hi - 0.012, 0.1075));
+    }
+    attic.add(new THREE.BoxGeometry(W1 - W0 + 0.16, 0.035, 0.27), TR, at(0, lo, 0.08));
+    attic.add(new THREE.BoxGeometry(W1 - W0 + 0.08, 0.1, 0.02), TR, at(0, lo - 0.068, -0.01));
+    for (const x of [W0 - 0.045, W1 + 0.045]) attic.add(new THREE.BoxGeometry(0.09, h + 0.1, 0.02), TR, at(x, (lo + hi + 0.1) / 2, -0.01));
+    attic.add(new THREE.BoxGeometry(0.12, h, 0.02), TR, at(0, (lo + hi) / 2, -0.01));
+    attic.add(new THREE.BoxGeometry(W1 - W0 + 0.18, 0.1, 0.02), TR, at(0, hi + 0.05, -0.01));
+  }
   for (const s of [-1, 1]) {
     // Knee walls, broken where the dormers open the front and back rooms out to their windows.
     const gaps = DS.map(([a, b]) => [a, b]).sort((a, b) => a[0] - b[0]);
@@ -1045,7 +1105,11 @@ function bungalow(home: Home) {
   const brun = B.d + over, byA = fl + 2.72 + KP * brun;
   // Its roof lifts away with the house's, to look in.
   roofB.add(new THREE.BoxGeometry(bw + 0.8, 0.14, Math.hypot(brun, brun * KP)), R, M(bcx, byA - (KP * brun) / 2, bz0 - brun / 2, -pslope, 0, 0), 2);
-  roofB.add(new THREE.BoxGeometry(bw + 0.8, 0.2, 0.06), T, M(bcx, byA - KP * brun - 0.06, bz0 - brun - 0.02));
+  roofB.add(new THREE.BoxGeometry(bw + 0.92, 0.2, 0.06), T, M(bcx, byA - KP * brun - 0.06, bz0 - brun - 0.02));
+  // Trim up each side of its roof, from the back board's outer face to the house, as along the front porch's and the
+  // dormers' roofs, meeting the back board at the corners.
+  const brs = brun + 0.05;
+  for (const s of [-1, 1]) roofB.add(new THREE.BoxGeometry(0.06, 0.2, Math.hypot(brs, brs * KP)), T, M(bcx + s * (bw / 2 + 0.43), byA - (KP * brs) / 2 - 0.06, bz0 - brs / 2, -pslope, 0, 0));
   back.add(new THREE.CylinderGeometry(0.45, 0.45, 0.05, 20), MAT.wood(), M(-1.2, fl + 0.74, bz0 - 1.8));
   back.add(new THREE.CylinderGeometry(0.06, 0.1, 0.72, 8), MAT.darkWood(), M(-1.2, fl + 0.36, bz0 - 1.8));
   back.add(new THREE.CylinderGeometry(0.09, 0.07, 0.16, 12), ENAMEL.butter, M(-1.1, fl + 0.85, bz0 - 1.75));
@@ -1091,8 +1155,8 @@ function garage(home: Home) {
   wall(b, "x", zb, x0, x1, fl, top, [{ a: x - 1.2, b: x + 1.2, lo: fl + 1.4, hi: fl + 2.4 }], S);
   wall(b, "z", x0, zb, zf, fl, top, [{ a: z - 1, b: z + 0.6, lo: fl + 1.2, hi: fl + 2.4 }], S);
   wall(b, "z", x1, zb, zf, fl, top, [{ a: z - 1.4, b: z - 0.4, lo: fl, hi: fl + 2.2 }], S);
-  window3(b, "x", zb - 0.12, x, fl + 1.4, fl + 2.4, 2.4, -1);
-  window3(b, "z", x0 - 0.12, z - 0.2, fl + 1.2, fl + 2.4, 1.6, -1);
+  window3(b, "x", zb - 0.12, x, fl + 1.4, fl + 2.4, 2.4, -1, 0.23);
+  window3(b, "z", x0 - 0.12, z - 0.2, fl + 1.2, fl + 2.4, 1.6, -1, 0.23);
   b.add(new THREE.BoxGeometry(0.06, 2.2, 1.0), MATS.door(), M(x1 + 0.08, fl + 1.1, z - 0.9));
   // The front: the wide door rolled up, with a row of glass at its foot, under trim and a beam.
   wall(b, "x", zf, x0, x1, fl, top, [{ a: x - 2.8, b: x + 2.8, lo: fl, hi: fl + 2.6 }], S);
@@ -1168,7 +1232,8 @@ function ribbon(line: readonly (readonly [number, number])[], width: number, ste
       pos.push(x, heightAt(x, z) + lift, z);
       uvs.push(s > 0 ? 1 : 0, (t * total) / uvLen);
     }
-    if (i < n) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+    // Wound so the faces look up: wound the other way they faced down, were culled from above, and the grass showed through.
+    if (i < n) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
@@ -1251,16 +1316,97 @@ function raisedBeds() {
   return b.build();
 }
 
-/** The driveway's gravel, and the roads: the one the driveway meets, the one crossing it, a stop sign, a road sign, and a mailbox. */
+/** A wooden dock where the gravel lane meets the lake: plank decking on two stringers over pairs of posts, a wider landing
+ *  at the end with a bench, and a rowboat tied alongside. */
+function dock() {
+  const g = new THREE.Group(), b = new Batch();
+  const deck = snowable(null, 0x8e7c66, 0.85), post = std({ color: 0x5e4c3c, roughness: 0.9 });
+  const { x, z0, z1, w } = DOCK, top = LAKE_Y + 0.62, land = z1 - 3.2;
+  // Posts in pairs every two meters, down into the lake bed; the landing's corners stand up past the deck as bollards.
+  const postAt = (px: number, pz: number, up = 0) => {
+    const foot = Math.min(heightAt(px, pz), LAKE_Y) - 0.4, h = top + up - foot;
+    b.add(new THREE.CylinderGeometry(0.09, 0.1, h, 8), post, M(px, foot + h / 2, pz));
+  };
+  for (let z = z0 + 0.4; z < land; z += 2) for (const s of [-1, 1]) postAt(x + s * (w / 2 - 0.08), z);
+  for (const s of [-1, 1]) for (const z of [land, z1 - 0.15]) postAt(x + s * (w / 2 + 0.7), z, 0.45);
+  // Stringers under the planks, and the planks across them with narrow gaps.
+  for (const s of [-1, 1]) b.add(new THREE.BoxGeometry(0.08, 0.2, land - z0), post, M(x + s * (w / 2 - 0.2), top - 0.15, (z0 + land) / 2));
+  for (const s of [-1, 1]) b.add(new THREE.BoxGeometry(0.08, 0.2, z1 - land), post, M(x + s * (w / 2 + 0.6), top - 0.15, (land + z1) / 2));
+  for (let z = z0 + 0.08; z < z1; z += 0.17) {
+    const wide = z > land ? w + 1.6 : w;
+    b.add(new THREE.BoxGeometry(wide, 0.045, 0.15), deck, M(x, top - 0.02, z, 0, (Math.sin(z * 37) * 0.008), 0));
+  }
+  // A bench across the landing's end, looking out over the lake.
+  b.add(new THREE.BoxGeometry(1.6, 0.05, 0.4), deck, M(x, top + 0.45, z1 - 0.55));
+  for (const s of [-1, 1]) b.add(new THREE.BoxGeometry(0.08, 0.45, 0.36), post, M(x + s * 0.68, top + 0.22, z1 - 0.55));
+  // Cleats on the east edge, where the boat is tied.
+  const cleat = std({ color: 0x2b2b2b, roughness: 0.4, metalness: 0.6 });
+  for (const z of [land + 0.6, z1 - 0.9]) b.add(new THREE.BoxGeometry(0.06, 0.06, 0.26), cleat, M(x + w / 2 + 0.68, top + 0.04, z));
+  g.add(b.build());
+  const boat = rowboat();
+  boat.position.set(x + w / 2 + 1.55, LAKE_Y - 0.02, (land + z1) / 2 - 0.3);
+  boat.rotation.y = 0.04;
+  g.add(boat);
+  // The bow line, from the boat's bow ring to the cleat.
+  const bow = new THREE.Vector3(x + w / 2 + 1.5, LAKE_Y + 0.32, (land + z1) / 2 + 1.35), to = new THREE.Vector3(x + w / 2 + 0.68, top + 0.06, z1 - 0.9);
+  const len = bow.distanceTo(to), rope = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, len, 5), std({ color: 0xcdbb94, roughness: 1 }));
+  rope.position.copy(bow).add(to).multiplyScalar(0.5);
+  rope.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), to.clone().sub(bow).normalize());
+  g.add(rope);
+  return g;
+}
+
+/** A wooden rowboat, about 3.6 m long: a painted hull, varnished inside, with two thwarts and a pair of oars shipped. */
+function rowboat() {
+  const g = new THREE.Group(), L = 1.8, Wd = 0.66, D = 0.46;
+  // The hull: the lower half of a sphere, drawn out long, pinched to a point at the bow and lifted there (a little sheer).
+  const hull = new THREE.SphereGeometry(1, 28, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2);
+  const p = hull.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < p.count; i++) {
+    const t = p.getZ(i), bow = Math.max(0, t);
+    p.setXYZ(i, p.getX(i) * Wd * (1 - 0.62 * bow ** 1.6), p.getY(i) * D + 0.42 + 0.14 * bow ** 2 + 0.05 * Math.max(0, -t) ** 2, t * L);
+  }
+  hull.computeVertexNormals();
+  const out = new THREE.Mesh(hull, std({ color: 0x264f42, roughness: 0.8 }));
+  const varnish = MAT.wood().clone();
+  varnish.color.setHex(0xc49a6a);
+  varnish.side = THREE.BackSide;
+  const inside = new THREE.Mesh(hull, varnish);
+  // A white rubbing strake round the rim.
+  const rim: THREE.Vector3[] = [];
+  for (let i = 0; i <= 48; i++) {
+    const a = (i / 48) * Math.PI * 2, t = Math.cos(a), bow = Math.max(0, t);
+    rim.push(new THREE.Vector3(Math.sin(a) * Wd * (1 - 0.62 * bow ** 1.6), 0.42 + 0.14 * bow ** 2 + 0.05 * Math.max(0, -t) ** 2, t * L));
+  }
+  const strake = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rim, true), 96, 0.03, 6, true), std({ color: 0xf3efe4, roughness: 0.5 }));
+  for (const m of [out, inside, strake]) { m.castShadow = true; m.receiveShadow = true; g.add(m); }
+  const b = new Batch(), wood = MAT.wood();
+  // Thwarts, sized to the hull's width where they sit.
+  for (const z of [-0.55, 0.45]) {
+    const half = Wd * Math.sqrt(1 - (z / L) ** 2) * (1 - 0.62 * Math.max(0, z / L) ** 1.6) * 0.86;
+    b.add(new THREE.BoxGeometry(half * 2, 0.04, 0.26), wood, M(0, 0.3, z));
+  }
+  // The oars, shipped along the thwarts, blades toward the stern.
+  for (const s of [-1, 1]) {
+    b.add(new THREE.CylinderGeometry(0.022, 0.022, 2.4, 6), wood, M(s * 0.3, 0.38, -0.05, Math.PI / 2, s * 0.05, 0));
+    b.add(new THREE.BoxGeometry(0.15, 0.015, 0.5), wood, M(s * 0.3 + s * 0.06, 0.38, -1.3, 0, s * 0.05, 0));
+  }
+  // The bow ring.
+  b.add(new THREE.TorusGeometry(0.045, 0.01, 6, 12), std({ color: 0x8a7a5a, metalness: 0.7, roughness: 0.4 }), M(0, 0.52, L * 0.96));
+  g.add(b.build());
+  return g;
+}
+
+/** The driveway's gravel and the gravel lane, the paved road across it, a stop sign, a road sign, the mailbox, and the dock. */
 function roads() {
   const g = new THREE.Group();
+  // The driveway's gravel and the gravel lane it meets (makeDriveway), and the paved road across the lane.
   g.add(makeDriveway());
-  g.add(ribbon([[ROAD_X, -700], [ROAD_X, 700]], 7, 3, 0.06, MATS.road(), 12));
-  const cross = ribbon([[-700, CROSS_Z], [700, CROSS_Z]], 7, 3, 0.075, MATS.road(), 12);
-  g.add(cross);
-  // The crossing's middle, plain asphalt over both roads' lines.
-  const mid = ribbon([[ROAD_X - 3.6, CROSS_Z], [ROAD_X + 3.6, CROSS_Z]], 7.2, 1, 0.09, std({ color: 0x3d3f41, roughness: 0.92 }), 12);
-  g.add(mid);
+  g.add(ribbon([[-700, CROSS_Z], [700, CROSS_Z]], 7, 3, 0.075, MATS.road(), 12));
+  // Where the lane crosses it, the pavement again, finer and a little higher, so the lane's edges can't rise through it:
+  // from x = 32 to 56, 24 m, two whole 12 m repeats lined up with the long length's (from -700), so its dashes match.
+  g.add(ribbon([[32, CROSS_Z], [56, CROSS_Z]], 7, 0.5, 0.09, MATS.road(), 12));
+  g.add(dock());
   const b = new Batch();
   const sx = ROAD_X - 4.6, sz = CROSS_Z - 4.6, sy = heightAt(sx, sz);
   b.add(new THREE.CylinderGeometry(0.035, 0.035, 2.3, 6), MATS.steel(), M(sx, sy + 1.15, sz));

@@ -228,8 +228,7 @@ export function createTools(store: Store, scene: { current: SceneApi | null }) {
         const raw = str(args.season).toLowerCase().replace("autumn", "fall");
         const season = SEASONS.find((s) => s === raw);
         if (!season) return `Seasons are ${SEASONS.join(", ")}.`;
-        store.update(() => ({ season }));
-        store.link("season", "world", `${THEMES[season].icon} ${THEMES[season].name}`);
+        store.update(() => ({ season })); // quietly: no ribbon naming the new season
         return `It's ${THEMES[season].name.toLowerCase()} now. ${THEMES[season].tagline}.`;
       },
     },

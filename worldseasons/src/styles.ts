@@ -514,6 +514,11 @@ button.ws-check { width: 100%; border: 0; background: none; font: inherit; color
 .ws-more-menu button:hover { background: var(--ws-fill-hi); }
 .ws-more-on { margin-left: auto; font-size: .75em; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--ws-accent); color: var(--ws-accent-ink); }
 .ws-talk-to { font-size: 1.25em; }
+/* The Talk to box's close X, at the right of its head; closed, a small button in its place, at the dock's right, brings it back. */
+.ws-talk-x { position: relative; flex: none; margin-left: auto; width: 36px; height: 36px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--ws-fill-hi); color: var(--ws-ink); cursor: pointer; transition: background .15s, transform .15s; }
+.ws-talk-x:hover, .ws-talk-x:focus-visible { background: var(--ws-solid); transform: scale(1.06); }
+.ws-talk-show { grid-column: 2; justify-self: end; align-self: end; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 14px; border-radius: 999px; border: 1px solid var(--ws-line); color: var(--ws-ink); cursor: pointer; font: inherit; font-size: .9em; font-weight: 700; }
+.ws-talk-show:hover { background: var(--ws-glass-strong); }
 .ws-talk-to small { font-size: .9em; font-weight: 600; color: var(--ws-ink-soft); }
 .ws-agent-face { position: relative; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; background: var(--a, var(--ws-accent)); color: white; overflow: hidden; }
 .ws-agent-face img { width: 100%; height: 100%; object-fit: cover; }
@@ -696,7 +701,7 @@ button.ws-check { width: 100%; border: 0; background: none; font: inherit; color
   .ws-hello b span { display: block; font-size: .8em; }
   .ws-root { --ws-dock-h: calc(170px + 26px * var(--ws-scale)); }
   .ws-dock { padding-left: 100px; grid-template-columns: 1fr; }
-  .ws-talk { grid-column: 1; }
+  .ws-talk, .ws-talk-show { grid-column: 1; }
   .ws-suggest { grid-column: 1; grid-row: 2; margin-bottom: 0; flex-wrap: nowrap; }
   .ws-suggest-items { overflow-x: auto; scrollbar-width: none; }
   .ws-suggest-track { flex-wrap: nowrap; width: max-content; }

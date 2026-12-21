@@ -6,7 +6,7 @@
 import type { Spring, Trip } from "./episodes";
 import type { Tools } from "./tools";
 import type { View, WorldScene } from "./world";
-import { BACK_PORCH, BEDS, BORDERS, CROSS_Z, GARAGE, GARDEN_WALK, HOUSE, OUTFLOW, PATIO, PATIO_WALK, POND, PORCH, PORCH_W, RILL, ROAD_X, STREAM, TOWERS, TRAMPOLINE, WALK, drivePath, groundZones, heightAt } from "./world-land";
+import { BACK_PORCH, BEDS, BORDERS, CROSS_Z, DOCK, GARAGE, GARDEN_WALK, HOUSE, LAKE_Y, LANE_N, LANE_W, OUTFLOW, PATIO, PATIO_WALK, POND, PORCH, PORCH_W, RILL, ROAD_X, STREAM, TOWERS, TRAMPOLINE, WALK, drivePath, groundZones, heightAt } from "./world-land";
 import { BENCH_SPOTS, LAMP_SPOTS } from "./world-home";
 import { treePlan } from "./world-nature";
 
@@ -49,7 +49,8 @@ const SPOTS: Spot[] = [
   spot("Water from air unit", "Water", TOWERS[1].x, TOWERS[1].z, "an air-to-water unit, condensing water from the air for the beds", { x: TOWERS[1].x, z: TOWERS[1].z, radius: 8, phi: 1.1, theta: 0.3 }),
   spot("Water from Air trailer", "Trailer", 38.5, 26.5, "the air-to-water vehicle, parked down the drive", { x: 38.5, z: 26.5, radius: 13, phi: 1.1, theta: 0.6 }),
   spot("Mailbox and road", "Road", 43, 21.5, "where the long drive meets the road", { x: 43, z: 22, radius: 18, phi: 1.0, theta: 0.8 }),
-  spot("Crossroads", "Crossing", ROAD_X, CROSS_Z, "the crossroads, with its stop sign", { x: ROAD_X, z: CROSS_Z, radius: 22, phi: 0.95, theta: 0.2 }),
+  spot("Crossroads", "Crossing", ROAD_X, CROSS_Z, "the crossroads, where the gravel lane crosses the paved road at a stop sign", { x: ROAD_X, z: CROSS_Z, radius: 22, phi: 0.95, theta: 0.2 }),
+  spot("Lake dock", "Dock", DOCK.x, (DOCK.z0 + DOCK.z1) / 2, "the dock where the gravel lane meets the lake, with a rowboat tied alongside", { x: DOCK.x + 0.8, z: (DOCK.z0 + DOCK.z1) / 2 + 2, radius: 16, phi: 1.12, theta: 2.35, y: LAKE_Y + 1.2 }),
 ];
 /** Flies to one of the bungalow's rooms by its number key (1 to 9, then 0), and returns which. */
 export function goRoom(sc: WorldScene, key: string): Spot | null {
@@ -109,11 +110,13 @@ function floorplan() {
   const out: string[] = [];
   // The ground
   out.push(`<image x="${bx}" y="${bz}" width="${bw}" height="${bd}" preserveAspectRatio="none" href="${groundImage()}"/>`);
-  // The road: asphalt, its edge lines and a dashed middle
-  for (const [a, b] of [[[ROAD_X, bz - 2], [ROAD_X, bz + bd + 2]], [[bx - 2, CROSS_Z], [bx + bw + 2, CROSS_Z]]] as const) {
+  // The gravel lane, from its rounded north end on down past the plan's edge to the lake
+  out.push(line([[ROAD_X, LANE_N], [ROAD_X, bz + bd + 2]], LANE_W + 0.3, "#b5a78a"), line([[ROAD_X, LANE_N], [ROAD_X, bz + bd + 2]], LANE_W - 0.1, "#dacfb6"));
+  // The paved road across it: asphalt, its edge lines and a dashed middle
+  {
+    const a = [bx - 2, CROSS_Z] as const, b = [bx + bw + 2, CROSS_Z] as const;
     out.push(line([a, b], 6, "#5d6267"));
-    const v = a[0] === b[0];
-    for (const s of [-2.6, 2.6]) out.push(line(v ? [[a[0] + s, a[1]], [b[0] + s, b[1]]] : [[a[0], a[1] + s], [b[0], b[1] + s]], 0.14, "#e9ecef"));
+    for (const s of [-2.6, 2.6]) out.push(line([[a[0], a[1] + s], [b[0], b[1] + s]], 0.14, "#e9ecef"));
     out.push(line([a, b], 0.16, "#f2d16b", 'stroke-dasharray="2 2" stroke-linecap="butt"'));
   }
   // The drive's gravel, its apron before the garage, and the flagstone walks and aprons
@@ -344,12 +347,12 @@ export const HOME_NAV_CSS = `
 .ws-root #fullscreen > #worldPanel[data-section=commands] { --wp-max: 400px; }
 .ws-root #fullscreen > #worldPanel[data-tab=goals] { --wp-max: 660px; }
 .ws-root:has(#fullscreen > .talk-circle-topleft #worldIcons) .ws-episodes-btn { display: none; }
-/* The garden's floorplan (Hotspots): across the top of the panel at its full width, the places listed below it in two columns */
+/* The garden's floorplan (Hotspots): across the top of the panel at its full width, the places listed below it in four columns */
 .ws-root #fullscreen > #worldPanel[data-section=hotspots]:not(.wp-big) .wp-body { flex-direction: column; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .ws-root #fullscreen > #worldPanel[data-section=hotspots]:not(.wp-big) .wp-plan { order: -1; flex: none; padding: 0 16px 10px; }
 .ws-root #fullscreen > #worldPanel[data-section=hotspots]:not(.wp-big) .wp-plan > svg { max-height: none; }
 .ws-root #fullscreen > #worldPanel[data-section=hotspots]:not(.wp-big) .wp-side { flex: none; overflow: visible; padding: 0 16px 12px; }
-.ws-root #fullscreen > #worldPanel[data-section=hotspots]:not(.wp-big) .wp-list { columns: 2; column-gap: 18px; }
+.ws-root #fullscreen > #worldPanel[data-section=hotspots]:not(.wp-big) .wp-list { columns: 4; column-gap: 14px; }
 .ws-root #fullscreen > #worldPanel[data-section=hotspots]:not(.wp-big) .wp-list li { break-inside: avoid; }
 @media (max-width: 820px) { .ws-root #fullscreen > #worldPanel { left: 12px; width: calc(100% - 24px); } }
 `;

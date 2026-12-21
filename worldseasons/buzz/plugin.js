@@ -89,10 +89,10 @@ function ct(e) {
 function lt(e) {
 	return 2 ** Math.ceil(Math.log(e) / Math.LN2);
 }
-function T(e) {
+function ut(e) {
 	return 2 ** Math.floor(Math.log(e) / Math.LN2);
 }
-function E(e, t, n, r, i) {
+function dt(e, t, n, r, i) {
 	let a = Math.cos, o = Math.sin, s = a(n / 2), c = o(n / 2), l = a((t + r) / 2), u = o((t + r) / 2), d = a((t - r) / 2), f = o((t - r) / 2), p = a((r - t) / 2), m = o((r - t) / 2);
 	switch (i) {
 		case "XYX":
@@ -116,7 +116,7 @@ function E(e, t, n, r, i) {
 		default: console.warn("THREE.MathUtils: .setQuaternionFromProperEuler() encountered an unknown order: " + i);
 	}
 }
-function ut(e, t) {
+function ft(e, t) {
 	switch (t.constructor) {
 		case Float32Array: return e;
 		case Uint32Array: return e / 4294967295;
@@ -128,7 +128,7 @@ function ut(e, t) {
 		default: throw Error("Invalid component type.");
 	}
 }
-function dt(e, t) {
+function pt(e, t) {
 	switch (t.constructor) {
 		case Float32Array: return e;
 		case Uint32Array: return Math.round(e * 4294967295);
@@ -140,7 +140,7 @@ function dt(e, t) {
 		default: throw Error("Invalid component type.");
 	}
 }
-var ft = {
+var mt = {
 	DEG2RAD: We,
 	RAD2DEG: Ge,
 	generateUUID: Ke,
@@ -161,11 +161,11 @@ var ft = {
 	radToDeg: st,
 	isPowerOfTwo: ct,
 	ceilPowerOfTwo: lt,
-	floorPowerOfTwo: T,
-	setQuaternionFromProperEuler: E,
-	normalize: dt,
-	denormalize: ut
-}, D = class e {
+	floorPowerOfTwo: ut,
+	setQuaternionFromProperEuler: dt,
+	normalize: pt,
+	denormalize: ft
+}, T = class e {
 	constructor(t = 0, n = 0) {
 		e.prototype.isVector2 = !0, this.x = t, this.y = n;
 	}
@@ -354,7 +354,7 @@ var ft = {
 	*[Symbol.iterator]() {
 		yield this.x, yield this.y;
 	}
-}, pt = class {
+}, E = class {
 	constructor(e = 0, t = 0, n = 0, r = 1) {
 		this.isQuaternion = !0, this._x = e, this._y = t, this._z = n, this._w = r;
 	}
@@ -548,7 +548,7 @@ var ft = {
 	*[Symbol.iterator]() {
 		yield this._x, yield this._y, yield this._z, yield this._w;
 	}
-}, O = class e {
+}, D = class e {
 	constructor(t = 0, n = 0, r = 0) {
 		e.prototype.isVector3 = !0, this.x = t, this.y = n, this.z = r;
 	}
@@ -732,10 +732,10 @@ var ft = {
 		return this.copy(e).multiplyScalar(n);
 	}
 	projectOnPlane(e) {
-		return mt.copy(this).projectOnVector(e), this.sub(mt);
+		return O.copy(this).projectOnVector(e), this.sub(O);
 	}
 	reflect(e) {
-		return this.sub(mt.copy(e).multiplyScalar(2 * this.dot(e)));
+		return this.sub(O.copy(e).multiplyScalar(2 * this.dot(e)));
 	}
 	angleTo(e) {
 		let t = Math.sqrt(this.lengthSq() * e.lengthSq());
@@ -808,7 +808,7 @@ var ft = {
 	*[Symbol.iterator]() {
 		yield this.x, yield this.y, yield this.z;
 	}
-}, mt = /*@__PURE__*/ new O(), ht = /*@__PURE__*/ new pt(), gt = class e {
+}, O = /*@__PURE__*/ new D(), ht = /*@__PURE__*/ new E(), gt = class e {
 	constructor(t, n, r, i, a, o, s, c, l) {
 		e.prototype.isMatrix3 = !0, this.elements = [
 			1,
@@ -1086,9 +1086,9 @@ function Nt(e) {
 		type: e.data.constructor.name
 	} : (console.warn("THREE.Texture: Unable to serialize Texture."), {});
 }
-var Pt = 0, Ft = /*@__PURE__*/ new O(), It = class r extends Ve {
+var Pt = 0, Ft = /*@__PURE__*/ new D(), It = class r extends Ve {
 	constructor(e = r.DEFAULT_IMAGE, n = r.DEFAULT_MAPPING, s = t, c = t, l = i, u = a, d = v, f = o, p = r.DEFAULT_ANISOTROPY, m = "") {
-		super(), this.isTexture = !0, Object.defineProperty(this, "id", { value: Pt++ }), this.uuid = Ke(), this.name = "", this.source = new Mt(e), this.mipmaps = [], this.mapping = n, this.channel = 0, this.wrapS = s, this.wrapT = c, this.magFilter = l, this.minFilter = u, this.anisotropy = p, this.format = d, this.internalFormat = null, this.type = f, this.offset = new D(0, 0), this.repeat = new D(1, 1), this.center = new D(0, 0), this.rotation = 0, this.matrixAutoUpdate = !0, this.matrix = new gt(), this.generateMipmaps = !0, this.premultiplyAlpha = !1, this.flipY = !0, this.unpackAlignment = 4, this.colorSpace = m, this.userData = {}, this.updateRanges = [], this.version = 0, this.onUpdate = null, this.renderTarget = null, this.isRenderTargetTexture = !1, this.isArrayTexture = !!(e && e.depth && e.depth > 1), this.pmremVersion = 0;
+		super(), this.isTexture = !0, Object.defineProperty(this, "id", { value: Pt++ }), this.uuid = Ke(), this.name = "", this.source = new Mt(e), this.mipmaps = [], this.mapping = n, this.channel = 0, this.wrapS = s, this.wrapT = c, this.magFilter = l, this.minFilter = u, this.anisotropy = p, this.format = d, this.internalFormat = null, this.type = f, this.offset = new T(0, 0), this.repeat = new T(1, 1), this.center = new T(0, 0), this.rotation = 0, this.matrixAutoUpdate = !0, this.matrix = new gt(), this.generateMipmaps = !0, this.premultiplyAlpha = !1, this.flipY = !0, this.unpackAlignment = 4, this.colorSpace = m, this.userData = {}, this.updateRanges = [], this.version = 0, this.onUpdate = null, this.renderTarget = null, this.isRenderTargetTexture = !1, this.isArrayTexture = !!(e && e.depth && e.depth > 1), this.pmremVersion = 0;
 	}
 	get width() {
 		return this.source.getSize(Ft).x;
@@ -1488,7 +1488,7 @@ var Lt = class e {
 		this.layerUpdates.clear();
 	}
 }, Vt = class {
-	constructor(e = new O(Infinity, Infinity, Infinity), t = new O(-Infinity, -Infinity, -Infinity)) {
+	constructor(e = new D(Infinity, Infinity, Infinity), t = new D(-Infinity, -Infinity, -Infinity)) {
 		this.isBox3 = !0, this.min = e, this.max = t;
 	}
 	set(e, t) {
@@ -1656,15 +1656,15 @@ var Lt = class e {
 		return this.min.fromArray(e.min), this.max.fromArray(e.max), this;
 	}
 }, Ht = [
-	/*@__PURE__*/ new O(),
-	/*@__PURE__*/ new O(),
-	/*@__PURE__*/ new O(),
-	/*@__PURE__*/ new O(),
-	/*@__PURE__*/ new O(),
-	/*@__PURE__*/ new O(),
-	/*@__PURE__*/ new O(),
-	/*@__PURE__*/ new O()
-], Ut = /*@__PURE__*/ new O(), Wt = /*@__PURE__*/ new Vt(), Gt = /*@__PURE__*/ new O(), Kt = /*@__PURE__*/ new O(), qt = /*@__PURE__*/ new O(), Jt = /*@__PURE__*/ new O(), Yt = /*@__PURE__*/ new O(), Xt = /*@__PURE__*/ new O(), Zt = /*@__PURE__*/ new O(), Qt = /*@__PURE__*/ new O(), $t = /*@__PURE__*/ new O(), en = /*@__PURE__*/ new O();
+	/*@__PURE__*/ new D(),
+	/*@__PURE__*/ new D(),
+	/*@__PURE__*/ new D(),
+	/*@__PURE__*/ new D(),
+	/*@__PURE__*/ new D(),
+	/*@__PURE__*/ new D(),
+	/*@__PURE__*/ new D(),
+	/*@__PURE__*/ new D()
+], Ut = /*@__PURE__*/ new D(), Wt = /*@__PURE__*/ new Vt(), Gt = /*@__PURE__*/ new D(), Kt = /*@__PURE__*/ new D(), qt = /*@__PURE__*/ new D(), Jt = /*@__PURE__*/ new D(), Yt = /*@__PURE__*/ new D(), Xt = /*@__PURE__*/ new D(), Zt = /*@__PURE__*/ new D(), Qt = /*@__PURE__*/ new D(), $t = /*@__PURE__*/ new D(), en = /*@__PURE__*/ new D();
 function tn(e, t, n, r, i) {
 	for (let a = 0, o = e.length - 3; a <= o; a += 3) {
 		en.fromArray(e, a);
@@ -1673,8 +1673,8 @@ function tn(e, t, n, r, i) {
 	}
 	return !0;
 }
-var nn = /*@__PURE__*/ new Vt(), rn = /*@__PURE__*/ new O(), an = /*@__PURE__*/ new O(), on = class {
-	constructor(e = new O(), t = -1) {
+var nn = /*@__PURE__*/ new Vt(), rn = /*@__PURE__*/ new D(), an = /*@__PURE__*/ new D(), on = class {
+	constructor(e = new D(), t = -1) {
 		this.isSphere = !0, this.center = e, this.radius = t;
 	}
 	set(e, t) {
@@ -1753,8 +1753,8 @@ var nn = /*@__PURE__*/ new Vt(), rn = /*@__PURE__*/ new O(), an = /*@__PURE__*/ 
 	fromJSON(e) {
 		return this.radius = e.radius, this.center.fromArray(e.center), this;
 	}
-}, sn = /*@__PURE__*/ new O(), cn = /*@__PURE__*/ new O(), ln = /*@__PURE__*/ new O(), un = /*@__PURE__*/ new O(), dn = /*@__PURE__*/ new O(), fn = /*@__PURE__*/ new O(), pn = /*@__PURE__*/ new O(), mn = class {
-	constructor(e = new O(), t = new O(0, 0, -1)) {
+}, sn = /*@__PURE__*/ new D(), cn = /*@__PURE__*/ new D(), ln = /*@__PURE__*/ new D(), un = /*@__PURE__*/ new D(), dn = /*@__PURE__*/ new D(), fn = /*@__PURE__*/ new D(), pn = /*@__PURE__*/ new D(), mn = class {
+	constructor(e = new D(), t = new D(0, 0, -1)) {
 		this.origin = e, this.direction = t;
 	}
 	set(e, t) {
@@ -2042,7 +2042,7 @@ var nn = /*@__PURE__*/ new Vt(), rn = /*@__PURE__*/ new O(), an = /*@__PURE__*/ 
 		let n = this.elements;
 		return e[t] = n[0], e[t + 1] = n[1], e[t + 2] = n[2], e[t + 3] = n[3], e[t + 4] = n[4], e[t + 5] = n[5], e[t + 6] = n[6], e[t + 7] = n[7], e[t + 8] = n[8], e[t + 9] = n[9], e[t + 10] = n[10], e[t + 11] = n[11], e[t + 12] = n[12], e[t + 13] = n[13], e[t + 14] = n[14], e[t + 15] = n[15], e;
 	}
-}, gn = /*@__PURE__*/ new O(), _n = /*@__PURE__*/ new hn(), vn = /*@__PURE__*/ new O(0, 0, 0), yn = /*@__PURE__*/ new O(1, 1, 1), bn = /*@__PURE__*/ new O(), xn = /*@__PURE__*/ new O(), Sn = /*@__PURE__*/ new O(), Cn = /*@__PURE__*/ new hn(), wn = /*@__PURE__*/ new pt(), Tn = class e {
+}, gn = /*@__PURE__*/ new D(), _n = /*@__PURE__*/ new hn(), vn = /*@__PURE__*/ new D(0, 0, 0), yn = /*@__PURE__*/ new D(1, 1, 1), bn = /*@__PURE__*/ new D(), xn = /*@__PURE__*/ new D(), Sn = /*@__PURE__*/ new D(), Cn = /*@__PURE__*/ new hn(), wn = /*@__PURE__*/ new E(), Tn = class e {
 	constructor(t = 0, n = 0, r = 0, i = e.DEFAULT_ORDER) {
 		this.isEuler = !0, this._x = t, this._y = n, this._z = r, this._order = i;
 	}
@@ -2159,7 +2159,7 @@ var En = class {
 	isEnabled(e) {
 		return !!(this.mask & 1 << e);
 	}
-}, Dn = 0, On = /*@__PURE__*/ new O(), kn = /*@__PURE__*/ new pt(), An = /*@__PURE__*/ new hn(), jn = /*@__PURE__*/ new O(), Mn = /*@__PURE__*/ new O(), Nn = /*@__PURE__*/ new O(), Pn = /*@__PURE__*/ new pt(), Fn = /*@__PURE__*/ new O(1, 0, 0), In = /*@__PURE__*/ new O(0, 1, 0), Ln = /*@__PURE__*/ new O(0, 0, 1), Rn = { type: "added" }, zn = { type: "removed" }, Bn = {
+}, Dn = 0, On = /*@__PURE__*/ new D(), kn = /*@__PURE__*/ new E(), An = /*@__PURE__*/ new hn(), jn = /*@__PURE__*/ new D(), Mn = /*@__PURE__*/ new D(), Nn = /*@__PURE__*/ new D(), Pn = /*@__PURE__*/ new E(), Fn = /*@__PURE__*/ new D(1, 0, 0), In = /*@__PURE__*/ new D(0, 1, 0), Ln = /*@__PURE__*/ new D(0, 0, 1), Rn = { type: "added" }, zn = { type: "removed" }, Bn = {
 	type: "childadded",
 	child: null
 }, Vn = {
@@ -2168,7 +2168,7 @@ var En = class {
 }, Hn = class e extends Ve {
 	constructor() {
 		super(), this.isObject3D = !0, Object.defineProperty(this, "id", { value: Dn++ }), this.uuid = Ke(), this.name = "", this.type = "Object3D", this.parent = null, this.children = [], this.up = e.DEFAULT_UP.clone();
-		let t = new O(), n = new Tn(), r = new pt(), i = new O(1, 1, 1);
+		let t = new D(), n = new Tn(), r = new E(), i = new D(1, 1, 1);
 		function a() {
 			r.setFromEuler(n, !1);
 		}
@@ -2430,9 +2430,9 @@ var En = class {
 		return this;
 	}
 };
-Hn.DEFAULT_UP = /*@__PURE__*/ new O(0, 1, 0), Hn.DEFAULT_MATRIX_AUTO_UPDATE = !0, Hn.DEFAULT_MATRIX_WORLD_AUTO_UPDATE = !0;
-var Un = /*@__PURE__*/ new O(), Wn = /*@__PURE__*/ new O(), Gn = /*@__PURE__*/ new O(), Kn = /*@__PURE__*/ new O(), qn = /*@__PURE__*/ new O(), Jn = /*@__PURE__*/ new O(), Yn = /*@__PURE__*/ new O(), Xn = /*@__PURE__*/ new O(), Zn = /*@__PURE__*/ new O(), Qn = /*@__PURE__*/ new O(), $n = /*@__PURE__*/ new Lt(), er = /*@__PURE__*/ new Lt(), tr = /*@__PURE__*/ new Lt(), nr = class e {
-	constructor(e = new O(), t = new O(), n = new O()) {
+Hn.DEFAULT_UP = /*@__PURE__*/ new D(0, 1, 0), Hn.DEFAULT_MATRIX_AUTO_UPDATE = !0, Hn.DEFAULT_MATRIX_WORLD_AUTO_UPDATE = !0;
+var Un = /*@__PURE__*/ new D(), Wn = /*@__PURE__*/ new D(), Gn = /*@__PURE__*/ new D(), Kn = /*@__PURE__*/ new D(), qn = /*@__PURE__*/ new D(), Jn = /*@__PURE__*/ new D(), Yn = /*@__PURE__*/ new D(), Xn = /*@__PURE__*/ new D(), Zn = /*@__PURE__*/ new D(), Qn = /*@__PURE__*/ new D(), $n = /*@__PURE__*/ new Lt(), er = /*@__PURE__*/ new Lt(), tr = /*@__PURE__*/ new Lt(), nr = class e {
+	constructor(e = new D(), t = new D(), n = new D()) {
 		this.a = e, this.b = t, this.c = n;
 	}
 	static getNormal(e, t, n, r) {
@@ -2970,7 +2970,7 @@ function hr(e) {
 	let t = e >> 10;
 	return fr.uint32View[0] = fr.mantissaTable[fr.offsetTable[t] + (e & 1023)] + fr.exponentTable[t], fr.floatView[0];
 }
-var gr = /*@__PURE__*/ new O(), _r = /*@__PURE__*/ new D(), vr = 0, yr = class {
+var gr = /*@__PURE__*/ new D(), _r = /*@__PURE__*/ new T(), vr = 0, yr = class {
 	constructor(e, t, n = !1) {
 		if (Array.isArray(e)) throw TypeError("THREE.BufferAttribute: array should be a Typed Array.");
 		this.isBufferAttribute = !0, Object.defineProperty(this, "id", { value: vr++ }), this.name = "", this.array = e, this.itemSize = t, this.count = e === void 0 ? 0 : e.length / t, this.normalized = n, this.usage = Le, this.updateRanges = [], this.gpuType = f, this.version = 0;
@@ -3024,47 +3024,47 @@ var gr = /*@__PURE__*/ new O(), _r = /*@__PURE__*/ new D(), vr = 0, yr = class {
 	}
 	getComponent(e, t) {
 		let n = this.array[e * this.itemSize + t];
-		return this.normalized && (n = ut(n, this.array)), n;
+		return this.normalized && (n = ft(n, this.array)), n;
 	}
 	setComponent(e, t, n) {
-		return this.normalized && (n = dt(n, this.array)), this.array[e * this.itemSize + t] = n, this;
+		return this.normalized && (n = pt(n, this.array)), this.array[e * this.itemSize + t] = n, this;
 	}
 	getX(e) {
 		let t = this.array[e * this.itemSize];
-		return this.normalized && (t = ut(t, this.array)), t;
+		return this.normalized && (t = ft(t, this.array)), t;
 	}
 	setX(e, t) {
-		return this.normalized && (t = dt(t, this.array)), this.array[e * this.itemSize] = t, this;
+		return this.normalized && (t = pt(t, this.array)), this.array[e * this.itemSize] = t, this;
 	}
 	getY(e) {
 		let t = this.array[e * this.itemSize + 1];
-		return this.normalized && (t = ut(t, this.array)), t;
+		return this.normalized && (t = ft(t, this.array)), t;
 	}
 	setY(e, t) {
-		return this.normalized && (t = dt(t, this.array)), this.array[e * this.itemSize + 1] = t, this;
+		return this.normalized && (t = pt(t, this.array)), this.array[e * this.itemSize + 1] = t, this;
 	}
 	getZ(e) {
 		let t = this.array[e * this.itemSize + 2];
-		return this.normalized && (t = ut(t, this.array)), t;
+		return this.normalized && (t = ft(t, this.array)), t;
 	}
 	setZ(e, t) {
-		return this.normalized && (t = dt(t, this.array)), this.array[e * this.itemSize + 2] = t, this;
+		return this.normalized && (t = pt(t, this.array)), this.array[e * this.itemSize + 2] = t, this;
 	}
 	getW(e) {
 		let t = this.array[e * this.itemSize + 3];
-		return this.normalized && (t = ut(t, this.array)), t;
+		return this.normalized && (t = ft(t, this.array)), t;
 	}
 	setW(e, t) {
-		return this.normalized && (t = dt(t, this.array)), this.array[e * this.itemSize + 3] = t, this;
+		return this.normalized && (t = pt(t, this.array)), this.array[e * this.itemSize + 3] = t, this;
 	}
 	setXY(e, t, n) {
-		return e *= this.itemSize, this.normalized && (t = dt(t, this.array), n = dt(n, this.array)), this.array[e + 0] = t, this.array[e + 1] = n, this;
+		return e *= this.itemSize, this.normalized && (t = pt(t, this.array), n = pt(n, this.array)), this.array[e + 0] = t, this.array[e + 1] = n, this;
 	}
 	setXYZ(e, t, n, r) {
-		return e *= this.itemSize, this.normalized && (t = dt(t, this.array), n = dt(n, this.array), r = dt(r, this.array)), this.array[e + 0] = t, this.array[e + 1] = n, this.array[e + 2] = r, this;
+		return e *= this.itemSize, this.normalized && (t = pt(t, this.array), n = pt(n, this.array), r = pt(r, this.array)), this.array[e + 0] = t, this.array[e + 1] = n, this.array[e + 2] = r, this;
 	}
 	setXYZW(e, t, n, r, i) {
-		return e *= this.itemSize, this.normalized && (t = dt(t, this.array), n = dt(n, this.array), r = dt(r, this.array), i = dt(i, this.array)), this.array[e + 0] = t, this.array[e + 1] = n, this.array[e + 2] = r, this.array[e + 3] = i, this;
+		return e *= this.itemSize, this.normalized && (t = pt(t, this.array), n = pt(n, this.array), r = pt(r, this.array), i = pt(i, this.array)), this.array[e + 0] = t, this.array[e + 1] = n, this.array[e + 2] = r, this.array[e + 3] = i, this;
 	}
 	onUpload(e) {
 		return this.onUploadCallback = e, this;
@@ -3095,46 +3095,46 @@ var gr = /*@__PURE__*/ new O(), _r = /*@__PURE__*/ new D(), vr = 0, yr = class {
 	}
 	getX(e) {
 		let t = hr(this.array[e * this.itemSize]);
-		return this.normalized && (t = ut(t, this.array)), t;
+		return this.normalized && (t = ft(t, this.array)), t;
 	}
 	setX(e, t) {
-		return this.normalized && (t = dt(t, this.array)), this.array[e * this.itemSize] = mr(t), this;
+		return this.normalized && (t = pt(t, this.array)), this.array[e * this.itemSize] = mr(t), this;
 	}
 	getY(e) {
 		let t = hr(this.array[e * this.itemSize + 1]);
-		return this.normalized && (t = ut(t, this.array)), t;
+		return this.normalized && (t = ft(t, this.array)), t;
 	}
 	setY(e, t) {
-		return this.normalized && (t = dt(t, this.array)), this.array[e * this.itemSize + 1] = mr(t), this;
+		return this.normalized && (t = pt(t, this.array)), this.array[e * this.itemSize + 1] = mr(t), this;
 	}
 	getZ(e) {
 		let t = hr(this.array[e * this.itemSize + 2]);
-		return this.normalized && (t = ut(t, this.array)), t;
+		return this.normalized && (t = ft(t, this.array)), t;
 	}
 	setZ(e, t) {
-		return this.normalized && (t = dt(t, this.array)), this.array[e * this.itemSize + 2] = mr(t), this;
+		return this.normalized && (t = pt(t, this.array)), this.array[e * this.itemSize + 2] = mr(t), this;
 	}
 	getW(e) {
 		let t = hr(this.array[e * this.itemSize + 3]);
-		return this.normalized && (t = ut(t, this.array)), t;
+		return this.normalized && (t = ft(t, this.array)), t;
 	}
 	setW(e, t) {
-		return this.normalized && (t = dt(t, this.array)), this.array[e * this.itemSize + 3] = mr(t), this;
+		return this.normalized && (t = pt(t, this.array)), this.array[e * this.itemSize + 3] = mr(t), this;
 	}
 	setXY(e, t, n) {
-		return e *= this.itemSize, this.normalized && (t = dt(t, this.array), n = dt(n, this.array)), this.array[e + 0] = mr(t), this.array[e + 1] = mr(n), this;
+		return e *= this.itemSize, this.normalized && (t = pt(t, this.array), n = pt(n, this.array)), this.array[e + 0] = mr(t), this.array[e + 1] = mr(n), this;
 	}
 	setXYZ(e, t, n, r) {
-		return e *= this.itemSize, this.normalized && (t = dt(t, this.array), n = dt(n, this.array), r = dt(r, this.array)), this.array[e + 0] = mr(t), this.array[e + 1] = mr(n), this.array[e + 2] = mr(r), this;
+		return e *= this.itemSize, this.normalized && (t = pt(t, this.array), n = pt(n, this.array), r = pt(r, this.array)), this.array[e + 0] = mr(t), this.array[e + 1] = mr(n), this.array[e + 2] = mr(r), this;
 	}
 	setXYZW(e, t, n, r, i) {
-		return e *= this.itemSize, this.normalized && (t = dt(t, this.array), n = dt(n, this.array), r = dt(r, this.array), i = dt(i, this.array)), this.array[e + 0] = mr(t), this.array[e + 1] = mr(n), this.array[e + 2] = mr(r), this.array[e + 3] = mr(i), this;
+		return e *= this.itemSize, this.normalized && (t = pt(t, this.array), n = pt(n, this.array), r = pt(r, this.array), i = pt(i, this.array)), this.array[e + 0] = mr(t), this.array[e + 1] = mr(n), this.array[e + 2] = mr(r), this.array[e + 3] = mr(i), this;
 	}
 }, Cr = class extends yr {
 	constructor(e, t, n) {
 		super(new Float32Array(e), t, n);
 	}
-}, wr = 0, Tr = /*@__PURE__*/ new hn(), Er = /*@__PURE__*/ new Hn(), Dr = /*@__PURE__*/ new O(), Or = /*@__PURE__*/ new Vt(), kr = /*@__PURE__*/ new Vt(), Ar = /*@__PURE__*/ new O(), jr = class e extends Ve {
+}, wr = 0, Tr = /*@__PURE__*/ new hn(), Er = /*@__PURE__*/ new Hn(), Dr = /*@__PURE__*/ new D(), Or = /*@__PURE__*/ new Vt(), kr = /*@__PURE__*/ new Vt(), Ar = /*@__PURE__*/ new D(), jr = class e extends Ve {
 	constructor() {
 		super(), this.isBufferGeometry = !0, Object.defineProperty(this, "id", { value: wr++ }), this.uuid = Ke(), this.name = "", this.type = "BufferGeometry", this.index = null, this.indirect = null, this.attributes = {}, this.morphAttributes = {}, this.morphTargetsRelative = !1, this.groups = [], this.boundingBox = null, this.boundingSphere = null, this.drawRange = {
 			start: 0,
@@ -3235,7 +3235,7 @@ var gr = /*@__PURE__*/ new O(), _r = /*@__PURE__*/ new D(), vr = 0, yr = class {
 	computeBoundingBox() {
 		this.boundingBox === null && (this.boundingBox = new Vt());
 		let e = this.attributes.position, t = this.morphAttributes.position;
-		if (e && e.isGLBufferAttribute) console.error("THREE.BufferGeometry.computeBoundingBox(): GLBufferAttribute requires a manual bounding box.", this), this.boundingBox.set(new O(-Infinity, -Infinity, -Infinity), new O(Infinity, Infinity, Infinity));
+		if (e && e.isGLBufferAttribute) console.error("THREE.BufferGeometry.computeBoundingBox(): GLBufferAttribute requires a manual bounding box.", this), this.boundingBox.set(new D(-Infinity, -Infinity, -Infinity), new D(Infinity, Infinity, Infinity));
 		else {
 			if (e !== void 0) {
 				if (this.boundingBox.setFromBufferAttribute(e), t) for (let e = 0, n = t.length; e < n; e++) {
@@ -3249,7 +3249,7 @@ var gr = /*@__PURE__*/ new O(), _r = /*@__PURE__*/ new D(), vr = 0, yr = class {
 	computeBoundingSphere() {
 		this.boundingSphere === null && (this.boundingSphere = new on());
 		let e = this.attributes.position, t = this.morphAttributes.position;
-		if (e && e.isGLBufferAttribute) console.error("THREE.BufferGeometry.computeBoundingSphere(): GLBufferAttribute requires a manual bounding sphere.", this), this.boundingSphere.set(new O(), Infinity);
+		if (e && e.isGLBufferAttribute) console.error("THREE.BufferGeometry.computeBoundingSphere(): GLBufferAttribute requires a manual bounding sphere.", this), this.boundingSphere.set(new D(), Infinity);
 		else if (e) {
 			let n = this.boundingSphere.center;
 			if (Or.setFromBufferAttribute(e), t) for (let e = 0, n = t.length; e < n; e++) {
@@ -3275,8 +3275,8 @@ var gr = /*@__PURE__*/ new O(), _r = /*@__PURE__*/ new D(), vr = 0, yr = class {
 		let n = t.position, r = t.normal, i = t.uv;
 		this.hasAttribute("tangent") === !1 && this.setAttribute("tangent", new yr(new Float32Array(4 * n.count), 4));
 		let a = this.getAttribute("tangent"), o = [], s = [];
-		for (let e = 0; e < n.count; e++) o[e] = new O(), s[e] = new O();
-		let c = new O(), l = new O(), u = new O(), d = new D(), f = new D(), p = new D(), m = new O(), h = new O();
+		for (let e = 0; e < n.count; e++) o[e] = new D(), s[e] = new D();
+		let c = new D(), l = new D(), u = new D(), d = new T(), f = new T(), p = new T(), m = new D(), h = new D();
 		function g(e, t, r) {
 			c.fromBufferAttribute(n, e), l.fromBufferAttribute(n, t), u.fromBufferAttribute(n, r), d.fromBufferAttribute(i, e), f.fromBufferAttribute(i, t), p.fromBufferAttribute(i, r), l.sub(c), u.sub(c), f.sub(d), p.sub(d);
 			let a = 1 / (f.x * p.y - p.x * f.y);
@@ -3291,7 +3291,7 @@ var gr = /*@__PURE__*/ new O(), _r = /*@__PURE__*/ new D(), vr = 0, yr = class {
 			let n = _[t], r = n.start, i = n.count;
 			for (let t = r, n = r + i; t < n; t += 3) g(e.getX(t + 0), e.getX(t + 1), e.getX(t + 2));
 		}
-		let v = new O(), y = new O(), b = new O(), x = new O();
+		let v = new D(), y = new D(), b = new D(), x = new D();
 		function S(e) {
 			b.fromBufferAttribute(r, e), x.copy(b);
 			let t = o[e];
@@ -3310,7 +3310,7 @@ var gr = /*@__PURE__*/ new O(), _r = /*@__PURE__*/ new D(), vr = 0, yr = class {
 			let n = this.getAttribute("normal");
 			if (n === void 0) n = new yr(new Float32Array(t.count * 3), 3), this.setAttribute("normal", n);
 			else for (let e = 0, t = n.count; e < t; e++) n.setXYZ(e, 0, 0, 0);
-			let r = new O(), i = new O(), a = new O(), o = new O(), s = new O(), c = new O(), l = new O(), u = new O();
+			let r = new D(), i = new D(), a = new D(), o = new D(), s = new D(), c = new D(), l = new D(), u = new D();
 			if (e) for (let d = 0, f = e.count; d < f; d += 3) {
 				let f = e.getX(d + 0), p = e.getX(d + 1), m = e.getX(d + 2);
 				r.fromBufferAttribute(t, f), i.fromBufferAttribute(t, p), a.fromBufferAttribute(t, m), l.subVectors(a, i), u.subVectors(r, i), l.cross(u), o.fromBufferAttribute(n, f), s.fromBufferAttribute(n, p), c.fromBufferAttribute(n, m), o.add(l), s.add(l), c.add(l), n.setXYZ(f, o.x, o.y, o.z), n.setXYZ(p, s.x, s.y, s.z), n.setXYZ(m, c.x, c.y, c.z);
@@ -3426,7 +3426,7 @@ var gr = /*@__PURE__*/ new O(), _r = /*@__PURE__*/ new D(), vr = 0, yr = class {
 	dispose() {
 		this.dispatchEvent({ type: "dispose" });
 	}
-}, Mr = /*@__PURE__*/ new hn(), Nr = /*@__PURE__*/ new mn(), Pr = /*@__PURE__*/ new on(), Fr = /*@__PURE__*/ new O(), Ir = /*@__PURE__*/ new O(), Lr = /*@__PURE__*/ new O(), Rr = /*@__PURE__*/ new O(), zr = /*@__PURE__*/ new O(), Br = /*@__PURE__*/ new O(), Vr = /*@__PURE__*/ new O(), Hr = /*@__PURE__*/ new O(), Ur = class extends Hn {
+}, Mr = /*@__PURE__*/ new hn(), Nr = /*@__PURE__*/ new mn(), Pr = /*@__PURE__*/ new on(), Fr = /*@__PURE__*/ new D(), Ir = /*@__PURE__*/ new D(), Lr = /*@__PURE__*/ new D(), Rr = /*@__PURE__*/ new D(), zr = /*@__PURE__*/ new D(), Br = /*@__PURE__*/ new D(), Vr = /*@__PURE__*/ new D(), Hr = /*@__PURE__*/ new D(), Ur = class extends Hn {
 	constructor(e = new jr(), t = new dr()) {
 		super(), this.isMesh = !0, this.type = "Mesh", this.geometry = e, this.material = t, this.morphTargetDictionary = void 0, this.morphTargetInfluences = void 0, this.count = 1, this.updateMorphTargets();
 	}
@@ -3514,13 +3514,13 @@ function Gr(e, t, n, r, i, a, o, s, c, l) {
 	e.getVertexPosition(s, Ir), e.getVertexPosition(c, Lr), e.getVertexPosition(l, Rr);
 	let u = Wr(e, t, n, r, Ir, Lr, Rr, Vr);
 	if (u) {
-		let e = new O();
-		nr.getBarycoord(Vr, Ir, Lr, Rr, e), i && (u.uv = nr.getInterpolatedAttribute(i, s, c, l, e, new D())), a && (u.uv1 = nr.getInterpolatedAttribute(a, s, c, l, e, new D())), o && (u.normal = nr.getInterpolatedAttribute(o, s, c, l, e, new O()), u.normal.dot(r.direction) > 0 && u.normal.multiplyScalar(-1));
+		let e = new D();
+		nr.getBarycoord(Vr, Ir, Lr, Rr, e), i && (u.uv = nr.getInterpolatedAttribute(i, s, c, l, e, new T())), a && (u.uv1 = nr.getInterpolatedAttribute(a, s, c, l, e, new T())), o && (u.normal = nr.getInterpolatedAttribute(o, s, c, l, e, new D()), u.normal.dot(r.direction) > 0 && u.normal.multiplyScalar(-1));
 		let t = {
 			a: s,
 			b: c,
 			c: l,
-			normal: new O(),
+			normal: new D(),
 			materialIndex: 0
 		};
 		nr.getNormal(Ir, Lr, Rr, t.normal), u.face = t, u.barycoord = e;
@@ -3542,7 +3542,7 @@ var k = class e extends jr {
 		let s = [], c = [], l = [], u = [], d = 0, f = 0;
 		p("z", "y", "x", -1, -1, n, t, e, a, i, 0), p("z", "y", "x", 1, -1, n, t, -e, a, i, 1), p("x", "z", "y", 1, 1, e, n, t, r, a, 2), p("x", "z", "y", 1, -1, e, n, -t, r, a, 3), p("x", "y", "z", 1, -1, e, t, n, r, i, 4), p("x", "y", "z", -1, -1, e, t, -n, r, i, 5), this.setIndex(s), this.setAttribute("position", new Cr(c, 3)), this.setAttribute("normal", new Cr(l, 3)), this.setAttribute("uv", new Cr(u, 2));
 		function p(e, t, n, r, i, a, p, m, h, g, _) {
-			let v = a / h, y = p / g, b = a / 2, x = p / 2, S = m / 2, C = h + 1, ee = g + 1, te = 0, ne = 0, re = new O();
+			let v = a / h, y = p / g, b = a / 2, x = p / 2, S = m / 2, C = h + 1, ee = g + 1, te = 0, ne = 0, re = new D();
 			for (let a = 0; a < ee; a++) {
 				let o = a * y - x;
 				for (let s = 0; s < C; s++) re[e] = (s * v - b) * r, re[t] = o * i, re[n] = S, c.push(re.x, re.y, re.z), re[e] = 0, re[t] = 0, re[n] = m > 0 ? 1 : -1, l.push(re.x, re.y, re.z), u.push(s / h), u.push(1 - a / g), te += 1;
@@ -3650,7 +3650,7 @@ var Jr = "void main() {\n	gl_Position = projectionMatrix * modelViewMatrix * vec
 	clone() {
 		return new this.constructor().copy(this);
 	}
-}, Qr = /*@__PURE__*/ new O(), $r = /*@__PURE__*/ new D(), ei = /*@__PURE__*/ new D(), ti = class extends Zr {
+}, Qr = /*@__PURE__*/ new D(), $r = /*@__PURE__*/ new T(), ei = /*@__PURE__*/ new T(), ti = class extends Zr {
 	constructor(e = 50, t = 1, n = .1, r = 2e3) {
 		super(), this.isPerspectiveCamera = !0, this.type = "PerspectiveCamera", this.fov = e, this.zoom = 1, this.near = n, this.far = r, this.focus = 10, this.aspect = t, this.view = null, this.filmGauge = 35, this.filmOffset = 0, this.updateProjectionMatrix();
 	}
@@ -3802,10 +3802,10 @@ var Jr = "void main() {\n	gl_Position = projectionMatrix * modelViewMatrix * vec
 		return this._hand === null && (this._hand = new si(), this._hand.matrixAutoUpdate = !1, this._hand.visible = !1, this._hand.joints = {}, this._hand.inputState = { pinching: !1 }), this._hand;
 	}
 	getTargetRaySpace() {
-		return this._targetRay === null && (this._targetRay = new si(), this._targetRay.matrixAutoUpdate = !1, this._targetRay.visible = !1, this._targetRay.hasLinearVelocity = !1, this._targetRay.linearVelocity = new O(), this._targetRay.hasAngularVelocity = !1, this._targetRay.angularVelocity = new O()), this._targetRay;
+		return this._targetRay === null && (this._targetRay = new si(), this._targetRay.matrixAutoUpdate = !1, this._targetRay.visible = !1, this._targetRay.hasLinearVelocity = !1, this._targetRay.linearVelocity = new D(), this._targetRay.hasAngularVelocity = !1, this._targetRay.angularVelocity = new D()), this._targetRay;
 	}
 	getGripSpace() {
-		return this._grip === null && (this._grip = new si(), this._grip.matrixAutoUpdate = !1, this._grip.visible = !1, this._grip.hasLinearVelocity = !1, this._grip.linearVelocity = new O(), this._grip.hasAngularVelocity = !1, this._grip.angularVelocity = new O()), this._grip;
+		return this._grip === null && (this._grip = new si(), this._grip.matrixAutoUpdate = !1, this._grip.visible = !1, this._grip.hasLinearVelocity = !1, this._grip.linearVelocity = new D(), this._grip.hasAngularVelocity = !1, this._grip.angularVelocity = new D()), this._grip;
 	}
 	dispatchEvent(e) {
 		return this._targetRay !== null && this._targetRay.dispatchEvent(e), this._grip !== null && this._grip.dispatchEvent(e), this._hand !== null && this._hand.dispatchEvent(e), this;
@@ -3930,7 +3930,7 @@ var Jr = "void main() {\n	gl_Position = projectionMatrix * modelViewMatrix * vec
 			stride: this.stride
 		};
 	}
-}, pi = /*@__PURE__*/ new O(), mi = class e {
+}, pi = /*@__PURE__*/ new D(), mi = class e {
 	constructor(e, t, n, r = !1) {
 		this.isInterleavedBufferAttribute = !0, this.name = "", this.data = e, this.itemSize = t, this.offset = n, this.normalized = r;
 	}
@@ -3957,47 +3957,47 @@ var Jr = "void main() {\n	gl_Position = projectionMatrix * modelViewMatrix * vec
 	}
 	getComponent(e, t) {
 		let n = this.array[e * this.data.stride + this.offset + t];
-		return this.normalized && (n = ut(n, this.array)), n;
+		return this.normalized && (n = ft(n, this.array)), n;
 	}
 	setComponent(e, t, n) {
-		return this.normalized && (n = dt(n, this.array)), this.data.array[e * this.data.stride + this.offset + t] = n, this;
+		return this.normalized && (n = pt(n, this.array)), this.data.array[e * this.data.stride + this.offset + t] = n, this;
 	}
 	setX(e, t) {
-		return this.normalized && (t = dt(t, this.array)), this.data.array[e * this.data.stride + this.offset] = t, this;
+		return this.normalized && (t = pt(t, this.array)), this.data.array[e * this.data.stride + this.offset] = t, this;
 	}
 	setY(e, t) {
-		return this.normalized && (t = dt(t, this.array)), this.data.array[e * this.data.stride + this.offset + 1] = t, this;
+		return this.normalized && (t = pt(t, this.array)), this.data.array[e * this.data.stride + this.offset + 1] = t, this;
 	}
 	setZ(e, t) {
-		return this.normalized && (t = dt(t, this.array)), this.data.array[e * this.data.stride + this.offset + 2] = t, this;
+		return this.normalized && (t = pt(t, this.array)), this.data.array[e * this.data.stride + this.offset + 2] = t, this;
 	}
 	setW(e, t) {
-		return this.normalized && (t = dt(t, this.array)), this.data.array[e * this.data.stride + this.offset + 3] = t, this;
+		return this.normalized && (t = pt(t, this.array)), this.data.array[e * this.data.stride + this.offset + 3] = t, this;
 	}
 	getX(e) {
 		let t = this.data.array[e * this.data.stride + this.offset];
-		return this.normalized && (t = ut(t, this.array)), t;
+		return this.normalized && (t = ft(t, this.array)), t;
 	}
 	getY(e) {
 		let t = this.data.array[e * this.data.stride + this.offset + 1];
-		return this.normalized && (t = ut(t, this.array)), t;
+		return this.normalized && (t = ft(t, this.array)), t;
 	}
 	getZ(e) {
 		let t = this.data.array[e * this.data.stride + this.offset + 2];
-		return this.normalized && (t = ut(t, this.array)), t;
+		return this.normalized && (t = ft(t, this.array)), t;
 	}
 	getW(e) {
 		let t = this.data.array[e * this.data.stride + this.offset + 3];
-		return this.normalized && (t = ut(t, this.array)), t;
+		return this.normalized && (t = ft(t, this.array)), t;
 	}
 	setXY(e, t, n) {
-		return e = e * this.data.stride + this.offset, this.normalized && (t = dt(t, this.array), n = dt(n, this.array)), this.data.array[e + 0] = t, this.data.array[e + 1] = n, this;
+		return e = e * this.data.stride + this.offset, this.normalized && (t = pt(t, this.array), n = pt(n, this.array)), this.data.array[e + 0] = t, this.data.array[e + 1] = n, this;
 	}
 	setXYZ(e, t, n, r) {
-		return e = e * this.data.stride + this.offset, this.normalized && (t = dt(t, this.array), n = dt(n, this.array), r = dt(r, this.array)), this.data.array[e + 0] = t, this.data.array[e + 1] = n, this.data.array[e + 2] = r, this;
+		return e = e * this.data.stride + this.offset, this.normalized && (t = pt(t, this.array), n = pt(n, this.array), r = pt(r, this.array)), this.data.array[e + 0] = t, this.data.array[e + 1] = n, this.data.array[e + 2] = r, this;
 	}
 	setXYZW(e, t, n, r, i) {
-		return e = e * this.data.stride + this.offset, this.normalized && (t = dt(t, this.array), n = dt(n, this.array), r = dt(r, this.array), i = dt(i, this.array)), this.data.array[e + 0] = t, this.data.array[e + 1] = n, this.data.array[e + 2] = r, this.data.array[e + 3] = i, this;
+		return e = e * this.data.stride + this.offset, this.normalized && (t = pt(t, this.array), n = pt(n, this.array), r = pt(r, this.array), i = pt(i, this.array)), this.data.array[e + 0] = t, this.data.array[e + 1] = n, this.data.array[e + 2] = r, this.data.array[e + 3] = i, this;
 	}
 	clone(t) {
 		if (t === void 0) {
@@ -4041,7 +4041,7 @@ var Jr = "void main() {\n	gl_Position = projectionMatrix * modelViewMatrix * vec
 	copy(e) {
 		return super.copy(e), this.color.copy(e.color), this.map = e.map, this.alphaMap = e.alphaMap, this.rotation = e.rotation, this.sizeAttenuation = e.sizeAttenuation, this.fog = e.fog, this;
 	}
-}, gi, _i = /*@__PURE__*/ new O(), vi = /*@__PURE__*/ new O(), yi = /*@__PURE__*/ new O(), bi = /*@__PURE__*/ new D(), xi = /*@__PURE__*/ new D(), Si = /*@__PURE__*/ new hn(), Ci = /*@__PURE__*/ new O(), wi = /*@__PURE__*/ new O(), Ti = /*@__PURE__*/ new O(), Ei = /*@__PURE__*/ new D(), Di = /*@__PURE__*/ new D(), Oi = /*@__PURE__*/ new D(), ki = class extends Hn {
+}, gi, _i = /*@__PURE__*/ new D(), vi = /*@__PURE__*/ new D(), yi = /*@__PURE__*/ new D(), bi = /*@__PURE__*/ new T(), xi = /*@__PURE__*/ new T(), Si = /*@__PURE__*/ new hn(), Ci = /*@__PURE__*/ new D(), wi = /*@__PURE__*/ new D(), Ti = /*@__PURE__*/ new D(), Ei = /*@__PURE__*/ new T(), Di = /*@__PURE__*/ new T(), Oi = /*@__PURE__*/ new T(), ki = class extends Hn {
 	constructor(e = new hi()) {
 		if (super(), this.isSprite = !0, this.type = "Sprite", gi === void 0) {
 			gi = new jr();
@@ -4076,7 +4076,7 @@ var Jr = "void main() {\n	gl_Position = projectionMatrix * modelViewMatrix * vec
 				3
 			]), gi.setAttribute("position", new mi(e, 3, 0, !1)), gi.setAttribute("uv", new mi(e, 2, 3, !1));
 		}
-		this.geometry = gi, this.material = e, this.center = new D(.5, .5), this.count = 1;
+		this.geometry = gi, this.material = e, this.center = new T(.5, .5), this.count = 1;
 	}
 	raycast(e, t) {
 		e.camera === null && console.error("THREE.Sprite: \"Raycaster.camera\" needs to be set in order to raycast against sprites."), vi.setFromMatrixScale(this.matrixWorld), Si.copy(e.camera.matrixWorld), this.modelViewMatrix.multiplyMatrices(e.camera.matrixWorldInverse, this.matrixWorld), yi.setFromMatrixPosition(this.modelViewMatrix), e.camera.isPerspectiveCamera && this.material.sizeAttenuation === !1 && vi.multiplyScalar(-yi.z);
@@ -4090,7 +4090,7 @@ var Jr = "void main() {\n	gl_Position = projectionMatrix * modelViewMatrix * vec
 		s < e.near || s > e.far || t.push({
 			distance: s,
 			point: _i.clone(),
-			uv: nr.getInterpolation(_i, Ci, wi, Ti, Ei, Di, Oi, new D()),
+			uv: nr.getInterpolation(_i, Ci, wi, Ti, Ei, Di, Oi, new T()),
 			face: null,
 			object: this
 		});
@@ -4178,8 +4178,8 @@ var ji = class extends It {
 	dispose() {
 		this.dispatchEvent({ type: "dispose" }), this.morphTexture !== null && (this.morphTexture.dispose(), this.morphTexture = null);
 	}
-}, Vi = /*@__PURE__*/ new O(), Hi = /*@__PURE__*/ new O(), Ui = /*@__PURE__*/ new gt(), Wi = class {
-	constructor(e = new O(1, 0, 0), t = 0) {
+}, Vi = /*@__PURE__*/ new D(), Hi = /*@__PURE__*/ new D(), Ui = /*@__PURE__*/ new gt(), Wi = class {
+	constructor(e = new D(1, 0, 0), t = 0) {
 		this.isPlane = !0, this.normal = e, this.constant = t;
 	}
 	set(e, t) {
@@ -4246,7 +4246,7 @@ var ji = class extends It {
 	clone() {
 		return new this.constructor().copy(this);
 	}
-}, Gi = /*@__PURE__*/ new on(), Ki = /*@__PURE__*/ new D(.5, .5), qi = /*@__PURE__*/ new O(), Ji = class {
+}, Gi = /*@__PURE__*/ new on(), Ki = /*@__PURE__*/ new T(.5, .5), qi = /*@__PURE__*/ new D(), Ji = class {
 	constructor(e = new Wi(), t = new Wi(), n = new Wi(), r = new Wi(), i = new Wi(), a = new Wi()) {
 		this.planes = [
 			e,
@@ -4402,7 +4402,7 @@ var ji = class extends It {
 			thetaStart: n,
 			thetaLength: r
 		}, t = Math.max(3, t);
-		let i = [], a = [], o = [], s = [], c = new O(), l = new D();
+		let i = [], a = [], o = [], s = [], c = new D(), l = new T();
 		a.push(0, 0, 0), o.push(0, 0, 1), s.push(.5, .5);
 		for (let i = 0, u = 3; i <= t; i++, u += 3) {
 			let d = n + i / t * r;
@@ -4434,7 +4434,7 @@ var ji = class extends It {
 		let l = [], u = [], d = [], f = [], p = 0, m = [], h = n / 2, g = 0;
 		_(), a === !1 && (e > 0 && v(!0), t > 0 && v(!1)), this.setIndex(l), this.setAttribute("position", new Cr(u, 3)), this.setAttribute("normal", new Cr(d, 3)), this.setAttribute("uv", new Cr(f, 2));
 		function _() {
-			let a = new O(), _ = new O(), v = 0, y = (t - e) / n;
+			let a = new D(), _ = new D(), v = 0, y = (t - e) / n;
 			for (let c = 0; c <= i; c++) {
 				let l = [], g = c / i, v = g * (t - e) + e;
 				for (let e = 0; e <= r; e++) {
@@ -4450,7 +4450,7 @@ var ji = class extends It {
 			c.addGroup(g, v, 0), g += v;
 		}
 		function v(n) {
-			let i = p, a = new D(), m = new O(), _ = 0, v = n === !0 ? e : t, y = n === !0 ? 1 : -1;
+			let i = p, a = new T(), m = new D(), _ = 0, v = n === !0 ? e : t, y = n === !0 ? 1 : -1;
 			for (let e = 1; e <= r; e++) u.push(0, h * y, 0), d.push(0, y, 0), f.push(.5, .5), p++;
 			let b = p;
 			for (let e = 0; e <= r; e++) {
@@ -4496,7 +4496,7 @@ var ji = class extends It {
 		let i = [], a = [];
 		o(r), c(n), l(), this.setAttribute("position", new Cr(i, 3)), this.setAttribute("normal", new Cr(i.slice(), 3)), this.setAttribute("uv", new Cr(a, 2)), r === 0 ? this.computeVertexNormals() : this.normalizeNormals();
 		function o(e) {
-			let n = new O(), r = new O(), i = new O();
+			let n = new D(), r = new D(), i = new D();
 			for (let a = 0; a < t.length; a += 3) f(t[a + 0], n), f(t[a + 1], r), f(t[a + 2], i), s(n, r, i, e);
 		}
 		function s(e, t, n, r) {
@@ -4512,11 +4512,11 @@ var ji = class extends It {
 			}
 		}
 		function c(e) {
-			let t = new O();
+			let t = new D();
 			for (let n = 0; n < i.length; n += 3) t.x = i[n + 0], t.y = i[n + 1], t.z = i[n + 2], t.normalize().multiplyScalar(e), i[n + 0] = t.x, i[n + 1] = t.y, i[n + 2] = t.z;
 		}
 		function l() {
-			let e = new O();
+			let e = new D();
 			for (let t = 0; t < i.length; t += 3) {
 				e.x = i[t + 0], e.y = i[t + 1], e.z = i[t + 2];
 				let n = h(e) / 2 / Math.PI + .5, r = g(e) / Math.PI + .5;
@@ -4538,7 +4538,7 @@ var ji = class extends It {
 			n.x = e[r + 0], n.y = e[r + 1], n.z = e[r + 2];
 		}
 		function p() {
-			let e = new O(), t = new O(), n = new O(), r = new O(), o = new D(), s = new D(), c = new D();
+			let e = new D(), t = new D(), n = new D(), r = new D(), o = new T(), s = new T(), c = new T();
 			for (let l = 0, u = 0; l < i.length; l += 9, u += 6) {
 				e.set(i[l + 0], i[l + 1], i[l + 2]), t.set(i[l + 3], i[l + 4], i[l + 5]), n.set(i[l + 6], i[l + 7], i[l + 8]), o.set(a[u + 0], a[u + 1]), s.set(a[u + 2], a[u + 3]), c.set(a[u + 4], a[u + 5]), r.copy(e).add(t).add(n).divideScalar(3);
 				let d = h(r);
@@ -4795,7 +4795,7 @@ var ji = class extends It {
 	getTangent(e, t) {
 		let n = 1e-4, r = e - n, i = e + n;
 		r < 0 && (r = 0), i > 1 && (i = 1);
-		let a = this.getPoint(r), o = this.getPoint(i), s = t || (a.isVector2 ? new D() : new O());
+		let a = this.getPoint(r), o = this.getPoint(i), s = t || (a.isVector2 ? new T() : new D());
 		return s.copy(o).sub(a).normalize(), s;
 	}
 	getTangentAt(e, t) {
@@ -4803,12 +4803,12 @@ var ji = class extends It {
 		return this.getTangent(n, t);
 	}
 	computeFrenetFrames(e, t = !1) {
-		let n = new O(), r = [], i = [], a = [], o = new O(), s = new hn();
+		let n = new D(), r = [], i = [], a = [], o = new D(), s = new hn();
 		for (let t = 0; t <= e; t++) {
 			let n = t / e;
-			r[t] = this.getTangentAt(n, new O());
+			r[t] = this.getTangentAt(n, new D());
 		}
-		i[0] = new O(), a[0] = new O();
+		i[0] = new D(), a[0] = new D();
 		let c = Number.MAX_VALUE, l = Math.abs(r[0].x), u = Math.abs(r[0].y), d = Math.abs(r[0].z);
 		l <= c && (c = l, n.set(1, 0, 0)), u <= c && (c = u, n.set(0, 1, 0)), d <= c && n.set(0, 0, 1), o.crossVectors(r[0], n).normalize(), i[0].crossVectors(r[0], o), a[0].crossVectors(r[0], i[0]);
 		for (let t = 1; t <= e; t++) {
@@ -4851,7 +4851,7 @@ var ji = class extends It {
 	constructor(e = 0, t = 0, n = 1, r = 1, i = 0, a = Math.PI * 2, o = !1, s = 0) {
 		super(), this.isEllipseCurve = !0, this.type = "EllipseCurve", this.aX = e, this.aY = t, this.xRadius = n, this.yRadius = r, this.aStartAngle = i, this.aEndAngle = a, this.aClockwise = o, this.aRotation = s;
 	}
-	getPoint(e, t = new D()) {
+	getPoint(e, t = new T()) {
 		let n = t, r = Math.PI * 2, i = this.aEndAngle - this.aStartAngle, a = Math.abs(i) < 2 ** -52;
 		for (; i < 0;) i += r;
 		for (; i > r;) i -= r;
@@ -4897,11 +4897,11 @@ function ua() {
 		}
 	};
 }
-var da = /*@__PURE__*/ new O(), fa = /*@__PURE__*/ new ua(), pa = /*@__PURE__*/ new ua(), ma = /*@__PURE__*/ new ua(), ha = class extends sa {
+var da = /*@__PURE__*/ new D(), fa = /*@__PURE__*/ new ua(), pa = /*@__PURE__*/ new ua(), ma = /*@__PURE__*/ new ua(), ha = class extends sa {
 	constructor(e = [], t = !1, n = "centripetal", r = .5) {
 		super(), this.isCatmullRomCurve3 = !0, this.type = "CatmullRomCurve3", this.points = e, this.closed = t, this.curveType = n, this.tension = r;
 	}
-	getPoint(e, t = new O()) {
+	getPoint(e, t = new D()) {
 		let n = t, r = this.points, i = r.length, a = (i - +!this.closed) * e, o = Math.floor(a), s = a - o;
 		this.closed ? o += o > 0 ? 0 : (Math.floor(Math.abs(o) / i) + 1) * i : s === 0 && o === i - 1 && (o = i - 2, s = 1);
 		let c, l;
@@ -4934,7 +4934,7 @@ var da = /*@__PURE__*/ new O(), fa = /*@__PURE__*/ new ua(), pa = /*@__PURE__*/ 
 		super.fromJSON(e), this.points = [];
 		for (let t = 0, n = e.points.length; t < n; t++) {
 			let n = e.points[t];
-			this.points.push(new O().fromArray(n));
+			this.points.push(new D().fromArray(n));
 		}
 		return this.closed = e.closed, this.curveType = e.curveType, this.tension = e.tension, this;
 	}
@@ -4974,10 +4974,10 @@ function Ta(e, t, n, r, i) {
 	return xa(e, t) + Sa(e, n) + Ca(e, r) + wa(e, i);
 }
 var Ea = class extends sa {
-	constructor(e = new D(), t = new D(), n = new D(), r = new D()) {
+	constructor(e = new T(), t = new T(), n = new T(), r = new T()) {
 		super(), this.isCubicBezierCurve = !0, this.type = "CubicBezierCurve", this.v0 = e, this.v1 = t, this.v2 = n, this.v3 = r;
 	}
-	getPoint(e, t = new D()) {
+	getPoint(e, t = new T()) {
 		let n = t, r = this.v0, i = this.v1, a = this.v2, o = this.v3;
 		return n.set(Ta(e, r.x, i.x, a.x, o.x), Ta(e, r.y, i.y, a.y, o.y)), n;
 	}
@@ -4992,10 +4992,10 @@ var Ea = class extends sa {
 		return super.fromJSON(e), this.v0.fromArray(e.v0), this.v1.fromArray(e.v1), this.v2.fromArray(e.v2), this.v3.fromArray(e.v3), this;
 	}
 }, Da = class extends sa {
-	constructor(e = new O(), t = new O(), n = new O(), r = new O()) {
+	constructor(e = new D(), t = new D(), n = new D(), r = new D()) {
 		super(), this.isCubicBezierCurve3 = !0, this.type = "CubicBezierCurve3", this.v0 = e, this.v1 = t, this.v2 = n, this.v3 = r;
 	}
-	getPoint(e, t = new O()) {
+	getPoint(e, t = new D()) {
 		let n = t, r = this.v0, i = this.v1, a = this.v2, o = this.v3;
 		return n.set(Ta(e, r.x, i.x, a.x, o.x), Ta(e, r.y, i.y, a.y, o.y), Ta(e, r.z, i.z, a.z, o.z)), n;
 	}
@@ -5010,8 +5010,35 @@ var Ea = class extends sa {
 		return super.fromJSON(e), this.v0.fromArray(e.v0), this.v1.fromArray(e.v1), this.v2.fromArray(e.v2), this.v3.fromArray(e.v3), this;
 	}
 }, Oa = class extends sa {
-	constructor(e = new D(), t = new D()) {
+	constructor(e = new T(), t = new T()) {
 		super(), this.isLineCurve = !0, this.type = "LineCurve", this.v1 = e, this.v2 = t;
+	}
+	getPoint(e, t = new T()) {
+		let n = t;
+		return e === 1 ? n.copy(this.v2) : (n.copy(this.v2).sub(this.v1), n.multiplyScalar(e).add(this.v1)), n;
+	}
+	getPointAt(e, t) {
+		return this.getPoint(e, t);
+	}
+	getTangent(e, t = new T()) {
+		return t.subVectors(this.v2, this.v1).normalize();
+	}
+	getTangentAt(e, t) {
+		return this.getTangent(e, t);
+	}
+	copy(e) {
+		return super.copy(e), this.v1.copy(e.v1), this.v2.copy(e.v2), this;
+	}
+	toJSON() {
+		let e = super.toJSON();
+		return e.v1 = this.v1.toArray(), e.v2 = this.v2.toArray(), e;
+	}
+	fromJSON(e) {
+		return super.fromJSON(e), this.v1.fromArray(e.v1), this.v2.fromArray(e.v2), this;
+	}
+}, ka = class extends sa {
+	constructor(e = new D(), t = new D()) {
+		super(), this.isLineCurve3 = !0, this.type = "LineCurve3", this.v1 = e, this.v2 = t;
 	}
 	getPoint(e, t = new D()) {
 		let n = t;
@@ -5036,38 +5063,11 @@ var Ea = class extends sa {
 	fromJSON(e) {
 		return super.fromJSON(e), this.v1.fromArray(e.v1), this.v2.fromArray(e.v2), this;
 	}
-}, ka = class extends sa {
-	constructor(e = new O(), t = new O()) {
-		super(), this.isLineCurve3 = !0, this.type = "LineCurve3", this.v1 = e, this.v2 = t;
-	}
-	getPoint(e, t = new O()) {
-		let n = t;
-		return e === 1 ? n.copy(this.v2) : (n.copy(this.v2).sub(this.v1), n.multiplyScalar(e).add(this.v1)), n;
-	}
-	getPointAt(e, t) {
-		return this.getPoint(e, t);
-	}
-	getTangent(e, t = new O()) {
-		return t.subVectors(this.v2, this.v1).normalize();
-	}
-	getTangentAt(e, t) {
-		return this.getTangent(e, t);
-	}
-	copy(e) {
-		return super.copy(e), this.v1.copy(e.v1), this.v2.copy(e.v2), this;
-	}
-	toJSON() {
-		let e = super.toJSON();
-		return e.v1 = this.v1.toArray(), e.v2 = this.v2.toArray(), e;
-	}
-	fromJSON(e) {
-		return super.fromJSON(e), this.v1.fromArray(e.v1), this.v2.fromArray(e.v2), this;
-	}
 }, Aa = class extends sa {
-	constructor(e = new D(), t = new D(), n = new D()) {
+	constructor(e = new T(), t = new T(), n = new T()) {
 		super(), this.isQuadraticBezierCurve = !0, this.type = "QuadraticBezierCurve", this.v0 = e, this.v1 = t, this.v2 = n;
 	}
-	getPoint(e, t = new D()) {
+	getPoint(e, t = new T()) {
 		let n = t, r = this.v0, i = this.v1, a = this.v2;
 		return n.set(ba(e, r.x, i.x, a.x), ba(e, r.y, i.y, a.y)), n;
 	}
@@ -5082,10 +5082,10 @@ var Ea = class extends sa {
 		return super.fromJSON(e), this.v0.fromArray(e.v0), this.v1.fromArray(e.v1), this.v2.fromArray(e.v2), this;
 	}
 }, ja = class extends sa {
-	constructor(e = new O(), t = new O(), n = new O()) {
+	constructor(e = new D(), t = new D(), n = new D()) {
 		super(), this.isQuadraticBezierCurve3 = !0, this.type = "QuadraticBezierCurve3", this.v0 = e, this.v1 = t, this.v2 = n;
 	}
-	getPoint(e, t = new O()) {
+	getPoint(e, t = new D()) {
 		let n = t, r = this.v0, i = this.v1, a = this.v2;
 		return n.set(ba(e, r.x, i.x, a.x), ba(e, r.y, i.y, a.y), ba(e, r.z, i.z, a.z)), n;
 	}
@@ -5103,7 +5103,7 @@ var Ea = class extends sa {
 	constructor(e = []) {
 		super(), this.isSplineCurve = !0, this.type = "SplineCurve", this.points = e;
 	}
-	getPoint(e, t = new D()) {
+	getPoint(e, t = new T()) {
 		let n = t, r = this.points, i = (r.length - 1) * e, a = Math.floor(i), o = i - a, s = r[a === 0 ? a : a - 1], c = r[a], l = r[a > r.length - 2 ? r.length - 1 : a + 1], u = r[a > r.length - 3 ? r.length - 1 : a + 2];
 		return n.set(ga(o, s.x, c.x, l.x, u.x), ga(o, s.y, c.y, l.y, u.y)), n;
 	}
@@ -5128,7 +5128,7 @@ var Ea = class extends sa {
 		super.fromJSON(e), this.points = [];
 		for (let t = 0, n = e.points.length; t < n; t++) {
 			let n = e.points[t];
-			this.points.push(new D().fromArray(n));
+			this.points.push(new T().fromArray(n));
 		}
 		return this;
 	}
@@ -5226,7 +5226,7 @@ var Ea = class extends sa {
 	}
 }, Fa = class extends Pa {
 	constructor(e) {
-		super(), this.type = "Path", this.currentPoint = new D(), e && this.setFromPoints(e);
+		super(), this.type = "Path", this.currentPoint = new T(), e && this.setFromPoints(e);
 	}
 	setFromPoints(e) {
 		this.moveTo(e[0].x, e[0].y);
@@ -5237,15 +5237,15 @@ var Ea = class extends sa {
 		return this.currentPoint.set(e, t), this;
 	}
 	lineTo(e, t) {
-		let n = new Oa(this.currentPoint.clone(), new D(e, t));
+		let n = new Oa(this.currentPoint.clone(), new T(e, t));
 		return this.curves.push(n), this.currentPoint.set(e, t), this;
 	}
 	quadraticCurveTo(e, t, n, r) {
-		let i = new Aa(this.currentPoint.clone(), new D(e, t), new D(n, r));
+		let i = new Aa(this.currentPoint.clone(), new T(e, t), new T(n, r));
 		return this.curves.push(i), this.currentPoint.set(n, r), this;
 	}
 	bezierCurveTo(e, t, n, r, i, a) {
-		let o = new Ea(this.currentPoint.clone(), new D(e, t), new D(n, r), new D(i, a));
+		let o = new Ea(this.currentPoint.clone(), new T(e, t), new T(n, r), new T(i, a));
 		return this.curves.push(o), this.currentPoint.set(i, a), this;
 	}
 	splineThru(e) {
@@ -5607,10 +5607,10 @@ function bo(e, t) {
 }
 var xo = class e extends jr {
 	constructor(e = new Ia([
-		new D(.5, .5),
-		new D(-.5, .5),
-		new D(-.5, -.5),
-		new D(.5, -.5)
+		new T(.5, .5),
+		new T(-.5, .5),
+		new T(-.5, -.5),
+		new T(.5, -.5)
 	]), t = {}) {
 		super(), this.type = "ExtrudeGeometry", this.parameters = {
 			shapes: e,
@@ -5624,7 +5624,7 @@ var xo = class e extends jr {
 		this.setAttribute("position", new Cr(r, 3)), this.setAttribute("uv", new Cr(i, 2)), this.computeVertexNormals();
 		function a(e) {
 			let a = [], o = t.curveSegments === void 0 ? 12 : t.curveSegments, s = t.steps === void 0 ? 1 : t.steps, c = t.depth === void 0 ? 1 : t.depth, l = t.bevelEnabled === void 0 || t.bevelEnabled, u = t.bevelThickness === void 0 ? .2 : t.bevelThickness, d = t.bevelSize === void 0 ? u - .1 : t.bevelSize, f = t.bevelOffset === void 0 ? 0 : t.bevelOffset, p = t.bevelSegments === void 0 ? 3 : t.bevelSegments, m = t.extrudePath, h = t.UVGenerator === void 0 ? So : t.UVGenerator, g, _ = !1, v, y, b, x;
-			m && (g = m.getSpacedPoints(s), _ = !0, l = !1, v = m.computeFrenetFrames(s, !1), y = new O(), b = new O(), x = new O()), l || (p = 0, u = 0, d = 0, f = 0);
+			m && (g = m.getSpacedPoints(s), _ = !0, l = !1, v = m.computeFrenetFrames(s, !1), y = new D(), b = new D(), x = new D()), l || (p = 0, u = 0, d = 0, f = 0);
 			let S = e.extractPoints(o), C = S.shape, ee = S.holes;
 			if (!vo.isClockWise(C)) {
 				C = C.reverse();
@@ -5656,13 +5656,13 @@ var xo = class e extends jr {
 					let d = Math.sqrt(u), f = Math.sqrt(c * c + l * l), p = t.x - s / d, m = t.y + o / d, h = n.x - l / f, g = n.y + c / f, _ = ((h - p) * l - (g - m) * c) / (o * l - s * c);
 					r = p + o * _ - e.x, i = m + s * _ - e.y;
 					let v = r * r + i * i;
-					if (v <= 2) return new D(r, i);
+					if (v <= 2) return new T(r, i);
 					a = Math.sqrt(v / 2);
 				} else {
 					let e = !1;
 					o > 2 ** -52 ? c > 2 ** -52 && (e = !0) : o < -(2 ** -52) ? c < -(2 ** -52) && (e = !0) : Math.sign(s) === Math.sign(l) && (e = !0), e ? (r = -s, i = o, a = Math.sqrt(u)) : (r = o, i = s, a = Math.sqrt(u / 2));
 				}
-				return new D(r / a, i / a);
+				return new T(r / a, i / a);
 			}
 			let se = [];
 			for (let e = 0, t = re.length, n = t - 1, r = e + 1; e < t; e++, n++, r++) n === t && (n = 0), r === t && (r = 0), se[e] = oe(re[e], re[n], re[r]);
@@ -5807,23 +5807,23 @@ var xo = class e extends jr {
 	generateTopUV: function(e, t, n, r, i) {
 		let a = t[n * 3], o = t[n * 3 + 1], s = t[r * 3], c = t[r * 3 + 1], l = t[i * 3], u = t[i * 3 + 1];
 		return [
-			new D(a, o),
-			new D(s, c),
-			new D(l, u)
+			new T(a, o),
+			new T(s, c),
+			new T(l, u)
 		];
 	},
 	generateSideWallUV: function(e, t, n, r, i, a) {
 		let o = t[n * 3], s = t[n * 3 + 1], c = t[n * 3 + 2], l = t[r * 3], u = t[r * 3 + 1], d = t[r * 3 + 2], f = t[i * 3], p = t[i * 3 + 1], m = t[i * 3 + 2], h = t[a * 3], g = t[a * 3 + 1], _ = t[a * 3 + 2];
 		return Math.abs(s - u) < Math.abs(o - l) ? [
-			new D(o, 1 - c),
-			new D(l, 1 - d),
-			new D(f, 1 - m),
-			new D(h, 1 - _)
+			new T(o, 1 - c),
+			new T(l, 1 - d),
+			new T(f, 1 - m),
+			new T(h, 1 - _)
 		] : [
-			new D(s, 1 - c),
-			new D(u, 1 - d),
-			new D(p, 1 - m),
-			new D(g, 1 - _)
+			new T(s, 1 - c),
+			new T(u, 1 - d),
+			new T(p, 1 - m),
+			new T(g, 1 - _)
 		];
 	}
 };
@@ -5946,9 +5946,9 @@ var wo = class e extends aa {
 	}
 }, To = class e extends jr {
 	constructor(e = [
-		new D(0, -.5),
-		new D(.5, 0),
-		new D(0, .5)
+		new T(0, -.5),
+		new T(.5, 0),
+		new T(0, .5)
 	], t = 12, n = 0, r = Math.PI * 2) {
 		super(), this.type = "LatheGeometry", this.parameters = {
 			points: e,
@@ -5956,7 +5956,7 @@ var wo = class e extends aa {
 			phiStart: n,
 			phiLength: r
 		}, t = Math.floor(t), r = qe(r, 0, Math.PI * 2);
-		let i = [], a = [], o = [], s = [], c = [], l = 1 / t, u = new O(), d = new D(), f = new O(), p = new O(), m = new O(), h = 0, g = 0;
+		let i = [], a = [], o = [], s = [], c = [], l = 1 / t, u = new D(), d = new T(), f = new D(), p = new D(), m = new D(), h = 0, g = 0;
 		for (let t = 0; t <= e.length - 1; t++) switch (t) {
 			case 0:
 				h = e[t + 1].x - e[t].x, g = e[t + 1].y - e[t].y, f.x = g * 1, f.y = -h, f.z = g * 0, m.copy(f), f.normalize(), s.push(f.x, f.y, f.z);
@@ -6024,7 +6024,7 @@ var wo = class e extends aa {
 			thetaStart: i,
 			thetaLength: a
 		}, n = Math.max(3, n), r = Math.max(1, r);
-		let o = [], s = [], c = [], l = [], u = e, d = (t - e) / r, f = new O(), p = new D();
+		let o = [], s = [], c = [], l = [], u = e, d = (t - e) / r, f = new D(), p = new T();
 		for (let e = 0; e <= r; e++) {
 			for (let e = 0; e <= n; e++) {
 				let r = i + e / n * a;
@@ -6049,9 +6049,9 @@ var wo = class e extends aa {
 	}
 }, Oo = class e extends jr {
 	constructor(e = new Ia([
-		new D(0, .5),
-		new D(-.5, -.5),
-		new D(.5, -.5)
+		new T(0, .5),
+		new T(-.5, -.5),
+		new T(.5, -.5)
 	]), t = 12) {
 		super(), this.type = "ShapeGeometry", this.parameters = {
 			shapes: e,
@@ -6118,7 +6118,7 @@ var Ao = class e extends jr {
 			thetaStart: a,
 			thetaLength: o
 		}, t = Math.max(3, Math.floor(t)), n = Math.max(2, Math.floor(n));
-		let s = Math.min(a + o, Math.PI), c = 0, l = [], u = new O(), d = new O(), f = [], p = [], m = [], h = [];
+		let s = Math.min(a + o, Math.PI), c = 0, l = [], u = new D(), d = new D(), f = [], p = [], m = [], h = [];
 		for (let f = 0; f <= n; f++) {
 			let g = [], _ = f / n, v = 0;
 			f === 0 && a === 0 ? v = .5 / t : f === n && s === Math.PI && (v = -.5 / t);
@@ -6149,7 +6149,7 @@ var Ao = class e extends jr {
 			tubularSegments: r,
 			arc: i
 		}, n = Math.floor(n), r = Math.floor(r);
-		let a = [], o = [], s = [], c = [], l = new O(), u = new O(), d = new O();
+		let a = [], o = [], s = [], c = [], l = new D(), u = new D(), d = new D();
 		for (let a = 0; a <= n; a++) for (let f = 0; f <= r; f++) {
 			let p = f / r * i, m = a / n * Math.PI * 2;
 			u.x = (e + t * Math.cos(m)) * Math.cos(p), u.y = (e + t * Math.cos(m)) * Math.sin(p), u.z = t * Math.sin(m), o.push(u.x, u.y, u.z), l.x = e * Math.cos(p), l.y = e * Math.sin(p), d.subVectors(u, l).normalize(), s.push(d.x, d.y, d.z), c.push(f / r), c.push(a / n);
@@ -6167,7 +6167,7 @@ var Ao = class e extends jr {
 		return new e(t.radius, t.tube, t.radialSegments, t.tubularSegments, t.arc);
 	}
 }, Mo = class e extends jr {
-	constructor(e = new ja(new O(-1, -1, 0), new O(-1, 1, 0), new O(1, 1, 0)), t = 64, n = 1, r = 8, i = !1) {
+	constructor(e = new ja(new D(-1, -1, 0), new D(-1, 1, 0), new D(1, 1, 0)), t = 64, n = 1, r = 8, i = !1) {
 		super(), this.type = "TubeGeometry", this.parameters = {
 			path: e,
 			tubularSegments: t,
@@ -6177,7 +6177,7 @@ var Ao = class e extends jr {
 		};
 		let a = e.computeFrenetFrames(t, i);
 		this.tangents = a.tangents, this.normals = a.normals, this.binormals = a.binormals;
-		let o = new O(), s = new O(), c = new D(), l = new O(), u = [], d = [], f = [], p = [];
+		let o = new D(), s = new D(), c = new T(), l = new D(), u = [], d = [], f = [], p = [];
 		m(), this.setIndex(p), this.setAttribute("position", new Cr(u, 3)), this.setAttribute("normal", new Cr(d, 3)), this.setAttribute("uv", new Cr(f, 2));
 		function m() {
 			for (let e = 0; e < t; e++) h(e);
@@ -6220,7 +6220,7 @@ var Ao = class e extends jr {
 	}
 }, Po = class extends ur {
 	constructor(e) {
-		super(), this.isMeshStandardMaterial = !0, this.type = "MeshStandardMaterial", this.defines = { STANDARD: "" }, this.color = new sr(16777215), this.roughness = 1, this.metalness = 0, this.map = null, this.lightMap = null, this.lightMapIntensity = 1, this.aoMap = null, this.aoMapIntensity = 1, this.emissive = new sr(0), this.emissiveIntensity = 1, this.emissiveMap = null, this.bumpMap = null, this.bumpScale = 1, this.normalMap = null, this.normalMapType = 0, this.normalScale = new D(1, 1), this.displacementMap = null, this.displacementScale = 1, this.displacementBias = 0, this.roughnessMap = null, this.metalnessMap = null, this.alphaMap = null, this.envMap = null, this.envMapRotation = new Tn(), this.envMapIntensity = 1, this.wireframe = !1, this.wireframeLinewidth = 1, this.wireframeLinecap = "round", this.wireframeLinejoin = "round", this.flatShading = !1, this.fog = !0, this.setValues(e);
+		super(), this.isMeshStandardMaterial = !0, this.type = "MeshStandardMaterial", this.defines = { STANDARD: "" }, this.color = new sr(16777215), this.roughness = 1, this.metalness = 0, this.map = null, this.lightMap = null, this.lightMapIntensity = 1, this.aoMap = null, this.aoMapIntensity = 1, this.emissive = new sr(0), this.emissiveIntensity = 1, this.emissiveMap = null, this.bumpMap = null, this.bumpScale = 1, this.normalMap = null, this.normalMapType = 0, this.normalScale = new T(1, 1), this.displacementMap = null, this.displacementScale = 1, this.displacementBias = 0, this.roughnessMap = null, this.metalnessMap = null, this.alphaMap = null, this.envMap = null, this.envMapRotation = new Tn(), this.envMapIntensity = 1, this.wireframe = !1, this.wireframeLinewidth = 1, this.wireframeLinecap = "round", this.wireframeLinejoin = "round", this.flatShading = !1, this.fog = !0, this.setValues(e);
 	}
 	copy(e) {
 		return super.copy(e), this.defines = { STANDARD: "" }, this.color.copy(e.color), this.roughness = e.roughness, this.metalness = e.metalness, this.map = e.map, this.lightMap = e.lightMap, this.lightMapIntensity = e.lightMapIntensity, this.aoMap = e.aoMap, this.aoMapIntensity = e.aoMapIntensity, this.emissive.copy(e.emissive), this.emissiveMap = e.emissiveMap, this.emissiveIntensity = e.emissiveIntensity, this.bumpMap = e.bumpMap, this.bumpScale = e.bumpScale, this.normalMap = e.normalMap, this.normalMapType = e.normalMapType, this.normalScale.copy(e.normalScale), this.displacementMap = e.displacementMap, this.displacementScale = e.displacementScale, this.displacementBias = e.displacementBias, this.roughnessMap = e.roughnessMap, this.metalnessMap = e.metalnessMap, this.alphaMap = e.alphaMap, this.envMap = e.envMap, this.envMapRotation.copy(e.envMapRotation), this.envMapIntensity = e.envMapIntensity, this.wireframe = e.wireframe, this.wireframeLinewidth = e.wireframeLinewidth, this.wireframeLinecap = e.wireframeLinecap, this.wireframeLinejoin = e.wireframeLinejoin, this.flatShading = e.flatShading, this.fog = e.fog, this;
@@ -6230,7 +6230,7 @@ var Ao = class e extends jr {
 		super(), this.isMeshPhysicalMaterial = !0, this.defines = {
 			STANDARD: "",
 			PHYSICAL: ""
-		}, this.type = "MeshPhysicalMaterial", this.anisotropyRotation = 0, this.anisotropyMap = null, this.clearcoatMap = null, this.clearcoatRoughness = 0, this.clearcoatRoughnessMap = null, this.clearcoatNormalScale = new D(1, 1), this.clearcoatNormalMap = null, this.ior = 1.5, Object.defineProperty(this, "reflectivity", {
+		}, this.type = "MeshPhysicalMaterial", this.anisotropyRotation = 0, this.anisotropyMap = null, this.clearcoatMap = null, this.clearcoatRoughness = 0, this.clearcoatRoughnessMap = null, this.clearcoatNormalScale = new T(1, 1), this.clearcoatNormalMap = null, this.ior = 1.5, Object.defineProperty(this, "reflectivity", {
 			get: function() {
 				return qe(2.5 * (this.ior - 1) / (this.ior + 1), 0, 1);
 			},
@@ -6283,35 +6283,35 @@ var Ao = class e extends jr {
 	}
 }, Io = class extends ur {
 	constructor(e) {
-		super(), this.isMeshPhongMaterial = !0, this.type = "MeshPhongMaterial", this.color = new sr(16777215), this.specular = new sr(1118481), this.shininess = 30, this.map = null, this.lightMap = null, this.lightMapIntensity = 1, this.aoMap = null, this.aoMapIntensity = 1, this.emissive = new sr(0), this.emissiveIntensity = 1, this.emissiveMap = null, this.bumpMap = null, this.bumpScale = 1, this.normalMap = null, this.normalMapType = 0, this.normalScale = new D(1, 1), this.displacementMap = null, this.displacementScale = 1, this.displacementBias = 0, this.specularMap = null, this.alphaMap = null, this.envMap = null, this.envMapRotation = new Tn(), this.combine = 0, this.reflectivity = 1, this.refractionRatio = .98, this.wireframe = !1, this.wireframeLinewidth = 1, this.wireframeLinecap = "round", this.wireframeLinejoin = "round", this.flatShading = !1, this.fog = !0, this.setValues(e);
+		super(), this.isMeshPhongMaterial = !0, this.type = "MeshPhongMaterial", this.color = new sr(16777215), this.specular = new sr(1118481), this.shininess = 30, this.map = null, this.lightMap = null, this.lightMapIntensity = 1, this.aoMap = null, this.aoMapIntensity = 1, this.emissive = new sr(0), this.emissiveIntensity = 1, this.emissiveMap = null, this.bumpMap = null, this.bumpScale = 1, this.normalMap = null, this.normalMapType = 0, this.normalScale = new T(1, 1), this.displacementMap = null, this.displacementScale = 1, this.displacementBias = 0, this.specularMap = null, this.alphaMap = null, this.envMap = null, this.envMapRotation = new Tn(), this.combine = 0, this.reflectivity = 1, this.refractionRatio = .98, this.wireframe = !1, this.wireframeLinewidth = 1, this.wireframeLinecap = "round", this.wireframeLinejoin = "round", this.flatShading = !1, this.fog = !0, this.setValues(e);
 	}
 	copy(e) {
 		return super.copy(e), this.color.copy(e.color), this.specular.copy(e.specular), this.shininess = e.shininess, this.map = e.map, this.lightMap = e.lightMap, this.lightMapIntensity = e.lightMapIntensity, this.aoMap = e.aoMap, this.aoMapIntensity = e.aoMapIntensity, this.emissive.copy(e.emissive), this.emissiveMap = e.emissiveMap, this.emissiveIntensity = e.emissiveIntensity, this.bumpMap = e.bumpMap, this.bumpScale = e.bumpScale, this.normalMap = e.normalMap, this.normalMapType = e.normalMapType, this.normalScale.copy(e.normalScale), this.displacementMap = e.displacementMap, this.displacementScale = e.displacementScale, this.displacementBias = e.displacementBias, this.specularMap = e.specularMap, this.alphaMap = e.alphaMap, this.envMap = e.envMap, this.envMapRotation.copy(e.envMapRotation), this.combine = e.combine, this.reflectivity = e.reflectivity, this.refractionRatio = e.refractionRatio, this.wireframe = e.wireframe, this.wireframeLinewidth = e.wireframeLinewidth, this.wireframeLinecap = e.wireframeLinecap, this.wireframeLinejoin = e.wireframeLinejoin, this.flatShading = e.flatShading, this.fog = e.fog, this;
 	}
 }, Lo = class extends ur {
 	constructor(e) {
-		super(), this.isMeshToonMaterial = !0, this.defines = { TOON: "" }, this.type = "MeshToonMaterial", this.color = new sr(16777215), this.map = null, this.gradientMap = null, this.lightMap = null, this.lightMapIntensity = 1, this.aoMap = null, this.aoMapIntensity = 1, this.emissive = new sr(0), this.emissiveIntensity = 1, this.emissiveMap = null, this.bumpMap = null, this.bumpScale = 1, this.normalMap = null, this.normalMapType = 0, this.normalScale = new D(1, 1), this.displacementMap = null, this.displacementScale = 1, this.displacementBias = 0, this.alphaMap = null, this.wireframe = !1, this.wireframeLinewidth = 1, this.wireframeLinecap = "round", this.wireframeLinejoin = "round", this.fog = !0, this.setValues(e);
+		super(), this.isMeshToonMaterial = !0, this.defines = { TOON: "" }, this.type = "MeshToonMaterial", this.color = new sr(16777215), this.map = null, this.gradientMap = null, this.lightMap = null, this.lightMapIntensity = 1, this.aoMap = null, this.aoMapIntensity = 1, this.emissive = new sr(0), this.emissiveIntensity = 1, this.emissiveMap = null, this.bumpMap = null, this.bumpScale = 1, this.normalMap = null, this.normalMapType = 0, this.normalScale = new T(1, 1), this.displacementMap = null, this.displacementScale = 1, this.displacementBias = 0, this.alphaMap = null, this.wireframe = !1, this.wireframeLinewidth = 1, this.wireframeLinecap = "round", this.wireframeLinejoin = "round", this.fog = !0, this.setValues(e);
 	}
 	copy(e) {
 		return super.copy(e), this.color.copy(e.color), this.map = e.map, this.gradientMap = e.gradientMap, this.lightMap = e.lightMap, this.lightMapIntensity = e.lightMapIntensity, this.aoMap = e.aoMap, this.aoMapIntensity = e.aoMapIntensity, this.emissive.copy(e.emissive), this.emissiveMap = e.emissiveMap, this.emissiveIntensity = e.emissiveIntensity, this.bumpMap = e.bumpMap, this.bumpScale = e.bumpScale, this.normalMap = e.normalMap, this.normalMapType = e.normalMapType, this.normalScale.copy(e.normalScale), this.displacementMap = e.displacementMap, this.displacementScale = e.displacementScale, this.displacementBias = e.displacementBias, this.alphaMap = e.alphaMap, this.wireframe = e.wireframe, this.wireframeLinewidth = e.wireframeLinewidth, this.wireframeLinecap = e.wireframeLinecap, this.wireframeLinejoin = e.wireframeLinejoin, this.fog = e.fog, this;
 	}
 }, Ro = class extends ur {
 	constructor(e) {
-		super(), this.isMeshNormalMaterial = !0, this.type = "MeshNormalMaterial", this.bumpMap = null, this.bumpScale = 1, this.normalMap = null, this.normalMapType = 0, this.normalScale = new D(1, 1), this.displacementMap = null, this.displacementScale = 1, this.displacementBias = 0, this.wireframe = !1, this.wireframeLinewidth = 1, this.flatShading = !1, this.setValues(e);
+		super(), this.isMeshNormalMaterial = !0, this.type = "MeshNormalMaterial", this.bumpMap = null, this.bumpScale = 1, this.normalMap = null, this.normalMapType = 0, this.normalScale = new T(1, 1), this.displacementMap = null, this.displacementScale = 1, this.displacementBias = 0, this.wireframe = !1, this.wireframeLinewidth = 1, this.flatShading = !1, this.setValues(e);
 	}
 	copy(e) {
 		return super.copy(e), this.bumpMap = e.bumpMap, this.bumpScale = e.bumpScale, this.normalMap = e.normalMap, this.normalMapType = e.normalMapType, this.normalScale.copy(e.normalScale), this.displacementMap = e.displacementMap, this.displacementScale = e.displacementScale, this.displacementBias = e.displacementBias, this.wireframe = e.wireframe, this.wireframeLinewidth = e.wireframeLinewidth, this.flatShading = e.flatShading, this;
 	}
 }, zo = class extends ur {
 	constructor(e) {
-		super(), this.isMeshLambertMaterial = !0, this.type = "MeshLambertMaterial", this.color = new sr(16777215), this.map = null, this.lightMap = null, this.lightMapIntensity = 1, this.aoMap = null, this.aoMapIntensity = 1, this.emissive = new sr(0), this.emissiveIntensity = 1, this.emissiveMap = null, this.bumpMap = null, this.bumpScale = 1, this.normalMap = null, this.normalMapType = 0, this.normalScale = new D(1, 1), this.displacementMap = null, this.displacementScale = 1, this.displacementBias = 0, this.specularMap = null, this.alphaMap = null, this.envMap = null, this.envMapRotation = new Tn(), this.combine = 0, this.reflectivity = 1, this.refractionRatio = .98, this.wireframe = !1, this.wireframeLinewidth = 1, this.wireframeLinecap = "round", this.wireframeLinejoin = "round", this.flatShading = !1, this.fog = !0, this.setValues(e);
+		super(), this.isMeshLambertMaterial = !0, this.type = "MeshLambertMaterial", this.color = new sr(16777215), this.map = null, this.lightMap = null, this.lightMapIntensity = 1, this.aoMap = null, this.aoMapIntensity = 1, this.emissive = new sr(0), this.emissiveIntensity = 1, this.emissiveMap = null, this.bumpMap = null, this.bumpScale = 1, this.normalMap = null, this.normalMapType = 0, this.normalScale = new T(1, 1), this.displacementMap = null, this.displacementScale = 1, this.displacementBias = 0, this.specularMap = null, this.alphaMap = null, this.envMap = null, this.envMapRotation = new Tn(), this.combine = 0, this.reflectivity = 1, this.refractionRatio = .98, this.wireframe = !1, this.wireframeLinewidth = 1, this.wireframeLinecap = "round", this.wireframeLinejoin = "round", this.flatShading = !1, this.fog = !0, this.setValues(e);
 	}
 	copy(e) {
 		return super.copy(e), this.color.copy(e.color), this.map = e.map, this.lightMap = e.lightMap, this.lightMapIntensity = e.lightMapIntensity, this.aoMap = e.aoMap, this.aoMapIntensity = e.aoMapIntensity, this.emissive.copy(e.emissive), this.emissiveMap = e.emissiveMap, this.emissiveIntensity = e.emissiveIntensity, this.bumpMap = e.bumpMap, this.bumpScale = e.bumpScale, this.normalMap = e.normalMap, this.normalMapType = e.normalMapType, this.normalScale.copy(e.normalScale), this.displacementMap = e.displacementMap, this.displacementScale = e.displacementScale, this.displacementBias = e.displacementBias, this.specularMap = e.specularMap, this.alphaMap = e.alphaMap, this.envMap = e.envMap, this.envMapRotation.copy(e.envMapRotation), this.combine = e.combine, this.reflectivity = e.reflectivity, this.refractionRatio = e.refractionRatio, this.wireframe = e.wireframe, this.wireframeLinewidth = e.wireframeLinewidth, this.wireframeLinecap = e.wireframeLinecap, this.wireframeLinejoin = e.wireframeLinejoin, this.flatShading = e.flatShading, this.fog = e.fog, this;
 	}
 }, Bo = class extends ur {
 	constructor(e) {
-		super(), this.isMeshMatcapMaterial = !0, this.defines = { MATCAP: "" }, this.type = "MeshMatcapMaterial", this.color = new sr(16777215), this.matcap = null, this.map = null, this.bumpMap = null, this.bumpScale = 1, this.normalMap = null, this.normalMapType = 0, this.normalScale = new D(1, 1), this.displacementMap = null, this.displacementScale = 1, this.displacementBias = 0, this.alphaMap = null, this.flatShading = !1, this.fog = !0, this.setValues(e);
+		super(), this.isMeshMatcapMaterial = !0, this.defines = { MATCAP: "" }, this.type = "MeshMatcapMaterial", this.color = new sr(16777215), this.matcap = null, this.map = null, this.bumpMap = null, this.bumpScale = 1, this.normalMap = null, this.normalMapType = 0, this.normalScale = new T(1, 1), this.displacementMap = null, this.displacementScale = 1, this.displacementBias = 0, this.alphaMap = null, this.flatShading = !1, this.fog = !0, this.setValues(e);
 	}
 	copy(e) {
 		return super.copy(e), this.defines = { MATCAP: "" }, this.color.copy(e.color), this.matcap = e.matcap, this.map = e.map, this.bumpMap = e.bumpMap, this.bumpScale = e.bumpScale, this.normalMap = e.normalMap, this.normalMapType = e.normalMapType, this.normalScale.copy(e.normalScale), this.displacementMap = e.displacementMap, this.displacementScale = e.displacementScale, this.displacementBias = e.displacementBias, this.alphaMap = e.alphaMap, this.flatShading = e.flatShading, this.fog = e.fog, this;
@@ -6614,7 +6614,7 @@ var Qo = class extends Wo {
 	}
 	interpolate_(e, t, n, r) {
 		let i = this.resultBuffer, a = this.sampleValues, o = this.valueSize, s = (n - t) / (r - t), c = e * o;
-		for (let e = c + o; c !== e; c += 4) pt.slerpFlat(i, 0, a, c - o, a, c, s);
+		for (let e = c + o; c !== e; c += 4) E.slerpFlat(i, 0, a, c - o, a, c, s);
 		return i;
 	}
 }, $o = class extends Jo {
@@ -6657,9 +6657,9 @@ var ns = class extends Hn {
 	copy(e, t) {
 		return super.copy(e, t), this.groundColor.copy(e.groundColor), this;
 	}
-}, is = /*@__PURE__*/ new hn(), as = /*@__PURE__*/ new O(), os = /*@__PURE__*/ new O(), ss = class {
+}, is = /*@__PURE__*/ new hn(), as = /*@__PURE__*/ new D(), os = /*@__PURE__*/ new D(), ss = class {
 	constructor(e) {
-		this.camera = e, this.intensity = 1, this.bias = 0, this.normalBias = 0, this.radius = 1, this.blurSamples = 8, this.mapSize = new D(512, 512), this.mapType = o, this.map = null, this.mapPass = null, this.matrix = new hn(), this.autoUpdate = !0, this.needsUpdate = !1, this._frustum = new Ji(), this._frameExtents = new D(1, 1), this._viewportCount = 1, this._viewports = [new Lt(0, 0, 1, 1)];
+		this.camera = e, this.intensity = 1, this.bias = 0, this.normalBias = 0, this.radius = 1, this.blurSamples = 8, this.mapSize = new T(512, 512), this.mapType = o, this.map = null, this.mapPass = null, this.matrix = new hn(), this.autoUpdate = !0, this.needsUpdate = !1, this._frustum = new Ji(), this._frameExtents = new T(1, 1), this._viewportCount = 1, this._viewports = [new Lt(0, 0, 1, 1)];
 	}
 	getViewportCount() {
 		return this._viewportCount;
@@ -6717,9 +6717,9 @@ var ns = class extends Hn {
 	copy(e, t) {
 		return super.copy(e, t), this.distance = e.distance, this.angle = e.angle, this.penumbra = e.penumbra, this.decay = e.decay, this.target = e.target.clone(), this.shadow = e.shadow.clone(), this;
 	}
-}, us = /*@__PURE__*/ new hn(), ds = /*@__PURE__*/ new O(), fs = /*@__PURE__*/ new O(), ps = class extends ss {
+}, us = /*@__PURE__*/ new hn(), ds = /*@__PURE__*/ new D(), fs = /*@__PURE__*/ new D(), ps = class extends ss {
 	constructor() {
-		super(new ti(90, 1, .5, 500)), this.isPointLightShadow = !0, this._frameExtents = new D(4, 2), this._viewportCount = 6, this._viewports = [
+		super(new ti(90, 1, .5, 500)), this.isPointLightShadow = !0, this._frameExtents = new T(4, 2), this._viewportCount = 6, this._viewports = [
 			new Lt(2, 1, 1, 1),
 			new Lt(0, 1, 1, 1),
 			new Lt(3, 1, 1, 1),
@@ -6727,19 +6727,19 @@ var ns = class extends Hn {
 			new Lt(3, 0, 1, 1),
 			new Lt(1, 0, 1, 1)
 		], this._cubeDirections = [
-			new O(1, 0, 0),
-			new O(-1, 0, 0),
-			new O(0, 0, 1),
-			new O(0, 0, -1),
-			new O(0, 1, 0),
-			new O(0, -1, 0)
+			new D(1, 0, 0),
+			new D(-1, 0, 0),
+			new D(0, 0, 1),
+			new D(0, 0, -1),
+			new D(0, 1, 0),
+			new D(0, -1, 0)
 		], this._cubeUps = [
-			new O(0, 1, 0),
-			new O(0, 1, 0),
-			new O(0, 1, 0),
-			new O(0, 1, 0),
-			new O(0, 0, 1),
-			new O(0, 0, -1)
+			new D(0, 1, 0),
+			new D(0, 1, 0),
+			new D(0, 1, 0),
+			new D(0, 1, 0),
+			new D(0, 0, 1),
+			new D(0, 0, -1)
 		];
 	}
 	updateMatrices(e, t = 0) {
@@ -6833,7 +6833,7 @@ var ns = class extends Hn {
 }, bs = class {
 	constructor() {
 		this.isSphericalHarmonics3 = !0, this.coefficients = [];
-		for (let e = 0; e < 9; e++) this.coefficients.push(new O());
+		for (let e = 0; e < 9; e++) this.coefficients.push(new D());
 	}
 	set(e) {
 		for (let t = 0; t < 9; t++) this.coefficients[t].copy(e[t]);
@@ -7566,7 +7566,7 @@ function sc(e, ...t) {
 		t[0],
 		t[0],
 		t[0]
-	])), e === "color" ? new sr(...t) : n === "vec2" ? new D(...t) : n === "vec3" ? new O(...t) : n === "vec4" ? new Lt(...t) : n === "mat2" ? new Vs(...t) : n === "mat3" ? new gt(...t) : n === "mat4" ? new hn(...t) : e === "bool" ? t[0] || !1 : e === "float" || e === "int" || e === "uint" ? t[0] || 0 : e === "string" ? t[0] || "" : e === "ArrayBuffer" ? uc(t[0]) : null;
+	])), e === "color" ? new sr(...t) : n === "vec2" ? new T(...t) : n === "vec3" ? new D(...t) : n === "vec4" ? new Lt(...t) : n === "mat2" ? new Vs(...t) : n === "mat3" ? new gt(...t) : n === "mat4" ? new hn(...t) : e === "bool" ? t[0] || !1 : e === "float" || e === "int" || e === "uint" ? t[0] || 0 : e === "string" ? t[0] || "" : e === "ArrayBuffer" ? uc(t[0]) : null;
 }
 function cc(e) {
 	let t = ec.get(e);
@@ -7619,7 +7619,7 @@ var dc = {
 		return "Node";
 	}
 	constructor(e = null) {
-		super(), this.nodeType = e, this.updateType = fc.NONE, this.updateBeforeType = fc.NONE, this.updateAfterType = fc.NONE, this.uuid = ft.generateUUID(), this.version = 0, this.global = !1, this.parents = !1, this.isNode = !0, this._cacheKey = null, this._cacheKeyVersion = 0, Object.defineProperty(this, "id", { value: bc++ });
+		super(), this.nodeType = e, this.updateType = fc.NONE, this.updateBeforeType = fc.NONE, this.updateAfterType = fc.NONE, this.uuid = mt.generateUUID(), this.version = 0, this.global = !1, this.parents = !1, this.isNode = !0, this._cacheKey = null, this._cacheKeyVersion = 0, Object.defineProperty(this, "id", { value: bc++ });
 	}
 	set needsUpdate(e) {
 		e === !0 && this.version++;
@@ -9492,7 +9492,7 @@ var Sp = class extends j {
 	}
 	setup() {
 		let t = this.scope, n = null;
-		return n = t === e.SIZE ? Ou(Vp ||= new D()) : t === e.VIEWPORT ? Ou(Hp ||= new Lt()) : t === e.DPR ? Ou(1) : B(qp.div(Kp)), this._output = n, n;
+		return n = t === e.SIZE ? Ou(Vp ||= new T()) : t === e.VIEWPORT ? Ou(Hp ||= new Lt()) : t === e.DPR ? Ou(1) : B(qp.div(Kp)), this._output = n, n;
 	}
 	generate(t) {
 		if (this.scope === e.COORDINATE) {
@@ -9551,12 +9551,12 @@ var Wp = /*@__PURE__*/ P(Up, Up.DPR), Gp = /*@__PURE__*/ P(Up, Up.UV), Kp = /*@_
 	let t;
 	if (e.isArrayCamera && e.cameras.length > 0) {
 		let n = [];
-		for (let t = 0, r = e.cameras.length; t < r; t++) n.push(new O());
+		for (let t = 0, r = e.cameras.length; t < r; t++) n.push(new D());
 		t = zp(n).setGroup(H).setName("cameraPositions").onRenderUpdate(({ camera: e }, t) => {
 			let n = e.cameras, r = t.array;
 			for (let e = 0, t = n.length; e < t; e++) r[e].setFromMatrixPosition(n[e].matrixWorld);
 		}).element(e.isMultiViewCamera ? Bp("gl_ViewID_OVR") : $p).toConst("cameraPosition");
-	} else t = Ou(new O()).setName("cameraPosition").setGroup(H).onRenderUpdate(({ camera: e }, t) => t.value.setFromMatrixPosition(e.matrixWorld));
+	} else t = Ou(new D()).setName("cameraPosition").setGroup(H).onRenderUpdate(({ camera: e }, t) => t.value.setFromMatrixPosition(e.matrixWorld));
 	return t;
 }).once()(), cm = /*@__PURE__*/ I(({ camera: e }) => {
 	let t;
@@ -9582,12 +9582,12 @@ var Wp = /*@__PURE__*/ P(Up, Up.DPR), Gp = /*@__PURE__*/ P(Up, Up.UV), Kp = /*@_
 	update(t) {
 		let n = this.object3d, r = this.uniformNode, i = this.scope;
 		if (i === e.WORLD_MATRIX) r.value = n.matrixWorld;
-		else if (i === e.POSITION) r.value = r.value || new O(), r.value.setFromMatrixPosition(n.matrixWorld);
-		else if (i === e.SCALE) r.value = r.value || new O(), r.value.setFromMatrixScale(n.matrixWorld);
-		else if (i === e.DIRECTION) r.value = r.value || new O(), n.getWorldDirection(r.value);
+		else if (i === e.POSITION) r.value = r.value || new D(), r.value.setFromMatrixPosition(n.matrixWorld);
+		else if (i === e.SCALE) r.value = r.value || new D(), r.value.setFromMatrixScale(n.matrixWorld);
+		else if (i === e.DIRECTION) r.value = r.value || new D(), n.getWorldDirection(r.value);
 		else if (i === e.VIEW_POSITION) {
 			let e = t.camera;
-			r.value = r.value || new O(), r.value.setFromMatrixPosition(n.matrixWorld), r.value.applyMatrix4(e.matrixWorldInverse);
+			r.value = r.value || new D(), r.value.setFromMatrixPosition(n.matrixWorld), r.value.applyMatrix4(e.matrixWorldInverse);
 		} else if (i === e.RADIUS) {
 			let e = t.object.geometry;
 			e.boundingSphere === null && e.computeBoundingSphere(), lm.copy(e.boundingSphere).applyMatrix4(n.matrixWorld), r.value = lm.radius;
@@ -9896,7 +9896,7 @@ var dm = /*@__PURE__*/ gl(um, um.DIRECTION).setParameterLength(1), fm = /*@__PUR
 	}
 };
 W.ALPHA_TEST = "alphaTest", W.COLOR = "color", W.OPACITY = "opacity", W.SHININESS = "shininess", W.SPECULAR = "specular", W.SPECULAR_STRENGTH = "specularStrength", W.SPECULAR_INTENSITY = "specularIntensity", W.SPECULAR_COLOR = "specularColor", W.REFLECTIVITY = "reflectivity", W.ROUGHNESS = "roughness", W.METALNESS = "metalness", W.NORMAL = "normal", W.CLEARCOAT = "clearcoat", W.CLEARCOAT_ROUGHNESS = "clearcoatRoughness", W.CLEARCOAT_NORMAL = "clearcoatNormal", W.EMISSIVE = "emissive", W.ROTATION = "rotation", W.SHEEN = "sheen", W.SHEEN_ROUGHNESS = "sheenRoughness", W.ANISOTROPY = "anisotropy", W.IRIDESCENCE = "iridescence", W.IRIDESCENCE_IOR = "iridescenceIOR", W.IRIDESCENCE_THICKNESS = "iridescenceThickness", W.IOR = "ior", W.TRANSMISSION = "transmission", W.THICKNESS = "thickness", W.ATTENUATION_DISTANCE = "attenuationDistance", W.ATTENUATION_COLOR = "attenuationColor", W.LINE_SCALE = "scale", W.LINE_DASH_SIZE = "dashSize", W.LINE_GAP_SIZE = "gapSize", W.LINE_WIDTH = "linewidth", W.LINE_DASH_OFFSET = "dashOffset", W.POINT_SIZE = "size", W.DISPERSION = "dispersion", W.LIGHT_MAP = "light", W.AO = "ao";
-var Xh = /*@__PURE__*/ P(W, W.ALPHA_TEST), Zh = /*@__PURE__*/ P(W, W.COLOR), Qh = /*@__PURE__*/ P(W, W.SHININESS), $h = /*@__PURE__*/ P(W, W.EMISSIVE), eg = /*@__PURE__*/ P(W, W.OPACITY), tg = /*@__PURE__*/ P(W, W.SPECULAR), ng = /*@__PURE__*/ P(W, W.SPECULAR_INTENSITY), rg = /*@__PURE__*/ P(W, W.SPECULAR_COLOR), ig = /*@__PURE__*/ P(W, W.SPECULAR_STRENGTH), ag = /*@__PURE__*/ P(W, W.REFLECTIVITY), og = /*@__PURE__*/ P(W, W.ROUGHNESS), sg = /*@__PURE__*/ P(W, W.METALNESS), cg = /*@__PURE__*/ P(W, W.NORMAL), lg = /*@__PURE__*/ P(W, W.CLEARCOAT), ug = /*@__PURE__*/ P(W, W.CLEARCOAT_ROUGHNESS), dg = /*@__PURE__*/ P(W, W.CLEARCOAT_NORMAL), fg = /*@__PURE__*/ P(W, W.ROTATION), pg = /*@__PURE__*/ P(W, W.SHEEN), mg = /*@__PURE__*/ P(W, W.SHEEN_ROUGHNESS), hg = /*@__PURE__*/ P(W, W.ANISOTROPY), gg = /*@__PURE__*/ P(W, W.IRIDESCENCE), _g = /*@__PURE__*/ P(W, W.IRIDESCENCE_IOR), vg = /*@__PURE__*/ P(W, W.IRIDESCENCE_THICKNESS), yg = /*@__PURE__*/ P(W, W.TRANSMISSION), bg = /*@__PURE__*/ P(W, W.THICKNESS), xg = /*@__PURE__*/ P(W, W.IOR), Sg = /*@__PURE__*/ P(W, W.ATTENUATION_DISTANCE), Cg = /*@__PURE__*/ P(W, W.ATTENUATION_COLOR), wg = /*@__PURE__*/ P(W, W.LINE_SCALE), Tg = /*@__PURE__*/ P(W, W.LINE_DASH_SIZE), Eg = /*@__PURE__*/ P(W, W.LINE_GAP_SIZE), Dg = /*@__PURE__*/ P(W, W.LINE_WIDTH), Og = /*@__PURE__*/ P(W, W.LINE_DASH_OFFSET), kg = /*@__PURE__*/ P(W, W.POINT_SIZE), Ag = /*@__PURE__*/ P(W, W.DISPERSION), jg = /*@__PURE__*/ P(W, W.LIGHT_MAP), Mg = /*@__PURE__*/ P(W, W.AO), Ng = /*@__PURE__*/ Ou(new D()).onReference(function(e) {
+var Xh = /*@__PURE__*/ P(W, W.ALPHA_TEST), Zh = /*@__PURE__*/ P(W, W.COLOR), Qh = /*@__PURE__*/ P(W, W.SHININESS), $h = /*@__PURE__*/ P(W, W.EMISSIVE), eg = /*@__PURE__*/ P(W, W.OPACITY), tg = /*@__PURE__*/ P(W, W.SPECULAR), ng = /*@__PURE__*/ P(W, W.SPECULAR_INTENSITY), rg = /*@__PURE__*/ P(W, W.SPECULAR_COLOR), ig = /*@__PURE__*/ P(W, W.SPECULAR_STRENGTH), ag = /*@__PURE__*/ P(W, W.REFLECTIVITY), og = /*@__PURE__*/ P(W, W.ROUGHNESS), sg = /*@__PURE__*/ P(W, W.METALNESS), cg = /*@__PURE__*/ P(W, W.NORMAL), lg = /*@__PURE__*/ P(W, W.CLEARCOAT), ug = /*@__PURE__*/ P(W, W.CLEARCOAT_ROUGHNESS), dg = /*@__PURE__*/ P(W, W.CLEARCOAT_NORMAL), fg = /*@__PURE__*/ P(W, W.ROTATION), pg = /*@__PURE__*/ P(W, W.SHEEN), mg = /*@__PURE__*/ P(W, W.SHEEN_ROUGHNESS), hg = /*@__PURE__*/ P(W, W.ANISOTROPY), gg = /*@__PURE__*/ P(W, W.IRIDESCENCE), _g = /*@__PURE__*/ P(W, W.IRIDESCENCE_IOR), vg = /*@__PURE__*/ P(W, W.IRIDESCENCE_THICKNESS), yg = /*@__PURE__*/ P(W, W.TRANSMISSION), bg = /*@__PURE__*/ P(W, W.THICKNESS), xg = /*@__PURE__*/ P(W, W.IOR), Sg = /*@__PURE__*/ P(W, W.ATTENUATION_DISTANCE), Cg = /*@__PURE__*/ P(W, W.ATTENUATION_COLOR), wg = /*@__PURE__*/ P(W, W.LINE_SCALE), Tg = /*@__PURE__*/ P(W, W.LINE_DASH_SIZE), Eg = /*@__PURE__*/ P(W, W.LINE_GAP_SIZE), Dg = /*@__PURE__*/ P(W, W.LINE_WIDTH), Og = /*@__PURE__*/ P(W, W.LINE_DASH_OFFSET), kg = /*@__PURE__*/ P(W, W.POINT_SIZE), Ag = /*@__PURE__*/ P(W, W.DISPERSION), jg = /*@__PURE__*/ P(W, W.LIGHT_MAP), Mg = /*@__PURE__*/ P(W, W.AO), Ng = /*@__PURE__*/ Ou(new T()).onReference(function(e) {
 	return e.material;
 }).onRenderUpdate(function({ material: e }) {
 	this.value.set(e.anisotropy * Math.cos(e.anisotropyRotation), e.anisotropy * Math.sin(e.anisotropyRotation));
@@ -10220,7 +10220,7 @@ function s_(e) {
 			count: a,
 			texture: h,
 			stride: l,
-			size: new D(u, d)
+			size: new T(u, d)
 		}, i_.set(e, o);
 		function _() {
 			h.dispose(), i_.delete(e), e.removeEventListener("dispose", _);
@@ -10319,7 +10319,7 @@ var c_ = /*@__PURE__*/ gl(class extends j {
 	setup(e) {
 		e.context.irradiance.addAssign(this.node);
 	}
-}, p_ = /*@__PURE__*/ new D(), m_ = class extends Op {
+}, p_ = /*@__PURE__*/ new T(), m_ = class extends Op {
 	static get type() {
 		return "ViewportTextureNode";
 	}
@@ -11710,17 +11710,17 @@ var hv = /*@__PURE__*/ gl(dv).setParameterLength(1), gv = class extends l_ {
 	.526,
 	.582
 ], Ky = 20, qy = /*@__PURE__*/ new hs(-1, 1, 1, -1, 0, 1), Jy = /*@__PURE__*/ new ti(90, 1), Yy = /*@__PURE__*/ new sr(), Xy = null, Zy = 0, Qy = 0, $y = (1 + Math.sqrt(5)) / 2, eb = 1 / $y, tb = [
-	/*@__PURE__*/ new O(-$y, eb, 0),
-	/*@__PURE__*/ new O($y, eb, 0),
-	/*@__PURE__*/ new O(-eb, 0, $y),
-	/*@__PURE__*/ new O(eb, 0, $y),
-	/*@__PURE__*/ new O(0, $y, -eb),
-	/*@__PURE__*/ new O(0, $y, eb),
-	/*@__PURE__*/ new O(-1, 1, -1),
-	/*@__PURE__*/ new O(1, 1, -1),
-	/*@__PURE__*/ new O(-1, 1, 1),
-	/*@__PURE__*/ new O(1, 1, 1)
-], nb = /*@__PURE__*/ new O(), rb = /* @__PURE__ */ new WeakMap(), ib = [
+	/*@__PURE__*/ new D(-$y, eb, 0),
+	/*@__PURE__*/ new D($y, eb, 0),
+	/*@__PURE__*/ new D(-eb, 0, $y),
+	/*@__PURE__*/ new D(eb, 0, $y),
+	/*@__PURE__*/ new D(0, $y, -eb),
+	/*@__PURE__*/ new D(0, $y, eb),
+	/*@__PURE__*/ new D(-1, 1, -1),
+	/*@__PURE__*/ new D(1, 1, -1),
+	/*@__PURE__*/ new D(-1, 1, 1),
+	/*@__PURE__*/ new D(1, 1, 1)
+], nb = /*@__PURE__*/ new D(), rb = /* @__PURE__ */ new WeakMap(), ib = [
 	3,
 	1,
 	5,
@@ -11976,7 +11976,7 @@ function db(e) {
 	return t.depthTest = !1, t.depthWrite = !1, t.blending = 0, t.name = `PMREM_${e}`, t;
 }
 function fb(e, t, n) {
-	let r = zp(Array(Ky).fill(0)), i = Ou(new O(0, 1, 0)), a = Ou(0), o = L(Ky), s = Ou(0), c = {
+	let r = zp(Array(Ky).fill(0)), i = Ou(new D(0, 1, 0)), a = Ou(0), o = L(Ky), s = Ou(0), c = {
 		n: o,
 		latitudinal: s,
 		weights: r,
@@ -12292,7 +12292,7 @@ var Sb = /*@__PURE__*/ gl(yb).setParameterLength(1, 3), Cb = /* @__PURE__ */ new
 	set sizeAttenuation(e) {
 		this._useSizeAttenuation !== e && (this._useSizeAttenuation = e, this.needsUpdate = !0);
 	}
-}, Vb = /*@__PURE__*/ new $i(), Hb = /*@__PURE__*/ new D(), Ub = class extends Bb {
+}, Vb = /*@__PURE__*/ new $i(), Hb = /*@__PURE__*/ new T(), Ub = class extends Bb {
 	static get type() {
 		return "PointsNodeMaterial";
 	}
@@ -12964,7 +12964,7 @@ var Dx = [], Ox = /*@__PURE__*/ new di(), kx = /*@__PURE__*/ new Zr(), Ax = clas
 	dispose() {
 		this.chainMaps = {};
 	}
-}, jx = /*@__PURE__*/ new O(), Mx = class extends tx {
+}, jx = /*@__PURE__*/ new D(), Mx = class extends tx {
 	constructor(e, t, n) {
 		super(), this.renderer = e, this.backend = t, this.info = n;
 	}
@@ -13387,7 +13387,7 @@ var Wx = /*@__PURE__*/ gl(class extends Vx {
 	o = o.div(o.dot(V(1)));
 	let s = i.yz.mul(r), c = i.zx.mul(r), l = i.xy.mul(r), u = e.value, d = t === null ? u : t.value, f = n === null ? u : n.value;
 	return Iu(Ap(u, s).mul(o.x), Ap(d, c).mul(o.y), Ap(f, l).mul(o.z));
-}), bS = (...e) => yS(...e), xS = new Wi(), SS = new O(), CS = new O(), wS = new O(), TS = new hn(), ES = new O(0, 0, -1), DS = new Lt(), OS = new O(), kS = new O(), AS = new Lt(), jS = new D(), MS = new Rt(), NS = Gp.flipX();
+}), bS = (...e) => yS(...e), xS = new Wi(), SS = new D(), CS = new D(), wS = new D(), TS = new hn(), ES = new D(0, 0, -1), DS = new Lt(), OS = new D(), kS = new D(), AS = new Lt(), jS = new T(), MS = new Rt(), NS = Gp.flipX();
 MS.depthTexture = new na(1, 1);
 var PS = !1, FS = class e extends Op {
 	static get type() {
@@ -13518,7 +13518,7 @@ var PS = !1, FS = class e extends Op {
 	render(e) {
 		e.render(this, RS);
 	}
-}, VS = /*@__PURE__*/ new D(), HS = class extends Op {
+}, VS = /*@__PURE__*/ new T(), HS = class extends Op {
 	static get type() {
 		return "RTTNode";
 	}
@@ -13770,7 +13770,7 @@ var xC = /*@__PURE__*/ P(vC), SC = /*@__PURE__*/ I(([e]) => EC(e.rgb)), CC = /*@
 }), TC = /*@__PURE__*/ I(([e, t = L(1)]) => {
 	let n = V(.57735, .57735, .57735), r = t.cos();
 	return V(e.rgb.mul(r).add(n.cross(e.rgb).mul(t.sin()).add(n.mul($d(n, e.rgb).mul(r.oneMinus())))));
-}), EC = (e, t = V(Et.getLuminanceCoefficients(new O()))) => $d(e, t), DC = /*@__PURE__*/ I(([e, t = V(1), n = V(0), r = V(1), i = L(1), a = V(Et.getLuminanceCoefficients(new O(), Pe))]) => {
+}), EC = (e, t = V(Et.getLuminanceCoefficients(new D()))) => $d(e, t), DC = /*@__PURE__*/ I(([e, t = V(1), n = V(0), r = V(1), i = L(1), a = V(Et.getLuminanceCoefficients(new D(), Pe))]) => {
 	let o = e.rgb.dot(V(a)), s = Jd(e.rgb.mul(t).add(n), 0).toVar(), c = s.pow(r).toVar();
 	return xl(s.r.greaterThan(0), () => {
 		s.r.assign(c.r);
@@ -13790,7 +13790,7 @@ var xC = /*@__PURE__*/ P(vC), SC = /*@__PURE__*/ I(([e]) => EC(e.rgb)), CC = /*@
 		let { sourceNode: e, stepsNode: t } = this;
 		return e.mul(t).floor().div(t);
 	}
-}).setParameterLength(2), kC = /*@__PURE__*/ new D(), AC = class extends Op {
+}).setParameterLength(2), kC = /*@__PURE__*/ new T(), AC = class extends Op {
 	static get type() {
 		return "PassTextureNode";
 	}
@@ -14339,7 +14339,7 @@ var mw = null, hw = null, gw = /*@__PURE__*/ gl(class extends j {
 			let s = 4 * t.count, c = new Float32Array(s);
 			for (let e = 0; e < s; e++) {
 				let t = e % 4, n = mw.getComponent(t), r = hw.getComponent(t);
-				c[e] = ft.lerp(n, r, Math.random());
+				c[e] = mt.lerp(n, r, Math.random());
 			}
 			let l = this.getNodeType(e);
 			if (t.count <= 4096) n = Ip(c, "vec4", t.count).element(Lg).convert(l);
@@ -14498,16 +14498,16 @@ function _T(e, t = Nm) {
 }
 function vT(e) {
 	let t = hT(e);
-	return t.position ||= Ou(new O()).setGroup(H).onRenderUpdate((t, n) => n.value.setFromMatrixPosition(e.matrixWorld));
+	return t.position ||= Ou(new D()).setGroup(H).onRenderUpdate((t, n) => n.value.setFromMatrixPosition(e.matrixWorld));
 }
 function yT(e) {
 	let t = hT(e);
-	return t.targetPosition ||= Ou(new O()).setGroup(H).onRenderUpdate((t, n) => n.value.setFromMatrixPosition(e.target.matrixWorld));
+	return t.targetPosition ||= Ou(new D()).setGroup(H).onRenderUpdate((t, n) => n.value.setFromMatrixPosition(e.target.matrixWorld));
 }
 function bT(e) {
 	let t = hT(e);
-	return t.viewPosition ||= Ou(new O()).setGroup(H).onRenderUpdate(({ camera: t }, n) => {
-		n.value = n.value || new O(), n.value.setFromMatrixPosition(e.matrixWorld), n.value.applyMatrix4(t.matrixWorldInverse);
+	return t.viewPosition ||= Ou(new D()).setGroup(H).onRenderUpdate(({ camera: t }, n) => {
+		n.value = n.value || new D(), n.value.setFromMatrixPosition(e.matrixWorld), n.value.applyMatrix4(t.matrixWorldInverse);
 	});
 }
 var xT = (e) => im.transformDirection(vT(e).sub(yT(e))), ST = (e) => e.sort((e, t) => e.id - t.id), CT = (e, t) => {
@@ -14889,7 +14889,7 @@ var zT = /*#__PURE__*/ Object.freeze({
 			shadow: r
 		}));
 	}), u;
-}), lE = /*@__PURE__*/ new Lt(), uE = /*@__PURE__*/ new D(), dE = /*@__PURE__*/ new D(), fE = class extends nE {
+}), lE = /*@__PURE__*/ new Lt(), uE = /*@__PURE__*/ new T(), dE = /*@__PURE__*/ new T(), fE = class extends nE {
 	static get type() {
 		return "PointShadowNode";
 	}
@@ -17072,11 +17072,11 @@ var zT = /*#__PURE__*/ Object.freeze({
 		super(e, t), this.isNumberUniform = !0, this.boundary = 4, this.itemSize = 1;
 	}
 }, uO = class extends cO {
-	constructor(e, t = new D()) {
+	constructor(e, t = new T()) {
 		super(e, t), this.isVector2Uniform = !0, this.boundary = 8, this.itemSize = 2;
 	}
 }, dO = class extends cO {
-	constructor(e, t = new O()) {
+	constructor(e, t = new D()) {
 		super(e, t), this.isVector3Uniform = !0, this.boundary = 16, this.itemSize = 3;
 	}
 }, fO = class extends cO {
@@ -17380,7 +17380,7 @@ var zT = /*#__PURE__*/ Object.freeze({
 		return e + "( " + r.join(", ") + " )";
 	}
 	generateConst(e, t = null) {
-		if (t === null && (e === "float" || e === "int" || e === "uint" ? t = 0 : e === "bool" ? t = !1 : e === "color" ? t = new sr() : e === "vec2" ? t = new D() : e === "vec3" ? t = new O() : e === "vec4" && (t = new Lt())), e === "float") return DO(t);
+		if (t === null && (e === "float" || e === "int" || e === "uint" ? t = 0 : e === "bool" ? t = !1 : e === "color" ? t = new sr() : e === "vec2" ? t = new T() : e === "vec3" ? t = new D() : e === "vec4" && (t = new Lt())), e === "float") return DO(t);
 		if (e === "int") return `${Math.round(t)}`;
 		if (e === "uint") return t >= 0 ? `${Math.round(t)}u` : "0u";
 		if (e === "bool") return t ? "true" : "false";
@@ -17822,7 +17822,7 @@ var jO = class extends mE {
 		return "RectAreaLightNode";
 	}
 	constructor(e = null) {
-		super(e), this.halfHeight = Ou(new O()).setGroup(H), this.halfWidth = Ou(new O()).setGroup(H), this.updateType = fc.RENDER;
+		super(e), this.halfHeight = Ou(new D()).setGroup(H), this.halfWidth = Ou(new D()).setGroup(H), this.updateType = fc.RENDER;
 	}
 	update(e) {
 		super.update(e);
@@ -17938,7 +17938,7 @@ var jO = class extends mE {
 	constructor(e = null) {
 		super(e);
 		let t = [];
-		for (let e = 0; e < 9; e++) t.push(new O());
+		for (let e = 0; e < 9; e++) t.push(new D());
 		this.lightProbe = zp(t);
 	}
 	update(e) {
@@ -18292,9 +18292,9 @@ var GO = /^\s*(highp|mediump|lowp)?\s*([a-z_0-9]+)\s*([a-z_0-9]+)?\s*\(([\s\S]*?
 	copy(e) {
 		return super.copy(e), this._hasExternalTextures = e._hasExternalTextures, this._autoAllocateDepthBuffer = e._autoAllocateDepthBuffer, this._isOpaqueFramebuffer = e._isOpaqueFramebuffer, this;
 	}
-}, dk = /*@__PURE__*/ new O(), fk = /*@__PURE__*/ new O(), pk = class extends Ve {
+}, dk = /*@__PURE__*/ new D(), fk = /*@__PURE__*/ new D(), pk = class extends Ve {
 	constructor(e, t = !1) {
-		super(), this.enabled = !1, this.isPresenting = !1, this.cameraAutoUpdate = !0, this._renderer = e, this._cameraL = new ti(), this._cameraL.viewport = new Lt(), this._cameraR = new ti(), this._cameraR.viewport = new Lt(), this._cameras = [this._cameraL, this._cameraR], this._cameraXR = new Ss(), this._currentDepthNear = null, this._currentDepthFar = null, this._controllers = [], this._controllerInputSources = [], this._xrRenderTarget = null, this._layers = [], this._sessionUsesLayers = !1, this._supportsGlBinding = typeof XRWebGLBinding < "u", this._frameBufferTargets = null, this._createXRLayer = bk.bind(this), this._gl = null, this._currentAnimationContext = null, this._currentAnimationLoop = null, this._currentPixelRatio = null, this._currentSize = new D(), this._onSessionEvent = _k.bind(this), this._onSessionEnd = vk.bind(this), this._onInputSourcesChange = yk.bind(this), this._onAnimationFrame = xk.bind(this), this._referenceSpace = null, this._referenceSpaceType = "local-floor", this._customReferenceSpace = null, this._framebufferScaleFactor = 1, this._foveation = 1, this._session = null, this._glBaseLayer = null, this._glBinding = null, this._glProjLayer = null, this._xrFrame = null, this._supportsLayers = this._supportsGlBinding && "createProjectionLayer" in XRWebGLBinding.prototype, this._useMultiviewIfPossible = t, this._useMultiview = !1;
+		super(), this.enabled = !1, this.isPresenting = !1, this.cameraAutoUpdate = !0, this._renderer = e, this._cameraL = new ti(), this._cameraL.viewport = new Lt(), this._cameraR = new ti(), this._cameraR.viewport = new Lt(), this._cameras = [this._cameraL, this._cameraR], this._cameraXR = new Ss(), this._currentDepthNear = null, this._currentDepthFar = null, this._controllers = [], this._controllerInputSources = [], this._xrRenderTarget = null, this._layers = [], this._sessionUsesLayers = !1, this._supportsGlBinding = typeof XRWebGLBinding < "u", this._frameBufferTargets = null, this._createXRLayer = bk.bind(this), this._gl = null, this._currentAnimationContext = null, this._currentAnimationLoop = null, this._currentPixelRatio = null, this._currentSize = new T(), this._onSessionEvent = _k.bind(this), this._onSessionEnd = vk.bind(this), this._onInputSourcesChange = yk.bind(this), this._onAnimationFrame = xk.bind(this), this._referenceSpace = null, this._referenceSpaceType = "local-floor", this._customReferenceSpace = null, this._framebufferScaleFactor = 1, this._foveation = 1, this._session = null, this._glBaseLayer = null, this._glBinding = null, this._glProjLayer = null, this._xrFrame = null, this._supportsLayers = this._supportsGlBinding && "createProjectionLayer" in XRWebGLBinding.prototype, this._useMultiviewIfPossible = t, this._useMultiview = !1;
 	}
 	getController(e) {
 		return this._getController(e).getTargetRaySpace();
@@ -18426,9 +18426,9 @@ var GO = /^\s*(highp|mediump|lowp)?\s*([a-z_0-9]+)\s*([a-z_0-9]+)?\s*\(([\s\S]*?
 		return h;
 	}
 	renderLayers() {
-		let e = new O(), t = new pt(), n = this._renderer, r = this.isPresenting, i = n.getOutputRenderTarget(), a = n._frameBufferTarget;
+		let e = new D(), t = new E(), n = this._renderer, r = this.isPresenting, i = n.getOutputRenderTarget(), a = n._frameBufferTarget;
 		this.isPresenting = !1;
-		let o = new D();
+		let o = new T();
 		n.getSize(o);
 		let s = n._quad;
 		for (let r of this._layers) if (r.renderTarget.isXRRenderTarget = this._session !== null, r.renderTarget._hasExternalTextures = r.renderTarget.isXRRenderTarget, r.renderTarget.isXRRenderTarget && this._sessionUsesLayers) {
@@ -18636,7 +18636,7 @@ function xk(e, t) {
 		data: t
 	}), this._xrFrame = null;
 }
-var Sk = /*@__PURE__*/ new di(), Ck = /*@__PURE__*/ new D(), wk = /*@__PURE__*/ new Lt(), Tk = /*@__PURE__*/ new Ji(), Ek = /*@__PURE__*/ new Zi(), Dk = /*@__PURE__*/ new hn(), Ok = /*@__PURE__*/ new Lt(), kk = class {
+var Sk = /*@__PURE__*/ new di(), Ck = /*@__PURE__*/ new T(), wk = /*@__PURE__*/ new Lt(), Tk = /*@__PURE__*/ new Ji(), Ek = /*@__PURE__*/ new Zi(), Dk = /*@__PURE__*/ new hn(), Ok = /*@__PURE__*/ new Lt(), kk = class {
 	constructor(e, t = {}) {
 		this.isRenderer = !0;
 		let { logarithmicDepthBuffer: n = !1, alpha: r = !0, depth: i = !0, stencil: a = !1, antialias: o = !1, samples: s = 0, getFallback: c = null, colorBufferType: l = p, multiview: u = !1 } = t;
@@ -19770,7 +19770,7 @@ void main() {
 	hasFeature() {}
 	getMaxAnisotropy() {}
 	getDrawingBufferSize() {
-		return eA ||= new D(), this.renderer.getDrawingBufferSize(eA);
+		return eA ||= new T(), this.renderer.getDrawingBufferSize(eA);
 	}
 	setScissorTest() {}
 	getClearColor() {
@@ -24719,12 +24719,12 @@ var AM = (e, t, n, r, i, a, o, s = 1) => {
 	clearcoat: 1,
 	emissive: 16760174,
 	emissiveIntensity: .05
-})), Y = (e = 0, t = 0, n = 0, r = 0, i = 0, a = 0, o = 1, s = o, c = o) => new hn().compose(new O(e, t, n), new pt().setFromEuler(new Tn(r, i, a, "YXZ")), new O(o, s, c));
+})), Y = (e = 0, t = 0, n = 0, r = 0, i = 0, a = 0, o = 1, s = o, c = o) => new hn().compose(new D(e, t, n), new E().setFromEuler(new Tn(r, i, a, "YXZ")), new D(o, s, c));
 function IM(e, t, n = 32, r = 6, i = !1) {
-	return new Mo(new ha(e.map(([e, t, n]) => new O(e, t, n)), i, "centripetal"), n, t, r, i);
+	return new Mo(new ha(e.map(([e, t, n]) => new D(e, t, n)), i, "centripetal"), n, t, r, i);
 }
 function LM(e, t = 20) {
-	return new To(e.map(([e, t]) => new D(Math.max(1e-4, e), t)), t);
+	return new To(e.map(([e, t]) => new T(Math.max(1e-4, e), t)), t);
 }
 function RM(e, t) {
 	let n = e.attributes.position, r = e.attributes.normal, i = new Float32Array(n.count * 2);
@@ -24822,21 +24822,26 @@ var X = {
 	[28.5, 16.5],
 	[36, 20],
 	[43, 21.5]
-], eN = 46.5, tN = [
+], eN = 46.5, tN = {
+	x: eN,
+	z0: 209.5,
+	z1: 224,
+	w: 2.2
+}, nN = [
 	[0, -.8],
 	[0, 1.9],
 	[6.5, 2],
 	[11.5, 2.7],
 	[16.6, 2.4]
-], nN = {
+], rN = {
 	x: -9.8,
 	z: .8,
 	r: 2.9
-}, rN = [
+}, iN = [
 	[0, 1],
 	[-4, 1.1],
 	[-7.4, .9]
-], iN = (() => {
+], aN = (() => {
 	let e = [
 		-5.7,
 		-3.8,
@@ -24856,7 +24861,7 @@ var X = {
 		t,
 		t + 1.8
 	]));
-})(), aN = [[0, 1.9], [0, 13.6]], oN = [
+})(), oN = [[0, 1.9], [0, 13.6]], sN = [
 	[
 		-4.6,
 		-1.9,
@@ -24888,70 +24893,67 @@ var X = {
 		-10.2
 	]
 ];
-function sN(e, t, n, r, i, a) {
+function cN(e, t, n, r, i, a) {
 	let o = i - n, s = a - r, c = TM(((e - n) * o + (t - r) * s) / (o * o + s * s || 1));
 	return Math.hypot(e - n - o * c, t - r - s * c);
 }
-function cN(e, t, n) {
+function lN(e, t, n) {
 	let r = Infinity;
-	for (let i = 0; i < n.length - 1; i++) r = Math.min(r, sN(e, t, n[i][0], n[i][1], n[i + 1][0], n[i + 1][1]));
+	for (let i = 0; i < n.length - 1; i++) r = Math.min(r, cN(e, t, n[i][0], n[i][1], n[i + 1][0], n[i + 1][1]));
 	return r;
 }
-var lN = (e, t, n, r, i, a) => Math.max(n - e, e - r, i - t, t - a), uN = (e, t) => Math.min(Math.abs(e - eN), Math.abs(t - 74));
-function dN(e, t) {
-	let n = Math.min(cN(e, t, tN) - .75, cN(e, t, rN) - .6, cN(e, t, aN) - .6, Math.hypot(e - nN.x, t - nN.z) - nN.r);
-	return n = Math.min(n, lN(e, t, -1.7, 1.7, -1.4, .4), lN(e, t, WM.x1 - .2, WM.x1 + 1.4, X.z - X.d / 2 - WM.d + .2, X.z - X.d / 2 - .8)), 1 - wM(-.1, .1, n);
+var uN = (e, t, n, r, i, a) => Math.max(n - e, e - r, i - t, t - a), dN = (e, t) => Math.min(Math.hypot(e - eN, t - Math.max(10, Math.min(212, t))), Math.abs(t - 74));
+function fN(e, t) {
+	let n = Math.min(lN(e, t, nN) - .75, lN(e, t, iN) - .6, lN(e, t, oN) - .6, Math.hypot(e - rN.x, t - rN.z) - rN.r);
+	return n = Math.min(n, uN(e, t, -1.7, 1.7, -1.4, .4), uN(e, t, WM.x1 - .2, WM.x1 + 1.4, X.z - X.d / 2 - WM.d + .2, X.z - X.d / 2 - .8)), 1 - wM(-.1, .1, n);
 }
-function fN(e = 1) {
-	let t = new ha($M.map(([e, t]) => new O(e, 0, t)), !1, "centripetal"), n = Math.max(2, Math.round(t.getLength() / e));
+function pN(e = 1) {
+	let t = new ha($M.map(([e, t]) => new D(e, 0, t)), !1, "centripetal"), n = Math.max(2, Math.round(t.getLength() / e));
 	return t.getSpacedPoints(n).map((e) => [e.x, e.z]);
 }
-var pN = fN(1.5), mN = 3.4, hN = {
+var mN = pN(1.5), hN = 3.4, gN = {
 	x0: GM.x - 3.6,
 	x1: GM.x + 3.6,
 	z0: GM.z + GM.d / 2,
 	z1: GM.z + GM.d / 2 + 3
 };
-function gN(e, t) {
-	return 1 - wM(-.15, .15, Math.min(cN(e, t, pN) - mN / 2, lN(e, t, hN.x0, hN.x1, hN.z0, hN.z1)));
-}
 function _N(e, t) {
-	let n = Infinity;
-	for (let [r, i, a, o] of [...iN, ...oN]) n = Math.min(n, lN(e, t, r, i, a, o));
-	return 1 - wM(-.1, .1, n);
+	return 1 - wM(-.15, .15, Math.min(lN(e, t, mN) - hN / 2, uN(e, t, gN.x0, gN.x1, gN.z0, gN.z1)));
 }
 function vN(e, t) {
-	let n = 19 + (OM(e * .08 + 3, t * .08, 3) - .5) * 12, r = Math.hypot((e - 1) * .9, t + 2);
-	return TM(wM(n - 3, n + 4, r)) * (1 - dN(e, t)) * (1 - gN(e, t)) * wM(3.5, 6, uN(e, t));
+	let n = Infinity;
+	for (let [r, i, a, o] of [...aN, ...sN]) n = Math.min(n, uN(e, t, r, i, a, o));
+	return 1 - wM(-.1, .1, n);
 }
 function yN(e, t) {
+	let n = 19 + (OM(e * .08 + 3, t * .08, 3) - .5) * 12, r = Math.hypot((e - 1) * .9, t + 2);
+	return TM(wM(n - 3, n + 4, r)) * (1 - fN(e, t)) * (1 - _N(e, t)) * wM(3.5, 6, dN(e, t));
+}
+function bN(e, t) {
 	let n = .45 * Math.sin(e * .07 + 1.1) * Math.cos(t * .06 - .4) + (OM(e * .03 + 9, t * .03 - 2, 4) - .5) * 2.4;
 	n -= 1.4 * Math.exp(-((e - 2) ** 2 + (t + 3) ** 2) / 2888), n += 16 * wM(-25, -170, t) + 32 * wM(-170, -650, t), n -= 21 * wM(45, 300, t) * (1 - .5 * wM(500, 1400, Math.abs(e)));
 	let r = Math.hypot(e, t);
 	return n += (OM(e * .008, t * .008, 5) - .5) * 80 * wM(90, 600, r) + 22 * wM(120, 700, Math.abs(e)) * wM(-100, 200, t), n < -14 && (n = -14 - (-14 - n) * .4), n;
 }
-var bN = yN(X.x, X.z + 2) + .05, xN = yN(GM.x, GM.z + 3) + .05;
-function SN(e, t) {
-	let n = yN(e, t), r = 1 - wM(0, 5, lN(e, t, X.x - X.w / 2 - 1, X.x + X.w / 2 + 1, X.z - X.d / 2 - WM.d - 1.6, X.front + HM + 1.8));
-	n += (bN - n) * r;
-	let i = 1 - wM(0, 5, lN(e, t, GM.x - GM.w / 2 - 1, GM.x + GM.w / 2 + 1, GM.z - GM.d / 2 - 1, GM.z + GM.d / 2 + 3));
-	n += (xN - n) * i;
-	let a = uN(e, t);
-	if (a < 12) {
-		let r = Math.abs(e - 46.5) < Math.abs(t - 74) ? yN(eN, t) * .5 + yN(49.5, t) * .25 + yN(43.5, t) * .25 : yN(e, 74) * .5 + yN(e, 77) * .25 + yN(e, 71) * .25;
-		n += (r - n) * (1 - wM(4, 12, a));
-	}
-	let o = Math.min(cN(e, t, JM), cN(e, t, YM));
-	o < 1.4 && (n -= .36 * (1 - wM(.25, 1.4, o)));
-	let s = cN(e, t, XM);
-	s < .9 && (n -= .2 * (1 - wM(.15, .9, s)));
-	let c = Math.hypot(e - ZM.x, t - ZM.z);
-	return c < ZM.r + 1.2 && (n -= .45 * (1 - wM(ZM.r - .8, ZM.r + 1.2, c))), n;
-}
+var xN = bN(X.x, X.z + 2) + .05, SN = bN(GM.x, GM.z + 3) + .05;
 function CN(e, t) {
-	return SN(e, t) + .12;
+	let n = bN(e, t), r = 1 - wM(0, 5, uN(e, t, X.x - X.w / 2 - 1, X.x + X.w / 2 + 1, X.z - X.d / 2 - WM.d - 1.6, X.front + HM + 1.8));
+	n += (xN - n) * r;
+	let i = 1 - wM(0, 5, uN(e, t, GM.x - GM.w / 2 - 1, GM.x + GM.w / 2 + 1, GM.z - GM.d / 2 - 1, GM.z + GM.d / 2 + 3));
+	n += (SN - n) * i;
+	let a = Math.hypot(e - eN, t - Math.max(10, Math.min(212, t))), o = Math.abs(t - 74);
+	a < 12 && (n += (bN(eN, t) * .5 + bN(49.5, t) * .25 + bN(43.5, t) * .25 - n) * (1 - wM(4, 12, a))), o < 12 && (n += (bN(e, 74) * .5 + bN(e, 77) * .25 + bN(e, 71) * .25 - n) * (1 - wM(4, 12, o)));
+	let s = Math.min(lN(e, t, JM), lN(e, t, YM));
+	s < 1.4 && (n -= .36 * (1 - wM(.25, 1.4, s)));
+	let c = lN(e, t, XM);
+	c < .9 && (n -= .2 * (1 - wM(.15, .9, c)));
+	let l = Math.hypot(e - ZM.x, t - ZM.z);
+	return l < ZM.r + 1.2 && (n -= .45 * (1 - wM(ZM.r - .8, ZM.r + 1.2, l))), n;
 }
-var wN = {
+function wN(e, t) {
+	return CN(e, t) + .12;
+}
+var TN = {
 	lawn: mM(new sr(5208626)),
 	lawnDry: mM(new sr(7309884)),
 	meadow: mM(new sr(7178048)),
@@ -24962,21 +24964,21 @@ var wN = {
 	rock: mM(new sr(9078135)),
 	snow: mM(0)
 };
-function TN() {
-	let e = new Ob({ roughness: .92 }), t = Ij("zoneA", "vec4"), n = Ij("zoneB", "vec4"), r = wN, i = uM(-.2, .2, lM(sM.x.mul(.62).add(sM.z.mul(.08)))).mul(.04).add(.98), a = Zj(r.lawn, r.lawnDry, n.w).mul(i).mul(t.x).add(r.meadow.mul(t.y)).add(r.gravel.mul(t.z)).add(r.soil.mul(t.w)).add(r.paving.mul(n.x)).add(r.forest.mul(n.y)).add(r.rock.mul(n.z)), o = fM(MM.detail(), sM.xz.mul(.45)).r.mul(.55).add(.62), s = fM(MM.detail(), sM.xz.mul(.021)).r.mul(.5).add(.72);
+function EN() {
+	let e = new Ob({ roughness: .92 }), t = Ij("zoneA", "vec4"), n = Ij("zoneB", "vec4"), r = TN, i = uM(-.2, .2, lM(sM.x.mul(.62).add(sM.z.mul(.08)))).mul(.04).add(.98), a = Zj(r.lawn, r.lawnDry, n.w).mul(i).mul(t.x).add(r.meadow.mul(t.y)).add(r.gravel.mul(t.z)).add(r.soil.mul(t.w)).add(r.paving.mul(n.x)).add(r.forest.mul(n.y)).add(r.rock.mul(n.z)), o = fM(MM.detail(), sM.xz.mul(.45)).r.mul(.55).add(.62), s = fM(MM.detail(), sM.xz.mul(.021)).r.mul(.5).add(.72);
 	a = a.mul(o).mul(s);
 	let c = uM(.55, .9, nM.y);
 	return e.colorNode = Zj(a, yM(.93, .95, .99), r.snow.mul(c)), e.roughnessNode = Zj(Uj(.95), Uj(.8), t.z), e;
 }
-function EN(e, t, n, r = !0) {
-	let i = Math.hypot(e, t), a = 0, o = 0, s = 0, c = 0, l = vN(e, t);
+function DN(e, t, n, r = !0) {
+	let i = Math.hypot(e, t), a = 0, o = 0, s = 0, c = 0, l = yN(e, t);
 	if (r && i < 70) {
-		let n = gN(e, t);
-		a = dN(e, t) * (1 - n), o = _N(e, t) * (1 - n - a) * .9;
-		let r = Math.min(cN(e, t, JM), cN(e, t, YM), cN(e, t, XM));
+		let n = _N(e, t);
+		a = fN(e, t) * (1 - n), o = vN(e, t) * (1 - n - a) * .9;
+		let r = Math.min(lN(e, t, JM), lN(e, t, YM), lN(e, t, XM));
 		o = Math.max(o, (1 - wM(.3, .75, r)) * .9);
 	}
-	s = wM(.5, .62, OM(e * .018 + 3, t * .018 - 7, 4)) * wM(34, 70, i) * wM(7, 14, uN(e, t)), c = wM(30, 60, n) * wM(.55, .75, DM(e * .01, t * .01)), n < -15.1 && (c = Math.max(c, .4), s = 0);
+	s = wM(.5, .62, OM(e * .018 + 3, t * .018 - 7, 4)) * wM(34, 70, i) * wM(7, 14, dN(e, t)), c = wM(30, 60, n) * wM(.55, .75, DM(e * .01, t * .01)), n < -15.1 && (c = Math.max(c, .4), s = 0);
 	let u = Math.max(0, 1 - a - o), d = u * l * (1 - s), f = u * (1 - l) * (1 - s), p = wM(.3, .8, OM(e * .06, t * .06, 3)), m = f + d + 0 + o + a + s * u + c || 1;
 	return {
 		lawn: f / m,
@@ -24989,10 +24991,10 @@ function EN(e, t, n, r = !0) {
 		dry: p
 	};
 }
-function DN(e, t) {
+function ON(e, t) {
 	let n = e.attributes.position, r = new Float32Array(n.count * 4), i = new Float32Array(n.count * 4);
 	for (let e = 0; e < n.count; e++) {
-		let a = EN(n.getX(e), n.getZ(e), n.getY(e), t);
+		let a = DN(n.getX(e), n.getZ(e), n.getY(e), t);
 		r.set([
 			a.lawn,
 			a.meadow,
@@ -25007,30 +25009,43 @@ function DN(e, t) {
 	}
 	e.setAttribute("zoneA", new yr(r, 4)), e.setAttribute("zoneB", new yr(i, 4));
 }
-function ON() {
-	let e = TN(), t = new Eo(240, 240, 360, 360);
+var kN = {
+	x0: 24,
+	x1: 72,
+	z0: 120,
+	z1: 240
+};
+function AN() {
+	let e = EN(), t = new Eo(240, 240, 360, 360);
 	t.rotateX(-Math.PI / 2);
 	let n = t.attributes.position;
-	for (let e = 0; e < n.count; e++) n.setY(e, SN(n.getX(e), n.getZ(e)));
-	t.computeVertexNormals(), DN(t, !0);
+	for (let e = 0; e < n.count; e++) n.setY(e, CN(n.getX(e), n.getZ(e)));
+	t.computeVertexNormals(), ON(t, !0);
 	let r = new Ur(t, e);
 	r.receiveShadow = !0;
-	let i = new Eo(2400, 2400, 200, 200);
-	i.rotateX(-Math.PI / 2);
-	let a = i.attributes.position;
-	for (let e = 0; e < a.count; e++) {
-		let t = a.getX(e), n = a.getZ(e), r = Math.max(Math.abs(t), Math.abs(n)) < 118;
-		a.setY(e, SN(t, n) - (r ? 3 : 0));
+	let i = kN, a = new Eo(i.x1 - i.x0, i.z1 - i.z0, Math.round((i.x1 - i.x0) * 1.5), Math.round((i.z1 - i.z0) * 1.5));
+	a.rotateX(-Math.PI / 2), a.translate((i.x0 + i.x1) / 2, 0, (i.z0 + i.z1) / 2);
+	let o = a.attributes.position;
+	for (let e = 0; e < o.count; e++) o.setY(e, CN(o.getX(e), o.getZ(e)));
+	a.computeVertexNormals(), ON(a, !0);
+	let s = new Ur(a, e);
+	s.receiveShadow = !0, r.add(s);
+	let c = new Eo(2400, 2400, 200, 200);
+	c.rotateX(-Math.PI / 2);
+	let l = c.attributes.position;
+	for (let e = 0; e < l.count; e++) {
+		let t = l.getX(e), n = l.getZ(e), r = Math.max(Math.abs(t), Math.abs(n)) < 118 || t > i.x0 + 1 && t < i.x1 - 1 && n > i.z0 + 1 && n < i.z1 - 1;
+		l.setY(e, CN(t, n) - (r ? 3 : 0));
 	}
-	i.computeVertexNormals(), DN(i, !1);
-	let o = new Ur(i, e);
-	return o.receiveShadow = !0, {
+	c.computeVertexNormals(), ON(c, !1);
+	let u = new Ur(c, e);
+	return u.receiveShadow = !0, {
 		near: r,
-		far: o,
+		far: u,
 		material: e
 	};
 }
-function kN() {
+function jN() {
 	let e = [], t = [], n = [];
 	for (let n = 0; n <= 22; n++) {
 		let r = n / 22, i = 1300 + r * 1500;
@@ -25051,7 +25066,7 @@ function kN() {
 		roughness: 1
 	}));
 }
-function AN(e = 0, t = .35) {
+function MN(e = 0, t = .35) {
 	let n = new Ab({
 		color: 1915452,
 		roughness: .03,
@@ -25061,8 +25076,8 @@ function AN(e = 0, t = .35) {
 	}), r = pM.mul(.05), i = e ? vM(gM().x.mul(e).sub(pM.mul(.35)), gM().y.mul(.8)) : sM.xz.mul(t).add(vM(r, r.mul(.6)));
 	return n.normalNode = tM(fM(MM.ripple(), i), vM(e ? .5 : .28)), n;
 }
-function jN() {
-	let e = wN, t = new Ob({
+function NN() {
+	let e = TN, t = new Ob({
 		roughness: .8,
 		transparent: !0,
 		depthWrite: !1,
@@ -25071,22 +25086,46 @@ function jN() {
 		polygonOffsetUnits: -2
 	}), n = fM(MM.detail(), sM.xz.mul(1.7)).r, r = fM(MM.detail(), sM.xz.mul(.45)).r.mul(.55).add(.62), i = fM(MM.detail(), sM.xz.mul(.021)).r.mul(.5).add(.72), a = fM(MM.detail(), sM.xz.mul(4.3).add(vM(.37, .71))).r;
 	t.colorNode = Zj(e.gravel.mul(r).mul(i).mul(n.mul(.36).add(.8)).mul(a.mul(.3).add(.82)).mul(yM(.95, .92, .86)), yM(.93, .95, .99), e.snow.mul(uM(.55, .9, nM.y))), t.opacityNode = uM(0, .32, Ij("edge", "float").add(n.sub(.5).mul(.16)));
-	let o = .035, s = [], c = [], l = [], u = (e, t, n, r) => l.push(e, t, n, t, r, n), d = new ha([...$M, [44.8, 21.9]].map(([e, t]) => new O(e, 0, t)), !1, "centripetal"), f = Math.round(d.getLength() / .5);
+	let o = .035, s = [], c = [], l = [], u = (e, t, n, r) => l.push(e, t, n, t, r, n), d = new ha([...$M, [45.2, 21.9]].map(([e, t]) => new D(e, 0, t)), !1, "centripetal"), f = Math.round(d.getLength() / .5);
 	for (let e = 0; e <= f; e++) {
 		let t = e / f, n = d.getPointAt(t), r = d.getTangentAt(t);
 		for (let e = 0; e < 9; e++) {
-			let t = (e / 8 - .5) * mN, i = n.x - r.z * t, a = n.z + r.x * t;
-			s.push(i, SN(i, a) + o, a), c.push(mN / 2 - Math.abs(t));
+			let t = (e / 8 - .5) * hN, i = n.x - r.z * t, a = n.z + r.x * t;
+			s.push(i, CN(i, a) + o, a), c.push(hN / 2 - Math.abs(t));
 		}
 		if (e < f) for (let t = 0; t < 8; t++) {
 			let n = e * 9 + t;
 			u(n, n + 1, n + 9, n + 9 + 1);
 		}
 	}
-	let p = s.length / 3, m = .25, h = 1.2, { x0: g, x1: _, z0: v, z1: y } = hN, b = Math.round((_ - g) / m), x = Math.round((y - v) / m);
+	for (let [e, t, n, r] of [[
+		10,
+		70.53,
+		!0,
+		!1
+	], [
+		77.47,
+		212,
+		!1,
+		!0
+	]]) {
+		let i = s.length / 3, a = n ? e - 5 / 2 : e, l = r ? t + 5 / 2 : t, d = Math.round((l - a) / .5);
+		for (let n = 0; n <= d; n++) {
+			let r = a + n / d * (l - a), f = Math.max(e, Math.min(t, r));
+			for (let e = 0; e < 13; e++) {
+				let t = (e / 12 - .5) * 5, n = eN + t;
+				s.push(n, CN(n, r) + o + .025, r), c.push(5 / 2 - Math.hypot(t, r - f));
+			}
+			if (n < d) for (let e = 0; e < 12; e++) {
+				let t = i + n * 13 + e;
+				u(t, t + 13, t + 1, t + 13 + 1);
+			}
+		}
+	}
+	let p = s.length / 3, m = .25, h = 1.2, { x0: g, x1: _, z0: v, z1: y } = gN, b = Math.round((_ - g) / m), x = Math.round((y - v) / m);
 	for (let e = 0; e <= x; e++) for (let t = 0; t <= b; t++) {
 		let n = g + t / b * (_ - g), r = v + e / x * (y - v), i = Math.abs(n - (g + _) / 2) - ((_ - g) / 2 - h), a = r - (y - h), l = a > 0 && i > 0 ? Math.hypot(i, a) - h : Math.max(i - h, a - h);
-		s.push(n, SN(n, r) + o, r), c.push(-l);
+		s.push(n, CN(n, r) + o, r), c.push(-l);
 	}
 	for (let e = 0; e < x; e++) for (let t = 0; t < b; t++) {
 		let n = p + e * (b + 1) + t;
@@ -25097,15 +25136,15 @@ function jN() {
 	let C = new Ur(S, t);
 	return C.name = "driveway", C.receiveShadow = !0, C.renderOrder = -1, C;
 }
-function MN(e, t) {
-	let n = new ha(e.map(([e, t]) => new O(e, 0, t)), !1, "centripetal"), r = Math.max(40, Math.round(n.getLength() * 3)), i = [], a = [], o = [], s = 0, c = n.getPoint(0);
+function PN(e, t) {
+	let n = new ha(e.map(([e, t]) => new D(e, 0, t)), !1, "centripetal"), r = Math.max(40, Math.round(n.getLength() * 3)), i = [], a = [], o = [], s = 0, c = n.getPoint(0);
 	for (let e = 0; e <= r; e++) {
 		let l = e / r, u = n.getPoint(l), d = n.getTangent(l);
 		s += u.distanceTo(c), c = u;
 		let f = -d.z, p = d.x, m = t * (.75 + .35 * DM(u.x * .7, u.z * .7));
 		for (let e of [-1, 1]) {
 			let t = u.x + f * m * .5 * e, n = u.z + p * m * .5 * e;
-			i.push(t, CN(u.x, u.z), n), a.push(s / 4, +(e > 0));
+			i.push(t, wN(u.x, u.z), n), a.push(s / 4, +(e > 0));
 		}
 		if (e < r) {
 			let t = e * 2;
@@ -25116,14 +25155,14 @@ function MN(e, t) {
 	return l.setAttribute("position", new Cr(i, 3)), l.setAttribute("uv", new Cr(a, 2)), l.setIndex(o), l.computeVertexNormals(), l;
 }
 // node_modules/.pnpm/three@0.180.0/node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js
-var NN = new O();
-function PN(e, t, n, r, i, a) {
+var FN = new D();
+function IN(e, t, n, r, i, a) {
 	let o = 2 * Math.PI * i / 4, s = Math.max(a - 2 * i, 0), c = Math.PI / 4;
-	NN.copy(t), NN[r] = 0, NN.normalize();
-	let l = .5 * o / (o + s), u = 1 - NN.angleTo(e) / c;
-	return Math.sign(NN[n]) === 1 ? u * l : s / (o + s) + l + l * (1 - u);
+	FN.copy(t), FN[r] = 0, FN.normalize();
+	let l = .5 * o / (o + s), u = 1 - FN.angleTo(e) / c;
+	return Math.sign(FN[n]) === 1 ? u * l : s / (o + s) + l + l * (1 - u);
 }
-var FN = class e extends k {
+var LN = class e extends k {
 	constructor(e = 1, t = 1, n = 1, r = 2, i = .1) {
 		let a = r * 2 + 1;
 		if (i = Math.min(e / 2, t / 2, n / 2, i), super(1, 1, 1, a, a, a), this.type = "RoundedBoxGeometry", this.parameters = {
@@ -25135,30 +25174,30 @@ var FN = class e extends k {
 		}, a === 1) return;
 		let o = this.toNonIndexed();
 		this.index = null, this.attributes.position = o.attributes.position, this.attributes.normal = o.attributes.normal, this.attributes.uv = o.attributes.uv;
-		let s = new O(), c = new O(), l = new O(e, t, n).divideScalar(2).subScalar(i), u = this.attributes.position.array, d = this.attributes.normal.array, f = this.attributes.uv.array, p = u.length / 6, m = new O(), h = .5 / a;
+		let s = new D(), c = new D(), l = new D(e, t, n).divideScalar(2).subScalar(i), u = this.attributes.position.array, d = this.attributes.normal.array, f = this.attributes.uv.array, p = u.length / 6, m = new D(), h = .5 / a;
 		for (let r = 0, a = 0; r < u.length; r += 3, a += 2) switch (s.fromArray(u, r), c.copy(s), c.x -= Math.sign(c.x) * h, c.y -= Math.sign(c.y) * h, c.z -= Math.sign(c.z) * h, c.normalize(), u[r + 0] = l.x * Math.sign(s.x) + c.x * i, u[r + 1] = l.y * Math.sign(s.y) + c.y * i, u[r + 2] = l.z * Math.sign(s.z) + c.z * i, d[r + 0] = c.x, d[r + 1] = c.y, d[r + 2] = c.z, Math.floor(r / p)) {
 			case 0:
-				m.set(1, 0, 0), f[a + 0] = PN(m, c, "z", "y", i, n), f[a + 1] = 1 - PN(m, c, "y", "z", i, t);
+				m.set(1, 0, 0), f[a + 0] = IN(m, c, "z", "y", i, n), f[a + 1] = 1 - IN(m, c, "y", "z", i, t);
 				break;
 			case 1:
-				m.set(-1, 0, 0), f[a + 0] = 1 - PN(m, c, "z", "y", i, n), f[a + 1] = 1 - PN(m, c, "y", "z", i, t);
+				m.set(-1, 0, 0), f[a + 0] = 1 - IN(m, c, "z", "y", i, n), f[a + 1] = 1 - IN(m, c, "y", "z", i, t);
 				break;
 			case 2:
-				m.set(0, 1, 0), f[a + 0] = 1 - PN(m, c, "x", "z", i, e), f[a + 1] = PN(m, c, "z", "x", i, n);
+				m.set(0, 1, 0), f[a + 0] = 1 - IN(m, c, "x", "z", i, e), f[a + 1] = IN(m, c, "z", "x", i, n);
 				break;
 			case 3:
-				m.set(0, -1, 0), f[a + 0] = 1 - PN(m, c, "x", "z", i, e), f[a + 1] = 1 - PN(m, c, "z", "x", i, n);
+				m.set(0, -1, 0), f[a + 0] = 1 - IN(m, c, "x", "z", i, e), f[a + 1] = 1 - IN(m, c, "z", "x", i, n);
 				break;
 			case 4:
-				m.set(0, 0, 1), f[a + 0] = 1 - PN(m, c, "x", "y", i, e), f[a + 1] = 1 - PN(m, c, "y", "x", i, t);
+				m.set(0, 0, 1), f[a + 0] = 1 - IN(m, c, "x", "y", i, e), f[a + 1] = 1 - IN(m, c, "y", "x", i, t);
 				break;
-			case 5: m.set(0, 0, -1), f[a + 0] = PN(m, c, "x", "y", i, e), f[a + 1] = 1 - PN(m, c, "y", "x", i, t);
+			case 5: m.set(0, 0, -1), f[a + 0] = IN(m, c, "x", "y", i, e), f[a + 1] = 1 - IN(m, c, "y", "x", i, t);
 		}
 	}
 	static fromJSON(t) {
 		return new e(t.width, t.height, t.depth, t.segments, t.radius);
 	}
-}, IN = {};
+}, RN = {};
 for (let e of [
 	"oak",
 	"beech",
@@ -25170,14 +25209,14 @@ for (let e of [
 	"conifer",
 	"yew",
 	"shrub"
-]) IN[e] = new Po({
+]) RN[e] = new Po({
 	map: MM.leaf(),
 	alphaTest: .5,
 	side: 2,
 	color: 5208626,
 	roughness: .82
 });
-var LN = {
+var zN = {
 	spring: {
 		oak: 8826954,
 		beech: 7224122,
@@ -25227,20 +25266,20 @@ var LN = {
 		shrub: 4872756
 	}
 };
-function RN(e, t, n = .9, r) {
+function BN(e, t, n = .9, r) {
 	let i = new Ob({ roughness: n }), a = e ? fM(e, r ? sM.xz.mul(r) : gM()).rgb.mul(zj(t)) : zj(t), o = uM(.35, .8, nM.y);
-	return i.colorNode = Zj(a, yM(.94, .96, 1), wN.snow.mul(o)), i;
+	return i.colorNode = Zj(a, yM(.94, .96, 1), TN.snow.mul(o)), i;
 }
-var zN = (() => {
+var VN = (() => {
 	let e = new Ob({ roughness: .95 }), t = fM(MM.detail(), sM.xz.mul(1.3).add(sM.y)).r;
-	return e.colorNode = Zj(Zj(zj(2045209), zj(4152876), t), yM(.94, .96, 1), wN.snow.mul(uM(.35, .8, nM.y))), e;
-})(), BN = new O(0, 1, 0);
-function VN(e, t, n, r) {
-	let i = t.clone().sub(e), a = new A(r, n, i.length(), 7, 1, !0), o = new pt().setFromUnitVectors(BN, i.normalize());
-	return a.applyMatrix4(new hn().compose(e.clone().add(t).multiplyScalar(.5), o, new O(1, 1, 1))), a;
+	return e.colorNode = Zj(Zj(zj(2045209), zj(4152876), t), yM(.94, .96, 1), TN.snow.mul(uM(.35, .8, nM.y))), e;
+})(), HN = new D(0, 1, 0);
+function UN(e, t, n, r) {
+	let i = t.clone().sub(e), a = new A(r, n, i.length(), 7, 1, !0), o = new E().setFromUnitVectors(HN, i.normalize());
+	return a.applyMatrix4(new hn().compose(e.clone().add(t).multiplyScalar(.5), o, new D(1, 1, 1))), a;
 }
-function HN(e, t, n, r, i = !1) {
-	let a = [], o = [], s = [], c = new O(), l = new O(), u = new pt(), d = new Tn(), f = [
+function WN(e, t, n, r, i = !1) {
+	let a = [], o = [], s = [], c = new D(), l = new D(), u = new E(), d = new Tn(), f = [
 		[-.5, -.5],
 		[.5, -.5],
 		[.5, .5],
@@ -25251,25 +25290,25 @@ function HN(e, t, n, r, i = !1) {
 	for (let { c: p, r: m } of e) {
 		let e = Math.round(8 + m * 7);
 		for (let h = 0; h < e; h++) {
-			let e = new O((t() - .5) * 2, (t() - .5) * 2, (t() - .5) * 2).normalize().multiplyScalar(Math.cbrt(t()) * m * .75).add(p);
+			let e = new D((t() - .5) * 2, (t() - .5) * 2, (t() - .5) * 2).normalize().multiplyScalar(Math.cbrt(t()) * m * .75).add(p);
 			i ? d.set((t() - .5) * .3, t() * Math.PI, (t() - .5) * .3) : d.set(t() * Math.PI, t() * Math.PI, t() * Math.PI), u.setFromEuler(d);
 			let h = n * (.75 + t() * .5), g = i ? h * 2.4 : h;
-			for (let [t, n] of f) c.set(t * h, n * g - (i ? g * .4 : 0), 0).applyQuaternion(u).add(e), a.push(c.x, c.y, c.z), l.copy(c).sub(r).normalize().multiplyScalar(.75).add(new O(0, .45, 0)).normalize(), o.push(l.x, l.y, l.z), s.push(t + .5, n + .5);
+			for (let [t, n] of f) c.set(t * h, n * g - (i ? g * .4 : 0), 0).applyQuaternion(u).add(e), a.push(c.x, c.y, c.z), l.copy(c).sub(r).normalize().multiplyScalar(.75).add(new D(0, .45, 0)).normalize(), o.push(l.x, l.y, l.z), s.push(t + .5, n + .5);
 		}
 	}
 	let p = new jr();
 	return p.setAttribute("position", new Cr(a, 3)), p.setAttribute("normal", new Cr(o, 3)), p.setAttribute("uv", new Cr(s, 2)), p;
 }
-function UN(e, t, n = 1) {
-	let r = CM(t), i = new BM(), a = e === "birch" ? J.birch() : J.bark(), o = (e === "willow" ? 2.4 : e === "magnolia" || e === "cherry" ? 1.8 : 2.8) * n * (.9 + r() * .25), s = .26 * n, c = new O((r() - .5) * .4 * n, o, (r() - .5) * .4 * n);
-	i.add(VN(new O(0, -.3, 0), c, s * 1.15, s * .72), a), i.add(new ia(s * 1.9, s * 2.4, 8, 1, !0), a, Y(0, s * .6, 0));
-	let l = [], u = e === "willow" ? 3.2 : e === "birch" ? 1.6 : e === "cherry" || e === "magnolia" ? 2.6 : 3.4, d = e === "birch" ? 4 : 5 + Math.floor(r() * 2), f = new O(0, o + u * .55 * n, 0);
+function GN(e, t, n = 1) {
+	let r = CM(t), i = new BM(), a = e === "birch" ? J.birch() : J.bark(), o = (e === "willow" ? 2.4 : e === "magnolia" || e === "cherry" ? 1.8 : 2.8) * n * (.9 + r() * .25), s = .26 * n, c = new D((r() - .5) * .4 * n, o, (r() - .5) * .4 * n);
+	i.add(UN(new D(0, -.3, 0), c, s * 1.15, s * .72), a), i.add(new ia(s * 1.9, s * 2.4, 8, 1, !0), a, Y(0, s * .6, 0));
+	let l = [], u = e === "willow" ? 3.2 : e === "birch" ? 1.6 : e === "cherry" || e === "magnolia" ? 2.6 : 3.4, d = e === "birch" ? 4 : 5 + Math.floor(r() * 2), f = new D(0, o + u * .55 * n, 0);
 	for (let t = 0; t < d; t++) {
-		let f = t / d * Math.PI * 2 + r() * .6, p = e === "birch" ? 2.6 : e === "willow" ? .9 : 1.3 + r() * .8, m = c.clone().lerp(new O(0, o * .75, 0), r() * .5), h = m.clone().add(new O(Math.cos(f) * u * n * (.7 + r() * .4), p * n * (.8 + r() * .5), Math.sin(f) * u * n * (.7 + r() * .4)));
-		i.add(VN(m, h, s * .55, s * .26), a);
+		let f = t / d * Math.PI * 2 + r() * .6, p = e === "birch" ? 2.6 : e === "willow" ? .9 : 1.3 + r() * .8, m = c.clone().lerp(new D(0, o * .75, 0), r() * .5), h = m.clone().add(new D(Math.cos(f) * u * n * (.7 + r() * .4), p * n * (.8 + r() * .5), Math.sin(f) * u * n * (.7 + r() * .4)));
+		i.add(UN(m, h, s * .55, s * .26), a);
 		for (let t = 0; t < 3; t++) {
-			let o = (r() - .5) * 1.6 + f, c = m.clone().lerp(h, .55 + t * .2), u = c.clone().add(new O(Math.cos(o) * n * (.9 + r()), n * (.4 + r() * .9) * (e === "willow" ? .4 : 1), Math.sin(o) * n * (.9 + r())));
-			i.add(VN(c, u, s * .22, s * .07), a), l.push({
+			let o = (r() - .5) * 1.6 + f, c = m.clone().lerp(h, .55 + t * .2), u = c.clone().add(new D(Math.cos(o) * n * (.9 + r()), n * (.4 + r() * .9) * (e === "willow" ? .4 : 1), Math.sin(o) * n * (.9 + r())));
+			i.add(UN(c, u, s * .22, s * .07), a), l.push({
 				c: u,
 				r: n * (e === "birch" ? .9 : 1.25 + r() * .5)
 			});
@@ -25280,18 +25319,18 @@ function UN(e, t, n = 1) {
 		});
 	}
 	for (let e = 0; e < 4; e++) l.push({
-		c: f.clone().add(new O((r() - .5) * 2.4 * n, (r() - .2) * 1.4 * n, (r() - .5) * 2.4 * n)),
+		c: f.clone().add(new D((r() - .5) * 2.4 * n, (r() - .2) * 1.4 * n, (r() - .5) * 2.4 * n)),
 		r: n * 1.5
 	});
-	let p = i.build(!0, !0), m = new Ur(HN(l, r, (e === "willow" ? .75 : 1.05) * n, f, e === "willow"), IN[e]);
+	let p = i.build(!0, !0), m = new Ur(WN(l, r, (e === "willow" ? .75 : 1.05) * n, f, e === "willow"), RN[e]);
 	return m.castShadow = !0, m.receiveShadow = !0, m.name = "leaves", p.add(m), p.userData.type = e, p;
 }
-function WN(e, t, n = 1) {
+function KN(e, t, n = 1) {
 	let r = CM(t), i = new si();
 	if (e === "yew") {
-		let e = new Ur(new ia(.9 * n, 2.6 * n, 18, 6), zN);
+		let e = new Ur(new ia(.9 * n, 2.6 * n, 18, 6), VN);
 		e.position.y = 1.3 * n;
-		let t = new Ur(new Ao(.28 * n, 12, 8), zN);
+		let t = new Ur(new Ao(.28 * n, 12, 8), VN);
 		return t.position.y = 2.75 * n, i.add(e, t), e.castShadow = t.castShadow = !0, e.receiveShadow = !0, i;
 	}
 	let a = (e === "cypress" ? 8.5 : 10) * n * (.85 + r() * .3), o = new BM();
@@ -25302,18 +25341,18 @@ function WN(e, t, n = 1) {
 		for (let r = 0; r < l; r++) {
 			let a = r / l * Math.PI * 2 + t;
 			s.push({
-				c: new O(Math.cos(a) * o * .45, i, Math.sin(a) * o * .45),
+				c: new D(Math.cos(a) * o * .45, i, Math.sin(a) * o * .45),
 				r: Math.max(.35 * n, o * (e === "cypress" ? .95 : .7))
 			});
 		}
 	}
 	let l = o.build();
 	i.add(l);
-	let u = new Ur(HN(s, r, .8 * n, new O(0, a * .5, 0)), IN.conifer);
+	let u = new Ur(WN(s, r, .8 * n, new D(0, a * .5, 0)), RN.conifer);
 	return u.castShadow = u.receiveShadow = !0, i.add(u), i.userData.type = "conifer", i;
 }
-function GN() {
-	let e = /* @__PURE__ */ new Map(), t = new Tn(), n = new pt(), r = new O(), i = new O();
+function qN() {
+	let e = /* @__PURE__ */ new Map(), t = new Tn(), n = new E(), r = new D(), i = new D();
 	return {
 		add(a, o, s, c, l, u, d, f, p = 16777215, m = 0, h = 0, g = 0) {
 			let _ = e.get(a);
@@ -25337,7 +25376,7 @@ function GN() {
 		}
 	};
 }
-var KN = [
+var JN = [
 	"tomato",
 	"lettuce",
 	"sunflower",
@@ -25363,11 +25402,11 @@ var KN = [
 	"strawberry",
 	"potato"
 ];
-function qN() {
-	let e = CM(77), t = GN(), n = GN(), r = HN([{
-		c: new O(0, .45, 0),
+function YN() {
+	let e = CM(77), t = qN(), n = qN(), r = WN([{
+		c: new D(0, .45, 0),
 		r: .55
-	}], CM(3), .42, new O(0, .2, 0)), i = new wo(1, 1), a = new A(1, 1, 1, 6).translate(0, .5, 0), o = new ia(1, 1, 6).translate(0, .5, 0), s = new Po({ roughness: .7 }), c = new Po({ roughness: .35 }), l = IN.shrub, u = (t = .06) => (e() - .5) * t, d = [
+	}], CM(3), .42, new D(0, .2, 0)), i = new wo(1, 1), a = new A(1, 1, 1, 6).translate(0, .5, 0), o = new ia(1, 1, 6).translate(0, .5, 0), s = new Po({ roughness: .7 }), c = new Po({ roughness: .35 }), l = RN.shrub, u = (t = .06) => (e() - .5) * t, d = [
 		13116474,
 		15231626,
 		16116440,
@@ -25375,16 +25414,16 @@ function qN() {
 		11766488,
 		14708794
 	], f = 0;
-	for (let [a, o, s, p] of oN) for (let m = a + .45; m < o - .2; m += .8) for (let a = s + .4; a < p - .2; a += .8) {
-		let o = m + u(.2), s = a + u(.2), p = SN(o, s) - .05, h = .75 + e() * .4, g = d[(f++ >> 2) % d.length];
+	for (let [a, o, s, p] of sN) for (let m = a + .45; m < o - .2; m += .8) for (let a = s + .4; a < p - .2; a += .8) {
+		let o = m + u(.2), s = a + u(.2), p = CN(o, s) - .05, h = .75 + e() * .4, g = d[(f++ >> 2) % d.length];
 		t.add(r, l, o, p, s, h, h, h, 16777215, 0, e() * 6);
 		for (let t = 0; t < 7; t++) {
 			let t = e() * 6.28, r = e() * .42 * h;
 			n.add(i, c, o + Math.cos(t) * r, p + (.35 + e() * .45) * h, s + Math.sin(t) * r, .075, .075, .075, new sr(g).offsetHSL(0, 0, u(.08)).getHex());
 		}
 	}
-	return iN.forEach(([d, f, p, m], h) => {
-		let g = SN((d + f) / 2, (p + m) / 2) + .33, _ = (e, t, n) => {
+	return aN.forEach(([d, f, p, m], h) => {
+		let g = CN((d + f) / 2, (p + m) / 2) + .33, _ = (e, t, n) => {
 			let r = 0;
 			for (let i = 0; i < e; i++) for (let a = 0; a < t; a++) n(d + .1 + (i + .5) * (f - d - .2) / e + u(), p + .1 + (a + .5) * (m - p - .2) / t + u(), r++);
 		}, v = (n, i, a) => t.add(r, l, n, g - .05, i, a, a, a, 16777215, 0, e() * 6), y = (t, r, a, o, s, l, u, d = .2, f = .6) => {
@@ -25393,7 +25432,7 @@ function qN() {
 				n.add(i, c, t + Math.cos(o) * m, g + (d + e() * (f - d)) * a, r + Math.sin(o) * m, s, l, s, u[p % u.length]);
 			}
 		}, b = (e, n, r, i, o, c = 0, l = 0) => t.add(a, s, e, g, n, i, r, i, o, c, 0, l);
-		switch (KN[h]) {
+		switch (JN[h]) {
 			case "tomato":
 				_(2, 3, (t, n) => {
 					b(t, n, 1.15, .015, 8018490), v(t, n, .7 + e() * .15), y(t, n, 1, 6, .05, .045, [
@@ -25449,7 +25488,7 @@ function qN() {
 				break;
 			case "pumpkin":
 			case "squash": {
-				let e = KN[h] === "squash";
+				let e = JN[h] === "squash";
 				_(1, 2, (n, r) => {
 					v(n, r, .95);
 					for (let e = 0; e < 3; e++) t.add(a, s, n + u(.6), g + .15, r + u(.8), .2, .015, .2, 5208622, u(.4), 0, u(.4));
@@ -25549,15 +25588,15 @@ function qN() {
 	};
 }
 mM(new sr(4151842)), mM(new sr(10203738));
-var JN = (e) => {
+var XN = (e) => {
 	let t = Wj(Gj).mul(6.283), n = gM().y.mul(gM().y);
 	return yM(lM(pM.mul(1.6).add(t).add(sM.x.mul(.15))).mul(e).mul(n), 0, lM(pM.mul(1.2).add(t.mul(1.7))).mul(e * .6).mul(n));
 };
-function YN() {
+function ZN() {
 	let e = CM(101), t = [], n = 9e3;
 	for (let r = 0; r < n * 8 && t.length < n; r++) {
-		let n = (e() - .5) * 120, r = (e() - .5) * 110 + 6, i = vN(n, r);
-		i < .35 || e() > i || DM(n * .16 + 4, r * .16) < .4 || Math.min(cN(n, r, JM), cN(n, r, YM)) < .6 || cN(n, r, XM) < .35 || Math.hypot(n - ZM.x, r - ZM.z) < ZM.r + .3 || cN(n, r, $M) < 2.4 || uN(n, r) < 5 || SN(n, r) < -15.2 || t.push([n, r]);
+		let n = (e() - .5) * 120, r = (e() - .5) * 110 + 6, i = yN(n, r);
+		i < .35 || e() > i || DM(n * .16 + 4, r * .16) < .4 || Math.min(lN(n, r, JM), lN(n, r, YM)) < .6 || lN(n, r, XM) < .35 || Math.hypot(n - ZM.x, r - ZM.z) < ZM.r + .3 || lN(n, r, $M) < 2.4 || dN(n, r) < 5 || CN(n, r) < -15.2 || t.push([n, r]);
 	}
 	let r = [
 		14169130,
@@ -25572,16 +25611,16 @@ function YN() {
 	let a = new Ob({ roughness: .6 });
 	a.positionNode = oM.add(yM(lM(pM.mul(1.6).add(Wj(Gj).mul(6.283))).mul(.04), 0, 0));
 	let o = new Bi(i, a, t.length), s = new Ob({ roughness: .9 });
-	s.colorNode = zj(5205802), s.positionNode = oM.add(JN(.04));
+	s.colorNode = zj(5205802), s.positionNode = oM.add(XN(.04));
 	let c = new A(.006, .009, 1, 3, 2, !0);
 	c.translate(0, .5, 0);
-	let l = new Bi(c, s, t.length), u = new Bi(HN([{
-		c: new O(0, .1, 0),
+	let l = new Bi(c, s, t.length), u = new Bi(WN([{
+		c: new D(0, .1, 0),
 		r: .14
-	}], CM(8), .14, new O(0, 0, 0)), IN.shrub, t.length), d = new hn(), f = new pt(), p = new Tn(), m = new sr();
+	}], CM(8), .14, new D(0, 0, 0)), RN.shrub, t.length), d = new hn(), f = new E(), p = new Tn(), m = new sr();
 	t.forEach(([t, n], i) => {
-		let a = Math.floor(OM(t * .12, n * .12, 2) * r.length * 1.6) % r.length, s = e() < .75 ? a : Math.floor(e() * r.length), c = .22 + e() * .4, h = SN(t, n);
-		d.compose(new O(t, h + c, n), f.setFromEuler(p.set(0, e() * 6, 0)), new O(1, 1, 1).multiplyScalar(.8 + e() * .6)), o.setMatrixAt(i, d), o.setColorAt(i, m.setHex(r[s]).offsetHSL(0, 0, (e() - .5) * .06)), d.compose(new O(t, h, n), f, new O(1, c, 1)), l.setMatrixAt(i, d), d.compose(new O(t, h - .02, n), f, new O(1, 1, 1).multiplyScalar(.8 + e() * .8)), u.setMatrixAt(i, d);
+		let a = Math.floor(OM(t * .12, n * .12, 2) * r.length * 1.6) % r.length, s = e() < .75 ? a : Math.floor(e() * r.length), c = .22 + e() * .4, h = CN(t, n);
+		d.compose(new D(t, h + c, n), f.setFromEuler(p.set(0, e() * 6, 0)), new D(1, 1, 1).multiplyScalar(.8 + e() * .6)), o.setMatrixAt(i, d), o.setColorAt(i, m.setHex(r[s]).offsetHSL(0, 0, (e() - .5) * .06)), d.compose(new D(t, h, n), f, new D(1, c, 1)), l.setMatrixAt(i, d), d.compose(new D(t, h - .02, n), f, new D(1, 1, 1).multiplyScalar(.8 + e() * .8)), u.setMatrixAt(i, d);
 	}), o.frustumCulled = l.frustumCulled = u.frustumCulled = !1, u.receiveShadow = !0;
 	let h = new si();
 	return h.add(o, l), h.name = "wildflowers", {
@@ -25589,18 +25628,18 @@ function YN() {
 		wild: h
 	};
 }
-var XN = new Po({
+var QN = new Po({
 	color: 5208626,
 	roughness: 1
 });
-function ZN() {
+function $N() {
 	let e = CM(202), t = [], n = [];
 	for (let r = 0; r < 26e3 && t.length + n.length < 7e3; r++) {
 		let r = e() * Math.PI * 2, i = 52 + e() ** 1.6 * 740, a = Math.cos(r) * i, o = Math.sin(r) * i;
 		if (OM(a * .018 + 3, o * .018 - 7, 4) < .5 + e() * .08 || i < 90 && o / i > .35) continue;
-		let s = SN(a, o);
+		let s = CN(a, o);
 		if (s < -14.9) continue;
-		let c = (i < 90 ? 5 : 6) + e() * (i < 90 ? 5 : 8), l = new hn().compose(new O(a, s, o), new pt().setFromEuler(new Tn(0, e() * 6, 0)), new O(c * (.8 + e() * .4), c, c * (.8 + e() * .4)));
+		let c = (i < 90 ? 5 : 6) + e() * (i < 90 ? 5 : 8), l = new hn().compose(new D(a, s, o), new E().setFromEuler(new Tn(0, e() * 6, 0)), new D(c * (.8 + e() * .4), c, c * (.8 + e() * .4)));
 		(e() < .45 ? n : t).push(l);
 	}
 	let r = [];
@@ -25652,9 +25691,9 @@ function ZN() {
 			i.setMatrixAt(n, t), i.setColorAt(n, a.setScalar(.75 + e() * .4));
 		}), i.receiveShadow = !0, i.castShadow = !1, i;
 	}, l = new si();
-	return l.add(c(i, XN, t), c(o, s, n), c(a, J.bark(), t)), l;
+	return l.add(c(i, QN, t), c(o, s, n), c(a, J.bark(), t)), l;
 }
-function QN() {
+function eP() {
 	let e = [
 		{
 			type: "oak",
@@ -25726,7 +25765,7 @@ function QN() {
 			size: 1,
 			seed: 10
 		}
-	], t = (e, t) => Math.abs(e - X.x) > X.w / 2 + 3 || t < X.z - X.d / 2 - WM.d - 2.5 || t > X.front + 4.2 + 2 ? !(Math.abs(e - GM.x) < GM.w / 2 + 2.5 && Math.abs(t - GM.z) < GM.d / 2 + 4) && cN(e, t, $M) > 4 && cN(e, t, tN) > 2.5 && uN(e, t) > 6 && Math.hypot(e - nN.x, t - nN.z) > 4.5 && Math.min(cN(e, t, JM), cN(e, t, YM)) > 1.6 && QM.every((n) => Math.hypot(e - n.x, t - n.z) > 3.5) && Math.hypot(e - KM.x, t - KM.z) > KM.r + 3 : !1, n = CM(303);
+	], t = (e, t) => Math.abs(e - X.x) > X.w / 2 + 3 || t < X.z - X.d / 2 - WM.d - 2.5 || t > X.front + 4.2 + 2 ? !(Math.abs(e - GM.x) < GM.w / 2 + 2.5 && Math.abs(t - GM.z) < GM.d / 2 + 4) && lN(e, t, $M) > 4 && lN(e, t, nN) > 2.5 && dN(e, t) > 6 && Math.hypot(e - rN.x, t - rN.z) > 4.5 && Math.min(lN(e, t, JM), lN(e, t, YM)) > 1.6 && QM.every((n) => Math.hypot(e - n.x, t - n.z) > 3.5) && Math.hypot(e - KM.x, t - KM.z) > KM.r + 3 : !1, n = CM(303);
 	for (let r = 0; r < 260 && e.length < 70; r++) {
 		let i = (n() - .5) * 90, a = -18 - n() * 40 + (Math.abs(i) > 26 ? n() * 50 : 0);
 		if (!t(i, a) || e.some((e) => Math.hypot(e.x - i, e.z - a) < 4.4)) continue;
@@ -25796,11 +25835,11 @@ function QN() {
 	return e;
 }
 // src/world-home.ts
-var $N = (e) => {
+var tP = (e) => {
 	let t;
 	return () => t ??= e();
-}, eP = (e) => new Po(e), tP = (e) => new Fo(e), nP = {
-	siding: $N(() => kM(256, 256, (e, t, n) => {
+}, nP = (e) => new Po(e), rP = (e) => new Fo(e), iP = {
+	siding: tP(() => kM(256, 256, (e, t, n) => {
 		let r = CM(41), i = n / 12;
 		e.fillStyle = "#9a8052", e.fillRect(0, 0, t, n);
 		for (let n = 0; n < 12; n++) {
@@ -25810,7 +25849,7 @@ var $N = (e) => {
 			e.fillStyle = "rgba(60,46,30,.45)", e.fillRect(0, a, t, 2), e.fillStyle = "rgba(255,240,210,.22)", e.fillRect(0, a + i - 1, t, 1);
 		}
 	})),
-	stained: $N(() => kM(256, 256, (e, t, n) => {
+	stained: tP(() => kM(256, 256, (e, t, n) => {
 		let r = "#2a2622", i = (t - 68) / 7;
 		e.fillStyle = "#e7b54a", e.fillRect(0, 0, t, n);
 		let a = e.createRadialGradient(t / 2, n / 2, 10, t / 2, n / 2, t / 2);
@@ -25835,7 +25874,7 @@ var $N = (e) => {
 		for (let r = 1; r < 7; r++) for (let a of [34 + r * i]) e.beginPath(), e.moveTo(a, 0), e.lineTo(a, 34), e.moveTo(a, n - 34), e.lineTo(a, n), e.moveTo(0, a), e.lineTo(34, a), e.moveTo(t - 34, a), e.lineTo(t, a), e.stroke();
 		e.beginPath(), e.moveTo(o, s - 78), e.lineTo(o + 78, s), e.lineTo(o, s + 78), e.lineTo(o - 78, s), e.closePath(), e.stroke(), e.beginPath(), e.moveTo(o, 34), e.lineTo(o, s - 78), e.moveTo(o, s + 78), e.lineTo(o, n - 34), e.moveTo(34, s), e.lineTo(o - 78, s), e.moveTo(o + 78, s), e.lineTo(t - 34, s), e.stroke();
 	})),
-	roof: $N(() => kM(256, 256, (e, t, n) => {
+	roof: tP(() => kM(256, 256, (e, t, n) => {
 		let r = CM(52);
 		e.fillStyle = "#3b3a38", e.fillRect(0, 0, t, n);
 		for (let i = 0; i < 8; i++) {
@@ -25847,7 +25886,7 @@ var $N = (e) => {
 			e.fillStyle = "rgba(0,0,0,.45)", e.fillRect(0, a + n / 8 - 3, t, 3);
 		}
 	})),
-	road: $N(() => {
+	road: tP(() => {
 		let e = kM(256, 512, (e, t, n) => {
 			let r = CM(63);
 			e.fillStyle = "#3d3f41", e.fillRect(0, 0, t, n);
@@ -25859,25 +25898,25 @@ var $N = (e) => {
 		});
 		return e.wrapS = t, e;
 	}),
-	checker: $N(() => kM(128, 128, (e, t, n) => {
+	checker: tP(() => kM(128, 128, (e, t, n) => {
 		for (let r = 0; r < 4; r++) for (let i = 0; i < 4; i++) e.fillStyle = (r + i) % 2 ? "#cfe9dc" : "#f5efe2", e.fillRect(r * t / 4, i * n / 4, t / 4, n / 4);
 	})),
-	board: $N(() => kM(256, 256, (e, t, n) => {
+	board: tP(() => kM(256, 256, (e, t, n) => {
 		for (let r = 0; r < 8; r++) for (let i = 0; i < 8; i++) e.fillStyle = (r + i) % 2 ? "#3a2a20" : "#e6d4b0", e.fillRect(r * t / 8, i * n / 8, t / 8, n / 8);
 		for (let r = 0; r < 8; r++) for (let i = 0; i < 8; i++) (r + i) % 2 && (i < 3 || i > 4) && (e.fillStyle = i < 3 ? "#b8322a" : "#f3efe6", e.beginPath(), e.arc((r + .5) * t / 8, (i + .5) * n / 8, t / 22, 0, Math.PI * 2), e.fill());
 	})),
-	rug: $N(() => kM(256, 256, (e, t, n) => {
+	rug: tP(() => kM(256, 256, (e, t, n) => {
 		e.fillStyle = "#8a3b2c", e.fillRect(0, 0, t, n), e.strokeStyle = "#d9b36a", e.lineWidth = 10, e.strokeRect(14, 14, t - 28, n - 28), e.strokeStyle = "#2f4d3e", e.lineWidth = 6, e.strokeRect(34, 34, t - 68, n - 68), e.fillStyle = "#d9b36a";
 		for (let r = 0; r < 5; r++) e.beginPath(), e.arc(t / 2, n / 2, 12 + r * 16, 0, Math.PI * 2), e.lineWidth = 3, e.strokeStyle = r % 2 ? "#2f4d3e" : "#d9b36a", e.stroke();
 	})),
-	tile: $N(() => kM(128, 128, (e, t, n) => {
+	tile: tP(() => kM(128, 128, (e, t, n) => {
 		let r = CM(9);
 		for (let i = 0; i < 4; i++) for (let a = 0; a < 4; a++) {
 			let o = r();
 			e.fillStyle = `rgb(${66 + o * 20},${108 + o * 24},${84 + o * 18})`, e.fillRect(i * t / 4 + 1, a * n / 4 + 1, t / 4 - 2, n / 4 - 2);
 		}
 	})),
-	floral: $N(() => kM(256, 256, (e, t, n) => {
+	floral: tP(() => kM(256, 256, (e, t, n) => {
 		let r = CM(23);
 		e.fillStyle = "#d8c29c", e.fillRect(0, 0, t, n);
 		for (let r = 0; r < t; r += 8) e.fillStyle = "rgba(255,248,230,.18)", e.fillRect(r, 0, 3, n);
@@ -25904,7 +25943,7 @@ var $N = (e) => {
 			(e + r) % 2 ? i(a, o, 15, "#6b3c88", "#c9a463") : i(a, o, 11, "#9a72b8", "#8a5a2e");
 		}
 	})),
-	brick: $N(() => kM(128, 128, (e, t, n) => {
+	brick: tP(() => kM(128, 128, (e, t, n) => {
 		let r = CM(17);
 		e.fillStyle = "#cfc3b0", e.fillRect(0, 0, t, n);
 		for (let i = 0; i < 8; i++) {
@@ -25915,51 +25954,51 @@ var $N = (e) => {
 			}
 		}
 	})),
-	bathTile: $N(() => kM(128, 128, (e, t, n) => {
+	bathTile: tP(() => kM(128, 128, (e, t, n) => {
 		e.fillStyle = "#6f7d76", e.fillRect(0, 0, t, n);
 		for (let r = 0; r < 8; r++) for (let i = 0; i < 8; i++) e.fillStyle = (r * 3 + i) % 7 ? (r + i) % 2 ? "#9fbcab" : "#b7cfc0" : "#4f7a64", e.fillRect(r * t / 8 + 1, i * n / 8 + 1, t / 8 - 2, n / 8 - 2);
 	})),
-	painting: $N(() => kM(128, 128, (e, t, n) => {
+	painting: tP(() => kM(128, 128, (e, t, n) => {
 		e.fillStyle = "#f4efe2", e.fillRect(0, 0, t, n), e.fillStyle = "#8cc4e8", e.fillRect(8, 8, t - 16, n * .45), e.fillStyle = "#f2d36b", e.beginPath(), e.arc(t * .7, n * .25, 12, 0, Math.PI * 2), e.fill(), e.fillStyle = "#5c8a46", e.beginPath(), e.moveTo(8, n * .6), e.quadraticCurveTo(t * .35, n * .32, t * .7, n * .58), e.lineTo(t * .7, n * .75), e.lineTo(8, n * .75), e.fill(), e.fillStyle = "#3f86b8", e.fillRect(8, n * .72, t * .5, n * .12);
 	})),
-	screen: $N(() => kM(256, 160, (e, t, n) => {
+	screen: tP(() => kM(256, 160, (e, t, n) => {
 		e.fillStyle = "#10201a", e.fillRect(0, 0, t, n), e.fillStyle = "#5dffa0";
 		for (let t = 0; t < 6; t++) e.fillRect(20 + t * 36, n - 30 - t * 14, 22, 20 + t * 14);
 		e.fillStyle = "#f2e6c8", e.font = "bold 18px sans-serif", e.fillText("Garden today", 18, 28);
 	}))
 }, Z = {
-	siding: $N(() => eP({
-		map: nP.siding(),
+	siding: tP(() => nP({
+		map: iP.siding(),
 		color: 16777215,
 		roughness: .8
 	})),
-	trim: $N(() => eP({
+	trim: tP(() => nP({
 		color: 15853778,
 		roughness: .55
 	})),
-	door: $N(() => eP({
+	door: tP(() => nP({
 		color: 9318180,
 		roughness: .45
 	})),
-	stained: $N(() => eP({
-		map: nP.stained(),
+	stained: tP(() => nP({
+		map: iP.stained(),
 		emissive: 16777215,
-		emissiveMap: nP.stained(),
+		emissiveMap: iP.stained(),
 		emissiveIntensity: .22,
 		roughness: .2,
 		transparent: !0,
 		opacity: .9
 	})),
-	roof: $N(() => RN(nP.roof(), 16777215, .9)),
-	rafter: $N(() => eP({
+	roof: tP(() => BN(iP.roof(), 16777215, .9)),
+	rafter: tP(() => nP({
 		color: 15326400,
 		roughness: .6
 	})),
-	plaster: $N(() => eP({
+	plaster: tP(() => nP({
 		color: 15722196,
 		roughness: .9
 	})),
-	floor: $N(() => eP({
+	floor: tP(() => nP({
 		map: (() => {
 			let e = J.wood().map.clone();
 			return e.repeat.set(3, 3), e.needsUpdate = !0, e;
@@ -25967,56 +26006,56 @@ var $N = (e) => {
 		color: 13146216,
 		roughness: .5
 	})),
-	checker: $N(() => eP({
-		map: nP.checker(),
+	checker: tP(() => nP({
+		map: iP.checker(),
 		color: 16777215,
 		roughness: .35
 	})),
-	road: $N(() => RN(nP.road(), 16777215, .92)),
-	concrete: $N(() => eP({
+	road: tP(() => BN(iP.road(), 16777215, .92)),
+	concrete: tP(() => nP({
 		color: 11117980,
 		roughness: .9
 	})),
-	fabric: $N(() => eP({
+	fabric: tP(() => nP({
 		color: 6056778,
 		roughness: .95
 	})),
-	quilt: $N(() => eP({
+	quilt: tP(() => nP({
 		color: 13208650,
 		roughness: .95
 	})),
-	linen: $N(() => eP({
+	linen: tP(() => nP({
 		color: 15986402,
 		roughness: .95
 	})),
-	rug: $N(() => eP({
-		map: nP.rug(),
+	rug: tP(() => nP({
+		map: iP.rug(),
 		color: 16777215,
 		roughness: 1
 	})),
-	board: $N(() => eP({
-		map: nP.board(),
+	board: tP(() => nP({
+		map: iP.board(),
 		color: 16777215,
 		roughness: .5
 	})),
-	tile: $N(() => eP({
-		map: nP.tile(),
+	tile: tP(() => nP({
+		map: iP.tile(),
 		color: 16777215,
 		roughness: .3
 	})),
-	screen: $N(() => eP({
-		map: nP.screen(),
+	screen: tP(() => nP({
+		map: iP.screen(),
 		emissive: 16777215,
-		emissiveMap: nP.screen(),
+		emissiveMap: iP.screen(),
 		emissiveIntensity: .9,
 		color: 0
 	})),
-	bronze: $N(() => eP({
+	bronze: tP(() => nP({
 		color: 3812900,
 		metalness: .7,
 		roughness: .45
 	})),
-	amber: $N(() => eP({
+	amber: tP(() => nP({
 		color: 16769704,
 		emissive: 16756816,
 		emissiveIntensity: .2,
@@ -26024,29 +26063,29 @@ var $N = (e) => {
 		transparent: !0,
 		opacity: .9
 	})),
-	fire: $N(() => eP({
+	fire: tP(() => nP({
 		color: 16751164,
 		emissive: 16742944,
 		emissiveIntensity: 1.6
 	})),
-	steel: $N(() => eP({
+	steel: tP(() => nP({
 		color: 12896460,
 		metalness: .9,
 		roughness: .3
 	})),
-	rubber: $N(() => eP({
+	rubber: tP(() => nP({
 		color: 1974050,
 		roughness: .8
 	})),
-	pegboard: $N(() => eP({
+	pegboard: tP(() => nP({
 		color: 13019260,
 		roughness: .8
 	})),
-	sign: $N(() => eP({
+	sign: tP(() => nP({
 		color: 3107653,
 		roughness: .5
 	})),
-	mesh: $N(() => eP({
+	mesh: tP(() => nP({
 		color: 2304043,
 		roughness: .9,
 		transparent: !0,
@@ -26054,46 +26093,46 @@ var $N = (e) => {
 		depthWrite: !1,
 		side: 2
 	})),
-	painting: $N(() => eP({
-		map: nP.painting(),
+	painting: tP(() => nP({
+		map: iP.painting(),
 		color: 16777215,
 		roughness: .7
 	})),
-	stop: $N(() => eP({
+	stop: tP(() => nP({
 		color: 11740702,
 		roughness: .5
 	})),
-	brick: $N(() => eP({
-		map: nP.brick(),
+	brick: tP(() => nP({
+		map: iP.brick(),
 		color: 16777215,
 		roughness: .92
 	})),
-	floral: $N(() => eP({
-		map: nP.floral(),
+	floral: tP(() => nP({
+		map: iP.floral(),
 		color: 16777215,
 		roughness: .85
 	})),
-	soot: $N(() => eP({
+	soot: tP(() => nP({
 		color: 1512207,
 		roughness: 1
 	})),
-	bathTile: $N(() => eP({
-		map: nP.bathTile(),
+	bathTile: tP(() => nP({
+		map: iP.bathTile(),
 		color: 16777215,
 		roughness: .25
 	})),
-	porcelain: $N(() => tP({
+	porcelain: tP(() => rP({
 		color: 16513782,
 		roughness: .15,
 		clearcoat: 1,
 		clearcoatRoughness: .05
 	}))
-}, rP = /* @__PURE__ */ new Map(), iP = (e) => (rP.has(e) || rP.set(e, eP({
+}, aP = /* @__PURE__ */ new Map(), oP = (e) => (aP.has(e) || aP.set(e, nP({
 	color: e,
 	roughness: .92
-})), rP.get(e)), aP = /* @__PURE__ */ new Map(), oP = (e, ...t) => {
+})), aP.get(e)), sP = /* @__PURE__ */ new Map(), cP = (e, ...t) => {
 	let n = [e, ...t].join(",");
-	if (!aP.has(n)) {
+	if (!sP.has(n)) {
 		let r = new sr(e), i = CM(e % 997 + t.length), a = (e, t) => `rgb(${Math.min(255, e.r * 255 * t)},${Math.min(255, e.g * 255 * t)},${Math.min(255, e.b * 255 * t)})`, o = kM(256, 256, (e, n, o) => {
 			let s = n / 8;
 			e.fillStyle = "#3b332b", e.fillRect(0, 0, n, o);
@@ -26103,53 +26142,53 @@ var $N = (e) => {
 			}
 			for (let t = 0; t < 90; t++) e.fillStyle = i() < .5 ? "#f0c95a" : "#c8962c", e.fillRect(i() * n, i() * o, 1 + i() * 2.5, 1 + i() * 2.5);
 		}, !1);
-		aP.set(n, eP({
+		sP.set(n, nP({
 			map: o,
 			color: 16777215,
 			roughness: .22,
 			metalness: .12
 		}));
 	}
-	return aP.get(n);
-}, sP = {
-	mint: tP({
+	return sP.get(n);
+}, lP = {
+	mint: rP({
 		color: 10475712,
 		roughness: .22,
 		clearcoat: 1,
 		clearcoatRoughness: .08
 	}),
-	cherry: tP({
+	cherry: rP({
 		color: 13120044,
 		roughness: .22,
 		clearcoat: 1,
 		clearcoatRoughness: .08
 	}),
-	butter: tP({
+	butter: rP({
 		color: 15913835,
 		roughness: .22,
 		clearcoat: 1,
 		clearcoatRoughness: .08
 	}),
-	sky: tP({
+	sky: rP({
 		color: 9225448,
 		roughness: .22,
 		clearcoat: 1,
 		clearcoatRoughness: .08
 	}),
-	coral: tP({
+	coral: rP({
 		color: 15764076,
 		roughness: .22,
 		clearcoat: 1,
 		clearcoatRoughness: .08
 	}),
-	aqua: tP({
+	aqua: rP({
 		color: 6080196,
 		roughness: .22,
 		clearcoat: 1,
 		clearcoatRoughness: .08
 	})
-}, cP = Z.amber;
-function lP(e, t, n, r, i, a, o, s, c, l = .22, u = .5) {
+}, uP = Z.amber;
+function dP(e, t, n, r, i, a, o, s, c, l = .22, u = .5) {
 	let d = (r, i, a, o) => {
 		if (i - r < .01 || o - a < .01) return;
 		let s = i - r, d = (r + i) / 2, f = (a + o) / 2, p = t === "x" ? new k(s, o - a, l) : new k(l, o - a, s);
@@ -26158,8 +26197,8 @@ function lP(e, t, n, r, i, a, o, s, c, l = .22, u = .5) {
 	for (let e of f) d(p, e.a, a, o), d(e.a, e.b, a, e.lo), d(e.a, e.b, e.hi, o), p = e.b;
 	d(p, i, a, o);
 }
-function uP(e, t, n, r) {
-	let i = r * Math.hypot(1, n), a = (e, t) => new D(e, t);
+function fP(e, t, n, r) {
+	let i = r * Math.hypot(1, n), a = (e, t) => new T(e, t);
 	return new Ia([
 		a(0, t + i),
 		a(e, t + i - e * n),
@@ -26169,7 +26208,7 @@ function uP(e, t, n, r) {
 		a(-e, t + i - e * n)
 	]);
 }
-var dP = $N(() => tP({
+var pP = tP(() => rP({
 	color: 14083818,
 	roughness: .04,
 	metalness: 0,
@@ -26179,18 +26218,29 @@ var dP = $N(() => tP({
 	side: 2,
 	emissive: 16760174,
 	emissiveIntensity: 0
+})), mP = [[-1, -.05], [.05, 1]], hP = tP(() => nP({
+	color: 16316144,
+	roughness: .5
 }));
-function fP(e, t, n, r, i, a, o, s) {
-	let c = (e, i, a = 0) => t === "x" ? Y(r + e, i, n + a * s) : Y(n + a * s, i, r + e, 0, Math.PI / 2), l = a - i;
-	e.add(new k(o, l, .02), dP(), c(0, (i + a) / 2));
-	let u = Z.trim();
-	e.add(new k(o + .36, .16, .08), u, c(0, a + .08, .13)), e.add(new k(o + .5, .06, .12), u, c(0, a + .19, .15)), e.add(new k(o + .3, .07, .18), u, c(0, i - .03, .15));
-	for (let t of [-1, 1]) e.add(new k(.16, l + .1, .08), u, c(t * (o / 2 + .08), (i + a) / 2, .13));
-	let d = i + l * .62;
-	e.add(new k(o, .06, .07), u, c(0, d, .05));
-	for (let t of [-1, 1]) e.add(new k(.04, a - d, .06), u, c(t * o / 6, (d + a) / 2, .05));
+function gP(e, t, n, r, i, a) {
+	let o = hP(), s = r - n;
+	for (let c of [-1, 1]) e.add(new k(.024, s, a), o, t(c * (i / 2 - .012), (n + r) / 2, -a / 2));
+	e.add(new k(i, .024, a), o, t(0, r - .012, -a / 2)), e.add(new k(i + .16, .035, a + .06), o, t(0, n, -a / 2 - .03)), e.add(new k(i + .08, .1, .02), o, t(0, n - .068, -a - .01));
+	for (let c of [-1, 1]) e.add(new k(.09, s + .1, .02), o, t(c * (i / 2 + .045), (n + r + .1) / 2, -a - .01));
+	e.add(new k(i + .18, .1, .02), o, t(0, r + .05, -a - .01));
 }
-function pP(e, t, n) {
+function _P(e, t, n, r, i, a, o, s, c) {
+	let l = (e, i, a = 0) => t === "x" ? Y(r + e, i, n + a * s) : Y(n + a * s, i, r + e, 0, Math.PI / 2), u = a - i;
+	e.add(new k(o, u, .02), pP(), l(0, (i + a) / 2));
+	let d = Z.trim();
+	e.add(new k(o + .36, .16, .08), d, l(0, a + .08, .03)), e.add(new k(o + .5, .06, .12), d, l(0, a + .19, .05)), e.add(new k(o + .3, .07, .18), d, l(0, i - .03, .06));
+	for (let t of [-1, 1]) e.add(new k(.16, u + .1, .08), d, l(t * (o / 2 + .08), (i + a) / 2, .03));
+	let f = i + u * .62;
+	e.add(new k(o, .06, .05), d, l(0, f, .025));
+	for (let t of [-1, 1]) e.add(new k(.04, a - f, .04), d, l(t * o / 6, (f + a) / 2, .02));
+	c && gP(e, l, i, a, o, c);
+}
+function vP(e, t, n) {
 	let r = t * 2 + n, i = () => r * 19 * (.5 + Math.random()), a = 0, o = i() * Math.random();
 	return e(0), { tick(r) {
 		o -= r, o <= 0 && (a = (a + 1) % 4, o = a === 0 ? i() : a === 2 ? n : t);
@@ -26198,41 +26248,41 @@ function pP(e, t, n) {
 		e(a === 0 ? 0 : a === 1 ? c : a === 2 ? 1 : 1 - c);
 	} };
 }
-var mP = () => SN(X.x, X.z + 2) + .62;
-function hP(e, t, n, r, i, a) {
-	e.add(new FN(a, .42, .9, 2, .08), Z.fabric(), Y(t, n + .3, r, 0, i)), e.add(new FN(a, .55, .22, 2, .08), Z.fabric(), Y(t, n + .72, r, 0, i).multiply(Y(0, 0, -.36)));
-	for (let o of [-1, 1]) e.add(new FN(.2, .62, .9, 2, .06), J.darkWood(), Y(t, n + .4, r, 0, i).multiply(Y(a / 2 * o, 0, 0)));
+var yP = () => CN(X.x, X.z + 2) + .62;
+function bP(e, t, n, r, i, a) {
+	e.add(new LN(a, .42, .9, 2, .08), Z.fabric(), Y(t, n + .3, r, 0, i)), e.add(new LN(a, .55, .22, 2, .08), Z.fabric(), Y(t, n + .72, r, 0, i).multiply(Y(0, 0, -.36)));
+	for (let o of [-1, 1]) e.add(new LN(.2, .62, .9, 2, .06), J.darkWood(), Y(t, n + .4, r, 0, i).multiply(Y(a / 2 * o, 0, 0)));
 }
-function gP(e, t, n, r, i, a, o) {
+function xP(e, t, n, r, i, a, o) {
 	let s = (e, a, o) => Y(t, n, r, 0, i).multiply(Y(e, a, o));
-	e.add(new k(a + .06, .4, 2.1), J.darkWood(), s(0, .2, 0)), e.add(new FN(a, .22, 2, 2, .06), Z.linen(), s(0, .5, 0)), e.add(new FN(a + .06, .08, 1.4, 2, .03), o, s(0, .62, .35));
-	for (let t of a > 1.2 ? [-1, 1] : [0]) e.add(new FN(a > 1.2 ? .6 : .7, .13, .36, 2, .06), Z.linen(), s(t * a / 4, .68, -.76));
+	e.add(new k(a + .06, .4, 2.1), J.darkWood(), s(0, .2, 0)), e.add(new LN(a, .22, 2, 2, .06), Z.linen(), s(0, .5, 0)), e.add(new LN(a + .06, .08, 1.4, 2, .03), o, s(0, .62, .35));
+	for (let t of a > 1.2 ? [-1, 1] : [0]) e.add(new LN(a > 1.2 ? .6 : .7, .13, .36, 2, .06), Z.linen(), s(t * a / 4, .68, -.76));
 	e.add(new k(a + .16, .86, .08), J.darkWood(), s(0, .53, -1.07));
 }
-function _P(e, t, n, r, i, a, o) {
+function SP(e, t, n, r, i, a, o) {
 	let s = (e, a, o) => Y(t, n, r, 0, i).multiply(Y(e, a, o));
 	e.add(new k(a, o, .34), J.darkWood(), s(0, o / 2, 0));
 	let c = Math.floor(o / .42), l = Math.floor((a - .2) / .1);
 	for (let t = 0; t < c; t++) for (let n = 0; n < l; n++) e.add(new k(.07 + n % 3 * .015, .3, .24), [
-		sP.cherry,
-		sP.mint,
-		sP.butter,
+		lP.cherry,
+		lP.mint,
+		lP.butter,
 		Z.fabric(),
-		sP.sky
+		lP.sky
 	][(t * 3 + n) % 5], s(-a / 2 + .14 + n * .1, .22 + t * .42, .06));
 }
-function vP(e, t, n, r) {
-	e.add(new A(.025, .06, .3, 8), J.brass(), Y(t, n + .15, r)), e.add(new A(.11, .16, .2, 12), cP(), Y(t, n + .38, r));
+function CP(e, t, n, r) {
+	e.add(new A(.025, .06, .3, 8), J.brass(), Y(t, n + .15, r)), e.add(new A(.11, .16, .2, 12), uP(), Y(t, n + .38, r));
 }
-function yP(e) {
-	let t = new BM(), n = new BM(), r = new BM(), i = new BM(), a = new BM(), o = X.x - X.w / 2, s = X.x + X.w / 2, c = X.z - X.d / 2, l = X.front, u = X.z, d = mP(), f = d + 3, p = d - .62, m = Z.siding(), h = Z.trim(), g = Z.roof(), _ = [], v = (e, t, n, r, i, a, o, s, c, l = .22, u = .5) => {
+function wP(e) {
+	let t = new BM(), n = new BM(), r = new BM(), i = new BM(), a = new BM(), o = X.x - X.w / 2, s = X.x + X.w / 2, c = X.z - X.d / 2, l = X.front, u = X.z, d = yP(), f = d + 3, p = d - .62, m = Z.siding(), h = Z.trim(), g = Z.roof(), _ = [], v = (e, t, n, r, i, a, o, s, c, l = .22, u = .5) => {
 		_.push({
 			along: t,
 			at: n,
 			a: r,
 			b: i,
 			holes: s
-		}), lP(e, t, n, r, i, a, o, s, c, l, u);
+		}), dP(e, t, n, r, i, a, o, s, c, l, u);
 	};
 	t.add(new k(X.w + .3, 1.5, X.d + .3), J.stone(), Y(X.x, d - .78, u), .6), v(t, "x", c, o, s, d, f, [
 		{
@@ -26315,7 +26365,7 @@ function yP(e) {
 			lo: d + .9,
 			hi: d + 2.4
 		}
-	], m), fP(t, "x", c - .12, -4.3, d + .95, d + 2.3, 1, -1), fP(t, "x", c - .12, -3.2, d + .95, d + 2.3, .8, -1), fP(t, "x", c - .12, -2.1, d + .95, d + 2.3, .8, -1), fP(t, "z", o - .12, -17.45, d + .95, d + 2.3, 1.2, -1), fP(t, "z", o - .12, -14, d + .7, d + 2.4, .9, -1), fP(t, "z", o - .12, -12, d + .7, d + 2.4, .9, -1), fP(t, "z", s + .12, -13, d + 1, d + 2.4, 1.2, 1), fP(t, "x", c - .12, 2.7, d + 1.2, d + 2.3, 1, -1), fP(t, "x", c - .12, 5.1, d + 1.1, d + 2.3, 1, -1), fP(t, "z", o - .12, -8.2, d + .7, d + 2.4, 1.2, -1), fP(t, "z", s + .12, -16.5, d + 1.2, d + 2.3, 1.2, 1), fP(t, "z", s + .12, -8.9, d + .9, d + 2.4, 1.8, 1), t.add(new k(.95, 2.15, .06), Z.door(), Y(0, d + 1.08, c - .03)), t.add(new k(.6, .8, .03), FM(), Y(0, d + 1.55, c - .07));
+	], m), _P(t, "x", c - .12, -4.3, d + .95, d + 2.3, 1, -1, .241), _P(t, "x", c - .12, -3.2, d + .95, d + 2.3, .8, -1, .241), _P(t, "x", c - .12, -2.1, d + .95, d + 2.3, .8, -1, .241), _P(t, "z", o - .12, -17.45, d + .95, d + 2.3, 1.2, -1, .241), _P(t, "z", o - .12, -14, d + .7, d + 2.4, .9, -1, .241), _P(t, "z", o - .12, -12, d + .7, d + 2.4, .9, -1, .241), _P(t, "z", s + .12, -13, d + 1, d + 2.4, 1.2, 1, .241), _P(t, "x", c - .12, 2.7, d + 1.2, d + 2.3, 1, -1, .241), _P(t, "x", c - .12, 5.1, d + 1.1, d + 2.3, 1, -1, .241), _P(t, "z", o - .12, -8.2, d + .7, d + 2.4, 1.2, -1, .241), _P(t, "z", s + .12, -16.5, d + 1.2, d + 2.3, 1.2, 1, .241), _P(t, "z", s + .12, -8.9, d + .9, d + 2.4, 1.8, 1, .241), t.add(new k(.95, 2.15, .06), Z.door(), Y(0, d + 1.08, c - .03)), t.add(new k(.6, .8, .03), FM(), Y(0, d + 1.55, c - .07));
 	for (let e of [-1, 1]) t.add(new k(.14, 2.3, .1), h, Y(e * .56, d + 1.15, c - .1));
 	t.add(new k(1.3, .2, .12), h, Y(0, d + 2.32, c - .1));
 	for (let [e, n] of [
@@ -26324,8 +26374,16 @@ function yP(e) {
 		[o, l],
 		[s, l]
 	]) t.add(new k(.3, 3, .3), h, Y(e, d + 1.5, n));
-	for (let e of [-1, 1]) t.add(new k(X.w + .34, .18, .12), h, Y(X.x, d + .09, u + e * (X.d / 2 + .11))), t.add(new k(.12, .18, X.d + .34), h, Y(X.x + e * (X.w / 2 + .11), d + .09, u));
-	let y = 1.06, b = .12, x = 1.1800000000000002 / 2, S = d + 2.2;
+	let y = X.x - X.w / 2 - .17, b = X.x + X.w / 2 + .17, x = {
+		[-1]: [-.49, .49],
+		1: [.06, 1.18]
+	};
+	for (let e of [-1, 1]) {
+		let [n, r] = x[e];
+		for (let [i, a] of [[y, n], [r, b]]) t.add(new k(a - i, .18, .12), h, Y((i + a) / 2, d + .09, u + e * (X.d / 2 + .11)));
+		t.add(new k(.12, .18, X.d + .34), h, Y(X.x + e * (X.w / 2 + .11), d + .09, u));
+	}
+	let S = 1.06, C = .12, ee = 1.1800000000000002 / 2, te = d + 2.2;
 	v(n, "x", l, o, s, d, f, [
 		{
 			a: -4.35,
@@ -26334,16 +26392,16 @@ function yP(e) {
 			hi: d + 2.4
 		},
 		{
-			a: -.5900000000000001 - y / 2,
+			a: -.5900000000000001 - S / 2,
 			b: -.12 / 2,
-			lo: S - y,
-			hi: S
+			lo: te - S,
+			hi: te
 		},
 		{
-			a: b / 2,
+			a: C / 2,
 			b: 1.12,
 			lo: d,
-			hi: S
+			hi: te
 		},
 		{
 			a: 3.15,
@@ -26351,167 +26409,185 @@ function yP(e) {
 			lo: d + .75,
 			hi: d + 2.4
 		}
-	], m), fP(n, "x", l + .12, -3.8, d + .6, d + 2.4, 1.1, 1), fP(n, "x", l + .12, 3.7, d + .75, d + 2.4, 1.1, 1), n.add(new k(y, 2.2, .08), Z.door(), Y(x, d + 1.1, l + .04));
-	for (let e = -1; e <= 1; e++) n.add(new k(.2, .34, .03), FM(), Y(x + e * .24, d + 1.86, l + .09));
-	n.add(new Ao(.04, 8, 6), J.brass(), Y(1.02, d + 1.05, l + .12)), n.add(new k(y, y, .03), Z.stained(), Y(-.5900000000000001, S - y / 2, l)), n.add(new k(b, 2.4, .1), h, Y(0, d + 1.2, l + .12)), n.add(new k(.14, 2.4, .1), h, Y(1.1900000000000002, d + 1.2, l + .12)), n.add(new k(.14, 1.26, .1), h, Y(-1.1900000000000002, S - y / 2 + .1, l + .12)), n.add(new k(1.36, .07, .18), h, Y(-.5900000000000001, S - y - .03, l + .15)), n.add(new k(2.7800000000000002, .22, .14), h, Y(0, d + 2.38, l + .12));
-	let C = l - .11 - .025, ee = eP({
+	], m), _P(n, "x", l + .12, -3.8, d + .6, d + 2.4, 1.1, 1, .241), _P(n, "x", l + .12, 3.7, d + .75, d + 2.4, 1.1, 1, .241), n.add(new k(S, 2.2, .08), Z.door(), Y(ee, d + 1.1, l + .04));
+	for (let e = -1; e <= 1; e++) n.add(new k(.2, .34, .03), FM(), Y(ee + e * .24, d + 1.86, l + .09));
+	n.add(new Ao(.04, 8, 6), J.brass(), Y(1.02, d + 1.05, l + .12)), n.add(new k(S, S, .03), Z.stained(), Y(-.5900000000000001, te - S / 2, l)), n.add(new k(C, 2.4, .1), h, Y(0, d + 1.2, l + .12)), n.add(new k(.14, 2.4, .1), h, Y(1.1900000000000002, d + 1.2, l + .12)), n.add(new k(.14, 1.26, .1), h, Y(-1.1900000000000002, te - S / 2 + .1, l + .12)), n.add(new k(1.36, .07, .18), h, Y(-.5900000000000001, te - S - .03, l + .15)), n.add(new k(2.7800000000000002, .22, .14), h, Y(0, d + 2.38, l + .12));
+	let ne = l - .11 - .025, re = nP({
 		color: 16316144,
 		roughness: .5
 	});
-	n.add(new k(b, S - d, .05), ee, Y(0, (d + S) / 2, C)), n.add(new k(.08, S - d, .05), ee, Y(1.12 + .04, (d + S) / 2, C)), n.add(new k(.08, 1.1, .05), ee, Y(-.5900000000000001 - y / 2 - .04, S - y / 2 - .02, C)), n.add(new k(2.24 + .24, .12, .05), ee, Y(0, S + .06, C)), n.add(new k(1.22, .04, .12), ee, Y(-.5900000000000001, S - y - .02, l - .11 - .06));
-	let te = l, ne = l + HM, re = ne - .4, ie = UM, ae = ie / 2 - .4;
-	n.add(new k(ie, .14, HM), J.wood(), Y(X.x, d - .07, (te + ne) / 2), .8), n.add(new k(ie, d - .14 - p + .3, .12), J.stone(), Y(X.x, (p - .3 + d - .14) / 2, ne - .06), .6);
-	for (let e of [-1, 1]) n.add(new k(.12, d - .14 - p + .3, HM), J.stone(), Y(e * (ie / 2 - .06), (p - .3 + d - .14) / 2, (te + ne) / 2), .6);
-	let oe = [
-		-ae,
+	n.add(new k(C, te - d, .05), re, Y(0, (d + te) / 2, ne)), n.add(new k(.08, te - d, .05), re, Y(1.12 + .04, (d + te) / 2, ne)), n.add(new k(.08, 1.1, .05), re, Y(-.5900000000000001 - S / 2 - .04, te - S / 2 - .02, ne)), n.add(new k(2.24 + .24, .12, .05), re, Y(0, te + .06, ne)), n.add(new k(1.22, .04, .12), re, Y(-.5900000000000001, te - S - .02, l - .11 - .06));
+	let ie = l, ae = l + HM, oe = ae - .4, se = UM, ce = se / 2 - .4;
+	n.add(new k(se, .14, HM), J.wood(), Y(X.x, d - .07, (ie + ae) / 2), .8), n.add(new k(se, d - .14 - p + .3, .12), J.stone(), Y(X.x, (p - .3 + d - .14) / 2, ae - .06), .6);
+	for (let e of [-1, 1]) n.add(new k(.12, d - .14 - p + .3, HM), J.stone(), Y(e * (se / 2 - .06), (p - .3 + d - .14) / 2, (ie + ae) / 2), .6);
+	let le = [
+		-ce,
 		-1.9,
 		1.9,
-		ae
+		ce
 	];
-	for (let e of oe) n.add(new k(.72, d + .95 - p + .3, .72), J.stone(), Y(e, (p - .3 + d + .95) / 2, re), .6), n.add(new k(.82, .08, .82), h, Y(e, d + .99, re)), n.add(new A(.17, .27, 1.5, 4, 1).rotateY(Math.PI / 4), h, Y(e, d + 1.78, re));
-	n.add(new k(ie + .2, .3, .3), h, Y(X.x, d + 2.68, re));
-	let se = (e, t, r, i) => {
+	for (let e of le) n.add(new k(.72, d + .95 - p + .3, .72), J.stone(), Y(e, (p - .3 + d + .95) / 2, oe), .6), n.add(new k(.82, .08, .82), h, Y(e, d + .99, oe)), n.add(new A(.17, .27, 1.5, 4, 1).rotateY(Math.PI / 4), h, Y(e, d + 1.78, oe));
+	n.add(new k(se + .2, .3, .3), h, Y(X.x, d + 2.68, oe));
+	let ue = (e, t, r, i) => {
 		let a = Math.hypot(r - e, i - t), o = Math.atan2(r - e, i - t), s = (e + r) / 2, c = (t + i) / 2;
 		n.add(new k(.12, .08, a), h, Y(s, d + .82, c, 0, o)), n.add(new k(.1, .06, a), h, Y(s, d + .12, c, 0, o));
 		for (let o = .16; o < a - .1; o += .16) n.add(new k(.045, .7, .045), h, Y(e + (r - e) * o / a, d + .47, t + (i - t) * o / a));
 	};
-	se(-ae, re, -1.9, re), se(1.9, re, ae, re);
-	for (let e of [-1, 1]) se(e * ae, te + .2, e * ae, re);
+	ue(-ce, oe, -1.9, oe), ue(1.9, oe, ce, oe);
+	for (let e of [-1, 1]) ue(e * ce, ie + .2, e * ce, oe);
 	for (let e = 0; e < 4; e++) {
-		let t = d - .155 * (e + 1), r = ne + .3 + e * .32;
+		let t = d - .155 * (e + 1), r = ae + .3 + e * .32;
 		n.add(new k(3.2, Math.max(.1, t - p + .25), .34), J.stone(), Y(0, (t + p - .25) / 2, r), .6);
 	}
-	let ce = .17, le = .45, ue = HM + le, de = d + 2.83 + ce * (HM - .4), fe = Math.atan(ce);
-	r.add(new k(ie + .8, .14, Math.hypot(ue, ue * ce)), g, Y(X.x, de - ce * ue / 2, l + ue / 2, fe, 0, 0), 2), r.add(new k(ie, .04, HM - .55), Z.rafter(), Y(X.x, d + 2.62, l + (HM - .55) / 2)), r.add(new k(ie + .8, .2, .06), h, Y(X.x, de - ce * ue - .06, l + ue + .02));
-	for (let e of [-1, 1]) r.add(new k(.06, .2, ue), h, Y(e * (ie / 2 + .4), de - ce * ue / 2 - .06, l + ue / 2, fe, 0, 0));
-	for (let e = -ie / 2 - .1; e <= ie / 2 + .15; e += .6) r.add(new k(.07, .12, .5), Z.rafter(), Y(e, de - ce * (ue - .25) - .12, l + ue - .25, fe, 0, 0));
+	let de = .17, fe = .45, pe = HM + fe, me = d + 2.83 + de * (HM - .4), he = Math.atan(de);
+	r.add(new k(se + .8, .14, Math.hypot(pe, pe * de)), g, Y(X.x, me - de * pe / 2, l + pe / 2, he, 0, 0), 2), r.add(new k(se + .8, .02, Math.hypot(pe, pe * de)), J.wood(), Y(X.x, me - de * pe / 2 - .08, l + pe / 2, he, 0, 0)), r.add(new k(se + .86, .2, .06), h, Y(X.x, me - de * pe - .06, l + pe + .02));
+	let ge = pe + .05;
+	for (let e of [-1, 1]) r.add(new k(.06, .2, Math.hypot(ge, ge * de)), h, Y(e * (se / 2 + .4), me - de * ge / 2 - .06, l + ge / 2, he, 0, 0));
+	for (let e = -se / 2 - .1; e <= se / 2 + .15; e += .6) r.add(new k(.07, .12, Math.hypot(pe, pe * de)), Z.rafter(), Y(e, me - de * pe / 2 - .15, l + pe / 2, he, 0, 0));
 	for (let [e, t] of [[-3.65, .4], [-2.35, -.3]]) {
-		n.add(new k(.62, .06, .6), J.darkWood(), Y(e, d + .45, te + 1.8, 0, t)), n.add(new k(.62, .7, .06), J.darkWood(), Y(e, d + .82, te + 1.52, -.18, t));
-		for (let r of [-1, 1]) n.add(new k(.05, .08, .8), J.darkWood(), Y(e + r * .3, d + .06, te + 1.8, 0, t));
+		n.add(new k(.62, .06, .6), J.darkWood(), Y(e, d + .45, ie + 1.8, 0, t)), n.add(new k(.62, .7, .06), J.darkWood(), Y(e, d + .82, ie + 1.52, -.18, t));
+		for (let r of [-1, 1]) n.add(new k(.05, .08, .8), J.darkWood(), Y(e + r * .3, d + .06, ie + 1.8, 0, t));
 	}
-	n.add(new A(.28, .28, .05, 16), J.darkWood(), Y(-3, d + .55, te + 2.75)), n.add(new A(.04, .05, .52, 8), J.darkWood(), Y(-3, d + .27, te + 2.75)), n.add(new A(.07, .06, .14, 12), sP.aqua, Y(-2.92, d + .65, te + 2.7)), n.add(new k(1.8, .07, .55), J.wood(), Y(3, d + .5, te + 1)), n.add(new k(1.8, .55, .06), J.wood(), Y(3, d + .8, te + .76, -.15));
-	for (let e of [-1, 1]) n.add(new A(.008, .008, 2.1, 4), J.brass(), Y(3 + e * .85, d + 1.57, te + 1));
-	n.add(new k(1.1, .02, .6), Z.fabric(), Y(0, d + .01, te + .55));
-	let pe = .62, me = .7, he = X.w / 2 + me, ge = f - me * pe, _e = ge + he * pe, ve = Math.atan(pe);
-	Math.hypot(he, he * pe);
-	let ye = (e) => _e - Math.abs(e - X.x) * pe, be = X.d + 1.2;
-	r.add(new k(.3, .06, be), g, Y(X.x, _e + .05, u), 2);
-	for (let e = c - .3; e <= l + .35; e += .6) for (let t of [-1, 1]) r.add(new k(.55, .14, .07), Z.rafter(), Y(X.x + t * (he - .25), ge - .1, e, 0, 0, -t * ve));
-	for (let e of [-1, 1]) r.add(new k(.06, .2, be), h, Y(X.x + e * (he + .02), ge - .02, u));
+	n.add(new A(.28, .28, .05, 16), J.darkWood(), Y(-3, d + .55, ie + 2.75)), n.add(new A(.04, .05, .52, 8), J.darkWood(), Y(-3, d + .27, ie + 2.75)), n.add(new A(.07, .06, .14, 12), lP.aqua, Y(-2.92, d + .65, ie + 2.7)), n.add(new k(1.8, .07, .55), J.wood(), Y(3, d + .5, ie + 1)), n.add(new k(1.8, .55, .06), J.wood(), Y(3, d + .8, ie + .76, -.15));
+	let _e = me - de * 1 - .09;
+	for (let e of [-1, 1]) n.add(new A(.008, .008, _e - d - .52, 4), J.brass(), Y(3 + e * .85, (_e + d + .52) / 2, ie + 1));
+	n.add(new k(1.1, .02, .6), Z.fabric(), Y(ee, d + .01, ie + .55));
+	let ve = .62, ye = .7, be = X.w / 2 + ye, xe = f - ye * ve, Se = xe + be * ve, Ce = Math.atan(ve);
+	Math.hypot(be, be * ve);
+	let we = (e) => Se - Math.abs(e - X.x) * ve, Te = X.d + 1.2;
+	r.add(new k(.3, .06, Te), g, Y(X.x, Se + .05, u), 2);
+	for (let e = c - .3; e <= l + .35; e += .6) for (let t of [-1, 1]) r.add(new k(.55, .14, .07), Z.rafter(), Y(X.x + t * (be - .25), xe - .1, e, 0, 0, -t * Ce));
+	for (let e of [-1, 1]) r.add(new k(.06, .2, Te), h, Y(X.x + e * (be + .02), xe - .02, u));
 	for (let [e, t] of [[l, 1], [c, -1]]) {
 		let n = new Ia([
-			new D(o, f),
-			new D(s, f),
-			new D(X.x, _e - .1)
+			new T(o, f),
+			new T(s, f),
+			new T(X.x, Se - .1)
 		]);
-		for (let [e, t] of [[-1.45, -.05], [.05, 1.45]]) n.holes.push(new Fa([
-			new D(e, f + .85),
-			new D(t, f + .85),
-			new D(t, f + 2.25),
-			new D(e, f + 2.25)
+		for (let [e, t] of mP) n.holes.push(new Fa([
+			new T(e, f + .85),
+			new T(t, f + .85),
+			new T(t, f + 2.25),
+			new T(e, f + 2.25)
 		]));
 		r.add(new xo(n, {
 			depth: .2,
 			bevelEnabled: !1
-		}), m, Y(0, 0, e - .1), .5), fP(r, "x", e + t * .12, -.75, f + .85, f + 2.25, 1.4, t), fP(r, "x", e + t * .12, .75, f + .85, f + 2.25, 1.4, t), r.add(new k(.7, .36, .08), h, Y(X.x, _e - .85, e + t * .14));
-		for (let n = 0; n < 3; n++) r.add(new k(.56, .04, .05), Z.bronze(), Y(X.x, _e - .95 + n * .1, e + t * .19));
+		}), m, Y(0, 0, e - .1), .5);
+		for (let [n, i] of mP) _P(r, "x", e + t * .11, (n + i) / 2, f + .85, f + 2.25, i - n, t);
+		r.add(new k(.7, .36, .08), h, Y(X.x, Se - .85, e + t * .14));
+		for (let n = 0; n < 3; n++) r.add(new k(.56, .04, .05), Z.bronze(), Y(X.x, Se - .95 + n * .1, e + t * .19));
 		let i = e + t * .6;
-		r.add(new xo(uP(he + .05, _e - .12, pe, .15), {
+		r.add(new xo(fP(be + .05, Se - .12, ve, .15), {
 			depth: .08,
 			bevelEnabled: !1
 		}), h, Y(X.x, 0, i + t * .02 - .04));
-		for (let n of [-1, 1]) for (let i of [2.4, 5.4]) r.add(new k(.12, .12, .85), h, Y(X.x + n * i, ye(i) - .42, e + t * .32, t * .7, 0, 0));
+		for (let n of [-1, 1]) for (let i of [2.4, 5.4]) r.add(new k(.12, .12, .85), h, Y(X.x + n * i, we(i) - .42, e + t * .32, -t * .7, 0, 0));
 	}
-	let xe = -10.6, Se = -15.4, Ce = 2.8, we = .8, Te = .8, Ee = xe, De = _e + .75, w = f + 1.9;
-	for (let t of [-1, 1]) r.add(new k(we, De - w, Te), Z.brick(), Y(t * Ce, (De + w) / 2, Ee), .6), r.add(new k(.9600000000000001, .1, .9600000000000001), Z.brick(), Y(t * Ce, De - .2, Ee), .6), r.add(new k(.5, .06, .5), Z.soot(), Y(t * Ce, De + .01, Ee)), e.chimneys.push([
-		t * Ce,
-		De + .15,
-		Ee
+	let Ee = -10.6, De = -15.4, w = 2.8, Oe = .8, ke = .8, Ae = Ee, je = Se + .75, Me = f + 1.9;
+	for (let t of [-1, 1]) r.add(new k(Oe, je - Me, ke), Z.brick(), Y(t * w, (je + Me) / 2, Ae), .6), r.add(new k(.9600000000000001, .1, .9600000000000001), Z.brick(), Y(t * w, je - .2, Ae), .6), r.add(new k(.5, .06, .5), Z.soot(), Y(t * w, je + .01, Ae)), e.chimneys.push([
+		t * w,
+		je + .15,
+		Ae
 	]);
-	let Oe = (e, t, n, r, i, a, o, s, c) => {
+	let Ne = (e, t, n, r, i, a, o, s, c) => {
 		let l = c / 1.12, u = (e, n, r) => t.clone().multiply(Y(e, n, r));
 		r > 0 && e.add(new k(n, c - .04, r), Z.brick(), u(0, (c - .04) / 2, r / 2), .6), e.add(new k(n - .12, c - .16, .03), s, u(0, .06 + (c - .16) / 2, r + .015), 1.5), e.add(new k(1.05, .6 * l, .04), Z.soot(), u(i, .06 + .3 * l, r + .04)), e.add(new k(.6, .18, .06), Z.fire(), u(i, .2, r + .07));
 		for (let t of [-1, 1]) e.add(new A(.045, .045, .72, 8), J.darkWood(), u(i, .14, r + .09 + t * .03).multiply(Y(0, 0, 0, 0, t * .15, Math.PI / 2)));
 		e.add(new k(o - a, .09, .3), J.darkWood(), u((a + o) / 2, c, r + .1)), e.add(new k(n, .06, .5), s, u(0, .03, r + .25), 1.5);
-	}, ke = (e, t, n, r, i, a, o) => {
-		let s = o ?? Ce - 1.96 / 2, c = 3.78, l = t * (s + c) / 2, u = (e) => (e - l) * r, d = u(t * (o ?? s - .12)), f = u(t * 3.9);
-		Oe(e, Y(l, n, xe + r * .06, 0, r > 0 ? 0 : Math.PI, 0), c - s, .44, u(t * Ce), Math.min(d, f), Math.max(d, f), i, a);
-	}, Ae = new BM(), je = X.w / 2 - .5, Me = f + 2.45, Ne = .9, Pe = [[xe, u + 6.3], [u - 6.7, Se]], Fe = Pe.map(([e, t]) => (e + t) / 2);
-	for (let e of [-1, 1]) for (let [t, n] of Pe) {
-		let r = (t + n) / 2, i = n - t, a = (_e - Me) / pe - .2, o = (_e - Me - Ne) / pe, s = Z.plaster(), c = [-.75, .75].map((e) => ({
+	}, Pe = (e, t, n, r, i, a, o) => {
+		let s = o ?? w - 1.96 / 2, c = 3.78, l = t * (s + c) / 2, u = (e) => (e - l) * r, d = u(t * (o ?? s - .12)), f = u(t * 3.9);
+		Ne(e, Y(l, n, Ee + r * .06, 0, r > 0 ? 0 : Math.PI, 0), c - s, .44, u(t * w), Math.min(d, f), Math.max(d, f), i, a);
+	}, Fe = new BM(), Ie = X.w / 2 - .5, Le = f + 2.45, Re = .9, ze = [[Ee, u + 6.3], [u - 6.7, De]], Be = ze.map(([e, t]) => (e + t) / 2);
+	for (let e of [-1, 1]) for (let [t, n] of ze) {
+		let r = (t + n) / 2, i = n - t, a = (Se - Le) / ve - .2, o = (Se - Le - Re) / ve, s = Z.plaster(), c = [-.75, .75].map((e) => ({
 			a: r + e - .575,
 			b: r + e + .575,
 			lo: f + .75,
-			hi: Me - .2
+			hi: Le - .2
 		}));
-		lP(Ae, "z", e * je, t - .07, n + .07, f + .1, Me, c, m, .14, .5), lP(Ae, "z", e * (je - .076), t + .07, n - .07, f + .1, Me, c, s, .01, .8);
-		let l = (_e - Me) / pe, u = new Ia([
-			new D(e * je, Me),
-			new D(e * je, ye(je)),
-			new D(e * l, Me)
+		dP(Fe, "z", e * Ie, t - .07, n + .07, f + .1, Le, c, m, .14, .5), dP(Fe, "z", e * (Ie - .076), t + .07, n - .07, f + .1, Le, c, s, .01, .8);
+		let l = (Se - Le) / ve, u = new Ia([
+			new T(e * Ie, Le),
+			new T(e * Ie, we(Ie)),
+			new T(e * l, Le)
 		]);
-		for (let [e, r] of [[t, 1], [n, -1]]) Ae.add(new xo(u, {
+		for (let [e, r] of [[t, 1], [n, -1]]) Fe.add(new xo(u, {
 			depth: .14,
 			bevelEnabled: !1
-		}), m, Y(0, 0, e - .07), .5), Ae.add(new xo(u, {
+		}), m, Y(0, 0, e - .07), .5), Fe.add(new xo(u, {
 			depth: .01,
 			bevelEnabled: !1
 		}), s, Y(0, 0, e + r * .075 - (r < 0 ? .01 : 0)), .8);
-		Ae.add(new k(je - a, .12, i), s, Y(e * (a + je) / 2, Me - .06, r));
-		for (let t of [-.75, .75]) fP(Ae, "z", e * (je + .12), r + t, f + .75, Me - .2, 1.15, e);
+		Fe.add(new k(Ie - a, .12, i), s, Y(e * (a + Ie) / 2, Le - .06, r));
+		for (let t of [-.75, .75]) _P(Fe, "z", e * (Ie + .08), r + t, f + .75, Le - .2, 1.15, e, .161);
 		let d = new Ia([
-			new D(-i / 2 - .25, 0),
-			new D(i / 2 + .25, 0),
-			new D(0, Ne)
+			new T(-i / 2 - .25, 0),
+			new T(i / 2 + .25, 0),
+			new T(0, Re)
 		]);
-		Ae.add(new xo(d, {
+		Fe.add(new xo(d, {
 			depth: .14,
 			bevelEnabled: !1
-		}), m, Y(e * (je - .05), Me, r, 0, e * Math.PI / 2, 0), .5);
-		let p = i / 2 + .3, _ = Math.atan2(.9500000000000001, p), v = Math.hypot(p, .9500000000000001), y = je + .35;
-		for (let t of [-1, 1]) Ae.add(new k(y - o, .12, v), g, Y(e * (y + o) / 2, Me + Ne / 2 + .04, r + t * p / 2, t * _, 0, 0), 2), Ae.add(new k(.12, .12, .6), h, Y(e * (je + .2), Me - .25, r + t * (i / 2 - .15), 0, 0, -e * .7).multiply(Y(0, 0, 0, 0, Math.PI / 2, 0)));
-		Ae.add(new xo(uP(p, Me + Ne - .035, .9500000000000001 / p, .11), {
+		}), m, Y(e * (Ie - .05), Le, r, 0, e * Math.PI / 2, 0), .5);
+		let p = i / 2 + .3, _ = Math.atan2(.9500000000000001, p), v = Math.hypot(p, .9500000000000001), y = Ie + .35;
+		for (let t of [-1, 1]) {
+			Fe.add(new k(y - o, .12, v), g, Y(e * (y + o) / 2, Le + Re / 2 + .04, r + t * p / 2, t * _, 0, 0), 2);
+			let n = .11 * Math.hypot(1, .9500000000000001 / p), a = Le - .085 + n, s = Le - .085 - n;
+			Fe.add(new k(y + .02 - l, a - s, .06), h, Y(e * (y + .02 + l) / 2, (a + s) / 2, r + t * (p + .02)));
+			let c = i / 2 - .15, u = Le - .085 - n + (p - c) * (.9500000000000001 / p), d = Ie + .07, f = Ie + .385, m = (f - d) * Math.tan(.7), b = .11 / Math.cos(.7), x = u + .15, S = new Ia([
+				new T(e * d, x - m - b),
+				new T(e * f, x - b),
+				new T(e * f, x),
+				new T(e * d, x - m)
+			]);
+			Fe.add(new xo(S, {
+				depth: .11,
+				bevelEnabled: !1
+			}), h, Y(0, 0, r + t * c - .055));
+		}
+		Fe.add(new xo(fP(p, Le + Re - .035, .9500000000000001 / p, .11), {
 			depth: .08,
 			bevelEnabled: !1
-		}), h, Y(e * (y + .02) - .04, 0, r, 0, Math.PI / 2, 0)), Ae.add(new k(.14, .14, i + .5), h, Y(e * (je + .12), Me + .02, r));
+		}), h, Y(e * (y + .02) - .04, 0, r, 0, Math.PI / 2, 0));
 	}
-	let Ie = Ae.build();
+	let Ve = Fe.build();
 	{
-		let e = (e, t, n, i, a) => r.add(new k((n - t) / Math.cos(ve), .16, a - i), g, Y(X.x + e * (t + n) / 2, ye((t + n) / 2), (i + a) / 2, 0, 0, -e * ve), 2), t = (_e - Me) / pe, n = [...Pe].sort((e, t) => e[0] - t[0]);
+		let e = (e, t, n, i, a) => r.add(new k((n - t) / Math.cos(Ce), .16, a - i), g, Y(X.x + e * (t + n) / 2, we((t + n) / 2), (i + a) / 2, 0, 0, -e * Ce), 2), t = (Se - Le) / ve, n = [...ze].sort((e, t) => e[0] - t[0]);
 		for (let r of [-1, 1]) {
-			let i = u - be / 2;
-			for (let [a, o] of n) e(r, 0, he, i, a), e(r, 0, t, a, o), e(r, je - .1, he, a, o), i = o;
-			e(r, 0, he, i, u + be / 2);
+			let i = u - Te / 2;
+			for (let [a, o] of n) e(r, 0, be, i, a), e(r, 0, t, a, o), e(r, Ie - .1, be, a, o), i = o;
+			e(r, 0, be, i, u + Te / 2);
 		}
 	}
-	let Le = Z.plaster();
-	i.add(new k(X.w - .3, .05, X.d - .3), Z.floor(), Y(X.x, d + .025, u)), i.add(new k(5.4, .052, Se - c - .12), Z.checker(), Y(-3.6, d + .03, (Se + c) / 2), 1.2), i.add(new k(5, .052, Se - c - .12), Z.bathTile(), Y(3.85, d + .03, (Se + c) / 2), 1.5);
-	let Re = -2.06, ze = -.8, Be = 1.3;
-	v(i, "z", ze, c, xe, d, f, [{
+	let He = Z.plaster();
+	i.add(new k(X.w - .3, .05, X.d - .3), Z.floor(), Y(X.x, d + .025, u)), i.add(new k(5.4, .052, De - c - .12), Z.checker(), Y(-3.6, d + .03, (De + c) / 2), 1.2), i.add(new k(5, .052, De - c - .12), Z.bathTile(), Y(3.85, d + .03, (De + c) / 2), 1.5);
+	let Ue = -2.06, We = -.8, Ge = 1.3;
+	v(i, "z", We, c, Ee, d, f, [{
 		a: -18.4,
 		b: -17.4,
 		lo: d,
 		hi: d + 2.1
-	}], Le, .12, 0), v(i, "z", Re, xe, l, d, f, [{
+	}], He, .12, 0), v(i, "z", Ue, Ee, l, d, f, [{
 		a: -7.4,
 		b: -5.9,
 		lo: d,
 		hi: d + 2.3
-	}], Le, .12, 0);
-	let Ve = -10.549999999999999, He = [-5.44, -4.45], Ue = d + 2.5;
-	v(i, "x", Ve, o, Re, d, f, [{
-		a: He[0],
-		b: He[1],
+	}], He, .12, 0);
+	let Ke = -10.549999999999999, qe = [-5.44, -4.45], Je = d + 2.5;
+	v(i, "x", Ke, o, Ue, d, f, [{
+		a: qe[0],
+		b: qe[1],
 		lo: d,
-		hi: Ue
-	}], Le, .22, 0);
-	let We = [-.4, .9], Ge = d + 2.2, Ke = [-1.805, -1.055], qe = d + 2.1;
-	v(i, "x", xe, ze, Be, d, f, [{
-		a: We[0],
-		b: We[1],
+		hi: Je
+	}], He, .22, 0);
+	let Ye = [-.4, .9], Xe = d + 2.2, Ze = [-1.805, -1.055], Qe = d + 2.1;
+	v(i, "x", Ee, We, Ge, d, f, [{
+		a: Ye[0],
+		b: Ye[1],
 		lo: d,
-		hi: Ge
-	}], Le, .12, 0), v(i, "z", Be, c, l, d, f, [
+		hi: Xe
+	}], He, .12, 0), v(i, "z", Ge, c, l, d, f, [
 		{
 			a: -16.5,
 			b: -15.6,
@@ -26530,17 +26606,17 @@ function yP(e) {
 			lo: d,
 			hi: d + 2.1
 		}
-	], Le, .12, 0), v(i, "x", xe, Re, ze, d, f, [{
-		a: Ke[0],
-		b: Ke[1],
+	], He, .12, 0), v(i, "x", Ee, Ue, We, d, f, [{
+		a: Ze[0],
+		b: Ze[1],
 		lo: d,
-		hi: qe
-	}], Le, .12, 0), v(i, "x", xe, Be, s, d, f, [{
+		hi: Qe
+	}], He, .12, 0), v(i, "x", Ee, Ge, s, d, f, [{
 		a: 4.3,
 		b: 5.1,
 		lo: d,
 		hi: d + 2.1
-	}], Le, .12, 0), v(i, "x", Se, o, ze, d, f, [{
+	}], He, .12, 0), v(i, "x", De, o, We, d, f, [{
 		a: -6.05,
 		b: -5.15,
 		lo: d,
@@ -26550,31 +26626,31 @@ function yP(e) {
 		b: -.94,
 		lo: d,
 		hi: d + 2.2
-	}], Le, .12, 0), v(i, "x", Se, Be, s, d, f, [{
+	}], He, .12, 0), v(i, "x", De, Ge, s, d, f, [{
 		a: 4.82,
 		b: 5.58,
 		lo: d,
 		hi: d + 2.1
-	}], Le, .12, 0), v(i, "z", 4, c, Se, d, f, [], Le, .12, 0);
+	}], He, .12, 0), v(i, "z", 4, c, De, d, f, [], He, .12, 0);
 	for (let e = 0; e < 14; e++) i.add(new k(.95, .21, .28), J.wood(), Y(-.27, d + .11 + e * .214, -12.24 - e * .26));
 	i.add(new k(.05, .9, 3.8), J.darkWood(), Y(.24, d + 2.1, -13.91, Math.atan2(3, 3.64), 0, 0));
-	for (let e of [-1, 1]) i.add(new k(we, f - d, Te), Z.brick(), Y(e * Ce, (d + f) / 2, Ee), .6), e > 0 && ke(i, e, d, 1, oP(11901648, 8077232, 12872406, 14205596), 1.6), ke(i, e, d, -1, e < 0 ? oP(12754798, 14254635, 10111532, 3116154) : oP(15780170, 16098851, 4026321, 16770442), 1.6, e < 0 ? 2.12 : void 0);
+	for (let e of [-1, 1]) i.add(new k(Oe, f - d, ke), Z.brick(), Y(e * w, (d + f) / 2, Ae), .6), e > 0 && Pe(i, e, d, 1, cP(11901648, 8077232, 12872406, 14205596), 1.6), Pe(i, e, d, -1, e < 0 ? cP(12754798, 14254635, 10111532, 3116154) : cP(15780170, 16098851, 4026321, 16770442), 1.6, e < 0 ? 2.12 : void 0);
 	{
 		let e = -2.12, t = 1.5, n = Math.SQRT1_2, r = e - t / 2, a = -9.69;
-		i.add(new k(t * Math.SQRT2 + .1, f - d, .1), iP(12376558), Y(r + n * .05, (d + f) / 2, a - n * .05, 0, -Math.PI / 4, 0));
+		i.add(new k(t * Math.SQRT2 + .1, f - d, .1), oP(12376558), Y(r + n * .05, (d + f) / 2, a - n * .05, 0, -Math.PI / 4, 0));
 		let o = new Ia([
-			new D(e, 10.44),
-			new D(-3.72, 10.44),
-			new D(e, 8.84)
+			new T(e, 10.44),
+			new T(-3.72, 10.44),
+			new T(e, 8.84)
 		]);
-		i.add(new Oo(o).rotateX(-Math.PI / 2), Le, Y(0, f - .02, 0));
+		i.add(new Oo(o).rotateX(-Math.PI / 2), He, Y(0, f - .02, 0));
 		let s = t * Math.SQRT2;
-		Oe(i, Y(r, d, a, 0, -Math.PI / 4, 0), s, .1, 0, -s / 2, s / 2, oP(12376558, 3108832, 1553366, 15903035), 1.6);
+		Ne(i, Y(r, d, a, 0, -Math.PI / 4, 0), s, .1, 0, -s / 2, s / 2, cP(12376558, 3108832, 1553366, 15903035), 1.6);
 	}
-	let Je = (e, t) => e === "x" ? t === c || t === l : t === o || t === s;
+	let $e = (e, t) => e === "x" ? t === c || t === l : t === o || t === s;
 	((e, t, n, r) => {
 		for (let [i, a, o, s, c] of t) {
-			let t = (e, t) => Je(e, t) || e === "x" && Math.abs(t - Ve) < .01 ? .11 : .06, l = [
+			let t = (e, t) => $e(e, t) || e === "x" && Math.abs(t - Ke) < .01 ? .11 : .06, l = [
 				[
 					"x",
 					o,
@@ -26610,90 +26686,87 @@ function yP(e) {
 					a: Math.max(e.a, d),
 					b: Math.min(e.b, f)
 				}));
-				lP(e, i, a + u * (t(i, a) + .006), d, f, n, r, p, c, .01, .8);
+				dP(e, i, a + u * (t(i, a) + .006), d, f, n, r, p, c, .01, .8);
 			}
 		}
 	})(i, [
 		[
 			o,
-			Re,
-			Ve,
+			Ue,
+			Ke,
 			l,
-			iP(12376558)
+			oP(12376558)
 		],
 		[
 			o,
-			ze,
-			Se,
-			xe,
-			iP(12754798)
+			We,
+			De,
+			Ee,
+			oP(12754798)
 		],
 		[
 			o,
-			ze,
+			We,
 			c,
-			Se,
-			iP(16184300)
+			De,
+			oP(16184300)
 		],
 		[
-			Be,
+			Ge,
 			s,
-			xe,
+			Ee,
 			l,
 			Z.floral()
 		],
 		[
-			Be,
+			Ge,
 			s,
-			Se,
-			xe,
-			iP(15780170)
+			De,
+			Ee,
+			oP(15780170)
 		],
 		[
-			Be,
+			Ge,
 			4,
 			c,
-			Se,
-			iP(13625314)
+			De,
+			oP(13625314)
 		],
 		[
 			4,
 			s,
 			c,
-			Se,
-			iP(15918782)
+			De,
+			oP(15918782)
 		],
 		[
-			ze,
-			Be,
+			We,
+			Ge,
 			c,
-			xe,
-			iP(5903896)
+			Ee,
+			oP(5903896)
 		],
 		[
-			Re,
-			Be,
-			xe,
+			Ue,
+			Ge,
+			Ee,
 			l,
-			iP(5903896)
+			oP(5903896)
 		]
 	], d, f);
-	let Ye = eP({
-		color: 16316144,
-		roughness: .5
-	}), Xe = (e, t, n, r, a, o = .08, s = .22) => {
-		let c = (n, r, a, o) => i.add(e === "x" ? new k(n, r, s) : new k(s, r, n), Ye, e === "x" ? Y(a, o, t) : Y(t, o, a));
+	let et = hP(), tt = (e, t, n, r, a, o = .08, s = .22) => {
+		let c = (n, r, a, o) => i.add(e === "x" ? new k(n, r, s) : new k(s, r, n), et, e === "x" ? Y(a, o, t) : Y(t, o, a));
 		for (let [e, t] of [[n, -1], [r, 1]]) c(o, a - d + .02, e + t * o / 2, d + (a - d) / 2);
 		c(r - n + 2 * o + .08, .12, (n + r) / 2, a + .06);
 	};
-	Xe("x", xe, We[0], We[1], Ge, .1), Xe("x", xe, Ke[0], Ke[1], qe), Xe("z", ze, -18.4, -17.4, d + 2.1), Xe("z", Re, -7.4, -5.9, d + 2.3), Xe("x", Ve, He[0], He[1], Ue, .08, .32);
+	tt("x", Ee, Ye[0], Ye[1], Xe, .1), tt("x", Ee, Ze[0], Ze[1], Qe), tt("z", We, -18.4, -17.4, d + 2.1), tt("z", Ue, -7.4, -5.9, d + 2.3), tt("x", Ke, qe[0], qe[1], Je, .08, .32);
 	for (let [e, t] of [
 		[-16.5, -15.6],
 		[-13.6, -12.7],
 		[-7.1, -6.2]
-	]) Xe("z", Be, e, t, d + 2.1);
+	]) tt("z", Ge, e, t, d + 2.1);
 	{
-		let e = -2.17, t = d + 2.2, n = iP(12754798), r = iP(16184300);
+		let e = -2.17, t = d + 2.2, n = oP(12754798), r = oP(16184300);
 		i.add(new k(1.37, f - d, .08), r, Y(-3.11 / 2, (d + f) / 2, -16.06)), i.add(new k(.08, f - d, .6199999999999992), r, Y(-2.21, (d + f) / 2, -31.42 / 2)), i.add(new k(1.23, f - d, .01), n, Y(-3.11 / 2, (d + f) / 2, -16.014)), i.add(new k(.01, f - d, .6199999999999992), n, Y(-2.164, (d + f) / 2, -31.42 / 2)), i.add(new k(.01, f - d, .6199999999999992), n, Y(-.946, (d + f) / 2, -31.42 / 2));
 		for (let e of [
 			.42,
@@ -26701,62 +26774,62 @@ function yP(e) {
 			1.3,
 			1.74
 		]) i.add(new k(1.21, .035, .5799999999999992), J.wood(), Y(-3.11 / 2, d + e, -31.42 / 2 + .02));
-		for (let n of [e, -.94]) i.add(new k(.08, t - d + .02, .22), Ye, Y(n + (n === e ? -.04 : .04), d + (t - d) / 2, Se));
-		i.add(new k(1.47, .12, .22), Ye, Y(-3.11 / 2, t + .06, Se));
+		for (let n of [e, -.94]) i.add(new k(.08, t - d + .02, .22), et, Y(n + (n === e ? -.04 : .04), d + (t - d) / 2, De));
+		i.add(new k(1.47, .12, .22), et, Y(-3.11 / 2, t + .06, De));
 	}
-	let Ze = -4.5, Qe = -7.75;
-	i.add(new k(2, .02, 2.2), Z.rug(), Y(Ze, d + .06, Qe)), i.add(new FN(1.3, .12, .75, 2, .04), J.darkWood(), Y(Ze, d + .46, Qe));
+	let nt = -4.5, rt = -7.75;
+	i.add(new k(2, .02, 2.2), Z.rug(), Y(nt, d + .06, rt)), i.add(new LN(1.3, .12, .75, 2, .04), J.darkWood(), Y(nt, d + .46, rt));
 	for (let [e, t] of [
 		[-.55, -.3],
 		[.55, -.3],
 		[-.55, .3],
 		[.55, .3]
-	]) i.add(new k(.07, .4, .07), J.darkWood(), Y(Ze + e, d + .2, Qe + t));
-	i.add(new k(.5, .012, .5), Z.board(), Y(-4.65, d + .53, Qe));
+	]) i.add(new k(.07, .4, .07), J.darkWood(), Y(nt + e, d + .2, rt + t));
+	i.add(new k(.5, .012, .5), Z.board(), Y(-4.65, d + .53, rt));
 	for (let e = 0; e < 5; e++) i.add(new k(.07, .006, .1), J.paint(), Y(-4.1 + e * .012, d + .535 + e * .006, -7.55 + e * .03, 0, e * .3));
-	i.add(new A(.04, .035, .1, 10), sP.coral, Y(-4.1, d + .58, -8)), hP(i, Ze, d, -6.45, Math.PI, 2), hP(i, -5.75, d, -7.95, Math.PI / 2, .95), i.add(LM([
+	i.add(new A(.04, .035, .1, 10), lP.coral, Y(-4.1, d + .58, -8)), bP(i, nt, d, -6.45, Math.PI, 2), bP(i, -5.75, d, -7.95, Math.PI / 2, .95), i.add(LM([
 		[.18, 0],
 		[.04, .05],
 		[.03, 1.5],
 		[.24, 1.5],
 		[.16, 1.8],
 		[.02, 1.8]
-	], 10), J.brass(), Y(-5.95, d, -6.05)), _P(i, o + .3, d, -9.85, Math.PI / 2, 1.2, 1.9);
-	let $e = -3.4;
-	i.add(new k(1.8, .06, .95), J.darkWood(), Y($e, d + .76, -13));
-	for (let e of [-.8, .8]) for (let t of [-.38, .38]) i.add(new k(.07, .73, .07), J.darkWood(), Y($e + e, d + .365, -13 + t));
-	let et = (e, t, n) => {
+	], 10), J.brass(), Y(-5.95, d, -6.05)), SP(i, o + .3, d, -9.85, Math.PI / 2, 1.2, 1.9);
+	let it = -3.4;
+	i.add(new k(1.8, .06, .95), J.darkWood(), Y(it, d + .76, -13));
+	for (let e of [-.8, .8]) for (let t of [-.38, .38]) i.add(new k(.07, .73, .07), J.darkWood(), Y(it + e, d + .365, -13 + t));
+	let at = (e, t, n) => {
 		let r = (r, i) => Y(e, d + r, t, 0, n).multiply(Y(0, 0, i));
 		i.add(new k(.44, .05, .44), J.wood(), r(.46, 0)), i.add(new k(.44, .5, .05), J.wood(), r(.72, -.2));
 		for (let e of [-.19, .19]) for (let t of [-.19, .19]) i.add(new k(.04, .44, .04), J.wood(), r(.22, t).multiply(Y(e, 0, 0)));
 	};
-	for (let e of [-.45, .45]) et($e + e, -13.72, 0), et($e + e, -12.28, Math.PI);
-	et(-4.55, -13, Math.PI / 2), et(-2.25, -13, -Math.PI / 2), i.add(new k(.45, .6, 2.4), J.darkWood(), Y(o + .33, d + .3, -12.65)), vP(i, o + .33, d + .6, -11.8), i.add(new k(3, .02, 2), Z.rug(), Y($e, d + .06, -13)), i.add(new A(.006, .006, .6, 4), Z.rubber(), Y($e, f - .3, -13)), i.add(LM([
+	for (let e of [-.45, .45]) at(it + e, -13.72, 0), at(it + e, -12.28, Math.PI);
+	at(-4.55, -13, Math.PI / 2), at(-2.25, -13, -Math.PI / 2), i.add(new k(.45, .6, 2.4), J.darkWood(), Y(o + .33, d + .3, -12.65)), CP(i, o + .33, d + .6, -11.8), i.add(new k(3, .02, 2), Z.rug(), Y(it, d + .06, -13)), i.add(new A(.006, .006, .6, 4), Z.rubber(), Y(it, f - .3, -13)), i.add(LM([
 		[.02, 0],
 		[.22, -.08],
 		[.3, -.24]
-	], 18).scale(1, -1, 1), J.brass(), Y($e, f - .6, -13)), i.add(new Ao(.09, 10, 8), cP(), Y($e, f - .78, -13));
-	let tt = (e, t, n, r) => {
+	], 18).scale(1, -1, 1), J.brass(), Y(it, f - .6, -13)), i.add(new Ao(.09, 10, 8), uP(), Y(it, f - .78, -13));
+	let ot = (e, t, n, r) => {
 		i.add(new k(n, .86, r), J.paint(), Y(e, d + .43, t)), i.add(new k(n + .04, .05, r + .04), J.wood(), Y(e, d + .885, t));
-	}, nt = c + .45, rt = -17.45;
-	tt(-2.55, nt, 2.9, .65), tt(-4.96, nt, .68, .65), tt(-5.95, -17.4, .65, 2.1), tt(-3.45, -15.790000000000001, .6, .65), tt(-3.3, rt, 1.8, .9), i.add(new k(.4, .04, .8), J.chrome(), Y(-5.95, d + .9, -17.45)), i.add(LM([
+	}, st = c + .45, ct = -17.45;
+	ot(-2.55, st, 2.9, .65), ot(-4.96, st, .68, .65), ot(-5.95, -17.4, .65, 2.1), ot(-3.45, -15.790000000000001, .6, .65), ot(-3.3, ct, 1.8, .9), i.add(new k(.4, .04, .8), J.chrome(), Y(-5.95, d + .9, -17.45)), i.add(LM([
 		[.02, 0],
 		[.02, .28],
 		[.14, .32]
 	], 8), J.chrome(), Y(-6.15, d + .9, -17.45, 0, Math.PI));
-	let it = (t, n) => {
+	let lt = (t, n) => {
 		let r = new BM();
 		n(r);
 		let i = r.build();
 		return i.name = "appliance:" + t, i.userData.product = t, e.appliances.push(i), i;
-	}, at = new si();
-	at.add(it("fridge-mint", (e) => {
+	}, ut = new si();
+	ut.add(lt("fridge-mint", (e) => {
 		let t = c + .5;
-		e.add(new FN(.9, 1.85, .75, 4, .12), sP.mint, Y(-5.85, d + .93, t)), e.add(new k(.86, .02, .02), J.chrome(), Y(-5.85, d + 1.32, t + .39));
-		for (let n of [1, 1.6]) e.add(new FN(.05, .3, .06, 2, .02), J.chrome(), Y(-5.5, d + n, t + .41));
-	})), at.add(it("range-cherry", (e) => {
+		e.add(new LN(.9, 1.85, .75, 4, .12), lP.mint, Y(-5.85, d + .93, t)), e.add(new k(.86, .02, .02), J.chrome(), Y(-5.85, d + 1.32, t + .39));
+		for (let n of [1, 1.6]) e.add(new LN(.05, .3, .06, 2, .02), J.chrome(), Y(-5.5, d + n, t + .41));
+	})), ut.add(lt("range-cherry", (e) => {
 		let t = (e, t, n) => Y(-4.3, d + t, -15.82, 0, Math.PI).multiply(Y(e, 0, n)), n = Y(0, 0, 0, Math.PI / 2, 0, 0);
-		e.add(new FN(.95, .9, .68, 3, .06), sP.cherry, t(0, .45, 0)), e.add(new FN(.95, .24, .12, 2, .04), sP.cherry, t(0, 1.02, -.3)), e.add(new k(.7, .3, .02), FM(), t(0, .45, .35));
+		e.add(new LN(.95, .9, .68, 3, .06), lP.cherry, t(0, .45, 0)), e.add(new LN(.95, .24, .12, 2, .04), lP.cherry, t(0, 1.02, -.3)), e.add(new k(.7, .3, .02), FM(), t(0, .45, .35));
 		for (let r = 0; r < 4; r++) e.add(new A(.035, .035, .04, 10), J.chrome(), t(-.3 + r * .2, .82, .35).multiply(n));
 		for (let [r, i] of [
 			[-.22, -.15],
@@ -26764,58 +26837,58 @@ function yP(e) {
 			[-.22, .15],
 			[.22, .15]
 		]) e.add(new jo(.09, .012, 4, 16), Z.rubber(), t(r, .91, i).multiply(n));
-		e.add(new A(.12, .1, .18, 14), sP.aqua, t(.22, 1, -.15));
-	})), at.add(it("dishwasher-sky", (e) => {
-		e.add(new FN(.62, .84, .64, 3, .05), sP.sky, Y(-4.31, d + .43, nt)), e.add(new k(.5, .03, .04), J.chrome(), Y(-4.31, d + .78, nt + .35));
-	})), at.add(it("mixer-butter", (e) => {
-		e.add(new FN(.2, .05, .32, 2, .02), sP.butter, Y(-2.9, d + .94, -17.349999999999998)), e.add(new FN(.11, .28, .11, 2, .04), sP.butter, Y(-2.9, d + 1.08, -17.47)), e.add(new FN(.14, .11, .34, 2, .05), sP.butter, Y(-2.9, d + 1.24, -17.349999999999998)), e.add(LM([
+		e.add(new A(.12, .1, .18, 14), lP.aqua, t(.22, 1, -.15));
+	})), ut.add(lt("dishwasher-sky", (e) => {
+		e.add(new LN(.62, .84, .64, 3, .05), lP.sky, Y(-4.31, d + .43, st)), e.add(new k(.5, .03, .04), J.chrome(), Y(-4.31, d + .78, st + .35));
+	})), ut.add(lt("mixer-butter", (e) => {
+		e.add(new LN(.2, .05, .32, 2, .02), lP.butter, Y(-2.9, d + .94, -17.349999999999998)), e.add(new LN(.11, .28, .11, 2, .04), lP.butter, Y(-2.9, d + 1.08, -17.47)), e.add(new LN(.14, .11, .34, 2, .05), lP.butter, Y(-2.9, d + 1.24, -17.349999999999998)), e.add(LM([
 			[.04, 0],
 			[.11, .04],
 			[.12, .16]
 		], 16), J.chrome(), Y(-2.9, d + .97, -17.25));
-	})), at.add(it("toaster-coral", (e) => {
-		e.add(new FN(.3, .2, .18, 3, .06), sP.coral, Y(-3.75, d + 1, -17.55));
+	})), ut.add(lt("toaster-coral", (e) => {
+		e.add(new LN(.3, .2, .18, 3, .06), lP.coral, Y(-3.75, d + 1, -17.55));
 		for (let t of [-1, 1]) e.add(new k(.2, .01, .025), Z.rubber(), Y(-3.75, d + 1.105, -17.55 + t * .04));
-	})), at.add(it("kettle-aqua", (e) => {
+	})), ut.add(lt("kettle-aqua", (e) => {
 		e.add(LM([
 			[.09, 0],
 			[.11, .05],
 			[.1, .16],
 			[.05, .22],
 			[.02, .24]
-		], 16), sP.aqua, Y(-1.6, d + .91, nt)), e.add(new jo(.07, .012, 6, 16, Math.PI), Z.rubber(), Y(-1.6, d + 1.12, nt));
+		], 16), lP.aqua, Y(-1.6, d + .91, st)), e.add(new jo(.07, .012, 6, 16, Math.PI), Z.rubber(), Y(-1.6, d + 1.12, st));
 	}));
-	for (let e of [-2.8, -3.9]) i.add(new A(.006, .006, .8, 4), Z.rubber(), Y(e, f - .4, rt)), i.add(LM([
+	for (let e of [-2.8, -3.9]) i.add(new A(.006, .006, .8, 4), Z.rubber(), Y(e, f - .4, ct)), i.add(LM([
 		[.02, 0],
 		[.16, -.06],
 		[.2, -.2]
-	], 16).scale(1, -1, 1), sP.mint, Y(e, f - .8, rt)), i.add(new Ao(.07, 10, 8), cP(), Y(e, f - .95, rt));
+	], 16).scale(1, -1, 1), lP.mint, Y(e, f - .8, ct)), i.add(new Ao(.07, 10, 8), uP(), Y(e, f - .95, ct));
 	i.add(new k(.7, .06, 1.6), J.darkWood(), Y(1.75, d + .76, -8.5));
 	for (let e of [-1, 1]) i.add(new k(.66, .74, .06), J.darkWood(), Y(1.75, d + .37, -8.5 + e * .76));
-	i.add(new k(.04, .5, .8), Z.screen(), Y(1.5, d + 1.12, -8.5)), i.add(new k(.06, .2, .06), J.brass(), Y(1.52, d + .86, -8.5)), hP(i, 2.45, d, -8.5, -Math.PI / 2, .6), hP(i, 4.4, d, -8.9, Math.PI + .97, .8), _P(i, s - .3, d, -6.6, -Math.PI / 2, 1.6, 1.9), i.add(new k(1.8, .02, 2), Z.rug(), Y(3.8, d + .06, -8.2)), gP(i, 5.3, d, -13, -Math.PI / 2, 1.64, Z.quilt());
-	for (let e of [-1, 1]) i.add(new k(.4, .55, .5), J.darkWood(), Y(6.05, d + .28, -13 + e * 1.15)), vP(i, 6.05, d + .55, -13 + e * 1.15);
-	i.add(new k(.5, .95, 1), J.darkWood(), Y(1.66, d + .48, -12.05)), i.add(new k(1.6, .02, 1.8), Z.rug(), Y(3.9, d + .06, -13)), hP(i, 3.4, d, -13, -.38, .85);
-	let ot = (e, t, n, r, i) => {
+	i.add(new k(.04, .5, .8), Z.screen(), Y(1.5, d + 1.12, -8.5)), i.add(new k(.06, .2, .06), J.brass(), Y(1.52, d + .86, -8.5)), bP(i, 2.45, d, -8.5, -Math.PI / 2, .6), bP(i, 4.4, d, -8.9, Math.PI + .97, .8), SP(i, s - .3, d, -6.6, -Math.PI / 2, 1.6, 1.9), i.add(new k(1.8, .02, 2), Z.rug(), Y(3.8, d + .06, -8.2)), xP(i, 5.3, d, -13, -Math.PI / 2, 1.64, Z.quilt());
+	for (let e of [-1, 1]) i.add(new k(.4, .55, .5), J.darkWood(), Y(6.05, d + .28, -13 + e * 1.15)), CP(i, 6.05, d + .55, -13 + e * 1.15);
+	i.add(new k(.5, .95, 1), J.darkWood(), Y(1.66, d + .48, -12.05)), i.add(new k(1.6, .02, 1.8), Z.rug(), Y(3.9, d + .06, -13)), bP(i, 3.4, d, -13, -.38, .85);
+	let dt = (e, t, n, r, i) => {
 		let a = (e, a, o) => Y(t, n + a, r, 0, i).multiply(Y(e, 0, o));
 		e.add(LM([
 			[.12, 0],
 			[.07, .1],
 			[.06, .7],
 			[.1, .78]
-		], 14), Z.porcelain(), a(0, 0, 0)), e.add(new FN(.56, .14, .44, 2, .05), Z.porcelain(), a(0, .84, .04)), e.add(LM([
+		], 14), Z.porcelain(), a(0, 0, 0)), e.add(new LN(.56, .14, .44, 2, .05), Z.porcelain(), a(0, .84, .04)), e.add(LM([
 			[.015, 0],
 			[.015, .16],
 			[.07, .2]
 		], 8), J.chrome(), a(0, .91, -.12)), e.add(new k(.5, .65, .03), J.chrome(), a(0, 1.5, -.2));
-	}, st = (e, t, n, r, i) => {
+	}, ft = (e, t, n, r, i) => {
 		let a = (e, a, o) => Y(t, n + a, r, 0, i).multiply(Y(e, 0, o));
 		e.add(LM([
 			[.13, 0],
 			[.11, .2],
 			[.18, .38],
 			[.19, .42]
-		], 16), Z.porcelain(), a(0, 0, .08).scale(new O(1, 1, 1.25))), e.add(new jo(.16, .035, 6, 20).scale(1, 1.3, 1), J.wood(), a(0, .44, .1).multiply(Y(0, 0, 0, Math.PI / 2, 0, 0))), e.add(new FN(.46, .4, .2, 2, .04), Z.porcelain(), a(0, .72, -.2));
-	}, ct = (e, t, n, r, i) => {
+		], 16), Z.porcelain(), a(0, 0, .08).scale(new D(1, 1, 1.25))), e.add(new jo(.16, .035, 6, 20).scale(1, 1.3, 1), J.wood(), a(0, .44, .1).multiply(Y(0, 0, 0, Math.PI / 2, 0, 0))), e.add(new LN(.46, .4, .2, 2, .04), Z.porcelain(), a(0, .72, -.2));
+	}, pt = (e, t, n, r, i) => {
 		let a = (e, a, o) => Y(t, n + a, r, 0, i).multiply(Y(e, 0, o));
 		e.add(LM([
 			[0, 0],
@@ -26833,7 +26906,7 @@ function yP(e) {
 			[.09, .3]
 		], 8), J.brass(), a(.75, .66, 0));
 	};
-	ot(i, 3.65, d, -15.95, -Math.PI / 2), st(i, 3.62, d, -16.75, -Math.PI / 2), i.add(new k(.98, .1, .98), Z.porcelain(), Y(3.45, d + .05, -17.65));
+	dt(i, 3.65, d, -15.95, -Math.PI / 2), ft(i, 3.62, d, -16.75, -Math.PI / 2), i.add(new k(.98, .1, .98), Z.porcelain(), Y(3.45, d + .05, -17.65));
 	for (let [e, t, n, r] of [[
 		-.49,
 		0,
@@ -26850,129 +26923,139 @@ function yP(e) {
 		[.02, .3],
 		[.08, .34]
 	], 8), J.chrome(), Y(3.88, d + 1.75, -17.65, 0, 0, Math.PI / 2)), i.add(new k(.7, .03, .45), Z.fabric(), Y(2.5, d + .06, -16.4));
-	let lt = (e, t, n) => at.add(it(e, (e) => {
+	let mt = (e, t, n) => ut.add(lt(e, (e) => {
 		let r = c + .48;
-		e.add(new FN(.68, .9, .66, 3, .05), n, Y(t, d + .45, r)), e.add(new jo(.2, .035, 8, 24), J.chrome(), Y(t, d + .42, r + .34)), e.add(new ra(.19, 24), FM(), Y(t, d + .42, r + .335)), e.add(new k(.6, .12, .04), Z.trim(), Y(t, d + .8, r + .33)), e.add(new A(.03, .03, .03, 10), J.chrome(), Y(t + .2, d + .8, r + .36, Math.PI / 2, 0, 0));
+		e.add(new LN(.68, .9, .66, 3, .05), n, Y(t, d + .45, r)), e.add(new jo(.2, .035, 8, 24), J.chrome(), Y(t, d + .42, r + .34)), e.add(new ra(.19, 24), FM(), Y(t, d + .42, r + .335)), e.add(new k(.6, .12, .04), Z.trim(), Y(t, d + .8, r + .33)), e.add(new A(.03, .03, .03, 10), J.chrome(), Y(t + .2, d + .8, r + .36, Math.PI / 2, 0, 0));
 	}));
-	lt("washer-sky", 1.85, sP.sky), lt("dryer-butter", 2.6, sP.butter), ct(i, 5.3, d, -18.65, 0), i.add(new k(.5, .82, 1.1), J.darkWood(), Y(6.1, d + .41, -16.5)), i.add(new k(.54, .05, 1.14), Z.porcelain(), Y(6.1, d + .85, -16.5)), i.add(LM([
+	mt("washer-sky", 1.85, lP.sky), mt("dryer-butter", 2.6, lP.butter), pt(i, 5.3, d, -18.65, 0), i.add(new k(.5, .82, 1.1), J.darkWood(), Y(6.1, d + .41, -16.5)), i.add(new k(.54, .05, 1.14), Z.porcelain(), Y(6.1, d + .85, -16.5)), i.add(LM([
 		[.015, 0],
 		[.015, .2],
 		[.07, .24]
-	], 8), J.chrome(), Y(6.28, d + .87, -16.5, 0, Math.PI)), st(i, 6.05, d, -17.6, -Math.PI / 2), i.add(new k(.9, .03, .6), Z.fabric(), Y(4.9, d + .06, -17.3));
+	], 8), J.chrome(), Y(6.28, d + .87, -16.5, 0, Math.PI)), ft(i, 6.05, d, -17.6, -Math.PI / 2), i.add(new k(.9, .03, .6), Z.fabric(), Y(4.9, d + .06, -17.3));
 	for (let e of [1, 1.4]) i.add(new A(.015, .015, .6, 6), J.brass(), Y(4.1, d + e, -16.2, Math.PI / 2, 0, 0));
 	i.add(new k(.03, .5, .5), Z.linen(), Y(4.12, d + 1.15, -16.2));
 	for (let [t, n] of [
-		[Ze, Qe],
-		[$e, -13],
-		[-3.7, rt],
+		[nt, rt],
+		[it, -13],
+		[-3.7, ct],
 		[3.7, -8.2],
 		[3.7, -13],
 		[4, -17.45]
-	]) e.roomLights.push(new O(t, d + 2.2, n));
-	let T = new BM(), E = f + .12, ut = {
+	]) e.roomLights.push(new D(t, d + 2.2, n));
+	let E = new BM(), O = f + .12, ht = {
 		x0: -.75,
 		x1: .25,
 		z0: -15.81,
 		z1: -12.11
-	}, dt = (e, t, n, r) => T.add(new k(t - e, .12, r - n), Z.floor(), Y((e + t) / 2, f + .06, (n + r) / 2));
-	dt(o + .15, s - .15, ut.z1, l - .15), dt(o + .15, s - .15, c + .15, ut.z0), dt(o + .15, ut.x0, ut.z0, ut.z1), dt(ut.x1, s - .15, ut.z0, ut.z1), T.add(new k(.05, .9, ut.z1 - ut.z0), J.darkWood(), Y(ut.x1, E + .45, (ut.z0 + ut.z1) / 2));
-	let ft = 4.6, pt = ye(ft) - .12 - E, mt = (e) => e >= ft ? E + pt : ye(e) - .15, ht = (e, t, n, r = Le, i = t - .05, a = .1, o = 1.3, s = ft) => {
+	}, gt = (e, t, n, r) => E.add(new k(t - e, .12, r - n), Z.floor(), Y((e + t) / 2, f + .06, (n + r) / 2));
+	gt(o + .15, s - .15, ht.z1, l - .15), gt(o + .15, s - .15, c + .15, ht.z0), gt(o + .15, ht.x0, ht.z0, ht.z1), gt(ht.x1, s - .15, ht.z0, ht.z1), E.add(new k(.05, .9, ht.z1 - ht.z0), J.darkWood(), Y(ht.x1, O + .45, (ht.z0 + ht.z1) / 2));
+	let _t = 4.6, vt = we(_t) - .12 - O, yt = (e) => e >= _t ? O + vt : we(e) - .15, bt = (e, t, n, r = He, i = t - .05, a = .1, o = 1.3, s = _t) => {
 		let c = n ? [
 			[
 				o,
 				n[0],
-				E
+				O
 			],
 			[
 				n[0],
 				n[1],
-				E + 2.05
+				O + 2.05
 			],
 			[
 				n[1],
 				s,
-				E
+				O
 			]
 		] : [[
 			o,
 			s,
-			E
+			O
 		]];
 		for (let [t, n, o] of c) {
 			let s = new Ia([
-				new D(e * t, o),
-				new D(e * n, o),
-				new D(e * n, mt(n)),
-				new D(e * t, mt(t))
+				new T(e * t, o),
+				new T(e * n, o),
+				new T(e * n, yt(n)),
+				new T(e * t, yt(t))
 			]);
-			T.add(new xo(s, {
+			E.add(new xo(s, {
 				depth: a,
 				bevelEnabled: !1
 			}), r, Y(0, 0, i));
 		}
-	}, gt = (e, t, n, r) => {
+	}, xt = (e, t, n, r) => {
 		let i = [
-			new D(e, E),
-			new D(t, E),
-			new D(t, mt(Math.abs(t)))
+			new T(e, O),
+			new T(t, O),
+			new T(t, yt(Math.abs(t)))
 		];
-		e < 0 && t > 0 && i.push(new D(0, mt(0))), i.push(new D(e, mt(Math.abs(e))));
+		e < 0 && t > 0 && i.push(new T(0, yt(0))), i.push(new T(e, yt(Math.abs(e))));
 		let a = new Ia(i);
-		for (let [n, r] of [[-1.45, -.05], [.05, 1.45]]) {
+		for (let [n, r] of mP) {
 			let i = Math.max(n, e + .02), o = Math.min(r, t - .02);
 			o - i > .05 && a.holes.push(new Fa([
-				new D(i, f + .85),
-				new D(o, f + .85),
-				new D(o, f + 2.25),
-				new D(i, f + 2.25)
+				new T(i, f + .85),
+				new T(o, f + .85),
+				new T(o, f + 2.25),
+				new T(i, f + 2.25)
 			]));
 		}
-		T.add(new xo(a, {
+		E.add(new xo(a, {
 			depth: .01,
 			bevelEnabled: !1
 		}), r, Y(0, 0, n));
-	}, _t = iP(15965259), vt = iP(16230600), yt = -16.3;
-	gt(-1.25, 1.25, l - .111, _t), gt(-1.25, 1.25, c + .101, _t);
+	}, St = oP(15965259), Ct = oP(16230600), wt = -16.3;
+	xt(-1.25, 1.25, l - .111, St), xt(-1.25, 1.25, c + .101, St);
+	for (let [e, t] of [[l, 1], [c, -1]]) {
+		let n = e - t * .111, r = f + .85, i = f + 2.25, a = i - r, o = hP(), s = (e, r, i) => Y(e, r, n + t * i), c = mP[0][0], l = mP[mP.length - 1][1];
+		for (let [e, t] of mP) {
+			for (let n of [e + .012, t - .012]) E.add(new k(.024, a, .215), o, s(n, (r + i) / 2, .1075));
+			E.add(new k(t - e, .024, .215), o, s((e + t) / 2, i - .012, .1075));
+		}
+		E.add(new k(l - c + .16, .035, .27), o, s(0, r, .08)), E.add(new k(l - c + .08, .1, .02), o, s(0, r - .068, -.01));
+		for (let e of [c - .045, l + .045]) E.add(new k(.09, a + .1, .02), o, s(e, (r + i + .1) / 2, -.01));
+		E.add(new k(.12, a, .02), o, s(0, (r + i) / 2, -.01)), E.add(new k(l - c + .18, .1, .02), o, s(0, i + .05, -.01));
+	}
 	for (let e of [-1, 1]) {
-		let t = Pe.map(([e, t]) => [e, t]).sort((e, t) => e[0] - t[0]), n = c + .15;
-		for (let [r, i] of [...t, [l - .15, l]]) r - n > .05 && T.add(new k(.1, pt, r - n), Le, Y(e * ft, E + pt / 2, (n + r) / 2)), n = i;
+		let t = ze.map(([e, t]) => [e, t]).sort((e, t) => e[0] - t[0]), n = c + .15;
+		for (let [r, i] of [...t, [l - .15, l]]) r - n > .05 && E.add(new k(.1, vt, r - n), He, Y(e * _t, O + vt / 2, (n + r) / 2)), n = i;
 		let i = [e > 0 ? {
 			a: -17.25,
 			b: -16.45,
-			lo: E,
-			hi: E + 2.05
+			lo: O,
+			hi: O + 2.05
 		} : {
 			a: -16.6,
 			b: -15.7,
-			lo: E,
-			hi: E + 2.05
+			lo: O,
+			hi: O + 2.05
 		}, {
 			a: -10.3,
 			b: -9.4,
-			lo: E,
-			hi: E + 2.05
+			lo: O,
+			hi: O + 2.05
 		}];
 		e > 0 && i.push({
 			a: -13.9,
 			b: -13,
-			lo: E,
-			hi: E + 2.05
-		}), lP(T, "z", e * 1.3, c + .15, l - .15, E, E + 2.6, i, Le, .1, 0), ht(e, xe);
+			lo: O,
+			hi: O + 2.05
+		}), dP(E, "z", e * 1.3, c + .15, l - .15, O, O + 2.6, i, He, .1, 0), bt(e, Ee);
 		let a = e < 0 ? [1.8, 2.5] : [2, 2.6];
-		ht(e, Se, a);
+		bt(e, De, a);
 		let [o, s, u] = e < 0 ? [
-			iP(16307793),
-			iP(16030090),
-			iP(11130463)
+			oP(16307793),
+			oP(16030090),
+			oP(11130463)
 		] : [
-			iP(13022188),
-			iP(5223337),
-			iP(8836074)
+			oP(13022188),
+			oP(5223337),
+			oP(8836074)
 		], d = t.map(([e, t]) => ({
 			a: e,
 			b: t,
-			lo: E - 1,
-			hi: E + 9
+			lo: O - 1,
+			hi: O + 9
 		})), p = e < 0 ? [[
 			c + .15,
 			-15.450000000000001,
@@ -26984,7 +27067,7 @@ function yP(e) {
 		], [
 			-16.25,
 			-15.450000000000001,
-			vt
+			Ct
 		]];
 		for (let [t, n, r] of [
 			[
@@ -27004,23 +27087,23 @@ function yP(e) {
 				a: Math.max(e.a, t),
 				b: Math.min(e.b, n)
 			}));
-			lP(T, "z", e * 1.356, t, n, E, E + 2.6, a(i), r, .01, .8), lP(T, "z", e * 4.544, t, n, E, E + pt, a(d), r, .01, .8);
+			dP(E, "z", e * 1.356, t, n, O, O + 2.6, a(i), r, .01, .8), dP(E, "z", e * 4.544, t, n, O, O + vt, a(d), r, .01, .8);
 		}
-		lP(T, "z", e * 1.244, c + .15, l - .15, E, E + 2.6, i, _t, .01, .8), ht(e, xe, void 0, o, -10.549, .01, 1.35, 4.55), ht(e, xe, void 0, s, -10.661, .01, 1.35, 4.55), ht(e, Se, a, s, -15.349, .01, 1.35, 4.55), ht(e, Se, a, e < 0 ? u : vt, -15.461, .01, 1.35, 4.55), gt(Math.min(e * 1.5, e * 4.55), Math.max(e * 1.5, e * 4.55), l - .111, o), e < 0 ? gt(-4.55, -1.5, c + .101, u) : (gt(1.5, 3.95, c + .101, u), gt(4.05, 4.55, c + .101, vt)), T.add(new k(we, w - f, Te), Z.brick(), Y(e * Ce, (f + w) / 2, Ee), .6), ke(T, e, E, 1, e < 0 ? oP(16307793, 16747546, 3827396, 16734815) : oP(13022188, 9067765, 13855426, 6277544), 1.32), ke(T, e, E, -1, e < 0 ? oP(16030090, 16734815, 2788488, 16757575) : oP(5223337, 1364157, 1929123, 15764061), 1.32);
-		let m = 3.7, h = ye(m) + .12;
-		r.add(new k(1, .06, 1.2), Z.trim(), Y(e * m, h, -13, 0, 0, -e * ve)), r.add(new k(.86, .02, 1.06), FM(), Y(e * m, h + .035, -13, 0, 0, -e * ve));
+		dP(E, "z", e * 1.244, c + .15, l - .15, O, O + 2.6, i, St, .01, .8), bt(e, Ee, void 0, o, -10.549, .01, 1.35, 4.55), bt(e, Ee, void 0, s, -10.661, .01, 1.35, 4.55), bt(e, De, a, s, -15.349, .01, 1.35, 4.55), bt(e, De, a, e < 0 ? u : Ct, -15.461, .01, 1.35, 4.55), xt(Math.min(e * 1.5, e * 4.55), Math.max(e * 1.5, e * 4.55), l - .111, o), e < 0 ? xt(-4.55, -1.5, c + .101, u) : (xt(1.5, 3.95, c + .101, u), xt(4.05, 4.55, c + .101, Ct)), E.add(new k(Oe, Me - f, ke), Z.brick(), Y(e * w, (f + Me) / 2, Ae), .6), Pe(E, e, O, 1, e < 0 ? cP(16307793, 16747546, 3827396, 16734815) : cP(13022188, 9067765, 13855426, 6277544), 1.32), Pe(E, e, O, -1, e < 0 ? cP(16030090, 16734815, 2788488, 16757575) : cP(5223337, 1364157, 1929123, 15764061), 1.32);
+		let m = 3.7, h = we(m) + .12;
+		r.add(new k(1, .06, 1.2), Z.trim(), Y(e * m, h, -13, 0, 0, -e * Ce)), r.add(new k(.86, .02, 1.06), FM(), Y(e * m, h + .035, -13, 0, 0, -e * Ce));
 	}
-	gP(T, -2.8, E, -6.65, -Math.PI / 2, .95, sP.sky), gP(T, -2.8, E, -8.05, -Math.PI / 2, .95, sP.coral), T.add(new k(1.4, .02, .9), Z.rug(), Y(-3, E + .02, -9.15)), T.add(new k(.6, .05, 1.3), J.wood(), Y(-5.35, E + .74, Fe[0]));
-	for (let e of [-1, 1]) T.add(new k(.55, .72, .05), J.wood(), Y(-5.35, E + .36, Fe[0] + e * .6));
-	vP(T, -5.4, E + .76, Fe[0] - .4), T.add(new FN(.8, .45, .45, 2, .05), sP.butter, Y(-4.15, E + .23, -6.3, 0, Math.PI / 2)), gP(T, 2.55, E, -8, Math.PI / 2, 1.5, Z.quilt()), hP(T, 5.25, E, Fe[0], -Math.PI / 2, .85), T.add(new k(1.2, .85, .48), J.darkWood(), Y(2.6, E + .43, l - .45)), vP(T, 2.2, E + .85, l - .45), T.add(new k(1.6, .06, .8), J.wood(), Y(-3.4, E + .76, -13.7));
-	for (let e of [-.75, .75]) for (let t of [-.35, .35]) T.add(new k(.05, .74, .05), J.wood(), Y(-3.4 + e, E + .37, -13.7 + t));
-	T.add(new FN(.42, .28, .2, 3, .07), sP.mint, Y(-3.6, E + .94, -13.7));
+	xP(E, -2.8, O, -6.65, -Math.PI / 2, .95, lP.sky), xP(E, -2.8, O, -8.05, -Math.PI / 2, .95, lP.coral), E.add(new k(1.4, .02, .9), Z.rug(), Y(-3, O + .02, -9.15)), E.add(new k(.6, .05, 1.3), J.wood(), Y(-5.35, O + .74, Be[0]));
+	for (let e of [-1, 1]) E.add(new k(.55, .72, .05), J.wood(), Y(-5.35, O + .36, Be[0] + e * .6));
+	CP(E, -5.4, O + .76, Be[0] - .4), E.add(new LN(.8, .45, .45, 2, .05), lP.butter, Y(-4.15, O + .23, -6.3, 0, Math.PI / 2)), xP(E, 2.55, O, -8, Math.PI / 2, 1.5, Z.quilt()), bP(E, 5.25, O, Be[0], -Math.PI / 2, .85), E.add(new k(1.2, .85, .48), J.darkWood(), Y(2.6, O + .43, l - .45)), CP(E, 2.2, O + .85, l - .45), E.add(new k(1.6, .06, .8), J.wood(), Y(-3.4, O + .76, -13.7));
+	for (let e of [-.75, .75]) for (let t of [-.35, .35]) E.add(new k(.05, .74, .05), J.wood(), Y(-3.4 + e, O + .37, -13.7 + t));
+	E.add(new LN(.42, .28, .2, 3, .07), lP.mint, Y(-3.6, O + .94, -13.7));
 	for (let [e, t] of [
-		sP.cherry,
-		sP.butter,
-		sP.sky
-	].entries()) T.add(new A(.07, .07, .5, 10), t, Y(-2.9, E + .86, -13.9 + e * .16, 0, 0, Math.PI / 2));
-	hP(T, -3.6, E, -13, Math.PI, .5), T.add(LM([
+		lP.cherry,
+		lP.butter,
+		lP.sky
+	].entries()) E.add(new A(.07, .07, .5, 10), t, Y(-2.9, O + .86, -13.9 + e * .16, 0, 0, Math.PI / 2));
+	bP(E, -3.6, O, -13, Math.PI, .5), E.add(LM([
 		[.02, 0],
 		[.18, .02],
 		[.03, .05],
@@ -27030,35 +27113,35 @@ function yP(e) {
 		[.16, 1.45],
 		[.06, 1.55],
 		[0, 1.58]
-	], 14), Z.linen(), Y(-2.1, E, -12.3));
-	let bt = Fe[1];
-	for (let e of [-1, 1]) T.add(new k(.04, 1.7, .04), J.wood(), Y(-5.1, E + .85, bt + e * .32, 0, 0, .12).multiply(Y(0, 0, 0, e * .15, 0, 0)));
-	T.add(new k(.04, 1.6, .04), J.wood(), Y(-5.3999999999999995, E + .8, bt, 0, 0, -.2)), T.add(new k(.03, .7, .9), Z.painting(), Y(-5.04, E + 1.2, bt, 0, 0, .12)), T.add(new k(1.2, .06, .7), J.wood(), Y(-2.6, E + .76, -18.2));
-	for (let e of [-.55, .55]) for (let t of [-.3, .3]) T.add(new k(.05, .74, .05), J.wood(), Y(-2.6 + e, E + .37, -18.2 + t));
+	], 14), Z.linen(), Y(-2.1, O, -12.3));
+	let Tt = Be[1];
+	for (let e of [-1, 1]) E.add(new k(.04, 1.7, .04), J.wood(), Y(-5.1, O + .85, Tt + e * .32, 0, 0, .12).multiply(Y(0, 0, 0, e * .15, 0, 0)));
+	E.add(new k(.04, 1.6, .04), J.wood(), Y(-5.3999999999999995, O + .8, Tt, 0, 0, -.2)), E.add(new k(.03, .7, .9), Z.painting(), Y(-5.04, O + 1.2, Tt, 0, 0, .12)), E.add(new k(1.2, .06, .7), J.wood(), Y(-2.6, O + .76, -18.2));
+	for (let e of [-.55, .55]) for (let t of [-.3, .3]) E.add(new k(.05, .74, .05), J.wood(), Y(-2.6 + e, O + .37, -18.2 + t));
 	for (let [e, t] of [
-		sP.cherry,
-		sP.butter,
-		sP.sky,
-		sP.mint,
-		sP.coral
-	].entries()) T.add(new A(.05, .05, .12, 10), t, Y(-3 + e * .18, E + .85, -18.3 + e % 2 * .15));
-	T.add(new A(.2, .2, .04, 14), J.wood(), Y(-2.6, E + .6, -17.5)), T.add(new A(.03, .03, .58, 6), J.wood(), Y(-2.6, E + .3, -17.5)), T.add(new k(1.5, 1.25, .6), J.darkWood(), Y(3, E + .63, -15.040000000000001)), T.add(new k(1.4, .04, .25), Z.linen(), Y(3, E + .76, -14.66)), T.add(new k(.6, .5, .36), J.darkWood(), Y(3, E + .25, -14.040000000000001)), _P(T, 1.55, E, -12.45, Math.PI / 2, 1, 1.3), hP(T, 3.75, E, -12.4, -.9, .85);
-	let xt = Me - .12, St = (e) => Math.max(ye(e) - .15, xt), Ct = (_e - .15 - xt) / pe;
-	for (let [e, t] of [[-16.35, iP(8836074)], [yt, vt]]) {
+		lP.cherry,
+		lP.butter,
+		lP.sky,
+		lP.mint,
+		lP.coral
+	].entries()) E.add(new A(.05, .05, .12, 10), t, Y(-3 + e * .18, O + .85, -18.3 + e % 2 * .15));
+	E.add(new A(.2, .2, .04, 14), J.wood(), Y(-2.6, O + .6, -17.5)), E.add(new A(.03, .03, .58, 6), J.wood(), Y(-2.6, O + .3, -17.5)), E.add(new k(1.5, 1.25, .6), J.darkWood(), Y(3, O + .63, -15.040000000000001)), E.add(new k(1.4, .04, .25), Z.linen(), Y(3, O + .76, -14.66)), E.add(new k(.6, .5, .36), J.darkWood(), Y(3, O + .25, -14.040000000000001)), SP(E, 1.55, O, -12.45, Math.PI / 2, 1, 1.3), bP(E, 3.75, O, -12.4, -.9, .85);
+	let Et = Le - .12, Dt = (e) => Math.max(we(e) - .15, Et), Ot = (Se - .15 - Et) / ve;
+	for (let [e, t] of [[-16.35, oP(8836074)], [wt, Ct]]) {
 		let n = new Ia([
-			new D(1.35, E),
-			new D(4.05, E),
-			new D(4.05, xt),
-			new D(Ct, xt),
-			new D(1.35, St(1.35))
+			new T(1.35, O),
+			new T(4.05, O),
+			new T(4.05, Et),
+			new T(Ot, Et),
+			new T(1.35, Dt(1.35))
 		]);
-		T.add(new xo(n, {
+		E.add(new xo(n, {
 			depth: .05,
 			bevelEnabled: !1
 		}), t, Y(0, 0, e));
 	}
-	for (let [e, t] of [[3.975, iP(8836074)], [4.025, vt]]) T.add(new k(.05, xt - E, -16.35 - Pe[1][0]), t, Y(e, (E + xt) / 2, (Pe[1][0] + yt - .05) / 2)), T.add(new k(.05, mt(4) - E, Pe[1][0] - c - .15), t, Y(e, (E + mt(4)) / 2, (c + .15 + Pe[1][0]) / 2));
-	T.add(new k(4.4, .012, Se - c - .3), Z.bathTile(), Y(3.55, E + .006, (Se + c) / 2 - .05), 1.5), ot(T, 1.65, E, -18.85, Math.PI / 2), st(T, 1.62, E, -17.95, Math.PI / 2), T.add(new k(.98, .1, .98), Z.porcelain(), Y(3.45, E + .05, -18.8));
+	for (let [e, t] of [[3.975, oP(8836074)], [4.025, Ct]]) E.add(new k(.05, Et - O, -16.35 - ze[1][0]), t, Y(e, (O + Et) / 2, (ze[1][0] + wt - .05) / 2)), E.add(new k(.05, yt(4) - O, ze[1][0] - c - .15), t, Y(e, (O + yt(4)) / 2, (c + .15 + ze[1][0]) / 2));
+	E.add(new k(4.4, .012, De - c - .3), Z.bathTile(), Y(3.55, O + .006, (De + c) / 2 - .05), 1.5), dt(E, 1.65, O, -18.85, Math.PI / 2), ft(E, 1.62, O, -17.95, Math.PI / 2), E.add(new k(.98, .1, .98), Z.porcelain(), Y(3.45, O + .05, -18.8));
 	for (let [e, t, n, r] of [[
 		-.49,
 		0,
@@ -27069,104 +27152,107 @@ function yP(e) {
 		.49,
 		.98,
 		0
-	]]) T.add(new k(n, 1.9, .02), Z.mesh(), Y(3.45 + e, E + 1.05, -18.8 + t, 0, r));
-	T.add(LM([
+	]]) E.add(new k(n, 1.9, .02), Z.mesh(), Y(3.45 + e, O + 1.05, -18.8 + t, 0, r));
+	E.add(LM([
 		[.02, 0],
 		[.02, .3],
 		[.08, .34]
-	], 8), J.chrome(), Y(3.88, E + 1.75, -18.8, 0, 0, Math.PI / 2));
-	for (let e of [1, 1.4]) T.add(new A(.015, .015, .6, 6), J.brass(), Y(3.1, E + e, -16.400000000000002, 0, 0, Math.PI / 2));
-	T.add(new k(.5, .5, .03), Z.linen(), Y(3.1, E + 1.15, -16.42)), T.add(new k(.7, .03, .45), Z.fabric(), Y(2.4, E + .02, -17.6)), ct(T, 5.15, E, Fe[1], -Math.PI / 2), T.add(new k(.5, .82, 1), J.darkWood(), Y(4.32, E + .41, -18.75)), T.add(new k(.54, .05, 1.04), Z.porcelain(), Y(4.32, E + .85, -18.75)), T.add(LM([
+	], 8), J.chrome(), Y(3.88, O + 1.75, -18.8, 0, 0, Math.PI / 2));
+	for (let e of [1, 1.4]) E.add(new A(.015, .015, .6, 6), J.brass(), Y(3.1, O + e, -16.400000000000002, 0, 0, Math.PI / 2));
+	E.add(new k(.5, .5, .03), Z.linen(), Y(3.1, O + 1.15, -16.42)), E.add(new k(.7, .03, .45), Z.fabric(), Y(2.4, O + .02, -17.6)), pt(E, 5.15, O, Be[1], -Math.PI / 2), E.add(new k(.5, .82, 1), J.darkWood(), Y(4.32, O + .41, -18.75)), E.add(new k(.54, .05, 1.04), Z.porcelain(), Y(4.32, O + .85, -18.75)), E.add(LM([
 		[.015, 0],
 		[.015, .2],
 		[.07, .24]
-	], 8), J.chrome(), Y(4.12, E + .87, -18.75)), T.add(new k(.03, .6, .45), J.chrome(), Y(4.07, E + 1.45, -18.75)), st(T, 5.5, E, -15.85, -Math.PI / 2);
-	for (let e of [1, 1.4]) T.add(new A(.015, .015, .6, 6), J.brass(), Y(3, E + e, -15.5, 0, 0, Math.PI / 2));
-	T.add(new k(.5, .5, .03), Z.linen(), Y(3, E + 1.15, -15.52)), T.add(new k(1.4, .03, .5), Z.fabric(), Y(3.2, E + .02, -15.85)), e.roomLights.push(new O(4.9, E + 1.5, -16.6));
+	], 8), J.chrome(), Y(4.12, O + .87, -18.75)), E.add(new k(.03, .6, .45), J.chrome(), Y(4.07, O + 1.45, -18.75)), ft(E, 5.5, O, -15.85, -Math.PI / 2);
+	for (let e of [1, 1.4]) E.add(new A(.015, .015, .6, 6), J.brass(), Y(3, O + e, -15.5, 0, 0, Math.PI / 2));
+	E.add(new k(.5, .5, .03), Z.linen(), Y(3, O + 1.15, -15.52)), E.add(new k(1.4, .03, .5), Z.fabric(), Y(3.2, O + .02, -15.85)), e.roomLights.push(new D(4.9, O + 1.5, -16.6));
 	for (let t of [-3, 3]) for (let n of [
 		-8,
 		-13,
 		-17.45
-	]) e.roomLights.push(new O(t, E + 1.5, n));
-	let wt = WM, Tt = c, Et = c - wt.d, Dt = (wt.x0 + wt.x1) / 2, Ot = wt.x1 - wt.x0;
-	a.add(new k(Ot, .14, wt.d), J.wood(), Y(Dt, d - .07, (Tt + Et) / 2), .8), a.add(new k(Ot, d - p + .3, wt.d - .1), J.stone(), Y(Dt, (p - .3 + d - .14) / 2, (Tt + Et) / 2 + .05), .6);
-	let kt = [
-		[wt.x0 + .1, Et + .1],
-		[-.95, Et + .1],
-		[.95, Et + .1],
-		[wt.x1 - .1, Et + .1],
-		[wt.x0 + .1, Tt - 1.6],
-		[wt.x1 - .1, Tt - 1.6],
-		[wt.x1 - .1, Et + 1.1]
+	]) e.roomLights.push(new D(t, O + 1.5, n));
+	let kt = WM, At = c, jt = c - kt.d, Mt = (kt.x0 + kt.x1) / 2, Nt = kt.x1 - kt.x0;
+	a.add(new k(Nt, .14, kt.d), J.wood(), Y(Mt, d - .07, (At + jt) / 2), .8), a.add(new k(Nt, d - p + .3, kt.d - .1), J.stone(), Y(Mt, (p - .3 + d - .14) / 2, (At + jt) / 2 + .05), .6);
+	let Pt = [
+		[kt.x0 + .1, jt + .1],
+		[-.95, jt + .1],
+		[.95, jt + .1],
+		[kt.x1 - .1, jt + .1],
+		[kt.x0 + .1, At - 1.6],
+		[kt.x1 - .1, At - 1.6],
+		[kt.x1 - .1, jt + 1.1]
 	];
-	for (let [e, t] of kt) a.add(new k(.2, 2.6, .2), h, Y(e, d + 1.3, t));
-	let At = [
+	for (let [e, t] of Pt) a.add(new k(.2, 2.6, .2), h, Y(e, d + 1.3, t));
+	let Ft = [
 		[
-			wt.x0 + .1,
-			Et + .1,
-			wt.x1 - .1,
-			Et + .1,
+			kt.x0 + .1,
+			jt + .1,
+			kt.x1 - .1,
+			jt + .1,
 			!1
 		],
 		[
-			wt.x0 + .1,
-			Tt,
-			wt.x0 + .1,
-			Et + .1,
+			kt.x0 + .1,
+			At,
+			kt.x0 + .1,
+			jt + .1,
 			!1
 		],
 		[
-			wt.x1 - .1,
-			Tt,
-			wt.x1 - .1,
-			Tt - 1.6,
+			kt.x1 - .1,
+			At,
+			kt.x1 - .1,
+			At - 1.6,
 			!1
 		],
 		[
-			wt.x1 - .1,
-			Et + 1.1,
-			wt.x1 - .1,
-			Et + .1,
+			kt.x1 - .1,
+			jt + 1.1,
+			kt.x1 - .1,
+			jt + .1,
 			!1
 		],
 		[
-			wt.x1 - .1,
-			Tt - 1.6,
-			wt.x1 - .1,
-			Et + 1.1,
+			kt.x1 - .1,
+			At - 1.6,
+			kt.x1 - .1,
+			jt + 1.1,
 			!0
 		]
 	];
-	for (let [e, t, n, r, i] of At) {
+	for (let [e, t, n, r, i] of Ft) {
 		let o = Math.hypot(n - e, r - t), s = Math.atan2(n - e, r - t), c = (e + n) / 2, l = (t + r) / 2;
 		if (i || a.add(new k(.1, .75, o), m, Y(c, d + .38, l, 0, s), .5), a.add(new k(.12, .08, o), h, Y(c, d + (i ? 1.1 : .79), l, 0, s)), a.add(new k(.02, i ? 2.2 : 1.66, o), Z.mesh(), Y(c, d + (i ? 1.12 : 1.64), l, 0, s)), i) for (let i of [.06, o - .06]) a.add(new k(.08, 2.2, .08), J.wood(), Y(e + (n - e) * i / o, d + 1.12, t + (r - t) * i / o));
 		a.add(new k(.16, .2, o + .1), h, Y(c, d + 2.55, l, 0, s));
 	}
-	for (let e = 0; e < 3; e++) a.add(new k(.34, Math.max(.1, d - .16 * (e + 1) - p + .25), 1), J.stone(), Y(wt.x1 + .2 + e * .32, (d - .16 * (e + 1) + p - .25) / 2, Tt - 1.95), .6);
-	let jt = wt.d + le, Mt = d + 2.72 + ce * jt;
-	r.add(new k(Ot + .8, .14, Math.hypot(jt, jt * ce)), g, Y(Dt, Mt - ce * jt / 2, Tt - jt / 2, -fe, 0, 0), 2), r.add(new k(Ot + .8, .2, .06), h, Y(Dt, Mt - ce * jt - .06, Tt - jt - .02)), a.add(new A(.45, .45, .05, 20), J.wood(), Y(-1.2, d + .74, Tt - 1.8)), a.add(new A(.06, .1, .72, 8), J.darkWood(), Y(-1.2, d + .36, Tt - 1.8)), a.add(new A(.09, .07, .16, 12), sP.butter, Y(-1.1, d + .85, Tt - 1.75));
+	for (let e = 0; e < 3; e++) a.add(new k(.34, Math.max(.1, d - .16 * (e + 1) - p + .25), 1), J.stone(), Y(kt.x1 + .2 + e * .32, (d - .16 * (e + 1) + p - .25) / 2, At - 1.95), .6);
+	let It = kt.d + fe, Lt = d + 2.72 + de * It;
+	r.add(new k(Nt + .8, .14, Math.hypot(It, It * de)), g, Y(Mt, Lt - de * It / 2, At - It / 2, -he, 0, 0), 2), r.add(new k(Nt + .92, .2, .06), h, Y(Mt, Lt - de * It - .06, At - It - .02));
+	let Rt = It + .05;
+	for (let e of [-1, 1]) r.add(new k(.06, .2, Math.hypot(Rt, Rt * de)), h, Y(Mt + e * (Nt / 2 + .43), Lt - de * Rt / 2 - .06, At - Rt / 2, -he, 0, 0));
+	a.add(new A(.45, .45, .05, 20), J.wood(), Y(-1.2, d + .74, At - 1.8)), a.add(new A(.06, .1, .72, 8), J.darkWood(), Y(-1.2, d + .36, At - 1.8)), a.add(new A(.09, .07, .16, 12), lP.butter, Y(-1.1, d + .85, At - 1.75));
 	for (let [e, t, n] of [[
 		-2.1,
-		Tt - 1.8,
+		At - 1.8,
 		Math.PI / 2
 	], [
 		-1.2,
-		Tt - 2.7,
+		At - 2.7,
 		0
 	]]) {
-		let r = CP(.5);
+		let r = OP(.5);
 		r.updateMatrixWorld(), r.traverse((r) => {
 			let i = r;
 			i.isMesh && a.add(i.geometry, i.material, Y(e, d, t, 0, n));
 		});
 	}
-	hP(a, 1.6, d, Et + .75, 0, 1.8);
-	let Nt = t.build(), Pt = n.build(), Ft = r.build(), It = i.build(!0, !0), Lt = T.build(), Rt = a.build();
+	bP(a, 1.6, d, jt + .75, 0, 1.8);
+	let zt = t.build(), Bt = n.build(), Vt = r.build(), Ht = i.build(!0, !0), Ut = E.build(), Wt = a.build();
 	{
-		let t = new BM(), n = He[1] - He[0] + .02, r = Ue - d - .01, i = eP({
+		let t = new BM(), n = qe[1] - qe[0] + .02, r = Je - d - .01, i = nP({
 			color: 16316144,
 			roughness: .5
-		}), a = eP({
+		}), a = nP({
 			color: 15130834,
 			roughness: .5
 		});
@@ -27174,32 +27260,32 @@ function yP(e) {
 		for (let e of [-1, 1]) for (let i = 0; i < 3; i++) for (let o = 0; o < 2; o++) t.add(new k(n / 3 - .16, r * .36, .012), a, Y(-n / 3 + i * n / 3, r * (.27 + o * .46), e * .024));
 		t.add(new k(.03, .16, .05), J.brass(), Y(n / 2 - .06, 1, 0));
 		let o = t.build();
-		o.name = "pocket-door", It.add(o);
-		let s = (He[0] + He[1]) / 2 + .01, c = s - (He[1] - He[0]);
-		e.movers.push(pP((e) => o.position.set(c + (s - c) * e, d, Ve), 1.6, 3));
+		o.name = "pocket-door", Ht.add(o);
+		let s = (qe[0] + qe[1]) / 2 + .01, c = s - (qe[1] - qe[0]);
+		e.movers.push(vP((e) => o.position.set(c + (s - c) * e, d, Ke), 1.6, 3));
 	}
-	Pt.name = "front", Ft.name = "roof", Ft.add(Ie), e.cutaway.push(Ft), e.attic.push(Lt);
-	let zt = new si();
-	return zt.add(Nt, Pt, Ft, Lt, It, at, Rt), zt.name = "house", zt;
+	Bt.name = "front", Vt.name = "roof", Vt.add(Ve), e.cutaway.push(Vt), e.attic.push(Ut);
+	let Gt = new si();
+	return Gt.add(zt, Bt, Vt, Ut, Ht, ut, Wt), Gt.name = "house", Gt;
 }
-function bP(e) {
-	let t = new BM(), n = new BM(), { x: r, z: i, w: a, d: o } = GM, s = r - a / 2, c = r + a / 2, l = i - o / 2, u = i + o / 2, d = SN(r, i + 3) + .08, f = d + 3.1, p = Z.siding(), m = Z.trim();
-	t.add(new k(a + .2, .9, o + .2), Z.concrete(), Y(r, d - .45, i)), lP(t, "x", l, s, c, d, f, [{
+function TP(e) {
+	let t = new BM(), n = new BM(), { x: r, z: i, w: a, d: o } = GM, s = r - a / 2, c = r + a / 2, l = i - o / 2, u = i + o / 2, d = CN(r, i + 3) + .08, f = d + 3.1, p = Z.siding(), m = Z.trim();
+	t.add(new k(a + .2, .9, o + .2), Z.concrete(), Y(r, d - .45, i)), dP(t, "x", l, s, c, d, f, [{
 		a: r - 1.2,
 		b: r + 1.2,
 		lo: d + 1.4,
 		hi: d + 2.4
-	}], p), lP(t, "z", s, l, u, d, f, [{
+	}], p), dP(t, "z", s, l, u, d, f, [{
 		a: i - 1,
 		b: i + .6,
 		lo: d + 1.2,
 		hi: d + 2.4
-	}], p), lP(t, "z", c, l, u, d, f, [{
+	}], p), dP(t, "z", c, l, u, d, f, [{
 		a: i - 1.4,
 		b: i - .4,
 		lo: d,
 		hi: d + 2.2
-	}], p), fP(t, "x", l - .12, r, d + 1.4, d + 2.4, 2.4, -1), fP(t, "z", s - .12, i - .2, d + 1.2, d + 2.4, 1.6, -1), t.add(new k(.06, 2.2, 1), Z.door(), Y(c + .08, d + 1.1, i - .9)), lP(t, "x", u, s, c, d, f, [{
+	}], p), _P(t, "x", l - .12, r, d + 1.4, d + 2.4, 2.4, -1, .23), _P(t, "z", s - .12, i - .2, d + 1.2, d + 2.4, 1.6, -1, .23), t.add(new k(.06, 2.2, 1), Z.door(), Y(c + .08, d + 1.1, i - .9)), dP(t, "x", u, s, c, d, f, [{
 		a: r - 2.8,
 		b: r + 2.8,
 		lo: d,
@@ -27221,21 +27307,21 @@ function bP(e) {
 		x: n,
 		z: r
 	});
-	t.add(new Ao(.12, 10, 8), cP(), Y(r, f - .4, i)), e.roomLights.push(new O(r, f - .6, i));
+	t.add(new Ao(.12, 10, 8), uP(), Y(r, f - .4, i)), e.roomLights.push(new D(r, f - .6, i));
 	let _ = a / 2 + .6, v = _ * .5, y = Math.atan2(v, _), b = Math.hypot(v, _);
 	for (let e of [-1, 1]) n.add(new k(b, .14, o + 1.2), Z.roof(), Y(r + e * _ / 2, f + v / 2 - .25, i, 0, 0, -e * y), 2);
 	for (let e of [l, u]) {
 		let t = new Ia([
-			new D(-a / 2, 0),
-			new D(a / 2, 0),
-			new D(0, a / 2 * .5)
+			new T(-a / 2, 0),
+			new T(a / 2, 0),
+			new T(0, a / 2 * .5)
 		]);
 		n.add(new xo(t, {
 			depth: .2,
 			bevelEnabled: !1
 		}), p, Y(r, f, e - .1), .5);
 		let i = e === u ? 1 : -1;
-		n.add(new xo(uP(_ + .02, f + v - .34, v / _, .14), {
+		n.add(new xo(fP(_ + .02, f + v - .34, v / _, .14), {
 			depth: .08,
 			bevelEnabled: !1
 		}), m, Y(r, 0, e + i * .64 - .04));
@@ -27250,23 +27336,23 @@ function bP(e) {
 		for (let e = 1; e < 4; e++) t.add(new k(n, .03, .07), Z.rubber(), Y(0, -e * (i / 4), 0));
 		for (let e = 0; e < 6; e++) t.add(new k(.7, .32, .06), FM(), Y(-2.33 + e * .93, -2.6 / 8, .005));
 		let o = t.build();
-		o.position.set(r, d + i, u - .02), o.name = "garage-door", x.add(o), e.movers.push(pP((e) => {
+		o.position.set(r, d + i, u - .02), o.name = "garage-door", x.add(o), e.movers.push(vP((e) => {
 			o.visible = e > .01, o.scale.y = Math.max(.01, e);
 		}, 4, 3));
 	}
 	return e.perch.set(r, f + v + 1, i + .5), x;
 }
-function xP(e, t, n, r, i, a) {
-	let o = [], s = [], c = [], l = new ha(e.map(([e, t]) => new O(e, 0, t)), !1, "centripetal"), u = l.getLength(), d = Math.max(2, Math.round(u / n));
+function EP(e, t, n, r, i, a) {
+	let o = [], s = [], c = [], l = new ha(e.map(([e, t]) => new D(e, 0, t)), !1, "centripetal"), u = l.getLength(), d = Math.max(2, Math.round(u / n));
 	for (let e = 0; e <= d; e++) {
 		let n = e / d, i = l.getPointAt(n), f = l.getTangentAt(n), p = -f.z, m = f.x;
 		for (let e of [-1, 1]) {
 			let c = i.x + t / 2 * p * e, l = i.z + t / 2 * m * e;
-			o.push(c, SN(c, l) + r, l), s.push(+(e > 0), n * u / a);
+			o.push(c, CN(c, l) + r, l), s.push(+(e > 0), n * u / a);
 		}
 		if (e < d) {
 			let t = e * 2;
-			c.push(t, t + 2, t + 1, t + 1, t + 2, t + 3);
+			c.push(t, t + 1, t + 2, t + 1, t + 3, t + 2);
 		}
 	}
 	let f = new jr();
@@ -27274,8 +27360,8 @@ function xP(e, t, n, r, i, a) {
 	let p = new Ur(f, i);
 	return p.receiveShadow = !0, p;
 }
-function SP() {
-	let e = new BM(), t = eP({
+function DP() {
+	let e = new BM(), t = nP({
 		color: 1381653,
 		roughness: .35,
 		metalness: .4
@@ -27299,7 +27385,7 @@ function SP() {
 		0
 	], i;
 }
-function CP(e = 1.6) {
+function OP(e = 1.6) {
 	let t = new BM(), n = J.wood();
 	t.add(new k(e, .06, .5), n, Y(0, .45, 0));
 	for (let r of [-1, 1]) {
@@ -27311,18 +27397,18 @@ function CP(e = 1.6) {
 	for (let r = -e / 2 + .16; r < e / 2 - .1; r += .12) t.add(new k(.04, .42, .02), n, Y(r, .7, -.22));
 	return t.build();
 }
-function wP(e) {
-	let t = new BM(), { x: n, z: r } = nN, i = SN(n, r);
+function kP(e) {
+	let t = new BM(), { x: n, z: r } = rN, i = CN(n, r);
 	t.add(new A(.85, .85, .06, 32), J.wood(), Y(n, i + .97, r)), t.add(new A(.08, .12, .94, 10), J.darkWood(), Y(n, i + .47, r)), t.add(new A(.45, .5, .06, 16), J.darkWood(), Y(n, i + .03, r));
 	for (let e of [
 		.4,
 		2.5,
 		.4 + 4.2
 	]) {
-		let i = n + Math.sin(e) * 1.45, a = r + Math.cos(e) * 1.45, o = CP(.55);
+		let i = n + Math.sin(e) * 1.45, a = r + Math.cos(e) * 1.45, o = OP(.55);
 		o.updateMatrixWorld(), o.traverse((n) => {
 			let r = n;
-			r.isMesh && t.add(r.geometry, r.material, Y(i, SN(i, a), a, 0, e + Math.PI));
+			r.isMesh && t.add(r.geometry, r.material, Y(i, CN(i, a), a, 0, e + Math.PI));
 		});
 	}
 	let a = t.build(), o = new BM();
@@ -27340,10 +27426,10 @@ function wP(e) {
 	let c = o.build();
 	return c.name = "umbrella", a.add(c), e.umbrella = c, a;
 }
-function TP() {
+function AP() {
 	let e = new BM();
-	for (let [t, n, r, i] of iN) {
-		let a = (t + n) / 2, o = (r + i) / 2, s = SN(a, o);
+	for (let [t, n, r, i] of aN) {
+		let a = (t + n) / 2, o = (r + i) / 2, s = CN(a, o);
 		for (let [c, l, u, d] of [
 			[
 				n - t,
@@ -27374,24 +27460,88 @@ function TP() {
 	}
 	return e.build();
 }
-function EP() {
-	let e = new si();
-	e.add(jN()), e.add(xP([[eN, -700], [eN, 700]], 7, 3, .06, Z.road(), 12));
-	let t = xP([[-700, 74], [700, 74]], 7, 3, .075, Z.road(), 12);
-	e.add(t);
-	let n = xP([[eN - 3.6, 74], [eN + 3.6, 74]], 7.2, 1, .09, eP({
-		color: 4013889,
-		roughness: .92
-	}), 12);
-	e.add(n);
-	let r = new BM(), i = eN - 4.6, a = 69.4, o = SN(i, a);
-	r.add(new A(.035, .035, 2.3, 6), Z.steel(), Y(i, o + 1.15, a)), r.add(new A(.38, .38, .03, 8).rotateX(Math.PI / 2).rotateZ(Math.PI / 8), Z.stop(), Y(i, o + 2.2, 69.43));
-	let s = eN + 4.6, c = 78.6, l = SN(s, c);
-	r.add(new A(.035, .035, 2.8, 6), Z.steel(), Y(s, l + 1.4, c)), r.add(new k(1.3, .24, .03), Z.sign(), Y(s, l + 2.7, c)), r.add(new k(.03, .24, 1.3), Z.sign(), Y(s, l + 2.45, c));
-	let u = $M[$M.length - 1], d = u[0] - 1.5, f = u[1] + 2.6, p = SN(d, f);
-	return r.add(new k(.1, 1.05, .1), J.darkWood(), Y(d, p + .52, f)), r.add(new FN(.5, .28, .24, 3, .1), sP.cherry, Y(d, p + 1.18, f)), r.add(new k(.02, .18, .04), sP.butter, Y(d + .13, p + 1.4, f + .13)), e.add(r.build()), e;
+function jP() {
+	let e = new si(), t = new BM(), n = BN(null, 9337958, .85), r = nP({
+		color: 6179900,
+		roughness: .9
+	}), { x: i, z0: a, z1: o, w: s } = tN, c = qM + .62, l = o - 3.2, u = (e, n, i = 0) => {
+		let a = Math.min(CN(e, n), qM) - .4, o = c + i - a;
+		t.add(new A(.09, .1, o, 8), r, Y(e, a + o / 2, n));
+	};
+	for (let e = a + .4; e < l; e += 2) for (let t of [-1, 1]) u(i + t * (s / 2 - .08), e);
+	for (let e of [-1, 1]) for (let t of [l, o - .15]) u(i + e * (s / 2 + .7), t, .45);
+	for (let e of [-1, 1]) t.add(new k(.08, .2, l - a), r, Y(i + e * (s / 2 - .2), c - .15, (a + l) / 2));
+	for (let e of [-1, 1]) t.add(new k(.08, .2, o - l), r, Y(i + e * (s / 2 + .6), c - .15, (l + o) / 2));
+	for (let e = a + .08; e < o; e += .17) {
+		let r = e > l ? s + 1.6 : s;
+		t.add(new k(r, .045, .15), n, Y(i, c - .02, e, 0, Math.sin(e * 37) * .008, 0));
+	}
+	t.add(new k(1.6, .05, .4), n, Y(i, c + .45, o - .55));
+	for (let e of [-1, 1]) t.add(new k(.08, .45, .36), r, Y(i + e * .68, c + .22, o - .55));
+	let d = nP({
+		color: 2829099,
+		roughness: .4,
+		metalness: .6
+	});
+	for (let e of [l + .6, o - .9]) t.add(new k(.06, .06, .26), d, Y(i + s / 2 + .68, c + .04, e));
+	e.add(t.build());
+	let f = MP();
+	f.position.set(i + s / 2 + 1.55, qM - .02, (l + o) / 2 - .3), f.rotation.y = .04, e.add(f);
+	let p = new D(i + s / 2 + 1.5, qM + .32, (l + o) / 2 + 1.35), m = new D(i + s / 2 + .68, c + .06, o - .9), h = new Ur(new A(.012, .012, p.distanceTo(m), 5), nP({
+		color: 13482900,
+		roughness: 1
+	}));
+	return h.position.copy(p).add(m).multiplyScalar(.5), h.quaternion.setFromUnitVectors(new D(0, 1, 0), m.clone().sub(p).normalize()), e.add(h), e;
 }
-var DP = [
+function MP() {
+	let e = new si(), t = 1.8, n = .66, r = new Ao(1, 28, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), i = r.attributes.position;
+	for (let e = 0; e < i.count; e++) {
+		let r = i.getZ(e), a = Math.max(0, r);
+		i.setXYZ(e, i.getX(e) * n * (1 - .62 * a ** 1.6), i.getY(e) * .46 + .42 + .14 * a ** 2 + .05 * Math.max(0, -r) ** 2, r * t);
+	}
+	r.computeVertexNormals();
+	let a = new Ur(r, nP({
+		color: 2510658,
+		roughness: .8
+	})), o = J.wood().clone();
+	o.color.setHex(12884586), o.side = 1;
+	let s = new Ur(r, o), c = [];
+	for (let e = 0; e <= 48; e++) {
+		let r = e / 48 * Math.PI * 2, i = Math.cos(r), a = Math.max(0, i);
+		c.push(new D(Math.sin(r) * n * (1 - .62 * a ** 1.6), .42 + .14 * a ** 2 + .05 * Math.max(0, -i) ** 2, i * t));
+	}
+	let l = new Ur(new Mo(new ha(c, !0), 96, .03, 6, !0), nP({
+		color: 15986660,
+		roughness: .5
+	}));
+	for (let t of [
+		a,
+		s,
+		l
+	]) t.castShadow = !0, t.receiveShadow = !0, e.add(t);
+	let u = new BM(), d = J.wood();
+	for (let e of [-.55, .45]) {
+		let r = n * Math.sqrt(1 - (e / t) ** 2) * (1 - .62 * Math.max(0, e / t) ** 1.6) * .86;
+		u.add(new k(r * 2, .04, .26), d, Y(0, .3, e));
+	}
+	for (let e of [-1, 1]) u.add(new A(.022, .022, 2.4, 6), d, Y(e * .3, .38, -.05, Math.PI / 2, e * .05, 0)), u.add(new k(.15, .015, .5), d, Y(e * .3 + e * .06, .38, -1.3, 0, e * .05, 0));
+	return u.add(new jo(.045, .01, 6, 12), nP({
+		color: 9075290,
+		metalness: .7,
+		roughness: .4
+	}), Y(0, .52, t * .96)), e.add(u.build()), e;
+}
+function NP() {
+	let e = new si();
+	e.add(NN()), e.add(EP([[-700, 74], [700, 74]], 7, 3, .075, Z.road(), 12)), e.add(EP([[32, 74], [56, 74]], 7, .5, .09, Z.road(), 12)), e.add(jP());
+	let t = new BM(), n = eN - 4.6, r = 69.4, i = CN(n, r);
+	t.add(new A(.035, .035, 2.3, 6), Z.steel(), Y(n, i + 1.15, r)), t.add(new A(.38, .38, .03, 8).rotateX(Math.PI / 2).rotateZ(Math.PI / 8), Z.stop(), Y(n, i + 2.2, 69.43));
+	let a = eN + 4.6, o = 78.6, s = CN(a, o);
+	t.add(new A(.035, .035, 2.8, 6), Z.steel(), Y(a, s + 1.4, o)), t.add(new k(1.3, .24, .03), Z.sign(), Y(a, s + 2.7, o)), t.add(new k(.03, .24, 1.3), Z.sign(), Y(a, s + 2.45, o));
+	let c = $M[$M.length - 1], l = c[0] - 1.5, u = c[1] + 2.6, d = CN(l, u);
+	return t.add(new k(.1, 1.05, .1), J.darkWood(), Y(l, d + .52, u)), t.add(new LN(.5, .28, .24, 3, .1), lP.cherry, Y(l, d + 1.18, u)), t.add(new k(.02, .18, .04), lP.butter, Y(l + .13, d + 1.4, u + .13)), e.add(t.build()), e;
+}
+var PP = [
 	[-1.9, 2.95],
 	[1.9, 2.95],
 	[9.2, 3.6],
@@ -27402,7 +27552,7 @@ var DP = [
 	[42.4, 23.8],
 	[-9.6, 4.3],
 	[.9, 13.6]
-], OP = [
+], FP = [
 	[
 		0,
 		14.4,
@@ -27419,7 +27569,7 @@ var DP = [
 		-Math.PI / 2 + .2
 	]
 ];
-function kP() {
+function IP() {
 	let e = {
 		group: new si(),
 		cutaway: [],
@@ -27430,23 +27580,23 @@ function kP() {
 		appliances: [],
 		umbrella: null,
 		pads: [],
-		perch: new O(),
+		perch: new D(),
 		movers: []
 	};
-	e.group.add(yP(e), bP(e), wP(e), TP(), EP());
-	for (let [t, n] of DP) {
-		let r = SP();
-		r.position.set(t, SN(t, n), n), e.group.add(r), e.lamps.push(new O(t, SN(t, n) + 2.9, n));
+	e.group.add(wP(e), TP(e), kP(e), AP(), NP());
+	for (let [t, n] of PP) {
+		let r = DP();
+		r.position.set(t, CN(t, n), n), e.group.add(r), e.lamps.push(new D(t, CN(t, n) + 2.9, n));
 	}
-	for (let [t, n, r] of OP) {
-		let i = CP();
-		i.position.set(t, SN(t, n), n), i.rotation.y = r, e.group.add(i);
+	for (let [t, n, r] of FP) {
+		let i = OP();
+		i.position.set(t, CN(t, n), n), i.rotation.y = r, e.group.add(i);
 	}
 	return e;
 }
 // src/home-nav.ts
-var AP = [
-	PP("Living room", "Living", -3.4, -8.2, "the living room, a coffee table set for checkers by the brick chimney's fireplace", {
+var LP = [
+	VP("Living room", "Living", -3.4, -8.2, "the living room, a coffee table set for checkers by the brick chimney's fireplace", {
 		x: -3.2,
 		z: -8.4,
 		radius: 13,
@@ -27454,7 +27604,7 @@ var AP = [
 		theta: -.6,
 		cut: 2
 	}),
-	PP("Dining room", "Dining", -3.4, -13, "the dining room, a table for six by the fire", {
+	VP("Dining room", "Dining", -3.4, -13, "the dining room, a table for six by the fire", {
 		x: -3.4,
 		z: -13,
 		radius: 12,
@@ -27462,7 +27612,7 @@ var AP = [
 		theta: -.9,
 		cut: 2
 	}),
-	PP("Kitchen", "Kitchen", -3.7, -17.4, "the kitchen at the back, its vintage-colored appliances each in the Shop", {
+	VP("Kitchen", "Kitchen", -3.7, -17.4, "the kitchen at the back, its vintage-colored appliances each in the Shop", {
 		x: -3.7,
 		z: -17.4,
 		radius: 13,
@@ -27470,7 +27620,7 @@ var AP = [
 		theta: -2.5,
 		cut: 2
 	}),
-	PP("Study", "Study", 3.7, -8.2, "the study, with the garden's dashboard on its screen and a chair by the fire", {
+	VP("Study", "Study", 3.7, -8.2, "the study, with the garden's dashboard on its screen and a chair by the fire", {
 		x: 3.6,
 		z: -8.4,
 		radius: 13,
@@ -27478,7 +27628,7 @@ var AP = [
 		theta: .6,
 		cut: 2
 	}),
-	PP("Bedroom", "Bedroom", 3.7, -13, "the downstairs bedroom, with a fireplace and its own bathroom", {
+	VP("Bedroom", "Bedroom", 3.7, -13, "the downstairs bedroom, with a fireplace and its own bathroom", {
 		x: 3.7,
 		z: -13,
 		radius: 12,
@@ -27486,7 +27636,7 @@ var AP = [
 		theta: .9,
 		cut: 2
 	}),
-	PP("Bathrooms and laundry", "Baths", 3.7, -17.4, "a bathroom with the washer and dryer off the hall, and the bedroom's clawfoot bath in the corner", {
+	VP("Bathrooms and laundry", "Baths", 3.7, -17.4, "a bathroom with the washer and dryer off the hall, and the bedroom's clawfoot bath in the corner", {
 		x: 3.6,
 		z: -17.5,
 		radius: 12,
@@ -27494,7 +27644,7 @@ var AP = [
 		theta: .2,
 		cut: 2
 	}),
-	PP("Upstairs, west", "Up west", -3, -12.5, "the children's room, the sewing room and the art studio", {
+	VP("Upstairs, west", "Up west", -3, -12.5, "the children's room, the sewing room and the art studio", {
 		x: -3.2,
 		z: -12.5,
 		radius: 17,
@@ -27502,7 +27652,7 @@ var AP = [
 		theta: -1.3,
 		cut: 1
 	}),
-	PP("Upstairs, east", "Up east", 3, -12.5, "the guest room, the reading and music room, and the two upstairs bathrooms", {
+	VP("Upstairs, east", "Up east", 3, -12.5, "the guest room, the reading and music room, and the two upstairs bathrooms", {
 		x: 3.2,
 		z: -12.5,
 		radius: 17,
@@ -27510,7 +27660,7 @@ var AP = [
 		theta: 1.3,
 		cut: 1
 	}),
-	PP("Screened porch", "Back porch", 0, -21.2, "the screened porch off the back hall, with a table and a sofa", {
+	VP("Screened porch", "Back porch", 0, -21.2, "the screened porch off the back hall, with a table and a sofa", {
 		x: .4,
 		z: -21.4,
 		radius: 12.5,
@@ -27518,7 +27668,7 @@ var AP = [
 		theta: .3,
 		cut: 1
 	}),
-	PP("Front porch", "Porch", 0, -3.4, "the deep front porch, with its rockers and swing", {
+	VP("Front porch", "Porch", 0, -3.4, "the deep front porch, with its rockers and swing", {
 		x: 0,
 		z: -3.6,
 		radius: 14,
@@ -27526,8 +27676,8 @@ var AP = [
 		theta: .12,
 		cut: 0
 	})
-], jP = [
-	PP("Children's room", "Kids", -3.5, -8, "upstairs at the front: two beds, and a desk in the dormer", {
+], RP = [
+	VP("Children's room", "Kids", -3.5, -8, "upstairs at the front: two beds, and a desk in the dormer", {
 		x: -3.5,
 		z: -8,
 		radius: 12,
@@ -27535,7 +27685,7 @@ var AP = [
 		theta: -.7,
 		cut: 1
 	}),
-	PP("Sewing room", "Sewing", -3.2, -13, "upstairs in the center, by the fire: a sewing machine and a dress form", {
+	VP("Sewing room", "Sewing", -3.2, -13, "upstairs in the center, by the fire: a sewing machine and a dress form", {
 		x: -3.2,
 		z: -13,
 		radius: 11,
@@ -27543,7 +27693,7 @@ var AP = [
 		theta: -.9,
 		cut: 1
 	}),
-	PP("Art studio", "Art", -3.5, -17.4, "upstairs at the back: an easel in the dormer's light and a table of paints", {
+	VP("Art studio", "Art", -3.5, -17.4, "upstairs at the back: an easel in the dormer's light and a table of paints", {
 		x: -3.5,
 		z: -17.4,
 		radius: 12,
@@ -27551,7 +27701,7 @@ var AP = [
 		theta: -2.4,
 		cut: 1
 	}),
-	PP("Guest room", "Guest", 3.5, -8, "upstairs at the front: a double bed, and an armchair in the dormer", {
+	VP("Guest room", "Guest", 3.5, -8, "upstairs at the front: a double bed, and an armchair in the dormer", {
 		x: 3.5,
 		z: -8,
 		radius: 12,
@@ -27559,7 +27709,7 @@ var AP = [
 		theta: .7,
 		cut: 1
 	}),
-	PP("Reading and music room", "Music", 3.2, -13, "upstairs in the center, by the fire: an upright piano and books", {
+	VP("Reading and music room", "Music", 3.2, -13, "upstairs in the center, by the fire: an upright piano and books", {
 		x: 3.2,
 		z: -13,
 		radius: 11,
@@ -27567,7 +27717,7 @@ var AP = [
 		theta: .9,
 		cut: 1
 	}),
-	PP("Upstairs bathrooms", "Baths up", 3.5, -17.4, "upstairs at the back, two over the two below: a shower bath off the hall, and a clawfoot tub in the dormer reached from the music room", {
+	VP("Upstairs bathrooms", "Baths up", 3.5, -17.4, "upstairs at the back, two over the two below: a shower bath off the hall, and a clawfoot tub in the dormer reached from the music room", {
 		x: 3.5,
 		z: -17.4,
 		radius: 12,
@@ -27575,11 +27725,11 @@ var AP = [
 		theta: 2.4,
 		cut: 1
 	})
-], MP = [
-	...AP.slice(0, 6),
-	...jP,
-	...AP.slice(8),
-	PP("Garage and bot service", "Garage", GM.x, GM.z, "where the caretaker bots charge on their pads and are serviced", {
+], zP = [
+	...LP.slice(0, 6),
+	...RP,
+	...LP.slice(8),
+	VP("Garage and bot service", "Garage", GM.x, GM.z, "where the caretaker bots charge on their pads and are serviced", {
 		x: GM.x,
 		z: GM.z + 1,
 		radius: 13,
@@ -27587,61 +27737,69 @@ var AP = [
 		theta: .35,
 		cut: 1
 	}),
-	PP("Kitchen garden", "Beds", 0, 8.2, "24 raised beds of vegetables, flowers and herbs, either side of the middle path", {
+	VP("Kitchen garden", "Beds", 0, 8.2, "24 raised beds of vegetables, flowers and herbs, either side of the middle path", {
 		x: 0,
 		z: 8.2,
 		radius: 15,
 		phi: .85,
 		theta: .1
 	}),
-	PP("Patio", "Patio", nN.x, nN.z, "the patio table under the oak, where the café's cups are set", {
-		x: nN.x,
-		z: nN.z,
+	VP("Patio", "Patio", rN.x, rN.z, "the patio table under the oak, where the café's cups are set", {
+		x: rN.x,
+		z: rN.z,
 		radius: 10,
 		phi: 1,
 		theta: .35
 	}),
-	PP("Pond", "Pond", ZM.x, ZM.z, "the pond the streams fill, under the willow", {
+	VP("Pond", "Pond", ZM.x, ZM.z, "the pond the streams fill, under the willow", {
 		x: ZM.x,
 		z: ZM.z,
 		radius: 12,
 		phi: 1.05,
 		theta: -.35
 	}),
-	PP("Water from air unit", "Water", QM[1].x, QM[1].z, "an air-to-water unit, condensing water from the air for the beds", {
+	VP("Water from air unit", "Water", QM[1].x, QM[1].z, "an air-to-water unit, condensing water from the air for the beds", {
 		x: QM[1].x,
 		z: QM[1].z,
 		radius: 8,
 		phi: 1.1,
 		theta: .3
 	}),
-	PP("Water from Air trailer", "Trailer", 38.5, 26.5, "the air-to-water vehicle, parked down the drive", {
+	VP("Water from Air trailer", "Trailer", 38.5, 26.5, "the air-to-water vehicle, parked down the drive", {
 		x: 38.5,
 		z: 26.5,
 		radius: 13,
 		phi: 1.1,
 		theta: .6
 	}),
-	PP("Mailbox and road", "Road", 43, 21.5, "where the long drive meets the road", {
+	VP("Mailbox and road", "Road", 43, 21.5, "where the long drive meets the road", {
 		x: 43,
 		z: 22,
 		radius: 18,
 		phi: 1,
 		theta: .8
 	}),
-	PP("Crossroads", "Crossing", eN, 74, "the crossroads, with its stop sign", {
+	VP("Crossroads", "Crossing", eN, 74, "the crossroads, where the gravel lane crosses the paved road at a stop sign", {
 		x: eN,
 		z: 74,
 		radius: 22,
 		phi: .95,
 		theta: .2
+	}),
+	VP("Lake dock", "Dock", tN.x, (tN.z0 + tN.z1) / 2, "the dock where the gravel lane meets the lake, with a rowboat tied alongside", {
+		x: tN.x + .8,
+		z: (tN.z0 + tN.z1) / 2 + 2,
+		radius: 16,
+		phi: 1.12,
+		theta: 2.35,
+		y: qM + 1.2
 	})
 ];
-function NP(e, t) {
-	let n = AP[t === "0" ? 9 : Number(t) - 1];
+function BP(e, t) {
+	let n = LP[t === "0" ? 9 : Number(t) - 1];
 	return n ? (e.view(n.view), n) : null;
 }
-function PP(e, t, n, r, i, a) {
+function VP(e, t, n, r, i, a) {
 	return {
 		name: e,
 		short: t,
@@ -27655,19 +27813,19 @@ function PP(e, t, n, r, i, a) {
 		view: a
 	};
 }
-var FP = [
+var HP = [
 	-34,
 	-36,
 	88,
 	70
-], IP = 4;
-function LP() {
-	let [e, t, n, r] = FP, i = n * IP, a = r * IP, o = i + 2, s = document.createElement("canvas");
+], UP = 4;
+function WP() {
+	let [e, t, n, r] = HP, i = n * UP, a = r * UP, o = i + 2, s = document.createElement("canvas");
 	s.width = i, s.height = a;
 	let c = s.getContext("2d");
 	if (!c) return "";
 	let l = new Float32Array(o * (a + 2));
-	for (let n = 0; n < a + 2; n++) for (let r = 0; r < o; r++) l[n * o + r] = SN(e + (r - .5) / IP, t + (n - .5) / IP);
+	for (let n = 0; n < a + 2; n++) for (let r = 0; r < o; r++) l[n * o + r] = CN(e + (r - .5) / UP, t + (n - .5) / UP);
 	let u = {
 		lawn: [
 			112,
@@ -27711,7 +27869,7 @@ function LP() {
 		]
 	}, d = c.createImageData(i, a), f = d.data;
 	for (let n = 0; n < a; n++) for (let r = 0; r < i; r++) {
-		let a = e + (r + .5) / IP, s = t + (n + .5) / IP, c = (n + 1) * o + r + 1, d = EN(a, s, l[c]), p = 1 + .035 * Math.sign(Math.sin(a * .62 + s * .08)), m = u.lawn.map((e, t) => (e + (u.dry[t] - e) * d.dry * .6) * p), h = (l[c + 1] - l[c - 1]) * IP / 2, g = (l[c + o] - l[c - o]) * IP / 2, _ = Math.max(.78, Math.min(1.2, 1 + (h + g) * .55)) * (.97 + ((r * 73856093 ^ n * 19349663) >>> 0) % 61 / 1e3);
+		let a = e + (r + .5) / UP, s = t + (n + .5) / UP, c = (n + 1) * o + r + 1, d = DN(a, s, l[c]), p = 1 + .035 * Math.sign(Math.sin(a * .62 + s * .08)), m = u.lawn.map((e, t) => (e + (u.dry[t] - e) * d.dry * .6) * p), h = (l[c + 1] - l[c - 1]) * UP / 2, g = (l[c + o] - l[c - o]) * UP / 2, _ = Math.max(.78, Math.min(1.2, 1 + (h + g) * .55)) * (.97 + ((r * 73856093 ^ n * 19349663) >>> 0) % 61 / 1e3);
 		for (let e = 0; e < 3; e++) {
 			let t = m[e] * d.lawn + u.meadow[e] * d.meadow + u.gravel[e] * d.gravel + u.soil[e] * d.soil + u.paving[e] * d.paving + u.forest[e] * d.forest + u.rock[e] * d.rock;
 			f[(n * i + r) * 4 + e] = Math.max(0, Math.min(255, t * _));
@@ -27720,29 +27878,29 @@ function LP() {
 	}
 	return c.putImageData(d, 0, 0), s.toDataURL("image/jpeg", .9);
 }
-function RP() {
-	let e = (e) => +e.toFixed(2), t = (t) => t.map((t) => `${e(t[0])},${e(t[1])}`).join(" "), n = (e, n, r, i = "") => `<polyline points="${t(e)}" fill="none" stroke="${r}" stroke-width="${n}"${i.includes("stroke-linecap") ? "" : " stroke-linecap=\"round\""} stroke-linejoin="round" ${i}/>`, r = (t, n, r, i, a, o = "") => `<rect x="${e(t)}" y="${e(n)}" width="${e(r)}" height="${e(i)}" fill="${a}" ${o}/>`, i = (t, n, r, i, a = "") => `<circle cx="${e(t)}" cy="${e(n)}" r="${e(r)}" fill="${i}" ${a}/>`, a = X, o = GM, s = WM, [c, l, u, d] = FP, f = a.x - a.w / 2, p = a.z - a.d / 2, m = f + a.w, h = (e, t, n = 4) => e > c - n && e < c + u + n && t > l - n && t < l + d + n, g = [];
-	g.push(`<image x="${c}" y="${l}" width="${u}" height="${d}" preserveAspectRatio="none" href="${LP()}"/>`);
-	for (let [e, t] of [[[eN, l - 2], [eN, l + d + 2]], [[c - 2, 74], [c + u + 2, 74]]]) {
+function GP() {
+	let e = (e) => +e.toFixed(2), t = (t) => t.map((t) => `${e(t[0])},${e(t[1])}`).join(" "), n = (e, n, r, i = "") => `<polyline points="${t(e)}" fill="none" stroke="${r}" stroke-width="${n}"${i.includes("stroke-linecap") ? "" : " stroke-linecap=\"round\""} stroke-linejoin="round" ${i}/>`, r = (t, n, r, i, a, o = "") => `<rect x="${e(t)}" y="${e(n)}" width="${e(r)}" height="${e(i)}" fill="${a}" ${o}/>`, i = (t, n, r, i, a = "") => `<circle cx="${e(t)}" cy="${e(n)}" r="${e(r)}" fill="${i}" ${a}/>`, a = X, o = GM, s = WM, [c, l, u, d] = HP, f = a.x - a.w / 2, p = a.z - a.d / 2, m = f + a.w, h = (e, t, n = 4) => e > c - n && e < c + u + n && t > l - n && t < l + d + n, g = [];
+	g.push(`<image x="${c}" y="${l}" width="${u}" height="${d}" preserveAspectRatio="none" href="${WP()}"/>`), g.push(n([[eN, 10], [eN, l + d + 2]], 5.3, "#b5a78a"), n([[eN, 10], [eN, l + d + 2]], 4.9, "#dacfb6"));
+	{
+		let e = [c - 2, 74], t = [c + u + 2, 74];
 		g.push(n([e, t], 6, "#5d6267"));
-		let r = e[0] === t[0];
-		for (let i of [-2.6, 2.6]) g.push(n(r ? [[e[0] + i, e[1]], [t[0] + i, t[1]]] : [[e[0], e[1] + i], [t[0], t[1] + i]], .14, "#e9ecef"));
+		for (let r of [-2.6, 2.6]) g.push(n([[e[0], e[1] + r], [t[0], t[1] + r]], .14, "#e9ecef"));
 		g.push(n([e, t], .16, "#f2d16b", "stroke-dasharray=\"2 2\" stroke-linecap=\"butt\""));
 	}
-	let _ = fN(.5);
+	let _ = pN(.5);
 	g.push(n(_, 3.7, "#b5a78a"), n(_, 3.3, "#dacfb6")), g.push(r(o.x - 3.6, o.z + o.d / 2 - .2, 7.2, 3.2, "#dacfb6", "stroke=\"#b5a78a\" stroke-width=\".2\""));
 	for (let [e, t] of [
-		[tN, 1.5],
-		[rN, 1.2],
-		[aN, 1.2]
+		[nN, 1.5],
+		[iN, 1.2],
+		[oN, 1.2]
 	]) g.push(n(e, t + .2, "#bdb19a"), n(e, t, "#e4dbc8"));
-	g.push(r(-1.7, -1.4, 3.4, 1.8, "#e4dbc8", "stroke=\"#bdb19a\" stroke-width=\".12\"")), g.push(i(nN.x, nN.z, nN.r + .12, "#bdb19a"), i(nN.x, nN.z, nN.r, "#e4dbc8"));
+	g.push(r(-1.7, -1.4, 3.4, 1.8, "#e4dbc8", "stroke=\"#bdb19a\" stroke-width=\".12\"")), g.push(i(rN.x, rN.z, rN.r + .12, "#bdb19a"), i(rN.x, rN.z, rN.r, "#e4dbc8"));
 	for (let e of [
 		.9,
 		1.8,
 		2.5
-	]) g.push(i(nN.x, nN.z, e, "none", "stroke=\"#cfc4ae\" stroke-width=\".08\""));
-	g.push(i(nN.x, nN.z, .75, "#8a6a4a", "stroke=\"#5a4430\" stroke-width=\".1\""));
+	]) g.push(i(rN.x, rN.z, e, "none", "stroke=\"#cfc4ae\" stroke-width=\".08\""));
+	g.push(i(rN.x, rN.z, .75, "#8a6a4a", "stroke=\"#5a4430\" stroke-width=\".1\""));
 	for (let [e, t] of [
 		[JM, .9],
 		[YM, 1.1],
@@ -27766,7 +27924,7 @@ function RP() {
 			.3
 		]
 	]) g.push(i(ZM.x + e, ZM.z + t, n, "#5d9b4a"));
-	iN.forEach(([e, t, n, a], o) => {
+	aN.forEach(([e, t, n, a], o) => {
 		g.push(r(e, n, t - e, a - n, "#6b4a2e", "stroke=\"#8a6440\" stroke-width=\".14\" rx=\".08\""));
 		let s = [
 			"#7fbf4d",
@@ -27775,7 +27933,7 @@ function RP() {
 			"#4f8a3a"
 		];
 		for (let r of [e + .33, t - .33]) for (let e = n + .3; e < a - .15; e += .4) g.push(i(r, e, .16, s[(o + Math.round(e * 3)) % 4]));
-	}), oN.forEach(([e, t, n, a], o) => {
+	}), sN.forEach(([e, t, n, a], o) => {
 		g.push(r(e, n, t - e, a - n, "#6e5038", "rx=\".2\""));
 		let s = [
 			"#e07a9a",
@@ -27799,8 +27957,8 @@ function RP() {
 	g.push(r(o.x - o.w / 2 + .6, o.z - o.d / 2 + .8, o.w, o.d, "rgba(20,30,15,.28)", "rx=\".2\"")), g.push(r(o.x - o.w / 2, o.z - o.d / 2, o.w, o.d, "#e6ddca", "stroke=\"#3e4a3d\" stroke-width=\".45\"")), g.push(n([[o.x, o.z - o.d / 2 + .6], [o.x, o.z + o.d / 2 - .6]], .08, "#9a8e78", "stroke-dasharray=\".5 .35\"")), g.push(n([[o.x - o.w / 2 + .6, o.z + o.d / 2], [o.x + o.w / 2 - .6, o.z + o.d / 2]], .4, "#8b7b5e", "stroke-linecap=\"butt\""));
 	for (let e of QM) g.push(r(e.x - .6, e.z - .5, 1.2, 1, "#f2f0ea", "stroke=\"#3f8fb8\" stroke-width=\".3\""));
 	g.push(r(36.6, 25.4, 3.8, 2.2, "#f2f0ea", "stroke=\"#3f8fb8\" stroke-width=\".4\" transform=\"rotate(-20 38.5 26.5)\""));
-	for (let [t, n, i] of OP) g.push(r(-.8, -.24, 1.6, .48, "#8a5a34", `stroke="#4a3020" stroke-width=".08" transform="translate(${e(t)} ${e(n)}) rotate(${e(-i * 180 / Math.PI)})"`));
-	for (let [e, t] of DP) g.push(i(e, t, 1.5, "#ffe08a", "opacity=\".22\""), i(e, t, .32, "#ffd966", "stroke=\"#5a4a2a\" stroke-width=\".1\""));
+	for (let [t, n, i] of FP) g.push(r(-.8, -.24, 1.6, .48, "#8a5a34", `stroke="#4a3020" stroke-width=".08" transform="translate(${e(t)} ${e(n)}) rotate(${e(-i * 180 / Math.PI)})"`));
+	for (let [e, t] of PP) g.push(i(e, t, 1.5, "#ffe08a", "opacity=\".22\""), i(e, t, .32, "#ffd966", "stroke=\"#5a4a2a\" stroke-width=\".1\""));
 	let y = {
 		oak: "#4e7f3c",
 		maple: "#5c8a3a",
@@ -27813,7 +27971,7 @@ function RP() {
 		cypress: "#35603a",
 		yew: "#2c4f33"
 	};
-	for (let e of QN()) {
+	for (let e of eP()) {
 		if (!h(e.x, e.z)) continue;
 		let n = e.type === "spruce" || e.type === "cypress" || e.type === "yew", r = (n ? 1.7 : 2.5) * e.size;
 		if (g.push(i(e.x + r * .28, e.z + r * .36, r, "rgba(20,30,15,.26)")), n) {
@@ -27826,15 +27984,15 @@ function RP() {
 		g.push(i(e.x - r * .3, e.z - r * .3, r * .5, "#fff", "opacity=\".13\""));
 	}
 	let b = c + 3, x = l + 4.4, S = c + 2.5, C = l + d - 3;
-	return g.push(`<g font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700"><path d="M${b} ${x - 3.5}L${b + .8} ${x - 1.9}H${b - .8}Z" fill="#2a3a2a"/>` + i(b, x, 1.9, "rgba(255,255,255,.85)", "stroke=\"rgba(30,40,30,.4)\" stroke-width=\".12\"") + `<text x="${b}" y="${x + .6}" text-anchor="middle" font-size="1.7" fill="#2a3a2a">N</text>` + r(S - .5, C - 1.9, 11, 2.8, "rgba(255,255,255,.82)", "rx=\".5\"") + r(S, C, 5, .45, "#2a3a2a") + r(S + 5, C, 5, .45, "#fff", "stroke=\"#2a3a2a\" stroke-width=\".1\"") + `<text x="${S + 5}" y="${C - .5}" text-anchor="middle" font-size="1.3" fill="#2a3a2a">10 m</text></g>`), g.push(r(c, l, u, d, "none", "stroke=\"rgba(0,0,0,.3)\" stroke-width=\".3\"")), `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${FP.join(" ")}">\n${g.join("\n")}\n</svg>`;
+	return g.push(`<g font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700"><path d="M${b} ${x - 3.5}L${b + .8} ${x - 1.9}H${b - .8}Z" fill="#2a3a2a"/>` + i(b, x, 1.9, "rgba(255,255,255,.85)", "stroke=\"rgba(30,40,30,.4)\" stroke-width=\".12\"") + `<text x="${b}" y="${x + .6}" text-anchor="middle" font-size="1.7" fill="#2a3a2a">N</text>` + r(S - .5, C - 1.9, 11, 2.8, "rgba(255,255,255,.82)", "rx=\".5\"") + r(S, C, 5, .45, "#2a3a2a") + r(S + 5, C, 5, .45, "#fff", "stroke=\"#2a3a2a\" stroke-width=\".1\"") + `<text x="${S + 5}" y="${C - .5}" text-anchor="middle" font-size="1.3" fill="#2a3a2a">10 m</text></g>`), g.push(r(c, l, u, d, "none", "stroke=\"rgba(0,0,0,.3)\" stroke-width=\".3\"")), `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${HP.join(" ")}">\n${g.join("\n")}\n</svg>`;
 }
-function zP(e, t, n, r, i) {
+function KP(e, t, n, r, i) {
 	let a = n.shared;
 	if (!a) return () => {};
 	let o = __WS_GOALS_BASE__, s = { ...n.homeFiles ?? {} }, c = null;
 	Object.defineProperty(s, "/ws-home/floorplan.svg", {
 		enumerable: !0,
-		get: () => c ??= RP()
+		get: () => c ??= GP()
 	});
 	for (let e of n.goals) s[`/project/goals/world/img/icons/${e.key}.svg`] = e.icon;
 	for (let e of n.order) s[`/ws-home/episode-${e}.svg`] = n.episodes[e].icon;
@@ -27897,7 +28055,7 @@ function zP(e, t, n, r, i) {
 		},
 		attach() {}
 	};
-	let m = (e) => MP.find((t) => t.name === e), h = {
+	let m = (e) => zP.find((t) => t.name === e), h = {
 		on: !1,
 		hotspot: null,
 		visit(e) {
@@ -27922,7 +28080,7 @@ function zP(e, t, n, r, i) {
 		title: "The garden",
 		flight: h,
 		camera: () => t.pose(),
-		hotspots: MP,
+		hotspots: zP,
 		plan: `${o}/ws-home/floorplan.svg`,
 		assets: null,
 		episodes: "garden",
@@ -28001,7 +28159,7 @@ function zP(e, t, n, r, i) {
 		clearInterval(te), S.disconnect(), ee.disconnect(), document.removeEventListener("click", y, !0), window.removeEventListener("keydown", v, !0), window.fetch === d && (window.fetch = l), f.GoalsEpisodes = p, g.hide(), e.querySelector(":scope > .talk-circle-topleft")?.remove(), e.querySelector(":scope > #worldPanel")?.remove();
 	};
 }
-var BP = "\n/* (important: the talk circle's own CSS moves the row to 76px when its icon's in the upper left; here place() has it after the tabs) */\n.ws-root #fullscreen > .talk-circle-topleft { position: absolute; z-index: 11; top: var(--ws-icons-top, 18px) !important; left: var(--ws-icons-left, 520px) !important; display: flex; gap: 0; pointer-events: none; }\n.ws-root #fullscreen > .talk-circle-topleft #worldIcons .world-icon { width: 54px; height: 54px; }\n.ws-root #fullscreen > .talk-circle-topleft > #worldIcons > * { pointer-events: auto; }\n.ws-root #fullscreen > #worldPanel { position: absolute; z-index: 12; top: calc(var(--ws-icons-top, 18px) + 58px); left: var(--ws-panel-left, 520px); width: min(var(--wp-max, 820px), var(--ws-panel-w, 600px)); }\n.ws-root #fullscreen > #worldPanel[data-section=commands] { --wp-max: 400px; }\n.ws-root #fullscreen > #worldPanel[data-tab=goals] { --wp-max: 660px; }\n.ws-root:has(#fullscreen > .talk-circle-topleft #worldIcons) .ws-episodes-btn { display: none; }\n/* The garden's floorplan (Hotspots): across the top of the panel at its full width, the places listed below it in two columns */\n.ws-root #fullscreen > #worldPanel[data-section=hotspots]:not(.wp-big) .wp-body { flex-direction: column; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }\n.ws-root #fullscreen > #worldPanel[data-section=hotspots]:not(.wp-big) .wp-plan { order: -1; flex: none; padding: 0 16px 10px; }\n.ws-root #fullscreen > #worldPanel[data-section=hotspots]:not(.wp-big) .wp-plan > svg { max-height: none; }\n.ws-root #fullscreen > #worldPanel[data-section=hotspots]:not(.wp-big) .wp-side { flex: none; overflow: visible; padding: 0 16px 12px; }\n.ws-root #fullscreen > #worldPanel[data-section=hotspots]:not(.wp-big) .wp-list { columns: 2; column-gap: 18px; }\n.ws-root #fullscreen > #worldPanel[data-section=hotspots]:not(.wp-big) .wp-list li { break-inside: avoid; }\n@media (max-width: 820px) { .ws-root #fullscreen > #worldPanel { left: 12px; width: calc(100% - 24px); } }\n", VP = [
+var qP = "\n/* (important: the talk circle's own CSS moves the row to 76px when its icon's in the upper left; here place() has it after the tabs) */\n.ws-root #fullscreen > .talk-circle-topleft { position: absolute; z-index: 11; top: var(--ws-icons-top, 18px) !important; left: var(--ws-icons-left, 520px) !important; display: flex; gap: 0; pointer-events: none; }\n.ws-root #fullscreen > .talk-circle-topleft #worldIcons .world-icon { width: 54px; height: 54px; }\n.ws-root #fullscreen > .talk-circle-topleft > #worldIcons > * { pointer-events: auto; }\n.ws-root #fullscreen > #worldPanel { position: absolute; z-index: 12; top: calc(var(--ws-icons-top, 18px) + 58px); left: var(--ws-panel-left, 520px); width: min(var(--wp-max, 820px), var(--ws-panel-w, 600px)); }\n.ws-root #fullscreen > #worldPanel[data-section=commands] { --wp-max: 400px; }\n.ws-root #fullscreen > #worldPanel[data-tab=goals] { --wp-max: 660px; }\n.ws-root:has(#fullscreen > .talk-circle-topleft #worldIcons) .ws-episodes-btn { display: none; }\n/* The garden's floorplan (Hotspots): across the top of the panel at its full width, the places listed below it in four columns */\n.ws-root #fullscreen > #worldPanel[data-section=hotspots]:not(.wp-big) .wp-body { flex-direction: column; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }\n.ws-root #fullscreen > #worldPanel[data-section=hotspots]:not(.wp-big) .wp-plan { order: -1; flex: none; padding: 0 16px 10px; }\n.ws-root #fullscreen > #worldPanel[data-section=hotspots]:not(.wp-big) .wp-plan > svg { max-height: none; }\n.ws-root #fullscreen > #worldPanel[data-section=hotspots]:not(.wp-big) .wp-side { flex: none; overflow: visible; padding: 0 16px 12px; }\n.ws-root #fullscreen > #worldPanel[data-section=hotspots]:not(.wp-big) .wp-list { columns: 4; column-gap: 14px; }\n.ws-root #fullscreen > #worldPanel[data-section=hotspots]:not(.wp-big) .wp-list li { break-inside: avoid; }\n@media (max-width: 820px) { .ws-root #fullscreen > #worldPanel { left: 12px; width: calc(100% - 24px); } }\n", JP = [
 	"What would you like to plant this season?",
 	"Shall we add a bench somewhere?",
 	"Would you like something warm to drink?",
@@ -28010,11 +28168,11 @@ var BP = "\n/* (important: the talk circle's own CSS moves the row to 76px when 
 	"Who would you like to hear from today?",
 	"Shall we visit one of the five worlds?",
 	"Would you like to change the season?"
-], HP = "WorldSeasons' talk circle asked this, over a 3D craftsman bungalow and garden tended by caretaker bots. Answer warmly in a sentence or two, do what's asked with the garden's tools, and end with a gentle follow-up question.";
-function UP() {
+], YP = "WorldSeasons' talk circle asked this, over a 3D craftsman bungalow and garden tended by caretaker bots. Answer warmly in a sentence or two, do what's asked with the garden's tools, and end with a gentle follow-up question.";
+function XP() {
 	window.TalkCircle?.open?.();
 }
-function WP(e) {
+function ZP(e) {
 	let t = document.querySelector(".ws-talk-area .talk-circle");
 	if (!t) return;
 	let n = t.querySelector(":scope > .ws-talk-face");
@@ -28032,13 +28190,13 @@ function WP(e) {
 	}
 	e ? (t.dataset.agent = e.key, t.style.setProperty("--ws-talk-agent", e.color || "var(--ws-accent)")) : t.style.removeProperty("--ws-talk-agent");
 }
-function GP(e) {
+function QP(e) {
 	document.dispatchEvent(new CustomEvent("voice-chat:state", { detail: { state: e } }));
 }
-function KP(e) {
+function $P(e) {
 	document.dispatchEvent(new CustomEvent("voice-chat:reply", { detail: { text: e } }));
 }
-function qP(e, t) {
+function eF(e, t) {
 	let n = window, r = n.TalkCircle;
 	if (!r) return () => {};
 	let i = n.VoiceChat;
@@ -28047,9 +28205,9 @@ function qP(e, t) {
 	a.className = "ws-talk-area", e.append(a), r.init({
 		parent: e,
 		area: a,
-		context: HP,
+		context: YP,
 		avoid: ".ws-talk, .ws-chat, .ws-panel"
-	}), r.setQuestions(VP.map((e) => ({ text: e })), HP);
+	}), r.setQuestions(JP.map((e) => ({ text: e })), YP);
 	let o = a.querySelector(".talk-circle");
 	if (o && !o.querySelector(".ws-talk-mic-badge")) {
 		let e = document.createElement("span");
@@ -28058,7 +28216,7 @@ function qP(e, t) {
 	let s = o?.querySelector(".talk-circle-info");
 	o && s && s.parentElement !== o && o.append(s);
 	let c = null;
-	o && (tF(o), c = new ResizeObserver(() => tF(o)), c.observe(o));
+	o && (cF(o), c = new ResizeObserver(() => cF(o)), c.observe(o));
 	let l = e.closest(".ws-root"), u = document.documentElement, d = () => {
 		l && u.style.setProperty("--ws-pt-glass", getComputedStyle(l).getPropertyValue("--ws-glass").trim());
 	}, f = new MutationObserver(d);
@@ -28073,21 +28231,21 @@ function qP(e, t) {
 		c?.disconnect(), f.disconnect(), u.style.removeProperty("--ws-pt-glass"), a.hidden = !0, a.style.display = "none", n.VoiceChat = i;
 	};
 }
-var JP = 1, YP = 10, XP = .16, ZP = 56, QP = 50, $P = 38, eF = 38;
-function tF(e) {
+var tF = 1, nF = 10, rF = .16, iF = 56, aF = 50, oF = 38, sF = 38;
+function cF(e) {
 	let t = e.offsetWidth;
 	if (!t) return;
-	let n = t / 2, r = n * JP, i = Math.max(ZP, t * XP), a = Math.min(QP, i - 10), o = (e, t) => 2 * Math.asin(Math.min(1, (e / 2 + t / 2 + YP) / (2 * r))), s = (t, i) => {
+	let n = t / 2, r = n * tF, i = Math.max(iF, t * rF), a = Math.min(aF, i - 10), o = (e, t) => 2 * Math.asin(Math.min(1, (e / 2 + t / 2 + nF) / (2 * r))), s = (t, i) => {
 		e.style.setProperty(`--ws-${t}-x`, `${(n + r * Math.cos(i)).toFixed(1)}px`), e.style.setProperty(`--ws-${t}-y`, `${(n + r * Math.sin(i)).toFixed(1)}px`);
-	}, c = eF * Math.PI / 180, l = c + o(i, a);
-	s("mic", c), s("person", l), s("info", l + o(a, $P)), e.style.setProperty("--ws-mic-d", `${i.toFixed(1)}px`), e.style.setProperty("--ws-person-d", `${a.toFixed(1)}px`);
+	}, c = sF * Math.PI / 180, l = c + o(i, a);
+	s("mic", c), s("person", l), s("info", l + o(a, oF)), e.style.setProperty("--ws-mic-d", `${i.toFixed(1)}px`), e.style.setProperty("--ws-person-d", `${a.toFixed(1)}px`);
 }
-var nF = "\n.ws-root .ws-talk-area { position: absolute; z-index: 7; inset: 90px 30% calc(var(--ws-dock-h, 150px) + 20px) 22%; pointer-events: none; }\n.ws-root .talk-circle {\n  --talk-ring: color-mix(in srgb, var(--ws-accent) 70%, white); --talk-glow: color-mix(in srgb, var(--ws-accent) 40%, transparent);\n  border: 0; color: #fff;\n  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, color-mix(in srgb, var(--ws-accent) 70%, white) 55%, transparent), color-mix(in srgb, var(--ws-accent) 50%, transparent) 60%, color-mix(in srgb, color-mix(in srgb, var(--ws-accent) 70%, black) 50%, transparent));\n  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);\n  box-shadow: 0 18px 40px -14px color-mix(in srgb, var(--ws-accent) 60%, transparent), 0 0 0 12px color-mix(in srgb, var(--ws-fill-hi, #fff) 40%, transparent);\n  font-family: var(--ws-font, inherit);\n}\n.ws-root .talk-circle[data-state=\"listening\"] { --talk-ring: color-mix(in srgb, var(--ws-accent-2) 75%, white); --talk-glow: color-mix(in srgb, var(--ws-accent-2) 45%, transparent); }\n.ws-root .talk-circle[data-state=\"thinking\"] { --talk-ring: color-mix(in srgb, var(--ws-accent-2) 55%, white); }\n.ws-root .talk-circle .ws-talk-mic-badge { position: absolute; left: var(--ws-mic-x, 84%); top: var(--ws-mic-y, 84%); translate: -50% -50%; width: var(--ws-mic-d, 18%); height: var(--ws-mic-d, 18%); padding: calc(var(--ws-mic-d, 80px) * .2); box-sizing: border-box; border-radius: 50%; background: var(--ws-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws-fill-hi, #fff) 70%, transparent); pointer-events: none; }\n.ws-root .talk-circle .ws-talk-mic-badge svg { width: 100%; height: 100%; display: block; }\n.ws-root .talk-circle[data-state=\"listening\"] .ws-talk-mic-badge { background: var(--ws-accent-2); }\n/* The person that opens the gesture view (talk-circle.js toggleMotion), beside the microphone on its lower side\n   (placeIcons), larger than the circle's other buttons and smaller than the microphone, in the season's second color.\n   Its panels' menu button takes its place at the lower left, clear of the microphone. */\n.ws-root .talk-circle > .talk-circle-person {\n  left: var(--ws-person-x); top: var(--ws-person-y); width: var(--ws-person-d, 50px); height: var(--ws-person-d, 50px);\n  background: var(--ws-accent-2); border-color: color-mix(in srgb, var(--ws-fill-hi, #fff) 70%, transparent); color: #fff;\n  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws-fill-hi, #fff) 45%, transparent);\n}\n.ws-root .talk-circle > .talk-circle-person:hover { background: color-mix(in srgb, var(--ws-accent-2) 82%, white); }\n.ws-root .talk-circle > .talk-circle-person svg { width: 58%; height: 58%; }\n/* The ⓘ (talk-circle.js infoBtn) left of the person (placeIcons), in the season's color as the × is. It opens the commands'\n   tabs and closes them; shown where they can open (window.PageTabs), and not while the circle is small. */\n.ws-root .talk-circle > .talk-circle-info {\n  position: absolute; z-index: 1; left: var(--ws-info-x); top: var(--ws-info-y); translate: -50% -50%; width: 38px; height: 38px;\n  background: var(--ws-accent); border-color: color-mix(in srgb, var(--ws-fill-hi, #fff) 70%, transparent); color: #fff;\n  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws-fill-hi, #fff) 45%, transparent);\n}\n.ws-root .talk-circle > .talk-circle-info:hover { background: color-mix(in srgb, var(--ws-accent) 82%, white); }\n.ws-root .talk-circle > .talk-circle-info[aria-expanded=\"true\"] { background: var(--ws-accent-2); }\n.ws-root .talk-circle > .talk-circle-info[hidden], .ws-root .talk-circle-small > .talk-circle-info, .ws-root .talk-circle-compact .talk-circle-info { display: none; }\n.ws-root .talk-circle > .talk-circle-panels { left: calc(50% - 50% * cos(var(--talk-person-angle, 45deg))); }\n/* The × that closes the circle into its talk icon (talk-circle.js closeCircle), in the season's color as the microphone is. */\n.ws-root .talk-circle > .talk-circle-close {\n  background: var(--ws-accent); border-color: color-mix(in srgb, var(--ws-fill-hi, #fff) 70%, transparent); color: #fff;\n  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws-fill-hi, #fff) 45%, transparent);\n}\n.ws-root .talk-circle > .talk-circle-close:hover { background: color-mix(in srgb, var(--ws-accent) 82%, white); }\n.ws-root .talk-circle .ws-talk-face {\n  position: absolute; inset: 14%; z-index: -1; display: grid; place-items: center; border-radius: 50%; pointer-events: none;\n  font-size: calc(var(--talk-d, 400px) * .46); line-height: 1; opacity: .5;\n  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws-talk-agent) 70%, transparent), 0 0 30px color-mix(in srgb, var(--ws-talk-agent) 45%, transparent);\n  animation: ws-talk-face-in .45s cubic-bezier(.2,.9,.25,1.15) both;\n}\n.ws-root .talk-circle .ws-talk-face-pic { overflow: hidden; opacity: .55; }\n.ws-root .talk-circle .ws-talk-face img { width: 100%; height: 100%; object-fit: cover; }\n.ws-root .talk-circle[data-agent] { text-shadow: 0 1px 3px rgba(0, 0, 0, .85), 0 0 18px rgba(0, 0, 0, .7); }\n.ws-root .talk-circle[data-agent]::before { border-color: color-mix(in srgb, var(--ws-talk-agent) 60%, white); }\n@keyframes ws-talk-face-in { from { opacity: 0; scale: .6; } }\n@media (prefers-reduced-motion: reduce) { .ws-root .talk-circle .ws-talk-face { animation: none; } }\n.ws-root .talk-circle-dock { color: #fff; background: linear-gradient(135deg, var(--ws-accent), var(--ws-accent-2)); border: 0; }\n/* The commands' tabs (the ⓘ) over the left of the stage, with the circle in the space at their right (talk-circle.js placeSide),\n   end above the bottom bar, as WorldSeasons' panels do: page-tabs.js reads --bottom-clear in pixels, so it's registered\n   as a length. Meanwhile the conversation's messages and their buttons, in that space, hide; the box to talk or type in stays. */\n@property --bottom-clear { syntax: \"<length>\"; inherits: true; initial-value: 88px; }\n/* (page-tabs.js puts them in <body>, outside .ws-root: so these are for any page with WorldSeasons in it) */\n:root:has(.ws-root) .pagetabs { --bottom-clear: calc(var(--ws-dock-h, 150px) + 30px); }\nhtml.pagetabsOpen .ws-root :is(.ws-chat, .ws-chat-head) { visibility: hidden; }\n/* Dark in WorldSeasons' night mode (N, .ws-root[data-mode=dark]), as page-tabs.css is with the site's body.dark */\n:root:has(.ws-root[data-mode=\"dark\"]) .pagetabs {\n  --pt-surface: rgba(18, 20, 24, 0.82); --pt-ink: #f4f3ef; --pt-ink-2: #d4d3cc; --pt-muted: #b3b2ab; --pt-grid: rgba(255, 255, 255, 0.14);\n  --pt-accent: #4b93ea; --pt-accent-ink: #9cc4f2; --pt-code: rgba(255, 255, 255, 0.08); --pt-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);\n  color-scheme: dark;\n}\n/* In the day, the agents column's glass (the season's --ws-glass, copied to <html> as --ws-pt-glass by mountTalkCircle): its\n   color, blur and saturation, so over the hills it's the same tan. The agents column hides while they're open. */\n:root:has(.ws-root[data-mode=\"light\"]) .pagetabs { --pt-surface: var(--ws-pt-glass, rgba(255, 255, 255, 0.86)); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); }\nhtml.pagetabsOpen .ws-root .ws-agents { visibility: hidden; }\n/* Its close X: a little bigger, on a circle that darkens (lightens at night) and grows a little under the pointer */\n:root:has(.ws-root) .pagetabs-ctrls { margin-right: -10px; }\n:root:has(.ws-root) .pagetabs-ctrls > .pagetabs-close { width: 36px; height: 36px; padding: 0; border-radius: 50%; background: var(--pt-code); color: var(--pt-ink-2); opacity: 1; transition: background-color .15s, color .15s, transform .15s; }\n:root:has(.ws-root) .pagetabs-ctrls > .pagetabs-close:is(:hover, :focus-visible) { background: var(--pt-grid); color: var(--pt-ink); transform: scale(1.08); }\n:root:has(.ws-root) .pagetabs-close svg { width: 20px; height: 20px; stroke-width: 1.8; }\n@media (max-width: 820px) { .ws-root .ws-talk-area { inset: 80px 12px calc(var(--ws-dock-h, 190px) + 20px) 12px; } }\n", Q = void 0;
-function rF(e) {
+var lF = "\n.ws-root .ws-talk-area { position: absolute; z-index: 7; inset: 90px 30% calc(var(--ws-dock-h, 150px) + 20px) 22%; pointer-events: none; }\n.ws-root .talk-circle {\n  --talk-ring: color-mix(in srgb, var(--ws-accent) 70%, white); --talk-glow: color-mix(in srgb, var(--ws-accent) 40%, transparent);\n  border: 0; color: #fff;\n  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, color-mix(in srgb, var(--ws-accent) 70%, white) 55%, transparent), color-mix(in srgb, var(--ws-accent) 50%, transparent) 60%, color-mix(in srgb, color-mix(in srgb, var(--ws-accent) 70%, black) 50%, transparent));\n  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);\n  box-shadow: 0 18px 40px -14px color-mix(in srgb, var(--ws-accent) 60%, transparent), 0 0 0 12px color-mix(in srgb, var(--ws-fill-hi, #fff) 40%, transparent);\n  font-family: var(--ws-font, inherit);\n}\n.ws-root .talk-circle[data-state=\"listening\"] { --talk-ring: color-mix(in srgb, var(--ws-accent-2) 75%, white); --talk-glow: color-mix(in srgb, var(--ws-accent-2) 45%, transparent); }\n.ws-root .talk-circle[data-state=\"thinking\"] { --talk-ring: color-mix(in srgb, var(--ws-accent-2) 55%, white); }\n.ws-root .talk-circle .ws-talk-mic-badge { position: absolute; left: var(--ws-mic-x, 84%); top: var(--ws-mic-y, 84%); translate: -50% -50%; width: var(--ws-mic-d, 18%); height: var(--ws-mic-d, 18%); padding: calc(var(--ws-mic-d, 80px) * .2); box-sizing: border-box; border-radius: 50%; background: var(--ws-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws-fill-hi, #fff) 70%, transparent); pointer-events: none; }\n.ws-root .talk-circle .ws-talk-mic-badge svg { width: 100%; height: 100%; display: block; }\n.ws-root .talk-circle[data-state=\"listening\"] .ws-talk-mic-badge { background: var(--ws-accent-2); }\n/* The person that opens the gesture view (talk-circle.js toggleMotion), beside the microphone on its lower side\n   (placeIcons), larger than the circle's other buttons and smaller than the microphone, in the season's second color.\n   Its panels' menu button takes its place at the lower left, clear of the microphone. */\n.ws-root .talk-circle > .talk-circle-person {\n  left: var(--ws-person-x); top: var(--ws-person-y); width: var(--ws-person-d, 50px); height: var(--ws-person-d, 50px);\n  background: var(--ws-accent-2); border-color: color-mix(in srgb, var(--ws-fill-hi, #fff) 70%, transparent); color: #fff;\n  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws-fill-hi, #fff) 45%, transparent);\n}\n.ws-root .talk-circle > .talk-circle-person:hover { background: color-mix(in srgb, var(--ws-accent-2) 82%, white); }\n.ws-root .talk-circle > .talk-circle-person svg { width: 58%; height: 58%; }\n/* The ⓘ (talk-circle.js infoBtn) left of the person (placeIcons), in the season's color as the × is. It opens the commands'\n   tabs and closes them; shown where they can open (window.PageTabs), and not while the circle is small. */\n.ws-root .talk-circle > .talk-circle-info {\n  position: absolute; z-index: 1; left: var(--ws-info-x); top: var(--ws-info-y); translate: -50% -50%; width: 38px; height: 38px;\n  background: var(--ws-accent); border-color: color-mix(in srgb, var(--ws-fill-hi, #fff) 70%, transparent); color: #fff;\n  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws-fill-hi, #fff) 45%, transparent);\n}\n.ws-root .talk-circle > .talk-circle-info:hover { background: color-mix(in srgb, var(--ws-accent) 82%, white); }\n.ws-root .talk-circle > .talk-circle-info[aria-expanded=\"true\"] { background: var(--ws-accent-2); }\n.ws-root .talk-circle > .talk-circle-info[hidden], .ws-root .talk-circle-small > .talk-circle-info, .ws-root .talk-circle-compact .talk-circle-info { display: none; }\n.ws-root .talk-circle > .talk-circle-panels { left: calc(50% - 50% * cos(var(--talk-person-angle, 45deg))); }\n/* The × that closes the circle into its talk icon (talk-circle.js closeCircle), in the season's color as the microphone is. */\n.ws-root .talk-circle > .talk-circle-close {\n  background: var(--ws-accent); border-color: color-mix(in srgb, var(--ws-fill-hi, #fff) 70%, transparent); color: #fff;\n  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws-fill-hi, #fff) 45%, transparent);\n}\n.ws-root .talk-circle > .talk-circle-close:hover { background: color-mix(in srgb, var(--ws-accent) 82%, white); }\n.ws-root .talk-circle .ws-talk-face {\n  position: absolute; inset: 14%; z-index: -1; display: grid; place-items: center; border-radius: 50%; pointer-events: none;\n  font-size: calc(var(--talk-d, 400px) * .46); line-height: 1; opacity: .5;\n  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws-talk-agent) 70%, transparent), 0 0 30px color-mix(in srgb, var(--ws-talk-agent) 45%, transparent);\n  animation: ws-talk-face-in .45s cubic-bezier(.2,.9,.25,1.15) both;\n}\n.ws-root .talk-circle .ws-talk-face-pic { overflow: hidden; opacity: .55; }\n.ws-root .talk-circle .ws-talk-face img { width: 100%; height: 100%; object-fit: cover; }\n.ws-root .talk-circle[data-agent] { text-shadow: 0 1px 3px rgba(0, 0, 0, .85), 0 0 18px rgba(0, 0, 0, .7); }\n.ws-root .talk-circle[data-agent]::before { border-color: color-mix(in srgb, var(--ws-talk-agent) 60%, white); }\n@keyframes ws-talk-face-in { from { opacity: 0; scale: .6; } }\n@media (prefers-reduced-motion: reduce) { .ws-root .talk-circle .ws-talk-face { animation: none; } }\n.ws-root .talk-circle-dock { color: #fff; background: linear-gradient(135deg, var(--ws-accent), var(--ws-accent-2)); border: 0; }\n/* The commands' tabs (the ⓘ) over the left of the stage, with the circle in the space at their right (talk-circle.js placeSide),\n   end above the bottom bar, as WorldSeasons' panels do: page-tabs.js reads --bottom-clear in pixels, so it's registered\n   as a length. Meanwhile the conversation's messages and their buttons, in that space, hide; the box to talk or type in stays. */\n@property --bottom-clear { syntax: \"<length>\"; inherits: true; initial-value: 88px; }\n/* (page-tabs.js puts them in <body>, outside .ws-root: so these are for any page with WorldSeasons in it) */\n:root:has(.ws-root) .pagetabs { --bottom-clear: calc(var(--ws-dock-h, 150px) + 30px); }\nhtml.pagetabsOpen .ws-root :is(.ws-chat, .ws-chat-head) { visibility: hidden; }\n/* Dark in WorldSeasons' night mode (N, .ws-root[data-mode=dark]), as page-tabs.css is with the site's body.dark */\n:root:has(.ws-root[data-mode=\"dark\"]) .pagetabs {\n  --pt-surface: rgba(18, 20, 24, 0.82); --pt-ink: #f4f3ef; --pt-ink-2: #d4d3cc; --pt-muted: #b3b2ab; --pt-grid: rgba(255, 255, 255, 0.14);\n  --pt-accent: #4b93ea; --pt-accent-ink: #9cc4f2; --pt-code: rgba(255, 255, 255, 0.08); --pt-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);\n  color-scheme: dark;\n}\n/* In the day, the agents column's glass (the season's --ws-glass, copied to <html> as --ws-pt-glass by mountTalkCircle): its\n   color, blur and saturation, so over the hills it's the same tan. The agents column hides while they're open. */\n:root:has(.ws-root[data-mode=\"light\"]) .pagetabs { --pt-surface: var(--ws-pt-glass, rgba(255, 255, 255, 0.86)); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); }\nhtml.pagetabsOpen .ws-root .ws-agents { visibility: hidden; }\n/* Its close X: a little bigger, on a circle that darkens (lightens at night) and grows a little under the pointer */\n:root:has(.ws-root) .pagetabs-ctrls { margin-right: -10px; }\n:root:has(.ws-root) .pagetabs-ctrls > .pagetabs-close { width: 36px; height: 36px; padding: 0; border-radius: 50%; background: var(--pt-code); color: var(--pt-ink-2); opacity: 1; transition: background-color .15s, color .15s, transform .15s; }\n:root:has(.ws-root) .pagetabs-ctrls > .pagetabs-close:is(:hover, :focus-visible) { background: var(--pt-grid); color: var(--pt-ink); transform: scale(1.08); }\n:root:has(.ws-root) .pagetabs-close svg { width: 20px; height: 20px; stroke-width: 1.8; }\n@media (max-width: 820px) { .ws-root .ws-talk-area { inset: 80px 12px calc(var(--ws-dock-h, 190px) + 20px) 12px; } }\n", Q = void 0;
+function uF(e) {
 	Q = e;
 }
 // src/assets/water-from-air.jpg
-var iF = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAQDAwQDAwQEBAQFBQQFBwsHBwYGBw4KCggLEA4RERAOEA8SFBoWEhMYEw8QFh8XGBsbHR0dERYgIh8cIhocHRz/2wBDAQUFBQcGBw0HBw0cEhASHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBz/wAARCAHCAtADASIAAhEBAxEB/8QAHQAAAQQDAQEAAAAAAAAAAAAAAAIDBAUBBgcICf/EAFQQAAEDAwEFBAUHCAcFBwIHAAEAAgMEBRESBiExQVEHE2FxIjKBkaEUFSNCUrHBM2JygpKistEIFiRDU2PCJTRkc+FEVHSDo/DxNbM3RYSTtMPi/8QAGwEAAgMBAQEAAAAAAAAAAAAAAAECAwQFBgf/xAA4EQACAQMCAwQJBAICAgMAAAAAAQIDBBEhMQUSQRMyUWEGInGBkaGxwdEUQuHwIzNS8RUkQ3Ki/9oADAMBAAIRAxEAPwCv749Ud8eqh60a1hwZeYmd94o75Q9aNaMBzEzvlnvlC1o1owHMTe/8Ud/4qFrWdaMBzEzv/FHf+Kh60a0sBzEzv/FHf+Kh60a/FGA5ib3x6o749VD1o1owPmJnfeKz3x6qFrRrRgOYm994o74qHrRrRgOYm98eqwZ8AknACr56qOmidLK8MjaMklaRfNoZbi0xRao6b7PN3n/JZri5hQWu/gdHh/D6t7LENIrd/wB6nXKK0VVYA46Y4zzcd/uV5S2WmpwC8d6/q/h7lwi03AzMETnESsG4/aCuorjWQfkqueP9CQj8V5W8vLus3Hn5V4LT57nuLLgtpbpSUeZ+L1+Wx28DAwOCFxmLaG6xODm3GpJH2pC4e4qYNs72Mf23PnEz+S47tpeJ2cnTqi10tTkujDXH6zNxVTU7PStyaeUOH2X7j71qUe392YN7aZ/6TD+BUmPtFrR+UpKd36Opv4lbbe7vbfSEsrweqObdcJtLnWcMPxWj/vtJtRDUUhxNE9niRuPtTHfeacHaOHDD7ZkHj9N//lR5dprHVAukoaqCQ84NJHuJA+C7lvxxvSvTx5rX5f8AZ5269F5rW3nnyenz/wCh3vkd8qo3WifMyOKV+ZDholZpJO843EjgOqkd4u5RrU68eem8o81c21a1n2daOGTe+8Ud94qF3iz3itwUcxM77xWe98VD7xGtGA5iZ3vis994qFrRr8UYDmJvfeKO+UPWjWjAcxN74o749VC1rOtLA+Ymd94o749VD1o1owHMTe+8Ud94qFrRrRgOYm994o749VD1o1owHMTO+KO+Kh6yjWeqMBzEzvijvioes9Ua0YDmJnfFHfFQ9aNaMBzEzvijvioetGtGA5iZ3xR3xUPWqm/bTUOz1MZqydjHEeiwne5JtRWWW0KVSvNU6Sy2XdXcoqGB008mhg95PQLne0u04rwHVD44KOJ2pgkIG/GMk9d54dVoe0faXNcZ3fJmasbmyPGGtHg38StFq66pr5TLUzPlf1ceHkOQ8lkqRnW02j8z33CuH2/DcVZ/5Kv/AOY+zxfn8PPcbptvDG57bdCJJDxmkGB7BxPtwtYftFc55XF9dUDUeDHlo9w3KsJwEhThQhFaI3V76tUllv3dCzkuFZKMSVU7x0dISoxOTk8UiN+oYPEJaljAKfMsky2/l3fo/iFYTTNhblx8hzKqaefuHlwGSRhD5HSO1OOSVVKGZZZaqvJHC3FzTundl3DkOiaQhTSwUNtvLHo/VCUm4juITiiy6OwIQhIYpkj4jlj3NPVpwpsV4q4uLw8dHhQAMnA4p2aJsYbpla/rgEaT0UZRi90TjKUdYsuIr+07pYSPFhz8FNiudLNwma09H7vvWqoVUreD2Lo3U1vqdt2A2j+Ty/Nk0gMMp1QuJ3Ndzb7fv810bvl5h2ap5a690tPE+RoB7yQscRpYN53jhncPavRFFcGVceR6Mg9Zq0W9RRfYyevQ8Z6ScPk5frqMPVekvJ+Pv+vmy275HfKF3iO8WzB5HmJnfeaO+81ANSwPDC9oeeAzvSu8QSfNHGVuTe+Kx3yh6yjvCngjzEzvkd8oXeeKNaMBzEzvijvioetY7xGBcxN74o74qFrRrRgOYmd8eqO/8VD1rGtGA5iNqRqKRlZypFYrUUaknKMoAXqRqSMrKAFakaklCAF6kakhCAHNSNSbysgpAL1IykoTAXlGUhGUALyotdcYLfD3kzuPqtHF3kot0vMVuZpGH1B4M6eJWmVVVLWTGWZ5c8/AdAudd38aPqw1l9DvcK4LO7aq1dIfN+zy8yRcrpPc5dUhxGD6MY4N/mVWSHfjonUwTkkrguUpycpPLPcU6UKMFTprCRmOR0L2vYSHNOQVtFHVNq4Q8bnDc4dCtVUmiq3UcweMlp3OHUKurT5lpuXU58rNpQkxvbKxr2HLXDIKUsRqBCEIAEIVdea35JS6WnEkvojwHMqUYuTwhSaissq6u6/7Wgmb6UVM8EAH1sHf78LpQeHAEHIPAhceXTdnqn5VZ6R/NrdB/V3fgvS8Lko5pnifSWlzRhW88fHb6FrnxWcpCF1zyQvKMpGVnKBitSzqSMrKAFakaklCAF6kakhCAF6lnUm0ZQA5qRqSMoykMXqRqSUIAXqRqSEIAXqRqSEIDIvUjUkIQGRepGpIQgMi9S8z7bNqo9qrrHVySyPZO4MMri4iMnLB5aSF6VXCu163il2oZUta4Csga9zidxc3LTj2BqjI7vAKvLcOHivoaAhCFA9eJceSSsk5KwmVN5ZkHByFIa7UMqMlMdpPgk1knTnyskLIOFjihQNQsEFZTaUHdUsEWh2LiU6mYz6Q6FPKDLIbAhCEiYai3eOKGb2OHTeg71iL1iOoQLqZTc0oib1ceAWZJBG3J48h1TUdI+Z2uU6QeXNSSW7ITk+7DcutmrxUWTvpoooXyT4BMjSSAOmCMf8Awtzo+0RkcofJRyRkfWjeHfAgLQQAAAOATkML6iaOKNpdJI4Na0cSTuAWapRhUlztamuFSVOl2beY9U9vM9BWG9xX+3MrIWSMYSW4e3GSOOPBWepQLRbo7TbKWijxpgYG5AxqPM+05PtU1dSKaSTPkdzKnKtJ0liOXheREloGy1bZy8gjkpmVhYyiMFHLXUda6q14wjUllRWF5IVlGUnKxlSKBeVjKShAhWpGpJQgMitSxqWEIDJnUjKwsZQIaQs4RhPIGMLO9ZQjIAhCEgBCFnCAMIwlYQgDGFlCEACEIQMEIQgMHPa9hjrqlpJJEjt54neo6tdoojHdJHbsSNa4e7H4KqXkq8eSpKPgz6jZ1O1t6c/FL6CZDhvmmUuQ5OOiQox2L2CEIUhFnaq/uH9zI76J3An6p/kr9aar+013fs7mQ/SNG4/aCzVqf7kX0p/tZZoQhZjQYc4NaXOIDQMknktOuFWa2qfJ9Xg0dArm/VvdRCnYfTk3u8G/9Vri2W8MLmZlrzy+VAt02HqcwVVMcei4SDqcjB+4e9aWrvZSq+TXmJpIDZmmM594+IHvXRtZ8lWLONxWj21pOPgs/DU6KhCF6A+fAhCEAZCysYWUACEIQAIQjCBghZws4QGDGEYWUIGCEIQAIQhAgQhZwgMGELO5G5AYMIWdyNyAwYXMO2ihD7XbK3IzDM6HHM625/0fFdQ3LWu0Ch+cNj7rGMamR98DjONBDj8AR7UnsbOH1OyuYT8/roeb1gnAWUlyrPft4QlCEKRUCEIQA5E/G48E8oqfjfqGDxChJdS+lP8AaxaS84alJqQ5d5JIsqSwh+E+i09FKUKA+iR0UwHIBUJbk6TyjKEIUC0Elp0yDzWSQBk8EknO9Mi2SGxNDtWMu6nklrAOQD1WVWXJJbAty7N7OLjfflUjQ6Gib3m8ZGs7m/if1Vpq7b2f2r5s2cge5uJqs9+7yPqj3YPtKspRzI4/Hbv9PaSS3lovv8jaUIQtuT5xgElKWCgDCEIQAIQhMAQhGECwCFjCwgMGSsIQgMCUIQgMAhCEBgEIQgYIQsgoAxhZwsoQBjCyhCABCEJAZwjCAVlIDVtrIgJaaXm5pafZ/wDK1w7gty2oiMltDwB9G8Enw3j7yFpUhw3HVed4hDFd+Z9A4DV57KK/45X3+40Tk5QhCzHWBCEIAEpj3Rva9hw5pyCkoQBtNFVtrIQ4YDxuc3oU7NM2CJ8rzhrBkrWKSrdRzCRvq/WHUKRerkypDIYHh0eNTiDxPILK6L58LY0Kr6uXuVdTO+qnfK/1nHPl4JpCFtSxoZG8gnqOpdRVcFSwAvhkbIARkEg5TKEAeh6mxU9fAyqoXhglaHtH1XA7/YteqaWakk7uaMsd48/JGxu3dvZYaGlrpJI56dndF/d5bhu5vDJ9XHJbQL7YrpDpdW0zmH6srtBz4B2Cs1rxa4tZdnWTlFfH49ff8TnX/o9b3S7Sh6kvk/d093wNRWQVeVuzxDTNRPE0XHTnJ9h5qjc1zHFrgWuG4gjBC9RbXdG6jzUpZ+qPFXljXs58laOPo/Yx+MwdxMJGvMxx3ZaRpG/flMpOUpaEsZMrecAhCEyIZWcrCEDFIScrOUDMoQhAAhCEACEISwAIQhGABCEIAEIQgATc8LKmCWGQZjlaWOHUEYKcQjAJ41R5RqqaSiqp6aZumWF7o3t6OBwR8FGJyVtnaPQC3bX3JrW6WTOE7fHUMk/tZWpKB9Dp1e1pxn4pMEIQSBxTJAhIM0beLx7E2aqMcMnyCeGQdSC3Y+sg4OQohrOjPeUg1Uh4YHkE+Rlbuaa2Za6wWZTKru/kP1ylCokH1vgl2bQ5XsZbotID6RHgprDloVXQiWQ948+iNw3cVZxeqVRUWGb7afNHItHBCYc7vnaR6g4+Kglk0SlgVq1nV9Xl/NZQhMgSYjlgS01AdxCdVb3NEXlFns9azeb1R0WDokf6eDj0Bvd8AV6CADQAAABuAC5z2WWcsiqrrI3e/wCgiPgMFx9+B7CujrTRjiOTwfpHddtddktoae97/Ze4EIQrjzwIQhAGMFYwskrCABCEIAEIQnkAQhCMiMYRhZQjIDaEITAEIQgAQhCABCEIAMpSShACkIByhAAhCEACEISAiXaIT2yqZ+YXe7f+C51Icu8l09wDmkEZBGCuJ3eur7bc6mgmLGTQuxlrfXHEOGc8QuVf28pyU4nqvRy6jCE6MvHK+/2LtJfIyIZe9rR1ccLU311TJ608nkDhR+KxK2fVnpHceCNqkulJGcGZpP5oJ+5RZL9AAdEcjj44AWvoU1bwW5B15Mt5L/KfycTGj84kqLJdauQEd6Wg8mgD4qEhWKlBbIg6kn1Fvmkl9eR7v0jlMMnkheXRvc0+BThOAo6tSRVJstqe+SswJmB46jcVaU9xp6jAbIA4/VduK1VCrlQi9tCca8lvqbohapT19RTYDJDpH1TvCt6O8d+4RvhdrPNgyPPCzyt5LbUvjXi99DaLRKPpIyd59ID7/wAFZPe2NjnyPaxjeLnEAD2lafNeoLe/MRE9Qw7tJ9AHxPP2deKpa+7VVyeHVEpcB6rRua3yHDkFfR4PUqy5qnqr5mK445Sorkpes/l/P91Ntqds20Uv+zw58g/vSS0ezGD93kpNL2nVbHF1XA+qJ5vnOR5EgrnutZ1rt0uHW9LDjHVdep5244hcXKcaksp9Oh1KDtQpHH6e3zRj/LeH/fhT4e0izSOw4VUQ6vjH4ErklLTz1szYaeJ8sh4NaM+3y8VZaKC1579za6rH9zG76Fh/OePW8m7vzle6cTn9jB9DsNHtTaa6KSaKrAhi9aSRjmMB6anADPhxT0W0NpmHoXOj8jM0H4lcNrLnUV5Z30noR7mRtAaxg6NaNwUbUl2SE6Eeh6JhniqW6oZGSN6scCPgnF50DlNpbpX0xDKarqY87g2KRzc+4pdl5kf068TvyFyinu9zsoEl0utV3nEUQfqlP6ZdkMHnk+HNNydol6knc9r4GR8ohEMAefE+9R7NidtLxOuZWcrljO0q6AAOpqN3U6XAn95WEXab6IElsy7mWz4Hu0/ilyMj2E0dDQtLh7SLe4DvaWpYejdLvxCu7dtRbrjBLUa5Kemi9eaoZpYD0yM5PgMlRcWhdjPwLlCp4tq7LO8NZcIsnm4OYPe4BTW3SgkcGsrqR7jyZM133FLBFwkt0S0LIBIzg46rCCOMAhCEACEIQAIQhAHJu2TZusqWQ3ykj72Omi7uoaPWY0EkPxzAyc9Nx4ZxxI1Uh4YHkF7Fc0OBa4Ag7iDzXENt+x2pinmr9nWtkp3ek6hJw5nXQTuI8OPTKcUup2bLiMoxVKbwlscmM0juLz7NyQSTxSpY5IJXwzRvjmjJa5j2kOaehBSVPGDp8zlrnIIQhMQIQgIAUEuINdI0POG8yEhWNLLTQtwQ7UdxcQq5PCL6NNTlq8LzJkbmOaO7ILR05J+I7yFWSRQvdqgmaw9CcKZAyQN9KYOyOIH4rNKKwdmlUbeMfDYXNIXu7ph8yltaGgAcAsMjbGNyUoeSLknnL3BCEIJDkJw/HUKVHG+aRkcbS6R5DWtHEk8AobDh7fNbz2c2n5xv7Z3tzDRN705G7VwaPfv/AFVHlzLBGtcRt6E6sv2o6vY7YyzWmkoWYPcsAcRzcd7j7SSVYIQtqWND5fOcqknOW71BCEIIAsErCEACEIQAIQhAAhCECBCEIAEIWCUAIQhCZEEIQmMEIQgYIQhAAhCEACUCkoQApCAcoQAIQhAAtA7UNnfl1vZdqdv9pox9Jp4uj6/qnf5Erf0l7GyMcx7Q5jhggjIIUZLKwW0K0qNRVI9DzbT1odhsm4/a6qYod0o2Q1k/ybfTF7jGM5Ibndn2Jinq3RYa70mfELnygnrE9569N8tRYLNCSx7XtDmnIKUqSYIQhAxLzhpTKdlO4JpSRXLcFlrXPcGtBc5xwABkkp99N8naHVLu61DU1mMvIPA45Dgd+NxyMpmSvID2U7e5idkHBy9w6F34DA8FqpWs6muyMNxf06Oi1Y+YYqYg1L8n/CicNXLid4HPqd28JUV4qaZrmUz+4idjUxnB2PtZ9b29dyrNSxqXSpW0Key1OLXvKlbvPTwLg32ocMSRUbx40kQJ9oaD8UfOlK4YfaaT9Jj5Qf48fBVGpWFJapJoRU1EjaWiJwJpfr+DG8XHy3dSFc0kZ8sfbPa34BoqsPPDRUtI9xZ+KtTaLPRsbJcqytpnk/7o2FjpiPE6ho9oz4FVRu8VANFpjdE7gauTBmP6PJns3+JVSXlxJJyTvJKWAybTUT09TAaejudHRUR/uDHK1z/F7g06j5nA5AKuFomefoqiikHX5UxufY4g/BVAcs5Rgeclw2x3J/5OjlmA5wjvB725UaelqaU4np5Yj0kYW/eo9JTT1s7IKaJ8sz+DGDJK2KluA2aBxXzVFaP7innc2GM/nOafTPg3d4ngk9BogUFqmrIzUPeynomnDqibcwHoObj4DJUs3eC3NMdpY5jzudWSgd679EcGDyyfHkmqza27XGbvaypZUkbmiaFkjWDoA4EAeSZF51nM1DQy/wDk93/AWpYfUZE1lxJJJJ4kpQcpbbhQSH6W1Ma3/h53tP72pOd5Zpdwir6fx7xk3w0s+9IZDDk7E10j2sY0ue44DQMklXNBYKO5RySw3GSGmi/KVFXT93Gzwy1zsnwAyp5fRW6PubFcqQzOGH1kutkzuobqaAweRz48lHI0iM230tmAfdfpavi2hjdgj/mOHq/ojf5KHX3Woub2GZzWxR7o4YxpjjHRreX3nmj5jrHHLHUspO/EdXE9x9gdlZfYbrCwvkttY1g+sYXY9+EiRFBTrSmdLmHDgQRyITjSkNEiN7mEFpIPUK5tdVeaydtNQ1NY6Qj1WSuAA6nfgDxKYtdlfVwmsqZW0luYcOqHj1j9lg+s7wHtwpNbe2fJ3UNsiNLQH18nMs/i93+kbh8VFksF+dqJbDA+np6wXCveMPqJGiSKLwYHD0j+cd3Qc1Cp9s7nEcyGGbwezH8OFrLU61RwLs4vdG3Rbb1Or6WkgI6MLm/eSprdtYnetQvb4iUH/SFpTU60KLF2FN9De2bXW4s9JlUH9AxpHv1K0tlwpbvIIqabMxGe7LHbhzJOMAeJK0iz2Oa6d5KXtp6KHfNUyeozw8T0A3qfXXeKOmdbrSx0FCfykjvytQRzceQ6N4JZIu0ps2kV9IXOaKuny04P0rQPZv3p1kjJTiKSOT/lvDvuXO2sTrWpZIuyh0bNh2r2Dte1EOLlRujqMAMqoxolb7cbxx3HI3rhW1vZjeNl+8qGN+XW5u/v4W+kwfnt4jzGR4rrcTnxODmPcxw5tOCpxu1xeGh9dUva3gHylwHsJTU8F1GnUo92WV4M8wIXo52zNDfqhlP8zUM1RM7+6pWMe9x5lzQCfMlPXns32KtlM2jFpiqLrnM00dTMI4vzGgPwT1PBS7RG5VV1PNayF2o9l+zkkpe9txY0/UhqWtA/aY4qtk7I6GSoJju1TT0/Jrqdszh7dTB8E+dElUicoTg4Lo9V2RSNkxR3iKRn2qmB0XwaXqBU9ld4gB7upoKgjlHI8Z/aaEuZFsKkfE0dAJHA4W1ydm20scT5DQxFjRk6auEk+TdeT7lDbsPtO+mkqWbOXd9NGcOmZRSOjB/SAwjJYpx6MpW1MzOEjvacp1twmbxLXeYTMsEsDi2WN7HDiHNIITaTin0Lo1Zx2ZYNuZ+tH7inW3CFx36m+YTNqstxvc/c26jmqZBjPdtyG56ngB4ldGsPYpWVGmW81jKaPiYYPTkPgXeqOXDUounEVTinYf7JI0RtVC/hI327l3zs8tHzZs/HLIzTUVh712RghvBo92/9YqXYdh7Fs6WvoqFhqG/9ol9OTO8ZBPq7ieGFsKSppPJxOJcZd3S7GKws6+YIQhTOECSVklYQAIQhAAhCEACEIQIEIQgAQhJJQBklYQhACQUJKUmIEIQgQIQhMYIQhAwQhCABCEIAEpJWQUAZQhCABRLo2ofbKxtKM1LoniMZx6WDjf5qWhJ6koS5ZKS6Hm2VxZUSQygsqGOLXxvGHNI4ghNyQtk5YPULsG3ewUO00LqulDYrrG3c7gJgPqu8eh/Dhw6SSst1RJTztcyWJxa+OQb2kclllRa7p9AsuLUr2nia16olt72ldqG9vPop8NQycbtzuYKrIrlG7dI0tPXiE+Gsk9OF4DhzaVVOGdzQ6CetF58ixQkUxe9hdNpijbuMrtzT/M+A3pqa6RRDTTR6nY3yygHf4N4e/PXcila1Kj0Wnic+4vKVvpN6+HUkPiAaJJXtijxkF3F3HgOJ4eXUhMOufcbqNpjI/vjvk9h+r7N/iVXS1Ek8jpJZHPkccuc45JPiU3qXVo2cKer1ZwbjiFStotEWzNoLoxukXCqLfsulJHuKV8/1Lt0kdHKOeuljyfaG5+Kp9ScgilqpmQwRvklecNYxpJJ8AtOEYsstTdqOQYks9IOropJWu+LiPgpNDSUF0c5sNHXRhgzJKahjo4x1JLWgDzKi/I6K177hIKipHCkgeMA/nvG4eTcnxCi113qK5rYnFsVNHvZTxDTG3xxzPicnxSx4D9psDRs7b3ObT1slVVjc2appfoGeIaHEuPiRjwKhVdK+4zGZ16oqqY7vTe+MgdPTa0AeGVr+pGpGAyXPzDcD+Tijn8Kedkp9zSUxUWuvpBmooqmIdZInN+8Ku1K1s7LnNI40E8sLYxqkmEpjZGOrnZwEAQdSt6aziOFlVcpTSUzhljcZlmH5jen5xwPPgrF+1j7Yzu4Kk3Sr51VbGJY2H/La8HP6TvcFWT7Ry187pq+joqqZ5y574ywu9rC1R1HoKqb2e4dSUEQo6Nww5rTmSX9N/PyGB4KtDlOFdbJPytrcz/w9SW/xByW0WSXjLcKbw7tk3xyz7kDIIclBynC30Eh+hvELR/xEMjD+6HD4qfb9kKy4h0sFVbzSRkCSofUtYxmeurB9mMpZGkUzA57g1oLnOOAAMklX7LbS2drZbuS+o4toI3Yd/wCY76g8PW8lOdQ11oY5ljttXM/BD7k2Ivcevd6chg8c58RwWqyxyxSETse2TO8PBB+KjuS2LGvu9Rc3MEhayCPdFBENMcY8B+PE81EaUy0pxpQMfaU/DM+JwdG9zHdWnBUZpVha7ZVXao7mlj1Fo1Pe44bG3m5xO4BRZJE2G/Xb0Y23CscCcBhlc4H2LZY6s2WNst6jpKirI1MoDTRavOV2nLR4A58lUfONHs+DFanCor8YfXubuYeYiB4fpHf0wqUudI4uc4uc45JJySVBkkbJWbU/Oj2OrbVQSBg0sa3vY2xt6Na14aB7EwyptLzmS31TD/lVQA9zmE/FU7An2NSJItmR2eTf39fD4dyyT46m/cpEdtoJd8d3iZ4VEMjT+6HKoY1SYoy4hoBJO4Ac1Aki2bYnuP0FbQTDqKhsf/3NJWwWvYWrEIrrjDJ8iG9kdK5sslQejNJO787go0FspdnI21F2jE9wcA6K353N6Ol6fo8TzVXXXCputU6pqpS+Q7hyDRyAHIeCixotL5LcqnRFLb5qGhh3Q0wjc1jPE54u6kqoaxSaSurKMg09VPCf8uQt+5WLNobocd7WPnHSoAmH74KRIqmtTzWK1beXyACait8o/wDDNj/g0p1tdQyflLPA0dYZZGn95zh8EhlS1inW211N1qmU1LEZJX8uQHMk8gryz2q332q7ino66EAanymoY9kbebnZYMD2q2q6uxUVHJa7RcKmJr909U+mBNR4BwdkN8MKIZK2qrabZ6nfb7TIJat401Ne3n1ZH0HU81rehXAs9O/8nd6Fx5BwkafizHxShs9Uux3ctFLngGVcWT7C7KAKbQjQrt2zN3aNXzZVub9pkRcPeNyr5aaSB2mWN7HdHDBQMhliwWKSWK1sWz77xNI+R4goKcap6h3Bg6eJPRADFisBujpKiok+T22n9Kec8h9kdXFIv96+c3R01LH8ntlNuggH8R6uKm3+9Mrmx0FBGYLVTfko+bz9t3Ula+WKQhuOpqIMiKeWPl6DyFBqKWCqOammp6gn/HhbJ/ECpzmptzUwzgdgu1TRwMp6dtPDTs3Njip42NH7LQpR2oqBGGGkpc/bw/V/Fj4Krc1NOamimVKD3Rdt2qY1v0lE5zurZsD3aSplPf6SWmkqJ2S08Ye2GMnDu8lccNYOG/megBK1qmpG1DnvllbBSwtMk87/AFY2DiT16ADeTgBNWenk2uvEFyMUlPYra7FDC7cXuB3vOOZIBJ6gN3gKWDNWp0oRy0b8sErKSUjmAhCEDBCEIAEIQgQIQhAAhCwSgDBKEIQAIQhSAbQDhCEAKQsBZSIghCEwBCEIJAhCEACEIQAIQhAGQsrAWUACEIQA9SUz6yphp4y0PleGNLjgZJ5lab2ldm7btLUCLumXmlJZrafRmA+qT9x5LaZZY4I3SyvbHGwZc9xwAOpK55tJ2sUVDrgtDBVz8DM7Iib5c3fAeKSpznLTYvt6k6clOnujjrrVWMqpqV8Do5oCRKHkNDPMncE9G2moySD8onB3OBLYxx5bi7kd+OHApy7XuuvdS6orah0sjjnHBo5bgNw4BQNS0wt0u9qditxOrUWIeqXI2kuWlrH1DZY2DDWSxMe1o6BrgQB4BHz4x/8AvFrt83j3boz/AOm5o+CpdSNSv5Uc5yb1ZdfLLNL+Ut9VCf8AIqQWj2OaT8VjuLPL6lfVRE8paYED2tcT8FForTUVsRnJZBRtOHVEx0sB6Dm4+AyVK+c6S15ba4zJON3yyoaNQ/QZvDfM5PkjHgHtLWLZCJjWTVd5oYYXjU2NxdHNIPBsgaAPEkDzWaimujYX09qoBHSuGlxpJWzyyj897CfcMDwWpSzyTyOkle+SR5y5zjkk+JSQ4jmlh9QyibUUdVSHTUU80J6SMLfvTGpSKe93Kkbpgr6qJv2WSuA92VKG0ta/8u2kqPGeljc4/rac/FPUehW6kuNrpHtYxpc9xwA0ZJK2GgZT18Jqqy1UdLQg4dVCSWPJ6NGo6j4AeeE+L5YKNskNrp7jRF241pcyWZw6AejoHkc9SlkMEEWymtID7u9xn4ihhcNf67uDPLe7wHFRK+81FexsOGQ0jDllNCNMbfHHM+JyUs0Nsn3w3kNJ/wC9072fwa0fMMr/AMhWW+cfm1LWH3P0n4Je0ZXByUCp8mzl3jbrNuqXx/bjjL2+8ZCrnNdG4te1zXDiHDBQA6ClsBc4NaCSdwA4lSLZaam6F5iDWQRb5Z5TpjjHifw4lWRu1LZQY7OC+pxh1wkbh3/lt+oPH1vJLJJIdjtdNaGtmvJcZiMsoIziQ/pn6g8PW8BxUS43iouWhj9EVNF+Sp4hpjj8h18TvKqy9z3FznFznHJJOSSlAqOBj7HlhBaSCOYVnBtBdYG6I7lVhn2e+cW+7OFUApxqTJF23aCrd+VZSTde8pIiT7dOfinm3ekk3TWaiPV0bpWH+PHwVPBDJPIyKJjnyPIa1rRkk9AFszKGi2bAfcWsq7oN7aIHLIT1kI4n80e1RZJE232qzVFL8vuEFdb6H6rxUNe6U9I2FgJ884HVO11xtNbTihoKupoLeDnuXUwOs/ae9ryXH2YHILW6641V1qTPVSmSQ7hyDRyAHADwCbYFHAy6ZZYJDiC8W+Q/ZcZIz73NA+KfbszcXfkmQT+FPUxyn3NcSqVgUhjVFkkWUtjuVK3VPb6uJvV8LgPuTLWEHBGD4pykrKqkdqp6maE9Y3lv3LaLHVX+7yuArXPpohqmnrcSxRN6nWD7lFkkUVvoKi41MdNSxOlnkOGtaFtLZqTZRpjpHR1d64PqR6UdMejOrvzuXJS6zbKno4X0FroKKSFzdE9WacQyVHXHd6dLfD3qoZW2uT8rZ9H/AIepc3+PUokiuc988jpJXufI85c5xySfEp1jVaRssUo3m40x8mTD72KS212yTHcXqNvhU072fwhwUWSRUsanmtVs3Z6R/wCQrrdMPCpaz4P0lPjZa76dTLfNK37UA7we9uVFjKljFdWOwzXiV+lzYaWEapqiTcyNvj4+Cl2nZWpqHSTV7ZKC3wb5p5mFuPzWg8XHonbxe21cMdvoIjTWqE+hEPWkP23nmfuSGZul4hbSfNdpa6K3A/SPdufUu+07w6BUYanGsTjWJDGgxKDE8GJYYgBlmqNwcxxa4cwcKfFe7rC3THcatrfs987Huyo+hWdksM97q+5iwyJg1SzO9WNvMlAMm2M3O+VDg99N8liGqeoqKaN4jb5lvFPXva2mnj+bqO1UfzXE7IBa9hkd9o6HBN367wfJm2m0gstsR9J/1qh32neHQLWyxAsEp1TaZfylqljP/D1RA/ea5NujsknB9wg82sl/FqjOYmnMTQEo262Sfk7sGf8AiKdzf4dSbNhEgzBcrdL4GYx/xhqiuamnMUkIkv2ZuRGY4GTf8iZkp/dJUf8Aq5dnTMiNtq2vecDXC4D3kJkxlxAAJJ3ABQtobpV0udlrPM912rm6K6RjyGwRnjFkcyN7ug9HeSQJJEJyUVlkKsJ2puA2etcp+ZqV4fXVkf8A2h46HhpG8NHPe453Y32lpYaKnip6eMRwxNDWtHIKHYrLT2C3R0dOM43veRgvdzJ/98FZJs49aq6kgKSslYSKkCEIQAIQhMQIQhIAQhCAMFYQUIAEIQmgBCEJgNoQhAAlJKyEmJmUIQgQIQhMaBCEIGCEIQAIQhAAlBJWQgDKEIQBwvbC81lxudXSXds2iCQsjip5O6j3HGrBDs5/Fas6ipHNy2pma7k10QIHtDvwXpqSJkzCyRjXsPFrhkFU9XsfYa1umW1Uw35zE3uz724KsjVcTQq0eqPPXzS972shqqaVzhw1mMDzLwB8U061Vw1FtNJI1vF8Q7xo9rchdvq+y2x1DnOhdVU+eDWSBzR+0CfiuOXiP5ou9bQkOIppnRhx4uAO448Rgq6FWUtkSdamt3gr6Sgqq+fuKeB75BvIxgNHUk7gPEqwxbbR65Zca0fVaSKeM+J4v9mB4lZbfqo07qc1lR8ncQTC55LCRwy3gUg1UE7y6WmpJcjAaGd2B4+hpUud9UTjKD7rRBrrlU3GRr6iUv0jSxoADWDo1o3AeAUXKtTT0LwcwTMcecco0j2EE/FJda6V+gRVrmk8TNFhrfa0uJ9ykqkSXKysyjUpzrNMSe6mppQN2RKGfB+Cp9LsxKylNfce8hogcARN7ySQ9ABuHm4geafMhYZV0dHUXCdsFLC+WV3BrR8fAeKttFusn5Ux3GvH920/2eI+JHrnwG7xKh1l8c+B1HRQiioT60bDl8ni93F3lw6BVYKAJ9dcqm5TCWplMjgNLRwawdGgbgPAKLlN5SgUAOZWQU2Cp9stNVdXvELWtijGZJpDpjjHVzuX3oY0MwyyxSAwve2TkWEg/BblT19daImS3y5VT8jUy3Ofre8cterIYPMZ8FT/ADpR2MGO0jvqvg6vkbvH/LafV/SO/wAlRukfK9z3uc97jkuccklRayS2NordtKm4tbFPb7aaNhzHTMp+7Yz9ggk+JOVFbcLTN+XtDoz1palzfg8PVGE40JYHkuxHY5vVqbhTeD4WSge0Ob9yW2z0cp+gvVGTybM2SM/w4+KpmhOtCiNF23Za4v8AyApqkf8AD1Mch/ZDs/BSKLY+81MrmvoJ6aFg1ST1Ebo4429S4hYoLDFBTMuF4kdTUbhmOJv5ao/RB4D847vNP1O1lwkDIKCaW30EX5OnppHNA8XEb3O8SovJMkPu1LZYnU1l1GcjTLcHtw93UMH1G+PE+CpG5JJJyTzKs2bT3QgCadlSP+JhZN8XAlSG3unm/wB5stvkP2ow+I/uuA+CiMqmBPMCtWT2KY+nQ10B6xVLXgexzc/FSI6CyT/k7tUQHpU0m73sc77kmxoq2NUhjVas2dEn+7XW21BPAd8Yj/6gatqoNgau0UwuF2oJal/GGgpiJHSdHPLc6W/EqDZNFJZtn21FObhcZTSWthx3hHpzH7LBzPjwCdul9dXRMoqSIUlriOY6dh9Y/aefrOTN7q7nX1QkuEMkOgaY4TGWMibya1vIKCxqiySHI2qSxqRG1SWNSZJC2NUhjEljVJY1QJGWMWzWDZ9s8JudwldS2uE75BufK77LOp8eScstgp4KMXe8l0dAPyUI3PqXdB0HUpi73movU7XPDYqeIaYaePcyNvQD8UmMsrjtpdKuRkdHUz0dBCNMNPHKcAePU+KijaCuf+WbSz+M1LG4n2luVVsYnmsUR4LRt1ppCO+s1A7qY+8jPwdj4J4S2OU+nQVsPjFUtcPc5n4qsaxOtjRkMFgKOzSn0K+ri8JaYED2tf8AgltslNKcQXihcekneRn4tx8VADFYWmzVF5rGU1MzLjvc48GDmT4JDJtt2Gud1qWxUxpZWfXliqY3hg6kB2VY7QQVdvo/mi2W+sjt7D9NUGFwNS7rnHq9Ei83KnttGbLaHZgz/aakcZ3dP0Vr0FTU0pzBPLEerHlv3JkcN6le6ItOHNIPimyxbC3aK7NGHV0srek2JB7nZWPn2R4+noLdPniXUzWH3s0oGa6WJpzFshrbZIMS2ZrD1p6h7f4tSac2xSjeLjTnw0Sj/SmLJrbmJpzFsrrXapR9FeQwnlUUz2/FupQLzFQbJ2l97uFZSVlMx2iCmgkOupl5NAIBDRxceQ6kgGSE2lqzX75eBsjb4Z42CS+1wxQwFuoxgnHfFvPfuaOZ37wCEvZHZv5kpX1FUTJdKr055XO1EZOdOfvPM+xV+ytpq7rXy7UXtxkr6o6oWEYEbcYBA5DGA0cAPhuintocm5rc7wtgQhCRkMHisIKEDBCEIAEIQmxAhCEgBYKysFAGEIQgAQhCkAIQhADaEIQAICEIAUhAQkiIIQhMAQhCCQIQhAAhCEACyOKwhACkIQgAQhCQAtXvHZ9Yb1UTVNRSvbVTHL5YpHAk9cZx8FtCFGUnFZiy+3jGVTElk5jW9i9C8t+R3SphH1u+jbJnyxpwteq+x69Q6jT1NHO0cBqcxx9hGPiu3oSjc1F1NkrGjLpg841ewu0tuAc+1VLgTj6DEvwYSqScVdHK6KeOSKRu4slYQR7CvVKRLFHMwslY17Dxa4ZBViu3+6JS+H4/1zaPLAq3Di0FONrQCDhwI5heiK3YrZ64NImtFKMnOYmd2fe3BWv1vZFYah73wSVdLkeixkgc1v7QJ+Kmrik91gi7e5j3ZJnJHXmWdwdNOZzjH9oHeAftZSe9ppc66SmkcRxGW49jSB8FvlZ2L1DWk0d2ikdybNEWD3gn7lQVvZZtJSPxHTQ1TcZL4Jm48sOwfgrIzpvuyIOdxHvQz7P6ygdS294aGx1ETvrO7wPHsbgfekG1073ERVwaOs8Rbn9nUl1VhvVuDjUW6thY3i50TtPvxhYoYZJml8jjo4AY4pzn2ceZvQ1WFOpfVlQpQfN9PNk+3bP0rYH1tdVwyxMOG0sEzRLKf1saW+OCfBM3mouksbIZqKSioI98dO2NzIx47/WPiclZNIOTiPNdAtXYvthW2SC8UAgb37dcdP35jmc08DvAaARv3u4FVxuYyOhd8JubNZrRwn5pnJQE40Lolx2A25tbyayw1dQS3e4QsqwB5jVhaiZ4C1rJbfBqB9KRpe15+Okfsq1VUzn8j3K5oTjQpwbbXkDFXAOuWy/DDU/SW+gqZsOu0VLFne6ohkzjyYHfenzoMEWkpJq2eOCnifLNIcNYwZJK2VsNBsvvmEVfeBwjzqgpz+d9t3hwHinKif5BTuotnxH3cgxJVNmYaicdNIOWN8MZ6rX5qGqpD/aKeaIn/EYW/elnJJaDlZXVNzqn1NXM+ad/Fzj8PJIYE20J9gQxjjQn2BNtCfYFFkkOMCm0dJNWTxwU8TpZpDpaxoySU9ZbLV3qp7mlYMNGp8jjhkbeZceQWwzXaksEElDY3a6h40z3EjDn9Wx/Zb48SoskiSxlHscPS7qsv3IetFSHx+0/4BUUtVUVdS+pnmfJUPOp0jjvJURoJOSckqQxqgSLmj2jvFK0NhudW1g+p3ri33Hcp8e0lVIc1FNQVPUy0keT7QAfiqCNqlRtUWSRfxXS2S/7xY4QTzpp5Iz+8XD4KUxuz04//M6V36kwH8JVDG1S4oy4gAEk7sDmoski8ZZ7ZLjuL5CCeVTA+M/uhw+K2607CNtsba+5SUlUSNVNRR1DWun8TqIIaqygtdLsrTx3C7RNmuLxqpqF31ej5P5Klrq+pu1W+qq5DJM/meAHQdAojLq+UO0NxqnVNdb6oNAwwMiJjjbyAxuAVOIXMOHNLSOIIwl0lTUUpDoJ5Yj1jeW/cruHaa7tbpdXSSt6TgSj94FRZIp2sT7GK8ZfhIMVNqts/U9z3Z97CE82qss2O8tM8B609SfueD96QykbGnWxq9ZSWKY4ZW11P/zYGvHva78FNodk23SobBbrrRTyO4McHxu+LcfFIMlJa7TUXasjpaaPVK8+wDmT4LYrrX09ko32a0vDnO3VVU3jIfsg9FfVdoqrHbnW2yxtqaiUYqquCRrnH8xoByAtLns9dS/l6Ooi8XxkJ7CTyVndoMald2ju0iZDMaQY1NMaQY0xEIsTTmKcY0qmoZK2dsMYGo7yScBo5knkAgRAip4RFU1dZM2nt1Gwy1E7uDGjkOridwHEkgBaHAajtGvwutZCYdn6EmOioz6ukHgRzJ4udzO7gMCr7TduIb3Kyy2h5+ZKJ+rveBq5eBkP5o3ho6Ennga/b9t7hboI4IwwQxjAa3LQFrpUJSWUcTiPEVSfZxWTuKFyqx9o9deb3brZAxo76Ud492CNA3uA3ccA711VQnBweGZKVTtI82MAhCFAmJKEHihAwQhCaBghCEMQIQhIASUo8ElAAhCE0AIQhMAQhYKAEIQhAAhCEAZCysBZSECEITECEIQSBCEIAEIQgAQhCAFIQhAAhCEmAIQhQnsXW7xVRyi+dp91sO0NdQPpKWenglIbkOa8t4jfnHA9FMoe2a3Sj+2W6qgdnd3TmyDHmdP3LRe0yMR7a3LAwHd27/02rUlsjb05wTaKp3danUlFPZs9FUPaJs3XlrW3JkT3cp2mPHmSMfFbBR19LcIjLSVMNREDjXDIHjPTIXlVKY90bw9ji1zd4LTghQlZx6MtjxOa70cnrBC83W3a/aSnkDaS51sjgCdDnGUYAyTh2eABKv6HtfvtO2NlRFSVQB9JzmFr3DzacD3KmVpNbamiPEaT7yaO5IXMKLtnon7q22VEXjC8SffpV4ztPsE9I+SCaV1Q1pcKd0Tg4npnGn4qmVGcFlo2UKsLiap0nlvZE/a/admz9FpicDXzDETeOkfaPh959q4zJI+WR0kjnPe8lznOOSSeJJUm53Kou1bLV1L9Ushzu4NHIDwC2Ds/2JqduL4ykZqjoocPqpwPUZ0H5x4D2nkVmb5mfR7GzpcMt3Oo9d5P7f3c2jsf7ODtNXC8XKHNnpX+ix43VEg5Y5tHPrw649MqNbrfS2mhp6KihbDS07AyONvAAf8AvitT7S9vIdiLKXxlr7pVAspYjyPN58B8TgdSLUlFHkLu5rcUukoLfRLwX93NP7a+0X5sp5Nm7ZL/AGydv9rlad8UZHqDxcDv6Dz3eeE7U1M1ZUS1FRI6WeZxe+R5yXOJySSt47Lez+TbW8d5UxuFlo3A1D847w8oweOTzxwHMEjNTbkz2VChQ4Xavmei1b8X/dEjaOybsjo77QyXnaGj7yimGmlpy9zC8Z3yHSQcchv37z0J3Cv/AKPeyVW4up33Gj37mxTBzR+20n4rqkUUcETIomNjijaGtY0YDQOAA5BaR2obex7FWQtgeDd6wFlMzjo6yHwHLqccs40KTitzwtTn4jdepFJyeiXT+9WebNvtj7fslfH2yguzq98YzLqhDBETwZqDjqOOO4Y9+Ncppq6gcXUlTNC4jBMMhYSOm5PyyyVEr5ZXuklkcXPe85Lid5JPMrcezTYWXbe+tikDm2ylxJVSDdu5MHi7HsGSoq4nk9NW9HrCjQ56ra5Vq0/s8lDFRbUPt7a02eqqaDBf8pfQd40tzvJl05xu6qubeYCWiW2whoO8wyPY4+8uHwXuOCCKlgiggjbHDE0MYxgw1rQMAAcgtP7TLxZLDs9LW3a30dfMfo6WCohbJ3khG4bxuA4k9B1IWjt8bnjYW7q1FTo65eiPKkdxtMhkL21tMB6jWhk+fM5Zj3FWtqis1ZVRtqL7T00B3uMkUmvHTc0tz7cLXJ2tnlfK5jA57i4hjQ1oz0A3AeAVhs1snVbVXqltdCD307vSefVjYPWcfAD38OJSVzF6HWr+jl5Ri55i0vPH1wbxcKuati+aLDDH83N9IxUkzJpZvzpNBJ9nJUD6Wamfomikif8AZe0tPxW43H+jbeon/wCz7xQVLOs7Xwn3AO+9a1cOzvtA2Roqmo7upit9OC+SSlrGlmkcTpDs49itU4+Jw/WzjAwwKVG1asza+6x6BMKaZjTktlpmAu83AB3xVjDtvTuc81VliAPqijqHxgeevvM/BG+xJvleJLDNhjapcbVRwbW2J7SXi4QO5N7tko/a1N+5XVHcrNVvijp71RGSQZ0Ta4dPgXPaGD9pJpklJeJPp4HzSMjjY5z3nDWtGSSt7p6Wm2JhbPVMZUX94zFAd7KYfad1d4JNrFLYaESWaSnvF6lb6VRRPbUR0o6AtJBd4rWpRO+d76nvDM8kuMmck+OVWya1HZ6meuqZKiokdJNIcue47yU5GxIjYpcbEmTQqNilMYsRsUpjFAZhjFJZGsxxqdR0UtZPHBBGZJZDhrWjeSgZigt89fUx09PGXyyHAaFt1ZPBspRvttA8PuUoxU1LfqfmNT08kOx1G6jpXNkvMzcTzjf3I+yPFarpLiXEkk7yTzS2FuMhhznflT6a6XGkwIK6pjA5NlcB7kyI0sRoGT/6x3CTdUGCpHSop2P+JGVg3SklP9os1G7xhc+I/A4+Chd2ju0ZDCJmqwzZ10tfTH/LlbIPcQPvSHWyzy74ru+M/ZqKYj4tJUQxpDo0xYJf9WZJi1tNX2+oc44a1s4a4nydhcp7XNsPmGOp2Rtk7DWO9C61ELg7T/w7XA43fXxz9Hk4LZ9v9s2dn9qEVMQdpa+PMA/7nEd3en847w0e08AD5jqq1sRJcS+Q78Z3nxK00KXM8s5t/edjHljq2OSSNjaXPOAq2WolrZGwwscS9wa1jRlzyeAx+CftlruG0twZS0cRlmdv6NYOZJ5D/wB8V3DY7YGi2XjZPJpqbmR6UxG5meIYOXnxPhwWqtXjSWDi2tlOvLnl8Sh7O+zua11MF5ubnR1TATFTD6oLcZceuCd3L4LqKtbCIs1Blja/c0DUM9VbupqKT/s8Y8m4Xm7njUaVZ05xzg9FT4M5wUqcsI1NC2V1qpDvEX7xUZ9ogzkd4B0BUI8ctnumvd/JGXBbhbNP3/wURWFcPtEZ9V8g8xlINnHKf3s/6q2PGLR7yx7mVPhV0v2596KpCszZpPqzMPnkLBstRjc+I+AJ/kr48StZbVEVS4fcr9jK1CnfM9YeEQP67f5pD7XWM407z+jv+5XK7oS2qL4opdrXW8H8GREJ80VS3jTyj9Qpp0T28WOHmFYqkHs0VunNbpiCsLJWFMgCEITQAhCEwBYKyknigBKEIQAIQhAGQspI4pSQmCEITECEIQNAhCEDBCEIAEIQgBSEIQAIQhJgCEICjLYnSeJx9pwvtfhbFtVE8cZaVjz56nD8AtBXTu2ek0XS2VXOWB0X7Ls/61zFb6DzTRRdrFaQIUinoKmrhqJoInSR0zQ+Ut4tbnGccceKbmglp36Jo3xvwDpe0g4PDcVbkz4Z1XsZs8Uhr7rIGulYRTxj7ORlx9u4e9abt9s83ZzaOeCJoFLOO/hA5NJO72EEeWEvYfbOXZCtmc6Iz0dQAJYwcEEcHA9Rk7ueUnbraxu1t1iqIYHwwQx92xrzlx3kknHDj8FQozVVvoaZTpugo9UayxjpHBrRlx3AK9paUU0Wni473FS7TYzTxCWZv0zxwP1R/NWTba+aRkUUbnyPcGtY0ZLieAA5lc+7ulN8kdkfU/RX0VqWdJXtzHFSS0T/AGr8vr4LTxGbJZazaG60ttoI+8qqh2loPAdSegAyT5L17sdsnR7GWOG20npuHpzTEYM0h4uI5dAOQAULsr7Jf6lWc1VbG03utaO+I39y3iIwfcTjieuAVutTS/Jo5JZXNjijaXPe84a1o3kk8gqIJLU5nHOJO6qdjSfqL5v8eHxKHaLaCi2XtFTc6+TTBCNzR6z3cmtHMleQdqdpa3a29VF0rnfSSHDIwfRiYODR4D4nJ5raO1PbuXbO8GKmc4WekcW07MY7w85COp5dB4krQ4qeWeaOGKN8k0jg1jGNJc5xOAABxKjOWdjv8F4V+jp9rVXrv5Lw/JZbM7OVu1d5prXQMLpZTlzyPRiYOL3eA+O4DeQvX+zeztFstZ6a10EemGEb3H1pHc3uPMk/yG4Ba32Ydn8exNmDqhgN4qwHVL850dI2+A59TnljG8ucGNLnEBoGSTwCnCONTznGuJ/q6nZ036kfm/H8FbtBfqPZq0VNzr36KenbkgcXHk0eJO5eP9qdpazay91N0rXfSSnDIwctiYODR4D4nJ5rbO1ntAO2F3+SUbz8z0TiIsHdM/gZD9w8PMrnShOWWeh4Hwz9LT7WovXl8l4fkm2e01d9udLbqGIy1VS/Qxv3k9ABkk9AvYOx2ytJsdYqe2UuHFvpTS4wZZDxcfuHQALSuxvs+/q1bPne4REXauYNLHjfBFxA8HHcT7Buwc9TU4RxqcLjvE/1NTsKb9SPzf4Q1U1EVHTzVE8jYoIWGSSRxwGtAyST0AXkbtF21m232gkqgXsoIMxUsTj6rM+sR9p3E+wb8BdA7ctv/lMztl7fIDDEQ6tkafWeN4j8hxPjgbsHPEVGcs6HV9H+G9lD9TUXrPbyX8/T2gvU3ZHsF/VGy/LKyMC717Q6TI3ws4iPz5nx3clzfsR2CN4uI2groj8gon/2druEsw5+TePnjoV6OThHqZfSHiWX+kpv/wC34/ILz/257efKp/6sUEgMEJDqx7T6zxvEfkNxPjjoumdpu27NitnnyxOabnVZipWHBw7m8jo3PvIHNeSpZZJ5XyyvdJLI4uc9xyXE7ySeZROXQh6PcO7SX6qotFt7fH3fX2CF0zsf7O4drrnLcLlTiS0UR0ljsgTSkbm5HIAgn2DmtFsFjq9pLxSWuiaHVFS/SCeDRxLj4AZJ8l7H2esNHszZ6S10LSKenbjJ9Z54lx8SclKmnnJ0vSC+jRo9itZS+S8fsjSLh2EbF1o+ioqijdzdT1Djn2P1Bc42+7E7PslZai6x3+ojZH6McE8LXulefVaCC3HicHABOF6RJwMleVe1zbj+tu0Bp6WXVaqAmOHSd0jvrSe3gPAeJV0qsorc8twrhqva6i16q1f495zL5NI05BGRwwVcUO0m01MIaWkutz0agI6dk73MJ5DRnB8sKEuydhWxHzjcHbR1keaWjcWUzXD15ebvJo+J8Eo3E28M7fEeA2NtRlWUnHHnu/DY0Z3aRtPbKp8V0paWWVoAMFVRNhLfPuwx3vKtKTtfhDXfLNn2uefV+SVZiaPY9ryfevVM0EVTE+GaNkkTxhzHtBa4dCDxWj7V7GbCUttkqrpZbZTxA6Q5jRTlzjwGpmn/AOATyV3PF7o8glPozmVF2n7J1BhbJLcqSRw9Mz0zXRsPTUx5cR46FsVBtRs5cHNbTbQ21xP+NIafHtlDV5luNZCbjVmibiiMzzA12ciPUdIPswmRWDmz3FXu3MseIwzhs9kW221F1Y19vjFbEXaRJSuErM9NTchbo4Q7E0hhiLZL5O3D38RTtPIeK8Dx1jWuDmucxzTkEcQfYtuou1La6ke10e01wmA4MqZzOz9mTI+CrdBovjdwl1PUGHSOc55LnOOSSd5KcbGuA2/t42npWyCrprTcXO4OqKUxlvl3LmD35W0UX9IOgc2Jtds1Mx+PpJaatBbnqGOZn3vVbpSNCrxOtiNLEa0i3ds+xVc9rJayvoM8X1dJlg9sTnk+5bRbdrtl7tAZqPaW0OYHaMT1TaZ5PgybQ4+wKLhJdCaqRfUsO7QY1ZfN9QYxKIZHRHeJGty0+0blHMWDvCjglkhGNQNo9oKLYewvvle1ksriY6Gjcd9TKOZHHQ3ILj4gcSFd1EtFarbWXe6ymC1ULdc8gGSd+Axo5ucSAB4ryT2lbf1m21+lr5miGPHdUtKw5bTQgnS0Hmd+SeZJO7cFbSpuTM1xXVKLbKXaHamvvF2q7hVVL57jUvL5Z3HfnoANwAG4AbgBgJ7ZPYi4bVz94NUFAD6dS9uc+DR9Y/ctk2L7LpK3u66+MdFTEBzKXOHv8XfZHhx8ufRr9tHbdkKCNr2jXjTT0kAAc7HIDkB1/wDhaJ1uX/HS1ZyoW7qN1rjREuyWK37N0cdJRRNjadxe7GuV285J5nirRci2ZvVdtNtzRVNZOC6m1kU8Z+jhBjcMDqc4yf8A2OurHVg4S9Z6nRt6sakcwWEtC1tRDInk8S5WbajHMKDbqMyUgeD6xKfNLIxeHv3J3M35npLZJUoonx1TeeFKZJG/iAqXu5AlB0jFlUmt0XNF4Ion8DhYNIzkVVMrC07yQpcddn6ymnFkcMedRjkUy+kfyIUltS1ydDwU+VMWWVjoZ28Ckd7UR8RlWxLTySHRsdyUXT8GPmK1tc8esCFKjrNXNKfStKjPpccDhLEkPRk4PY/iGnzCyaaCT1qeF3m0KtxIzgcpbatzeKlGo0RcE9yWbXRu40sQ8mhMPslC7+4A8iQnGVoPEhOipYVdG4qLVSfxKnQpvRxXwIDrFSDhCf2j/NR32SlH1HjycrnvmHmgvYeasV5cLao/iyDtLd7018EUDrPS9Zh7R/JINlpTwllHnhbAdB6JJjYeikuI3a2qMg+H2r3gjQUIQvdHjAQhCAAcUpJHFKSEwQhCYgQhCBoEIQgYIQhAAhCUxjnnDWknwCTaSywSbeECFIZRTv4Rkeaeba5jx3LHV4ja0u9Ne7X6GunYXFTuwf0+pBQBk4CtG2l32SfMqVFQyReq1o9i5tXj9Ff64t/I30+CVZd+SXzKmKhqJvVid7d33qcLFM2GSR8jctaXBrd+dytY4ZB9ZSBGdJ1P3c8rBPjleb9VJI30+DUYaybbPO/bVCXQWab6rHSsPtDT/pK5Eu29scWrZyjk5sq2j2Fjv5Bck2fo4LhfLdR1OruKidkTtJwfSON3vXtrZ/4vYeWvo/52vHBZbDztbfW0UshZBc4pKGQjj9I3Df3tK6LtWKd1nvtyh0vkp4BaXN08HCUcPHDx7lq1TsZbmXl9NQ3C4W+akjknc6ugwR3ZB1tc3GRxOQOSiTUO0dHU0lBBURXSC4z/ACyN0L+8jqZGH0iXHB3Y37wnLEpKSYoc0IuLWS92qsVnslNbZ5rYJo6DTR1rIiYjM50Qc2TI8dW/mdyaqtlLJbbjHJQOq5O7AdidzXMyWggtwM7s438wqy8bVX2KW423aOkkfFV4eKZx0CIh4cCw78t3EcfanpL/AEVLMYJz3RaBhzC2Rh3cnMJH8ljup1YxUY9T2/obY8PrXLuryUVyNcsXpr4vphaY13+dvpHHC9DdhXZY2JsO1d3p/pHDNBC8eqP8Ujqfq+/oVzzsS2Ptu3l8+U1dZSvttEQ99P3re8ndybpzkN5k+znu9gtaGtDWgBoGAByXNpwecs9f6VcfUYuytZZb7zXh4L29fLQbfA13JecO3rb8TPl2VtMo7thxXzMPEj+6B6D63ju5FdG7Yu0puxVp+Q0Eg+fK5h7vH9wzgZD48h47+WF5Kc5z3FziXOcckk5JKKk+iMnonwLtWr64Wi7q8X4+7p569CrdR5ydK9A9hnZJoij2qu0B7yQf2CF44NP96R4/V8N/MEa52Pdm523vBrK6N3zHQuBlPATv4iMH4nHLpkFet2sa1oa1oDQMAAcE6ab1Zp9LeLwpr9DQ7z7z8F4e19fL2mszWjfuC4J28bZi3Qv2Wtsn9omaDWyNPqMPCPzI3nwwOe7tXaht3T7B2B07dD7pVZjpIT9rG95H2W5B8SQOeV4zre9rqmaqqJHS1E73SSSPOS9xOST4klSnVxoc70X4D+ql+srL1Vt5vx9i+vsNUNO7our9jHZw+/XAXy4QE2yif9Cxw3Tyj/S3iepwOqrtg+z6r262hgttOCyAenUz8oowd58zwA6npkr2RbNmKKzW+nt9DAyGkpmBkbGjgPxJ4k8yUU3l5N/pNeRsofpqT9eW/kvy/wC9DWTG5vELQ+1HbxmxVjIgcDd6wFlM3GdHWQ+Azu6nG7GcdV2hkorBaqy6V7xFSUkZe927f0A6knAA5kheJ9sr5V7YX6qutVkGQ6Yos5EMY9Vg8viSTzVsqmEec4Dwad/UdSS9SO/m/D8/yalJI+aR8kj3PkeS5znHJcTxJKvdjNlarbG/09spstY705pcZEUY4u/AeJCrWUEs0rIomOfI9wa1rRkuJ4ABesuzPs4/qPYWtmYDdasCSqdx0nkweDc+0knoq4rmZ6jjF4+H0c/uei/PuNitdspbLbqa30UQipaZgjjYOQHXqTxJ5kpddXU9soqisqpWxU1OwySPdwa0DJU51O9o3heeO3Pbo1lSdmaCT+zwODqx7TufIN4Z5N4nxx9lXuSSPCWFnUvrhU/e35dWc4252uqNtNoJ7jNlkA+jp4v8OMHcPM8T4la2jC6P2QbCHau+itrIs2i3uD5NTfRmk4tj8ep8N31gqNWz6HUqUrK35npGK/qOpdiuwp2ds5vFbHpuVxYC1rgMxQ8QPAu3OP6o3EFdTQq6/Xql2dtFXc61+mnpmF5xxceTR4k4A81ekkj5vcV6l5XdSWspPb6I5721bc/1es3zPRyYuNxYQ4g74oeBPm7eB7ei8zK02iv1XtNeau6Vrsz1Ds6RwY3k0eAGAqtUyeWfQeGWKsqCp/uer9v8Fvsxs9VbU3yjtdI095O/Dn43Rs+s4+AH8l7Hs1ppbFa6W20UYjpqZgYwdepPiTkk9Sud9imxH9X7H871ceLjcmBzQRvjh4tHmfWPs6LqSshHCyeT49xD9TW7KD9WPzfX8AuV7f0sW0V7o21EjZrbQNf/AGRzdUckrt2twO44GoDzyPHa+0C5V9Bs3Ux2lzW3OqxDE9390HODXSbjxa0kjxA48FoVHTNoqOnpmOc5kEbY2lxySGjAz7lJs4sfVjzJ75Rq9Z2ZbNVYkIoHQPec64ZXDHkCS0e5a/W9jFDJ/udzqIf+cxsn3aV05CnGvUWzMsrWjLeKOI1vY7eYS801VR1DB6oLnMe72Yx8Vr1ZsFtHQgmS0zuA/wAHEn8JK9HoV0bua31M8uHUntlHlSenqaGUxzxSwScdEjS0+4pIqJG/Wz5r1XJGyaN0cjGvjcMOa4ZBHiFRVexOzta0CWz0jcf4TO7PvbhWK7i+9EpfD6kf9czzoKt3NoKcFY3m0jyXaavsi2fqHF0Lqym6NjlBb+8Cfitdq+xaoawmku0Uj8+rNCWDHmCfuU1Woy8iLpXcPM0Oiu81vmE1HWTU0w4Phe5jh7QtxtfbBttbJHPh2lrKguboxWubVtA8GyhwHmFV1nZXtJTHEdNDUjrDM0fxYKi2ns8v1zuHyWSilpI2n6Sedhaxo8D9b2f9VJqm1lSCNeunhwNl2i7RNqu0WkttpqyyoNO9xigpYREJHnGZHhuASBuzuABPDJztOx3Z1T2Nza+4llVcz6Q3ZZCfzep8fcr/AGb2Wt+y9J3NIwulcPpJ373vP4DwG771na6qlo9m7hLDI6KXu9DZGHBaXENyDyO9ZJVOZ8kNmbezwu1qdOhSbXbfQ2VzqG3BlTc8HUSfo6cdXnr4e/lni9zu81ZUzTvqHz1UxzLUP4u8Gj6o8Ao8k0tY9tNTRvIkdgMHpPkceZ6ldN2Q2BZbDHXXNrZK0YcyLi2I9T1d8B8VshCFFeZyalWpcy8is7IKd7do6ovaW6Kd4IIwQ4OaMfErta5d2VubXXe/1o5yFzfKRxP+hdRWK6eah1LBYor3mzWw6aGEc8E/EqUStPpdsbdG808kro3xEsJcNxxu4q8pb1RVY+iqon+Tl4aupOpKTW7Z6ik1ypJliTlNuGUoEOGQchZ0A81nwW5Ir2pohzTuVh3QKwYMqLgHMQ2TubxBUmOrWHU6bMJCEmgymT2VWeaeEoPNVQLmckoVDgpKXiLBaayguyqz5UfFZFWR1T5kGCe5gKjyReCaFYeqWKrPNLRj1GHxEcMpkuc3qp3etcm3NB4YUHDwHki/KSOOUoVhHNZfGOijOjxwUGmh6EsV2OacbcBzwqwjCAAlzSHhFKhCF9MPnoIQhAGQsrATkcMkv5ONz/0RlRbS1YJNvCEIU1lpq34+i0g83EBSo7BKfXlY3y3rLU4hbU+9NfX6GmFjcT7sH9PqVCFfssULfWkc4+G5PNtdOzhHnz3rDU45bx7qbNtPg1eXeaRrYBccAEnwTzKOeThGfbuWw/IujcBDaItOcrn1PSCo/wDXBL2vP4N1PgcP3zb9mn5KqKzSPPpysaPDep8Gz8G7W+Rx8NwU+OHH1lIY0Di9Yp8Yup/ux7DZDhVtD9ufaMxWalj9WFn62/71JbRsaMANA8EoPibxeUiouVFRxmSeZkbBxc9wAWOdeVR+vLPteTZCjGmvUWBwUzPBYlbDBG6SV7WMaMlzjgBajdu0q20jXMoGGql+1wYP5rQrptJXXqTVVSkt5Rjc0exXU7eU9XoiM6qjtqb5ddvaGjkMdHA6rI4v1aW/dvWu1XaHc5MiGlpogeBILiPjj4LV2vzyCWGhwWyNvSXTJndWb6kqq2qvtUMOrpGj/LAZ/CAqieprqk5nqJZT/mPLvvU0wpBgJU1GMdkRy3uxXaREarYMzO3uiMMpPiSG/wCpcTtdYLdc6KsLS4U0zJdI4nS4HHwXdtsIHVfZ7WxtO9sLHexjmk/Bq8/L2Vi+aieU4muWsmvD7m92nbP5Rtg+quFXKbU99R3bKrL2xNkBw0jfu9UY4LYLRtDHdKS1dwKaiqaiCsoGxU4EccMz9LmOA4jURjz4c1zG0UAul0o6EyGP5TK2LWG6tOo4zjISa221dufiop5YgSQ1z2EB+MHIPPcQd3UK+VOLeDLGtNLL2/6OpbN2ysmtlpp75DUMmFdUUcff5D+5fTP1AZ341Diue3S2TWuo7qVpLHtD4pMejIwjIcPMEeXBDr5f6Oot9ZPVVveQjvKZ1SXOGCOLQ7cQQpcm2lVV21tBWU0E0MdKaaEgYdGcgh/PeMY3Y3Kmpbym8o7HC+MqxzFrMWbp2QW2kuEl3bURFwZ3JaWyOZg+nu9EjP8A0XYaOS/2fR81bS3CBrX6tEzu8jA5ANBAx55XnrZfbSi2bsnyf5C+qrXVjah2X923S0ejhw35BHAjG8rq0HaPQ1UkEdNJTTuqK1lNGGy6X6HNB1lh37nZb8fBUVKE09CcuIU7ibqPTPT6HO9utqr+NsLo66TMrakygvklADnDSNONO4DGMDG4KFbNqaWprKeCtimpYpJGsfKwCQMBOC7G7OOOEbSUFurKKuu9B8rjmp610NXHUP15c4n0mu44yDx6rTzMI8Oa4ahvGFS7ZOWOU9rYeklWlZqca+OVbPDxjw2fs+B9EtjdrNh7TaKWz2q7U8ENKwNxVAwuc7m5xcGguJ3nC2y6bQ22z2WovFTVR/N8DNZlY4ODhyAxxJOABzJXnCAw3GjhlkjY8SMDsEZAyMrW9tbFGdmLpU0dKXTU0ffFrHubhoI1O3EYw0k+zgVS44WEebpSVeunWbfM9fHV6lHttthWbb7QVF0q8ta70IYQciGMcGj7yeZJVJRUk9wq4KSlidNUzvEccbBkucTgALU4r3R5eWVdypWsiGiOZkdX3knPLx3RY32OK7D2F3yK3Xqqub6GkvE9OxrWy09QYRS6s5OmZg1OIBAw7hnqszpvqfUpekFraWj7Km1yrRY08tVn++Z6W7Ndg6fYPZ+Olwx9xnxJVzt+u/k0H7LeA9p5rclotN2sWB8bH1zLhbGSHDHVlK4Nf5ObqB961Ltf7XKC3WP5r2fuUNRc7gw6paWVrvk8XAnIO5x4DmN53EDN2kYnzelTuOK3ijnM5vf7+xL8I5723dojdqbt8y2+VrrPb3nU9vCeYZBdnm1u8DrvOSCMcifTtcnFuHZvsPUbd7RRUTQ9tBDiSrmH1I+gP2jwHtPIrM25M+v0aNvwmz5doQWr8fF+1/wb/wBgXZe2olG1dyiBiicW0Mbh6zhuMvkOA8cnkF6EfQNcTuUijo4LfSQUlLE2KmgYI4428GtAwAPYk3CvprVQ1NbVytipadhkke7g1oGStUVyo+RcT4hU4ndOs1vol4Lov71Obdre1cWwuzjpYS03WrzFSMIBw7G95B5N3e0gc141ngfM98sjnPkeS5z3HJcTxJK6Ft9thUbc7R1FzmBZAPo6aEn8lEOA8zxPiVqzo2u4hUSqZZ9M4FwSFhbJVF68tZfj3fXJW2TZmr2hu1JbKCPXV1cgjYN+B1J6ADJJ5AFexNmtiKfZCxUtqoxlsI9OTGDK8+s8+Z9wwOSp+wbs5jslq/rHWxD5fcY8U4PGKA78+btx8sdSF1+Ska7krqe2TxHpPxCFev8ApqPchv5v+NviaSaKQZOF5l7cNtHXm7iw0cmaG3vPfFvCSbgfY3ePMnwXontg2uZsRsy8Uzv9rV4MVMBxZu9KT9UH3keK8bGjzk4TnU6Gv0X4JKt/7s1otI/d/b4+BSFpC3/sl2IO120TZaqLVaqAiWfI3SH6sftxv8Aeq1yks09zrqejpYjLU1EjYo428XOJwAvZOxfZ7BsXs3S2yHD5h9JUSgflJTxPlyHgAlDVnR9ILl2FHki/XlovJdX+B4AAYG4JL3tjY57iA1oySeQVjJbngnAWnXyvkrLxW2GkjkcKK3yV9dUN3tg/woyeGp5DjjIOG53jhdKcYrmZ86jCUnhI51S7RVm1Hyi51DTHS1MxdRxOGHMgAAZnxOC7n6yfWAA0AAAAbgAnY4XScNw6lG45yTbaWENoTrqeQfVz5Jstc3iCPMIaaI5TMIQhIAQhCABCEIAEIQgAWq9o0xh2RrCOJfF8JGn8FtS0XtYmMWzMbeUlQGn/APbefvAVtFZqIouXijL2FL2c2Sjgs0FzEWqsn15kdv0gOLcN6cFuc0rYYpJXbmsaXHyCptjoe42YtjcYzFq95J/FStoX93Ybo7pTS/wlbJayOZBcsEUnY5Sllsr6rO6V7YseLdR/1hdLWh9ksLotmJS4bpKkvb4jQwfeCt3qnaKaZw4tYT8FkuH/AJJM6VmsUYo5lI1xcXEkknJWGSOYcgkEdFOfCoz4fBed5TqZJ1JfK6lI7qqlAHLVkLpOzO00d2gEcrg2paN46rkLmlqXTVk9FM2WF5a9p4hU1aKmvMtp1XF67HfhK3qliUdQtL2e2kF2gDXOAqGj0m9Vd/KHhcmTcHyyRujiSyi67wFYOCqltS5SI5ieaSmmPBJcE05oTzHBw3pZhDuCljIskIjCxuUl9MUw+BwUHFjyJwEbuqbcxzUnWRxSGSAU43PVQu8WRMQjIE8NzxQafPBRW1RCeZV+KkmmGoOpSmHUxCmtqgUovY9HImLLNSjp5ZfUie7yClMtNU/iwN/SK2pzjyCZdrPALtVeO1n3IpfM41PgtJd+TfyKOOyEka5ceACmRWWmb6wc79I/yUwxyHkju5PBYKnFbqe837tPobqfDbaG0F79fqKioaaPGmKMEc8b1LGjCh6JPtJJjfzcVinXlJ5lqa40oxWIrBP9Dw96yAw82qA2N2d7in2Rear7Rk+UliOP7QTndR44phjE+1ngpKQYEOawcBlNOaTwapojJ5LBYRySeRornQyEdAqK57SW62ZbJVCWUf3cXpH+QVnfrBLeYDGKuaNv2WnDT5rm122MuNtJdoMsY+s0KyjRpzfrshUnKPdQ9cduK+oy2jjZTsP1nek7+QWrVTqmukMlTO+V55vdlOGnkacEEHoVjuZAulCjCn3UY5TlLdkcUvinGwY5pfdPCSWvHNWEcD7IvFPNi8VCa54O9Pse5NSDBMbFlKMCZZIVIZIp5FgnVtPLU7I3CmhYXzSUs0bGji5xa4AfFeda221tteGVlJPTuPATRlmfevTVpdqpj4OP3BTHsbI0te0OaeIcMgr0dlcdnTWhxb20Veec4weVqKsmt9XDVU79E8Lg9jsA4I8CtobthHJYa+mmiIrJmGKIRsxGxhELcZJzubFj8Tnd1249n2zlyyX2yKF+MB1PmLHsbuPtC1K49jFO4F1uucsZA3MqGB2T+kMYHsK3q5pT72hzXZV6fd1Nco7/AGCqgp6CvFV8k7ingLXNAaxzHOc5+QSd5cRu34cUik2dsNZcKCGColllqKpsToI3B7CNMRkwRhzQNcmD6WdHFMXDsv2joCSyljqmAZ1U8gPwOD8FqtVRVdulEdVTT00uMhsrCx3ngq2PLLuSM8+eP+yBsM2xtVV09FVW2MmKrZkRzSta5rtTwACcZBbGXDwz7aKrtNfQaTU0k0TXt1Nc5h0ubu3g8CN43jqFIotorlb3yPhqiTJgO71okzgED1gcbnOG7kSFaUe3FdTsrGSAubPGyNojcB3WlmjcHBwwW7juyd28YUvXXmV/435GvR1lRFTzU0c8jaefBkjDjpfg5GRzwmEIVhUeoLHcHx2S1SjBbJTROLXDcfQHt5q6iv8AJ3MlOKSkfHM0sex7HODwRgg5PDHJatYDq2UsZ6UkQ/cCsKc4mZ5ryN3e1KNWUIpHsKFNShFnN7l2QXmuuzYtnqdlU2peRFTd61j2cTjLyAQOpOfvXUuzPYOXZjZy4QzVcUtxrZY5JoYnAtiMYeGtzxz9I/J4bx0ydj2QeWbUWgjnUsHvOFxztJ29uuzHaRtRbmxU81NFXyGNr4y0ta46gBg8MFOwup3U5Qmlpqbbu8quiqcnoddZJLTyamPfHI3dlpIIXLu2Fj201trhRUlTSsmMVSZIG51EamNMgw8ag2T1XD1Vp8nbFd9JENLTR+ZefxC6t2MTz9omwXaRR3WJtaSKVwibhuloMjvR6EaSQd5yOa3XC7KHaNdV83gy2daMKyb1X8HDRe6ZzpXshq6KV78sbS1JfBC3oI5Q5zvbIvRXYltvWWXZqY0MdvqaYzOMklVC+CpqXADABYXtwM4HAceeVyGXslkdc9EVzjjtxO+SWMmVg6aRucR1y3PQcF2K3NtFns1us9ubPopG6A+QeuSSXE7+JcSem9NwW6OxxHiMalBUqc20+mXj4HXqPtXjOG19huET8Al1G5lXGwHm5zDkeWMrknbh2wW6+Ph2dtNcG0bcSVLpA6IzO+qzDgCQOPicdFKDHOeGBpLycBoG/PRcs/pE0E1uu2z1HU1cjpTbxLLRue5wheZZMOwdwJbpGBv9DfxCqlq1Bvco4HWjRvI1XFPG2fH8lO1wcAQQQeYXROyHYE7bbRh9XGTZ6DEtSeAkP1Y/aRv8Ad4JC8/UFdS0sTIn0TgA7L56aokinc3Pq5JcwfsFd87D9vdqaCxzQUU9v+bYql7QKuPLi/DD6RY0F3ouxqzn0QMY4Ct9c9Eey4r6TzhaSjCHLOWiecpZ+DzjY9ggBoAAAA3ABM11bBbaOorKqVsVNTsMkkjuDWgZJXKYu2WroZIo7nZBPG5xD6i3SOdgeEbmg+8hc/7cu2Omr7db7JDDXW+mrWiomdWQGMytB9Fo4gjPpZ8vFSbwtDwfD7RXdzCjKSim9W+i6/waFt9thUbb7SVVzl1Ng/J08R/u4hwHmeJ8SVrGBjGNybgqoKoEwTRygcSxwdj3La9gtkJ9ttpaW1xamwE95USj+7iHrHz5DxIWNp5PtEXQs7bMWlTgvkjrH9H3s+aC/ayuhGTqioWuHDk+T72j9bwXfXQNdySKGip7bRU9HSxiKmp2NjjY3g1oGAFIWuEeVYPjfFeIT4hcyuJ9dl4Lov71Ne2judDs3bJK+teGsD2RRtwcySvcGsYMZ3lxA8OJ3Aqhn2ejsOx+0VZJGPna6xmetl5ufoDWt/Ra0AAcOJ5pddZxtptrbqyWXXZNmpHvbTkZbNXEANeevdtLscCHOyFcbeO07I3U/wCWB+8Fyb655q0KEfFZKqcFGnzJ6tM85Vc7qeB0jQC5uMA8OKYi2keBiSBp/QOP5rN0OKR3iQtNrYbuKl0lFU05hIH0MzeHtG9egpo5szfotoKR+5+uP9JuR8FNirqabGieMk8tWD7lyv51u1Nj5TaTIM730787v0d5S2bVUGosn7+mf9maMg/DKs5WQ0OrOiY7i0Jt1Kw8MhaHRXmKUgUlc0k79Mcm/wByt4r7Wxne9rx0c3+Si0uqHr0ZsJozycD5pt1PI36ufJV0W0h3CWnHiWu/BTYr9RycXOjP5zf5ZUeREuaQFpbxBHmsJ2pvNFTQGV07H9GsOXH2KqtlwluUlRM9oZHkBjG8Bx954KLhhZJKWSwQhCgSBc37YqoMs9FTY3ySulz+iNP/APYukLlHbPKP9lM5hkufa6PH8JV9ss1EZb14oS/vU2mws7ux2xnDTTRj90LUNvtr6eCmqLRS4lqJRomeD6MY5jxP3JjbDbhtFEbVaJPpGju5Khv1AN2lp6+PLlv4cy3uPUlb4U8vmZyKtbC5Ynofs4jMex1vBGHEyZ9j3D8FfXaQRW2pcfsEe/coOyMXdbNWv8+Fsn7Xpfil7TSCOzT5OC4tA8fSB/Bcm4l337TvW6xCC8kamJAVkhrlXtmTrZlxsm4dkiCiyRqU2YFBDXowBEpqqagnbNC4te1dK2f2kgu8IY86aho9JvVc5fATySIhNSytlicWPbwIWWvbqqvMtpVXB+R2cFp5pbSBwK1XZ6/NuTBDM7RUDqdzlseh7Vx5xlTlyyR0IyUllE+OXHFSWVACqRrCWHvCFMMF22oB4rJ0vVQ2dw4hSGVGeamp5FgkviHRRZIQeSksmzxTwLXck8JgVRp3ckgwvHJXXdtKx3LUuzDmKQxvHIpGHDkVemnaUh1K08FHsx8xSiVzeRTjahT5KTwUWSk8EuVoeUXpaeiSWu6J98w5BMkvfwahsaQy7ITZepPyaR/FKbb+qrab2JLBE1BAcOinfIWDij5MxvJR5ZDyiGHDonGPCeMIHRN92AVHDQ9B5j0+xyjsACeaVNMTJLDlODCjtKda5WJkcC9yHMa9uHNBB5FJ1AI7wIyBrN92Pp69jpIGBkvgOK5tcrVUW6UsmjIxzwu3d4oFfbKW5N01EeoLRSuXDR7FU6Slqjh7mpHcuf6rCfIZXaIdmbTT4LaKMnq4ZU1lHTQjEcETfJoVsryPREFbvqziEVmrqg4jo5nfqEKwg2PvEuMUpaPziAuxHSOACQSOipleT6IsVvHqczg2Cuj/AF3ws9uVYwdnku7va1oHRrVveVnUVW7ur4klRh4Gk1VhZYmRMZM6QS5J1DGCMKKqntd23qtka+0AUcVTSVEch3vLXhwLc794xgjktatnazYa0AVPf0UmBnvGam58C3PxAXseG06tS0hUeuc/Vnnry5owuJU28Y/BvaFCoLvQXVhdRVkFQAMnupA4jzA4KatLTWjEpKSymCRNDFUROimjZJE8Ycx7QQR4gpaEDNWuPZ3s5ctTnW5kEhGA+nJjx7B6PwWpXHsXYS51uujmj6sdTHn3ubj+FdWQrY16kdmZ52tGe8Tz3cuzTaO2h7xRiqjYMl9M8Pz5N3OPuWuOtdc2sZRmjqBWPOlsBid3jj0DcZXq+ip2VbiO+j3cWtcC73clcw00UAGhgz1PFYbn0ihQzFLmkKPA1U1UsI0Ww2usodkLQyuiME7ImMdE71m4BxnpuAUhjQ17XZOAcpvtZqtoaTZeN+zdLJUVxqWh/dxd45kel2XBvmGjgeKqtkzdhYKT5+3XTB70ENyN5xnTuzjC4MpVbqH6qbWrxhfg60YxpNUUnotzfdmKqJm0dpe6RrWtqoiS44AGsLhf9IdrG9sm1Hd40ufC7dwOYIzn4rrdDBLNVQlkZ0hwcXY3AZXn/theIu0a85dpz3JGTjP0LFs4MnG6cX/x+6K7rWmn5mqr1B/REP8As3tDb1gpf4aheVhM8dD5r0f/AEVdpKe0R7aRVMMrm1UNO0GPBwR3o35I+0uzxXS0k35fVGW3Waix5/Q7PLTQzkGWGN5H2mgoip4YM91FGzP2WgJiK60c3qztB6O9H71LBDgCCCDzC52RnS9loInWaimMTO+DXAP0jUBqPNaH2jf0fdme0e8vvVXVXGhuj4hG6SkkZokLRhpe1zTnAwNxG4Lftk//AKBSfr/xlXS4Eq9SjWlKm8PL+p04JOMfceP75/RB2gpgDZdoLdXYG8Vcb6Y+zGsH2kLlfZRtPNbL6bbHQ1dVFcBvjpInTPa5oJ1hjQSQGh2cDgM8l9FF8/f6Nn/41bMf/qf/AONKvQcMvqtWhWlU15Vnw8X9ii/qVKs6cZS6naHTxMidK6RjYmjJe44AHiVynbm/OvVBVXbZma4RstMoobnVQSaY5WS5MWNJyWao5QS7dlzccV7fu+z9p2gg7i7WuiuEH+HVwMlb7nAqqoezzZa22a5WajsVFBa7k5z6qmZHhkhPhyxgYAxjG7Cy/wDmYOOsNfkW20JUKqnnKPnb89CWSF1ZbbbVNiB0tNOIMnqXQljnHzJXZuw26XCko7pW2uuuNvMb4oqiWTRUxTOcJCA1rmjTgN4Fzjvyt/vP9EC01VzdNato6qhoHHPyaamE7m7+DX6m7uQyCepK6zZuyuy7ObEDZi2NcyJrjN8okwZJJv8AEcQBk4wPIAclfU4pb4jyP+Dp3danOjKFPd+74msUXadtBTAfKIrXcWABoaC+mmeepJ1MHwTVf2yVG1FtqLLspQSjamr0wRPEjJYaMuIa6V7m5IDAdW9vTI3rXbnaK2z1Bhrad8TskAkei7xB4Fbf2fWs2+vN1rwaeLuy2EPBDpCfrAYzjGd/j5rZVqqNJzhq+nn8Dg09JrK2Oi7OWSLZuw260wSPkjooWxd4/wBaQgb3HxJyfaqztCdp2Ouh/NYP32rYKasgq2kwSteBxxxHsWt9pBxsZcvHu/8A7jV5aipfqY8+/MvqbpvMG0edLt/uo/SC57c47NJdJO+q5aWv3Bz2OLfqjG/GOGF0G7/7q39MfcVpNyqalk72SWcVdKMaXghx4b/RweeV7ikcaoMQ0dxDdVBe2VDBylAf+9vKXJV3iJrm1drgqo/8l/4HJKq5Ds9NIe9hqKCbO7LXMPuGQFOp6Od2r5sv5k3epKRLj+XuVj8yHsIc09hldprbbNRv6mMtH7v8k/TUVK8M+bL9LH9mN0gd+6cKY6ovtPumoqarjxv7p2kn3/yVfPU2mTAuNnmpXHi7u8N97cE+5MRYaNoaUHTJSVY/OGl3wwE5BeawVEcNVap4tbg3vGHW0Z5k8gquCjtrx/s69y05J3MMuB+ycFW9JT3iCpZ31ZBUUp9Ylml4GOWNyTwNE2s+p7VebOD+xSH/ADD9wVFWH0mjwWw2Bum35+08n8PwVU+6WR3LRCEKksBcZ7Y5AbvTR53tgjdjzdJ/JdmXCu1qXvNpsA57uJrD7tX+pabRf5DDxB4o+80JSaaCXMdQYn/JxK1hk0nTq44zwzgHcrexbJz32lkqI544o2CUnX0jYHH+Jo9pPJbdtbSRw2Ogt9ro3Q0U1Y9rSX6g+SMyRh3UFwAJ6+GnfvlVSaicmNCTi5M6tZqZ1FZ7fTP9eCnjjd5hoH4Ks2x322JvMzD+ErYVrm1bdbKVvi4/cuFcP/HJnpqaw0jScY5I1YUx1OeiadTnouRg0jImxxTzKgJt1OeiQYCEZYE9szTzTg0uVWGvapEAlkeGsaXOPIBPm8QJrWOY4PYcOG8EclvWzO0ZqdNJWNJfwbIBnPmqiy7HVlaWvqfoYuh4ldFtNlorWwCKIF4+seKx3FWlJcu7NNGnNPOw78iyMjgkGicFbAhZyOi5/KjVkpDSOHJINO9vAK9Onom3NaeCTgh5Kcd4ziE6yfHFS5IQVDlgUdUMksqAn2zNKpnB7OBQ2qe3iCjtMbhyl5kFCq46zKlMqAeKmppiwSTvTbowVlr2u5pWPFPIic2IBLAa1KA3LB8lUWBqwgyYScJBBRkeBReTwSCSVnO5IJ8FBsaMEZSS1ZJKSVFkhTSAnA5R84KUHgc0sgSQ9KDlG70BZ75PIsEvOVjIUXvk42YJ5FgdyjBKGyNKcDmlSSARoJSDGVKBb1Q4NT5RZIRYUktKkuI6Jh7lFxJJjfBGoJt7k33ig9CRzvth2Gm2xo7bPTVkcE1EZGhkjSWv16frDhjR0Ocrg1z7Oto7ZqJt7qiMHAfTHvM+TR6XwXriqhjrITFJnSTnI4qolsB4wzA+Dxj4hep4RxmFvQVGo9s9Peef4jwlXFV1YrVnjgiWlmwQ+KZh55a5p/BbFbu0DaK24DLlJKwfVqPpM+07/iuxdoV8sOzVJMy+Q0tTWMiEsNHKGufJkloxnOBlpyeWF5dut4dcaqSSKnjo4XcIIHOLR7XEk/d4Bero1o3EebGV8UeeqWU6M8KWvwZ262dtEzcNuVtjfv3yUzy3A/RdnPvC3C2dpezlyLWmsNLI440VLdGPN29o968oBxBznf1VlSXR7HBsx1M4auYRK2py8i1Va9NaPm9p7Gp6mCribLTzRzRO4PjcHNPtCdXlSjr6mieJqOplheeD4Xlp94W22ztS2ht4DZJ4qyMDAFQzJH6wwT7cqmVnJd1kocSi9JxwdqqLU6SR72SDLiTgjGFmOpu1DjRJKWjcBnWPdyWiW7tmopMNr7dPCftQuEgz5HGB71uNu2ysN1OmlulO55OAx57tx8g7BK49fg8JatNfM6lHicZaKSfyLan2tnYcVFOx/iwlp/H8FZQ7Q2yfe/Mbj9tnH2jKgvijlHpsa4eIyq2soIWFpYC3PQrj1+FujFzhL4aHQhcxm8NG7QTQzNzBJG9v5hBHwXFu0nsUuW1e0tXfKC5U5NTozTTNLNGljW7nDOc6c8BxVl87Qx7RuszHH5Uyl+Vd4CAANWktO/IO8HyKsbVtqagkUlxZUBkjoy1x1Zc3iBneceCotlc2VTtqW7XVdH/0TqRpV48kjmUXYZtXI/S75BG37Tpjj4Bdc7Nezs7C0lY6es+U1tbp7zQMRsDc4A5k+kd58Nw52dPtc7cKimB6ujP4H+atafaG31GB33duPKQYx7eHxUr3it3c03Smkk/D+sjStKdOXMtzn2y/adaNrdoJrTb4qk6GOe2d7Q1sgB34GcjwyPYFvjHSQZMcr2dSDhVtj2A2csT5Z7JRw0rpidUkZLyQcZAcSSG7huBx4K7FpYT6cr3joV1f/I8O5c6r3PP4MP6W4ybVs9tvdbbQRRMfFNEM4bKzON/UYK22j7S4HYFXQyR8PSicHZ9hxj4rm7GNjaGtADRuACyvK1avNUlJbNnVhDEUmdno9r7LW7m10cbsZIm9DHtO73FeB+wao+Tdr2yj8tGaos9Lh6THN9+9ejKl7o6aZ7ThzWEg+OF5Q2CqJaTbbZ6aGR0cra6HS9pwR6YC9DwP1qFxnw+0jBerE6ft/B9NkLkdFt5eaTAfNHUNAwBMzh7Rg+9bbZtuPnBjnT0YjDdxMcmok+RG73rhUoyrS5YLLNsvUWWbehVVPtHbp5REahsUx36JSAcfcrKOaOYExyMeBzaQU505wbUljBFST2Frk/ajXVNFfqQ08749VMMhp3H03cl1hcj7XGYu1vfjjARnycf5rdwp/wDsL3ldfuFp2U1dTWm7yVEz5CO6DdR3D18/grvtLONjq7xdH/G1UvZFDpt9ym5Pla33DP8AqVr2oO07I1Ax60kY/ez+CtrPPEF7V9iMdKJ55vH+7s/T/ArSZ4KuWrndQXhmrPpQPAeGHp1HuW6Xj8jH+l+C55cX2Z9XK2uoJ6d+p30+ghrjniCOOePBespbHLmTJKi8xNc2qttNWR4/unY+Bzn3KtnksUrtNZbp6J55mMtHw/kpNNTseW/Nm0DwSN0crg/908PcpbpL7Tt0y01LWx4wdDtLj553e4KzYgRKakZJp+a7/IDjdHI4P/dOMe5Std/pcB8VLWMHHSdDj793wVfPPaZCBcbPNSOJ3vEZDR7W4z7kqmpaJ+n5svssJzuje/I/ZOEPzAKirt78/OVjlgcTve2PI/aGFIs0Fo+WNfbq2UOGcwF5DXbjyIyccU/jaCkHGlrW55jQ8j4BOW6c1FaflFoNLUNaSJcAg9Rqwh7B1JtX+UHktmsgxbYfHUfiVq9Ucy+QW2Wlum3U4/Nz8VVPYtjuTEIQqSYLh+2LYajbW9mZokiippHgHeA7uGtafY7B813BeftobjGy+7Ud8499M2SCLdnJFQ33eg0rVar1mYOINKMU/H7G2PudPszsxTNqgI5Yonw01KGjVO2SIB7j0+lDjq6bua06wXae43Cy0EmpzW3ATO1HI9J4GAOQGpx/WSrXarhtNWU1zuxlfQ6oo+8eMCRjZYoi0YxjAk4+B55WNgaR421o6aaMsljkdqY4YLXMy4j91aXCOG3q1qYXUm5RS0T0+h6FWr7T1AZVwR9Gavef+i2haPtVNquxaP7uNrT8T+K4d28Uz0NJesRhK1yzlp5KAx5PBTIaeom3RwyO8mlczmXU04FFrDyWDCwqyp9m7rU40UcgB5ncrODYK6y4LzHGPF2VF1oLdklTk+hq7qdqfttS62VbJ2DIB3jqFukHZ1J/fVg8mtVjDsBb4/yjppT4nCpndUsYepONCecljZ7tT3anD4HYcB6TTxBVmHubxUOhsNFbDmlgLHdcneprgehXKny59TY3RzjUW2fxTrZsqEVgSFqipjwWOoFBChNqRzT7KgdU1JMWBwtTboweITzZWlKw08wpCITqcFMPpR0Vp3Y8EnucpOI8lK6lxw3LAD2eKuDTg8k26lUOTwHkr2VBbxyn21zQlupPBNOpPBHrINDZms3ILVD+VeKPlPinzIeGSi1JLEwKgnglCVx5pZQ8DndpJaFkFKKMAMOATbk8QmnAKDQ0MOSUt5CaLlBkwWCcc0e1GlRwAkvPUrLZHI0rOlGAHGyuTzZSmGhOBTWRMkslTwkyFEanG5VibIsce5R3vTjmkppzCk8ghh70w5xypDm+CZc1VtE0xAcU1VV8NHGXzSBoHUrX7/tMy2ZiiGqUrQa26VNxeXTSE+HJaKNrKer0RVUrKOiOY/0grtDd9sKKWIOHd0LWEngR3jz+JXKqenlqpmQwsL5HnAAXQe1ujc24W6s4tkiMXkWnP+v4Ki2NDO8qyca8Nx1xvz+C+icOxC0go9EeVusyuJZKWss1db4my1FO5sZONYIcAehIJx7VBC6oQHNexzQ5jwWuaeDgeIK5xdqJtvuM9O0ksYctJ44IyPgVshPmM8o4N27LZ7RX3T5ivVK2WKs/3abUWujkx6uQRuI5b94G7eVYdo1s2e2Sq/kdDW1U1wDQ51M5rXNYDjGp4xp3b8YceHDOVy6KV8MjJY3uZIwhzXtOC0jgQeRSp55aqaSeeV8s0ji58kji5zieJJPEp8rUuZPQrlCEo4lHUkPulS92Q8NHQBOw3aZh+kxI33FVyFPJB0oNYwb5ZdrLnb42ut1xqIYwc92H5aD4tO74LrWwO1lx2mirWXF0T3UujTI1mlztWrOcbvqjgAvN9PUPp5A9h8xyK9F9m1mgpLc+6UNeKqiuDGENMeh8T25y1wyd4JI/6LncVUXbS010+qLrCnUhcRw/V1+huFXRU1fCYaunhqITvLJWB7T7CqufZagkirIoTNSx1jCyVkD9LDlmjVp4Z0+HIZ4BXaF5KM5R2Z6NxT3NMm2ZvVvpXx2u4xv0wQQQtly0RiIjJx6QLnNyCcDgPY6yqvFLWMpqmjEjH1cmZ2jEcdLp1NcXcNQO4jnj2rbkzPVwUz4GTStY+of3cYcfXdgnA9gKsdTn0lFP6iUeXZ4NUs+2lJVQUlT3rqJ81K6q1OkDWxta/Q4F2Rvz962y3bXzyA9xWQ1TGHSQSHYOAcEjfnBB39VFr7RbrprbWUlPO90ZjJewF2g8s8QFSTbDUjHNloqiaCeOpZVxmUmZoka3Sc6jqIc3cRq5DGOcJUbep4r5/wAjU6kfM6DT7XRnAqKdzd3rRnOT5H+atYL5QVHq1LGno/0fvXG2WC/WptLouE9ZCx0jZmQlgke1ztTC3vcgYyQRq4YxwwtjmiqmspHRUwcZHNEzXSBpiBG88w7B5ZWSrYRXcln++ZZGtndYOogggEHIKq6XZuy0NS2qpbRb4KlmS2WKmY14yMHBAzwJ960GK7/JLsbZFUyR1vc/KO7bqAczOM54HfuxxV3TbUVsLiyQsm04BDxgj3fiszt6tNYT392SzmjI3dVV0y2djhuBbj71Dp9rad+BPC+M9WnUPwU/5Zb7kGhtSzIO4Z0n3FWWNT9NXU6i0IVoc8MIVbrlU2qAz07gC5+lwcMgjCtKXa+vdUCWSR8cMYy5tM4xuO8c859mVAmog6mbFEQMHO/mmoaN8EFRqw5zm4Abv6rrriFGdKSb3ls/DKMvYSUl7Deo+09zNDYe/kkOAGytGPac5VBtptE/aGShfJTtifCxzTpdkOJI345fFa1QsJqmZacDJO7huU+ugfNo0NzjOd6K06VG+ppYisPOy8QhGUqLe50PsvvNBRWaopqmrihmdUukAkOkFulg4ndyKndqczJNk43Rua9klQzDmnIIw45XMqSJ0MOHDDickJ9cqtdKF26sdUmaI0s0+V6GjXk+hEPErT53XuCaQxspaqnLiWsJLXhudwzwW7bS11NVTRR0+HGPVrcBuJOOfPgubPFplqpjT3SehqS4l7dZa3VnfnO4+9exsq3b0VUxjP5ORXh2c3HJiplt7gfnKxy0xzvkYzLf2m4WaWGheGi2XyWnIOGxvflufBrsZU5jL3C3XBV0tdEeGtuk+wjd71EqqiJ2r5zsEjeskQD/AIjGPetZSTP9v0v/AHWtZn9BxH3KBU1FC/PznY5YCTvkYzI/aGEiCG0vJ+b7vNRu+wXlrc+TsZ96sQy+0zS6Oopa6M7xrbocR4Y3e9G39wBX01Pa3j/Zt6lpTncwyYbn9F2Mq7t0FzgmcKuqiqKfT6LgzS7OR03Y4qpqqqF2r50sMjDzkjaH/vDH3qZYI7X3s77bLIRgB8Ti7DfYR4IewLcnVP5Z3s+5bjQjFFTf8tv3LTZzmV/mt2gZ3UETPstA+CpqbItgOIQhVEwXnSC2u2s2uqaYP0yVffzMI5u0OkA8iV6JkkEUb5HeqwFx9i837PVklFd5q9kgifSUsx154O7osbjx1uaFstc4k0c2/a5qae2fwbntDtLFs9RClo4IyytgE9JEd7KaORsTgdPI6hKQOukqp7LmyV21wqZXukmZrme9xyXZa4Ek+bgtDJLjkkk8N66N2QAQ3etqnuDIY6V4e9xwG+kw7z7CtM4KFN4MVOq6taOdkzslZVwUFLLU1MjY4Imlz3uO4AKNsdRUG2dskvc9Hhs872xAneWNw0E+OQVxXbvbKfaq4NoKDvDb2PDY42DfO/OAcc/AL0X2dWGp2e2JtFurNPymJjnvDTkNL3ufjzGrB8l53jUOytY6+s38sM7vDKzuLmWF6qXxeV/USotnrdTfk6SIY8FMjijh3NY1vkFNfGVHew9F5CTb3PSLAprx1TzXqA4EdUkTObxUebA8FqHApYweSrGVXin21PipqaItE4NaeSV3TSoragJYn6FSTQsMddSscmX0LT0Su/KO/Q8BqRH0I6KO6mezgSrIzAptzgVBxQ02VuZWLIqHjmpT9/JNOjzyUMNbEjDap4Tjax3ime6IWNBQmwwiUK09U42ryoOk9FnBClzsXKixEwdxwl+g5VrXEJ1sqkpi5RTnpTHqO4+Kwx5WXm1L8Fg14TzXBQGuPVPMJVikRaJzXhOashRGuTzXKxMiDyeqYflOuKYe5Jghp5TLnYTj3Jh+VVImhQes94EwhQyMkd6s94o2Ss6inkMEpr0+wgqvD8J9kinGRFontwU61qhslT7JFbFkSSGpDo1lr07uPJWYyRyQ3Rqsu9S2ipXvO443K9c1oBJ4Bc52zunfSfJ43bufkpU6PPLBGVTlWTR7jM+tqnyuPE7vJQywhWDok26JdVQwsIxN51Na2j2fg2kt/wAkqHPj0uEjHs4tcAR7RvK5vJsXetma0VNPGK6l3td3I9Mt8WnfnyzwXaTEkOi8Fstr2rbrljqvBmerbwqvL3OSx3ehkj1/KYm9WvcGuHgQVo95rG19xmmjLjGcBuegC7xeNl7Xe2n5ZSMfJjAlb6Lx+sN/s4LnV67LKqn1SWuoFQzlFLhrx7eB+C7VtxKhN+v6r89vic+ta1EtNUc9WWNL3taOLjgLc9n+zqvuUofcA6jpQcEEfSO378Dl5n3FanW0ktvrZ6aXdLA8sPmDxXQp3FOpJwg8tGWVKcUpSW50Kjt1NRQNhjiYWjjraDq65zxWu7TWOKCP5bSMbGwHEsY4DPBw8M8uW7HhsFsr2XKjZMzc7g9v2Xc0m8vjZaqsyAFpjIAPU8PjhRTakTaTRzlbjsZ2g1+yUE9JD3T6WaQS6ZGkhrsYOMEHeMfsjxWnIVtSnGpFwmtGQpVHSmprod/tPa/QVYDaulex2B6UDg/zJacED3rcbdtVZrqWtprhCZHHAjedDiegDsE+xeU4uBUuOtni9WR2Oh3rkVeDUpdx4OrDiNOX+yOPZ+H+T1ytY2psVddSKilkj7+kaJaVpwMSteHb8g5B0gZBGMEb8nHDLVtzdrTpEFXMxjeDGuywfqnIW72ntlqGhrK6nhnAGNQzE7zJ3j3YXPfDLihLmhqaVUo1liM19PqXdwnvsF7Fwmpqh8tKKx8DDDqjbGYmujaXM5lzS0+kd/Dlmc3bWerqqLuGN7sVMcMgjcHCZr6YyjGRuIIA4/8ASXbe0mxV4aJJZKV5wB3rctJP5zcjHicK6jobNdXMq4Y6SdzZBIJoSCdTQQCXN44BI8iQqJy5dKtPGFgcqM4a5C2X6C42Olurm9xHPG14ZI4NwSPVBOAd+4HmpNrulPeLdBX0ziaeZuppcMHHiPYqqp2VhNtt1HSzOY23VLKinEvpgaScMPAkYJGeI3cVQ2vZK6WySjhlq5mUVNSOY40kmWveJS4ao3DeCx2ngT8FV2dKSbUsa/LX+CPNNNZRuFdaqS6upp5A7voCXQzwvLHsyN+HDkeY4FUlfsbqfVS2yukoqiqpxTyyuDpHHDsh4dqBD9535PLoqm3bT11qp7fSz00TY4qSj7yJ8Zika58ndPAHD0fROMc/EKxsm18AiucdwqS51BUTNkl0jEcYlcxgON+TjpvUuzrU1mLyl7/kLmhLcYqIdpLTJXmONtbSZp2U2/W6NgGmVzgMOc47nYyee/rYWWvqbhbquaeleyppZZIzCGFrpA31SGu4ahwGceKuZbtRQ0RrXztFOHaNWCTq1adOOOrVuxjOdymMcHta4Zw4ZGQQfceCom1KPrQw/HbYsjlPSRBo7pVU1GyrZLPTQ6O9LZcs0DGTqaeGOeVcUu1lUwN71sczOo9En2jd8FEkY2VjmPaHMcCCDwIK1E7EvobRa7farhNTikqe8klLsOliOdTTjcTgjH6IVH6alU7zwTdSS6ZOn0+1VHKAJmSQu57tQHtG/wCCtaevparAhnjeTv0h2/3cVxbai5320Vc0lFbG1FBFCx7dEbpHSO14e0kH0MNOeB4e5c+1dFSzXhs4e2C1tge+UDV3jZcYc0DfgZ3qqXDJNKUNc+Gvh+US/URzh6Ha5po6eJ0srwyNoyXHktQut+luLnU9NllOdxPAu8+gWo3XamOgtbKypdWSUbXtbp0Oy3UcAhrsEjPRWlnudFdqR09DIXxNe6N2pha5r2nBBBAIKhSspRXPJaDdWOcJ6mZKd0LAXPDtTzjDcYGG7uO/fk53cVEqKOnqhieCOUfntBVlWn0Ix4n8FDXrrNYoRwcmu81HkpX7MUTXF9M+ekk+1DIQk/I71SY7iviqWD6tQzB943lXiRJKyIZke1g6uOFr5myhpI12oqJH7rpYTIMb5IAJD/Me9Q4Y7HI4/I7hUUEp4t1lg9uf5rcGuDgC0gg8wmaiipqsYngjk/TaCmpC5SoZFe4Wh9NW0tbERkd43ST5EcfeptsmqZnTGqoG00oDRra4O7zj06fioz9l6MOL6V89JJ9qGQhTbdSVNI17KisdUgkaC5oBb/NJtYBJjcm+V/6RW9rR4G95Vxg8HSAfFbwq6nQsgCEIVRMrtoJvk9hukw4x0srh7GFeY6kg1MxHAvP3r0lthKIdmLoTwfCY/wBr0fxXmknJJ6roWa9Vs4/E368V5GFOhuVTSW+ejhkLIaogygcXAZwM9PDwCgrqPZXsjDeJW3WpaJG0ru7ihI/vPW1HyDhj/otNWpGnBzlsjDRpSrTUI7s2Hss7PJKN0dyr4i2vkH0cbx+QYeZ6OPwBxzK7wx4a1rRwAwqejjZSR6W+sd7ndVLbUL57xPiLu6uVstj3djZRtafKtyfrB5LBYHKM2cJ1soXOymbMGHQApp1MCpQeDzWSAUcqYZK51L0SO4IViWptwUHBDyQwwjqlgOHNOuCbcSlgMmdbhxR3nVNFxTZejI8Etrmn6yUG5cMHcq4yEIFSW80uddSynNwbaWcluGArPcgqujrfFSGVnipqUWVYY+adJMCWyqBTola5SwmLUiGHCQWAclNcE04JOIZIpASSE85oTTgoEkIckNOCgvJWAd6ysuJDSnmuCjMCeaFZFkWSWvTrXKO3KdblWpkWOHBTTgE5ncm3FNiQ05qZc1PuBKbLSoNEiM4YWMp4xpJjUOVksjWUZSzGklhSwAlLYUnBQNyEBKYVIYVDY5SGPVsWQZMY5PscobJE4ZgxhcTgBXJkGRL9cm0FG8k4cQuS1VQ6pnfK45Lir3au8GsqjE0+i071reV1Lenyxy+pjqzy8AhCFoKRDgmHqSUy8IwBFeo7ypbwo0jVBoZHJwtP2v2JG0MzaylljgrA3S4Pb6MvTJHAgZ34PLotwe1NgkFTo1p0J88HhkalONSPLI4VVW68bL1AdNDLTk7g8Ycx3hkZB8lDrLpV17WtqJi9rTkDAA+C9BOYyaN0cjWvjeNLmuGQR0IWqXjs4tdyLpKUuoZz/hjMf7P8iF3bfjEJaVlh+K/v5OdVsZL/AFvJxxTKK1V1xbI+kpJ52Rb3mNhdp9y6DZ+yosqS+61THwNO6OAnL/MkDHs94XSqKkp6CnZT0sLIYGDDWMGAFbccVpw0pes/kV0rKUtZ6HnAN07uiF3+77KWm+anVVI3vnf30fovzjGcjj7crQLz2W11OXSWuZtVFndFIQyQe3gfPd5KyhxOjU0l6r8/yKpZ1IbanP0J+qo6ihmMNVBLBKN5ZI0tPuKYXQTT1Rl2FMkfGcsc5p8DhT6S+VlFK2SKVzZG8HsJa4eRCrkKMoRlui2lcVaXck0dCtPaveKINZLP3zGjGmobr/eGHH2rdrV2u0NThtZSPjOB6UDg8eJIOCB71wdCw1eGW9Tpg2w4lL/5Ip/J/j5HqWl2jsV8j7llZTTCT0e5m3F3hpdxSarZC1VDpHspxTvlBa8w4Ae0uDi0tOWkEtBIxzPU58yR1s8fCQkdHb1f2rbq7WnS2CrmjY3gxrssH6hyFgnwipDWjM0xurapu8e1fdHb6zZo0djttJSvlnFtrI6prXHJcwSElo8muOB+aAokTrrDtS9wbX09vkMr+8nPfwygsy3cD9EGlpODgnOM7xjUbV2yTtw2tp4JxjiCYneZO8HyGFutu7SLHXYEkslK8kACZm4+0ZHvwsVSjcUsqcM7/P8AvgaFRUtabyvLUxZdsHz7MW6510Wuapl7txgjdob9NoycZxu37+Ku4rw114bQO0uZUU/ymnlZwc0EBwPiMtIPMO8N8qKajucIfDLBUw6g4OjcHt1NOQcjmCB7lEFnc+//ADrNPr7uAwQQtZgMBILiTk5JIHTACyN025ZWN/4RHEo4RaqPUUFLV6vlFNDLqYYz3jA7LTxG/keikIVKbWxM1qv2Joau2fIIqisghD2PA790oGg5a0B5OGjo3C2KNmhgB06jvcWjAJ5nCWhSlUlJYk8iUUtiLWnfGPDPxUVZkqxUVNRGGFppnCInPrZaHZ/fx7FhejtlijH2I5lR5mwO4LQrhY7jfKSG8te58E0U8xDmkMgbGSNORneQ3dw3rfVoEtZWWe4C1SlgpDHJSxufuDYpXEl2cgbiTx8V1bHOXy7/AG1/g5PEsOMVPb76Y+5GsTrxa4PnKGmqJLWDiQgEsI5n2dV0WKVk0TJGHLHgOaeoK0yK8Wu3FkUk000ltjqKaIRtDoqpj9WCTn0fWOeOQAtmsUb4rPRMkzrETcg8lK+WfXax9/79yHDXy5pp5X0f9+mepYIQsOOGk9AuedUiUA1V1MP8xv3rdlp1pbquNOPzs/BbioVNycNgQhCrJGrdozgzY+vJO/VER7JWn8F52XaO1e/Uooo7OyXVVucZZGN4MaGOxnxJIOPDyXIKKjfWTMY1rnanBoawZc9x4NA5krp2q5aeWcLiElOthdFgetlufWzNAaC3efSOG4AySTyaBvJ5Bd87N7jYqLZ2n+S1gJqHyPdLL6PeEOLNWODQdG5v2cZ3rj8NALrK+0UTgKSIgXGsY7LZMHIgjP2QRvPM7+Abnd4IY6aGOGJgZFG0Na0cAAsnEaCvKfZOTS8jdw5O1l2jWX9Ds0VQyZgfFI17Dwc05Cc70rjkU0lO8PikfG8fWY4gq4otqLlTyMD6jvYwd4kAPx4/FeWrejtWOtKaft0/J36fFIPvxwdMExCdbUFU1jvEF8gmlp97YJTC5w4FwAJx4elhWwYuFVpTozdOe6OlCcZxUo7MksqPFPsqPFQQ1LaEk2PBYiYO4oJzwUNuRzTjXO6qeRDjk05OZysFqGBHcmnKSWpstUGh5GCzKx3WU6W4WOCjgeRvuVkMITgcsgo5UGQbnqnmOcOabyEoPAUkIkskcE4H6uIUZsgTrXjqppiHCzKT3IKW1w6pwYKlgRVlh6JOCOSmvCjyLG44L8mGlPNKZYnmYTiJjrSU81NtCdaFciLHGjKC1KaEojCngiMlgSCxPnCSUYAYMaQWJ8pBUcDyMlgSCAnnBNOCi0NMacm3J1wTbgotDEtKea5R+BTrShAyS1xVNtJeBRUjmg+kQrCadsETnuO4Bcx2gujq6scA7LGlbLanzy8iitPliQnzGV7nuOXOOSjUowcl6l2DAP6kakxrRrQBI1LDiCmO8WdaAB4Ud7U49yac5ADD2JhzcKS5yZdgqDQxtpTrSmeBSg8BJASAU40qMJMJXe+KkmImNISgVD73xShL4p5AK+30d0gMNZTRzxnO57c48jyPiFol47K6abVJa6kwOOSIZvSZ5B3EDzyt871K7xaKNzVo9yRVOlCp3kcCu+zN0sbj8spHtiHCVvpMO/HEcPI4KqV6U15WrXfYKzXTL2Q/JJsetT4aPa3h7sLrUeLp6VVjzRiqWT3gziiFtt37PLtbi99O1tbCN+Ytz8fo/wAsrVJI3wyOjkY5kjDhzXDBB6ELq061OqsweTFOnKDxJCUIQrCIJbJXxHLHub5FIQgabi8osqS+1lFK2SOVzZBwewlrh7QtwtXavd6LS2Wo79gGNNQzX+8MOPtK56hUVLWlU70TZDiFeOjfN7df5O82vtdoanDaukfGd3pQODx5kHBHxW4W/amz3QgU1whc8nAY86HE+AdgleVlJjrqiLhISOjt65tXg1OWsHg1w4jTl/sjj2a/J/k9boXme07dXW0hrYKueNjc4Y12pg/UduW72rtjnbhtZBBOMcWkxO8zxB9gC5tXhVeHd1NcKlKp3Jr6P5m03TaSHZ+918ddS1TIKiVj46hseYz9EwHf4Fp4ZVjQbQ2u5aRTV0L3O3Bhdpcf1Tgq32d2zsl/pYo4q2BtS/LTSTSNEnlpzv3dMrFy7PtnboCX26OB+MB9N9GR44G4+0Lr0XGNOMZpppL6HHqwqxnLlaer+viIUO4WulukQjqog8D1TwLfIqBJ2dXO2AmxbQTMY0YZT1Y1MHXeN37qhy1O2FmOK6yNr4h6IkojlxPXAyf3Qr475hLX4FMp6ctWGnxQ9SbG22lnbKRLNpOQ2RwLfcAMrYVq9Lt9Z53Fkz5qWQHBbPGePsz8VsVNV09bGZKaeKZgONUTw4Z8wnVlUk81MhQVGKxSx7h5Jk/Jv8ilJuY4if5KovCyD/acPhq+4rblpFsvFtt10ZHW11PTyOYS0SvDc+0+1brHKyaNskb2vY4ZDmnII81ConnJKEk9ExS1TbjbKHZagLYy19ymBEMfHT+efAfH3qZtZtTTbLW11RKQ6oeCIIeb3fyHNcGhium21/xkz11S7LnHc1jep6NAV1CjzevLZGO7unD/AB0+8/l/JC7ya5VVRUVExdM8F75X7ySSM/eruOmmilFmoW93dJmEVMrt/wAhhPEf81w49AdO7Jxsu1dHQbJss1mtDG1V/wDTcwvG5j3aczuHUBp0jgOO/G96x2WKyUndNc6WeQ65p3+tK88SVplVUlpsZ6Nr2csz3JNtt1PaqOKkpmaYoxgZ4k8yfEqUhCpNgKqvFx+TsMEZ+lcN5H1R/NS6+tbRQF53vO5repWtQQy3GqDckvecud0HVNIDs3ZjB3OykL8Y76V7/Pfp/wBK3QFVWycNJHZqWlpo3sjhZgFx3nmSfEkkq7NKR6rh7V4q/wCH3Eq86iWU22eht7imqcYt4whsFLBSXRuYC5wwBvJQMrlTpzpvE1g2RkpapjoITgITAKUClkCQMJYUcOTgcpIB3QCkuiWWuTjSnjIiK6FNmEqx0grGgdEcgZK0wlJMTgrTugkmEKPIPmKstcFj0hyKtDAEg0/glyBzFdqIWRKQpjqfwTToQOSXK0PIltQnmzqK+LCay5iXM0GC1e1R3hSHZKZc0lQkTQw3cU8xwTZZvSgxQSwNklr0616igFLaSrUyLJjX+KXqyorXJwP3KaZHA6SklIL1gvTyAo8EgrGpGSgBJ3pDk4Qm3BRaGNlNOTjgmJpWRNLnuAA6qOBmHKNPXwUrS6SQNx4rXrxtfDSl0cPpP6haLX3aor5S6R5weWVopWsp6vRFU66jsbbf9q45o3Q05z4rTg8k5J3lRwUsFdOlTVNYRjnNzeWSA5LDlHBSw5XFY7qWMpGVnGUwM5RqRpRpQBgklNuT2ElzUARykEJ5zU25qi0AyQkFOkJshIBKMkIWCkBnWVkSYSEFADolShIVHBwnGlMCQHEpYKZaU60qSEOYyq652Sgu7NNbSxzYGA4jDh5OG8KxaUojKnFuLzF4Ymk1hnNLp2YNOXW2rIP+HUDd+0B+C0i5WG42gn5ZSSRt+3jLf2huXfi1NvYHAgjIPIro0eKVoaT9ZGWpZwl3dDzohdiu2wlpuOp0cXySY/Wg3N9reHuwtLunZ7dKIudTFlZEPsei/wDZP4Erq0eI0KmjeH5mKdrUh0yaihOTQS00ropo3xyt4se0gj2FNrcnkzghCEACEIQAK+tG2m0Fi0igu1TFG0YEbna2D9V2R8FQoQ0nuCbWx1u0dvFzpw1lzt1PVNAA1wuMTz4niD7AFvtn7Ydl7qQyWploJSQA2qZgH9ZuQB5kLzOhUyt4PyLVWkj2E+ns20lO2V0dDcYODZAGyj2Hf1XM+0XZK2bM0FLcrS2akqHTCLSyVxbgtcSd+SDuA3HHguI0ddVW6ds9HUzU07eEkLyxw9o3rZTther/AEbKG5VzqqCnIdH3jRqBxje7GTu65Vaoyg9JaDc4T1cdTcdk7ptVdZJ4rfMysNOzWYqkj0skDc44Oee9w4K5ue1l2tVLMy5WCennAw2XeYi7PXGMeRK1/YDbW17H1FX85tqMVmhrJImBzWBuc6t+eY4ArsVo2ysF/LWUF1pppH7hCXaJD+o7B+CjOXK9Y5Qcjl3Z4Z5wq6qauqJKieQvlkOXOKdobpXWx+ujq56d3WKQtz7l6Huew+z92y6e2QNkOTrhHduJPEktxk+eVpt07Gad4c62XGSN2CRHUNDgTyGoYwPYVfG6pvR6HPqWFaLzHU5pU1t12quUDZpZaytk0xRg4z4DoPPzJXTKiag7INmDI7u6m/VgwBnc9336G59vhnc7a7Nb+yyyVV6vEkU9efQZ3fU5wxmRkk4yTjh4Ak8K2i2hrtqLrNca94dNJua1vqxtHBrRyA/meJSb7V8se6vmXUKPYrnn3n8v5Nt2Uu9VPLX3WpcKiuqpcSTSDLiAAcDHAb+A3bh0C3CHaCJ2BLE5h6t3haJsrEY7XqP95I5w+A/BXaUksmlbG3w19NP6kzCeh3H4p6aVkETpHnDWjJWlJRkeWaC92jOdOd2fJRwMfq6mSuqNZB37mtHLwWxWyhFDCM/lnb3Hp4KDZbfpAqZBvPqA/ertJsDpuxlc2amaw4zjC21cp2RrzTVndk7ichbttXtPDs1ZH1rtLp3+hBGfrvP4Dif+oWKpB8+F1NkJerllLtZtQRtDZ9nqJxMstTE+qcDwZqB0e0bz4Y6rd+6XDOzWjrb5toy5S5lbTl89RK77Tg4D2knh0B6Lvi89xvlVWMF0X1Ojw9twcn1ZF7pBjAT5TbguJg3jJGFgP0pbgmnKLGPtlCdbIFXkkFZbNjihSDBaNeOqdaQVWNn8U+2fxU1IWCcBlGlRmzp0SgqeURwObkklYLkkuQAO3ppzUsuSCVFjQw9qYexS3YKac3Kg0SJzmJpzFKdgJtxCi0SyRSxZDUtzgsNIKhgYBqUGrIASw1SSFkSAshqcDUoNU0hZGtCxoT+lGhPAZGcITuhY0BGAyNpDwAMp7SAkSRh7SDzRgMmsXzaSG2tLW+lJ0Wg3LaOsryQXlrTyC3y87Lx1up49Y+K0K5WOeie7DCWhbbeNL3maq5+4o35cSSckpohSnsLTgjBTTmrbgzDQKUHIwjCQhYclByawspgPByWHJgOSg5SAkByzlMByWHJiHtyMJsOSwUwEuamnNUg7024IwBHc1NOapLgmnBRaAjEYSSE65qb4KOBiULJCwgBKyDhBCMIEOtcnWlRmp9pUkA+0p1pUdpTrSpIBwjKSWpbSskJ4ERyxILFILUghLAFbXWykuMfd1dPHMzlrbnHkeS0+6dm1JPl9vnfTv/w3+mz38R8Vv5akFqupXFWj3JYK50oT7yOI3PZG72rU6WldJEP72H02+fUDzAVGvROlVFz2Ztd2DjU0kfeHf3rBpfnzHH25XUo8X6VY/Axzsv8AgzhqF0G5dmUjcvt1Y1wzujnGCB+kOPuC0642K42kn5ZSSxN4a8Zb+0Ny6dK6o1u5IyTozh3kV6EIWgrBCEIAFZ2gb5j5fiqxWloHoynxCUthx3E3c74R5/gq1WF2P0zB+b+Kr0R2B7l/aNt9obGGtobtUsjaMCN7u8YB4NdkD3LfbR283GDDLpbaepaMDvIHGJ3iSDkE+WFyNCjKlCW6GpyWzNm232zq9s7saqbVHSRejT0+ciNvXzPM/wAgtZQtt2I2XN6q/ldQz+wwO3gjdI77Pl193NRqVIUKbk9kOMZVJYW7LrYfZ58VL8uqy/TMPooSSBj7RHU8vBbLLaYXZLC5h6cQrh0WE06NeYqXtaVRzUsHVjQgo8rRQSWqZvqFrx4HBS7bbX1M+ZWEQt3nP1vBXDmYBPRayyV8btTHua7q04XUsLmpXUufoZbilGGOU3UAAYG4BC1iG9VUW5zmyD84KfDf4nbpYnMPVu8Ldgzl9S1IpJ2TF2lrDkk8gqTaC9Vm2N4gihY97QRDTQjxPHzJ/Doot2ujJ42wwOyx29xxj2Ky2Q12uobcg0d8ARFqHAHifw9/VUXFRUYOp16FtKLm+Todv2R2bi2WssNEzS6c+nPIPrvPH2DgPAK8WlWfbY1MjIZ2Ycea3ON4kY144ELw1ftHNyqbs9FT5eVKGyM5SSsrBCoLRDgmnNT6SW5UWgIrmppzVLc1NOaoNDyRt7Utsh6pTmppzVHYZIbKeqdbMVB1EJbXpqQYLBs6cEgKr2vTrXKakLBKLlguTbXJwAFPcQnKErSsaSgZMc5MuenXqM9VtkkIe9JbIkP80xrIKqcieCwbInmvVc2YBOtnU1Ii0WTXpwEFVzZk42bxVikRwTxjqg4UUTJXfKeULA8SkkpHego1hGQMkpJKCc80klACSodVQw1LSHMGSpZSCUs4A0G+bKnU58Ld/HctNqqGalcRI0hdteA4bwFS3OxwVwOWjK1Urpx0kUzop6o5CWrGFst32bkpHExNJC1yRj4jh7SD4rdCcZrKMsouO4nCNyTqWNSmQFZWNSQXLBclkeB0OTgcoodhLD00xEoOSgVHD0sOUkBIBWHJAclcVIBDk25OlNkJMBpyacE84JtwUWA1hZ0oIQCkBjSjSlITATpSwsICBZHmpxqZaU4HKSAfaU4Co4clhyaEOEJJCyDlYKYCCEghOFIKQDZCwllIKQCSEEAjB3gpSSgDXrlsTZrjk/Jvk8h+vT+h8OHwWnXLs2r6fLqKaOqb9l3oP+O74hdSQtdK+r0tpZXnqUzt6c90cBrbdV26Tu6umlhdy1tIz5Hn7FFXoWWKOeN0crGvjcMFrxkH2LW7lsFZ7gXOjidSSnfmA4b+yd3uwunR4vB6VI49hknZNd1nHlb2kfQPPV34K8uPZtdKXLqSSKrZ0B0P9x3fFa9/a7O8wVVLJG4+lpkaWnz38l0YV6dZf45ZMzpyg/WQ3dTmpb4NH3lQU7UTmolLyAOWE0rlsVsEIT9HRz19VFTU0bpJ5XaWsbzKG0llgT9nbDPtDcWUsPoxj0pZOTG9fPoF3Sht8FupIaWmYGQRN0tb/wC+fNQ9mNm4dnLa2nYA6d/pTS/bd/Icv+pV1pXmr66deeI91f3J1rej2ccvdkV0abcxTtKQ6PKwYNBWTRF0bw3GoggZ6rWJrfUwetE4jq3et0dEmnReC029zK3zyrOSqpSVTc0dC26eiimB1xtd4kb/AHqumssZyY3OYenELpU+J05d9Y+ZllayW2pWUFIaucNP5Nu9x8Oi2xhDWgAAAbgAq2kpxSRBg3niT1KnQAyvDBxK5t5c9tPTZbGmjS5F5l9YaR9VVsLeDSuuULTFTsaeIC1DZa2CnibI5uCVtzZFwLitzywjq0YcsSWsEJpsiWCCqC0yk4SsrGUAJIykOYnEJYAjuYmnMUsgJBYotDIbmJssIU0sTZYoOI8jDXYTrXJLmLIbhThTlIthSlPbYeDwOaV34HAZTCFoVJI0RtorfUe+Uv6NSTPIefwTaFPlXgWKlBdC4cCmXMUwgFNuZngsbic9MgujTDo1PcxMuYq3EaZCMfgk6SOClliSWKHKPJH1OCUJiOKWY0gsCMNAONn8U4J1DcMLAO/inzMME7vkoTKKzenmBTTYh4SFOAkppoynmhWIizJbuTTshSQEh7U8CIjiU25ykPYo72KDRJEeaNkoIc0FazetnY6hrnMbv5YWzvaQmX5SjUlB5QOKlozktdaaikcctJaOarS7HFddq6KOqYWuaMlaldNlNznxjf4LfRvVLSZlqW7WsTTdSwXKRU2+emcQ5hx1wo2lbk09UZWmtw1LIcjCyGpiHGuTjXJoNSwFJAPNcnGuTASwVJAOngkOSgVgpiGymynCkOSYDRSEspDlEAWcpGVnKQCsrKTlGUwFg4SwU1lKBTEPApQKaBSwUwHQ5KzlNBOBNABSSnNOVgtTAbISSE4WrBCQDeFjCWQsEJAIwsJeFhACVjgUohYRgDIcsTQQ1URinijlidxZI0OB9hSeBSg5NPAGs3Hs6s9cHOpxJRykHBjOW58Wn7gQtRuXZpdqQl1I6Ksj5aTof7Qd3uJXWGuTrXLbS4hXp9c+0onbU5dMHnWqoqmhl7qqp5YJMZ0ysLTjyK692f7I/M1KK+sjIuE7dzXDfCw8scnHn7uudtkiinaGyxskaCHAPaDgjgfNPtKuuOIyrQ5EseJClaqnLmbyLQhZAXPNQaVjSlLGUCEmPKadGn8rB3pYAiOjTLo1Oc1NOak0Mr3RK52etb6mpa/G4HooJaAQV0XZWCB9OC0DVjKy3MnCGhdRipS1Lmlj7mJreilNKw6PHBYG5cY6A80pxrimWpwKSEPA5WUgJwKSEYyk5TunKwWIwA2hKLFgtKAyIITb/RGU7pKjPkEhOkggEjd1BwU4R5mW0Yc8sCScoQhaTpJY0QIQhAAhCEAXhKSXLBcmyVjOUKLkgkLBKSSosZgptyU4pslJjMFNOThKacVBgNuTZO9OO4JpygxjzHKQwqGwqQx3BTixMlsKeYorSpDCrkRY+0JTm5SGlPcQrERIz2ph7VKeEw8KLQ0RHhRpApbwo8gVMkSRDduKNzhg7wlPCbBVWzJEWrtUFUw+gMrULlsk9hLowQt9aVl+nQS7gtFKvKD0Kp04y3OOT0j6d5a9pCbDVuW0U1Hva0N1rT8jJxwXZoz545aMFSHK8IAEoBYBCWCrisAEoBYCUmBkIIQFlMBtwTbk+4JtwSAjlNlPuamnBJgNFYysuCRgqIC9SzlIWQgQ5lZCQOCUOCYDrU6EwE60qSAdCcaE00pxpTQDoCVpyktKcCYCC1JLE/jKwWp4AjFiSWKSWpBakBHLUkhSC1ILUYAYwkp8sSC1IBorCcLUktSAwHJxrk0QsB2EAS2vTjXKI16ca9PIEsPSw7KitenGvUsiH0ZSA7KzlAGcoyk5RlAGUlwRlCAGnBbbsdWaH92TwK1YjKt9nYJjWB8fq81TXipQeS2k8SR09wyMppzU7EHdy3VxwsOauG0dFDGstTjZAm3NTRy07lDOBk5rwnWuCrmyp5sqkpCwT2lODeoTZU42bCmpCwSdKwWJsTpYnCeULUO7VDbnCSkbKOErnyjyc4uH3rYO+aASeAXPOzq6/ONjfE45kppnN45Olx1A/Ej2LTShmEpLpj7mm1lieGbchCEG8EIQgAQhCALlzU04EKU5qbc1Y2jlZIxSCU85uE04BRaGhslIJWXJBUBiXFIJThCSWpAMnKQQni1JIUWh5G2jBT7E3jenWpxQMeYU+wphqearkQZJaU80qM1PNKsRFinhR3hSTvCac0ptAiG8KO8Ka+MlMuiVbQ0yve1R3NIKs3Q+CZdCqZQJpkMHCJB3jC3PFPmHwSTElhoDT7tsz8oe6RucnotSrbZPROIc0kBdbMZ4KHVWyKpB1NGVso3coaS2KKlBS1RyMOwlhy2+77MYy6IYxvWpT0k1M7DmHHkulSrxqLQxzpyhuZDkoOUYOwlh6vyVkkOSspgOSwVIQ7xSS1AKXxTAYLUgx5UgrBASwBEMaQY1MLUksSwBC0LOhSSxJ0pYAZ0FZDSntKNKMANAEJQSyMJJKYC2lONKj6sJbXoyBKa5OAqM16ca5SAkApSaDksFMQojKSlLBCAEELBCWkoAQWpBanCknikA04Jsp5wTTgkxjRTbk6QmnBJgI1kJxsiZckasJZAmtkTrZFAbInWyJpgTmyJwPUFsidbInkCXkLOVHbIlh+UxYHcrGUjUs6kBgVlTaC5y292qNQMoyhpNYY08ao3Wj23ILRO3cr6n2joqkD0wCVy1J3g5BIKyztIS20Lo3EludibNFM3LHg5SXsXKqe7VlJ6kpI6FbLY9pKipmEcrcrFVs5RWUaYV4y0NqdGUnLmqY1veMDscUl0SwuBfkjCVw5JQnKWYkgxpaoYsVHilio8VHMaSY0ZaDQmd+HAg8CMLjuyt0bsftZU22qOKeeTuC87sEE6HeRz+9nkuq6XDmuQ9q1pkgucFxbGe4qGhj3gbu8HI+bQMeRXT4ZNTnKjPaS+aISk4YnHodqQtJ7ONqvn61fJKmXVcaMBrtR9KRnJ3j0Ps6rdlKpTdOThLodSnNVIqUeoIQhVkwQhCANgcmnlLc5NOdlZWckbeUy4px5TLyq2SQ04pvUlOKZyq2McyjKb1I1IyA4kkLGpGUAYLUtqTlZDsFNAPtTzVHa5ONcrEyLJLSnWuUVrk4HKaYiUHIymWuSsqWSIogFIdGFnKMoAadEmnRKVqWCQUsDyQXRJBiU8tBSTGAo8oZIBiSDCpxaAm3BJxHkgvp2uGCNyq62xU9Q0+iMq9cE04KOsdg33Oa3LZR7HOdHuWu1NDNSuLXtO7muyvYHDBGVW1dmgqsktGStdK8lHSRRO3T2OTtKcBW13XZUsy6IeK1maklp3EPYfcujTqxmsoyTpuO4kFLBTQSwVcQFoWAVkpgJQs4WMIASjCUjCQDZ3JJTpCQQgBslIJThakEJMBBKwHYQQkFIB9r0616hh2CnGvTTAmtenWvUJrk816eQJbXJXEKO1yda5SyIUkpSSgBJ4rBWTxWCkAkptwThSSgYw4JtwUhzU25qTQEZzU05qlFqbc1RaAjEYWQU45qQW4SAUHFOB6ZBSgUASGyJxsijApYKlkCUHpWtRgUoOTyA/rSg5MByUHIyA8HLIKZDksHKYD8UZleGjiVvWzdh7sNlcN5VJs/ZnVEjZCNy6VRwCCIN3LDc1v2o00af7mONYGtA6LBYE4UkrnmsZMYSDEnyklRwBGMaSY1JKQVHA8kcsVbe7PDe7ZUUM4wyZuA7GS08iPIq3KQQEk3FqUd0Pc81arlsffXtY/ua6kfpJb6rh+LSPgV3PZLa2l2qodbMR1kYHfQZ3tPUdQVU7fbEN2jp/llGA25wNw0ZwJm/ZPQ9D7D1HGrdca2wXJlTTudDVQOILXDHm1w+8L0kHC/pcy0mv78CqlVlbyw+6z06ha3sptlQbU04EbhFXMbmSmcd48R1H3c8LZFzJwlB8slhnYhNTXNF6AhCFAkXLk27ghCxs5Iy5NOQhRZJDT+BTB4oQq2MEIQkAIQhAAshCE0AtqdCEKaExxqcahCmiI4EtCFJCYIQhSECyEIQAoLDkIQA05NOQhRY0NOTTkIUGNDTkgIQoEjEoBYcgFatdI2Yd6LfchC1W+5VU2NLrABM7AwmBwQhdiOxznuLHFKQhTECEIQAJJ4oQgAWChCAGykHmhCiAgptyEJANlKahCQDrU61CFJAOtTzUIUgHGoKEJiEnisFCEgEngsIQgZgptyEIYDZSChCiwG3JtyEJAIKyOSEJALCWOCEJgKWQhCAFBZCEJgKTsXrhCEwOobMACBu4cFswQhcar3mdGGwrksHghCrJCTwSChCixoQeaQUIURiDzSTwQhIaEFcP7V4o49qGljGtMlMxzi0Y1HLhk9TgD3IQunwf/AHv2FNfumnUM8tNWQSwyPjla8Fr2OII8iF6kQhb+J96Jq4d3ZAhCFyzon//Z", aF = [
+var dF = "data:image/jpeg;base64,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", fF = [
 	{
 		id: "world",
 		name: "Garden",
@@ -28224,7 +28382,7 @@ var iF = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEU
 		feeds: [],
 		key: "C"
 	}
-], oF = (e) => aF.find((t) => t.id === e), sF = [
+], pF = (e) => fF.find((t) => t.id === e), mF = [
 	{
 		id: "build",
 		group: "production",
@@ -28328,7 +28486,7 @@ var iF = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEU
 		lead: "sage",
 		prompts: ["Everyone, what should we build today?"]
 	}
-], cF = [
+], hF = [
 	{
 		id: "sage",
 		name: "Sage",
@@ -28401,7 +28559,7 @@ var iF = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEU
 		},
 		persona: "a calm care coordinator who keeps the caregiver informed, writes care notes and handles approvals"
 	}
-], lF = (e) => cF.find((t) => t.id === e), uF = [
+], gF = (e) => hF.find((t) => t.id === e), _F = [
 	{
 		id: "cocoa",
 		name: "Hot Cocoa",
@@ -28517,7 +28675,7 @@ var iF = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEU
 		price: 0,
 		words: ["water", "cucumber"]
 	}
-], dF = (e) => uF.find((t) => t.id === e), fF = [
+], vF = (e) => _F.find((t) => t.id === e), yF = [
 	{
 		id: "socks",
 		name: "Fuzzy socks",
@@ -28824,7 +28982,7 @@ var iF = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEU
 		garden: !0,
 		blurb: "A tripod walker that picks fruit into baskets"
 	}
-], pF = (e) => fF.find((t) => t.id === e), mF = [
+], bF = (e) => yF.find((t) => t.id === e), xF = [
 	{
 		id: "tree",
 		name: "Tree",
@@ -28970,7 +29128,7 @@ var iF = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEU
 				label: "Read about WattAir",
 				url: "https://www.hypepotamus.com/atlanta-startup-wattair-clean-water-smarter-cooling/"
 			},
-			picture: iF
+			picture: dF
 		}
 	},
 	{
@@ -29010,12 +29168,12 @@ var iF = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEU
 		words: ["snowman", "snow man"],
 		seasons: ["winter"]
 	}
-], hF = (e) => mF.find((t) => t.id === e), gF = [
+], SF = (e) => xF.find((t) => t.id === e), CF = [
 	"spring",
 	"summer",
 	"fall",
 	"winter"
-], _F = {
+], wF = {
 	spring: {
 		id: "spring",
 		name: "Spring",
@@ -29276,18 +29434,18 @@ var iF = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEU
 		}
 	}
 };
-function vF(e = /* @__PURE__ */ new Date()) {
+function TF(e = /* @__PURE__ */ new Date()) {
 	let t = e.getHours();
 	return t < 5 ? "Good evening" : t < 12 ? "Good morning" : t < 17 ? "Good afternoon" : "Good evening";
 }
-function yF(e = /* @__PURE__ */ new Date()) {
+function EF(e = /* @__PURE__ */ new Date()) {
 	let t = e.getMonth();
 	return t < 2 || t === 11 ? "winter" : t < 5 ? "spring" : t < 8 ? "summer" : "fall";
 }
 // src/store.ts
-var bF = "worldseasons.v1", xF = {
+var DF = "worldseasons.v1", OF = {
 	v: 1,
-	season: yF(),
+	season: EF(),
 	active: [
 		"world",
 		"cafe",
@@ -29334,7 +29492,7 @@ var bF = "worldseasons.v1", xF = {
 		agentsHidden: !1,
 		persona: "store"
 	}
-}, SF = {
+}, kF = {
 	toasts: [],
 	links: [],
 	speaking: null,
@@ -29354,17 +29512,17 @@ var bF = "worldseasons.v1", xF = {
 		index: 0,
 		cart: {}
 	}
-}, CF = 0, wF = (e = "id") => `${e}-${Date.now().toString(36)}-${(CF++).toString(36)}`;
-function TF(e) {
+}, AF = 0, jF = (e = "id") => `${e}-${Date.now().toString(36)}-${(AF++).toString(36)}`;
+function MF(e) {
 	try {
 		let t = globalThis.localStorage?.getItem(e);
-		if (!t) return xF;
+		if (!t) return OF;
 		let n = JSON.parse(t);
 		return n.v === 1 ? {
-			...xF,
+			...OF,
 			...n,
 			care: {
-				...xF.care,
+				...OF.care,
 				...n.care,
 				...n.care?.name === "Maria" && n.care.relation === "daughter" ? {
 					name: "James",
@@ -29372,35 +29530,35 @@ function TF(e) {
 				} : null
 			},
 			cups: {
-				...xF.cups,
+				...OF.cups,
 				...n.cups
 			},
 			settings: {
-				...xF.settings,
+				...OF.settings,
 				...n.settings,
 				ideasHidden: !0
 			}
-		} : xF;
+		} : OF;
 	} catch {
-		return xF;
+		return OF;
 	}
 }
-var EF = {
+var NF = {
 	agentsHidden: !0,
 	helloHidden: !0,
 	ideasHidden: !0,
 	micSmall: !0
 };
-function DF(e = bF) {
-	let t = TF(e);
+function PF(e = DF) {
+	let t = MF(e);
 	t = {
 		...t,
 		settings: {
 			...t.settings,
-			...EF
+			...NF
 		}
 	};
-	let n = SF, r = /* @__PURE__ */ new Set(), i, a = () => r.forEach((e) => e()), o = () => {
+	let n = kF, r = /* @__PURE__ */ new Set(), i, a = () => r.forEach((e) => e()), o = () => {
 		clearTimeout(i), i = setTimeout(() => {
 			try {
 				let n = {
@@ -29436,7 +29594,7 @@ function DF(e = bF) {
 		},
 		toast(e, t, n = "info") {
 			let r = {
-				id: wF("t"),
+				id: jF("t"),
 				icon: e,
 				text: t,
 				tone: n,
@@ -29446,7 +29604,7 @@ function DF(e = bF) {
 		},
 		link(e, t, n) {
 			let r = {
-				id: wF("l"),
+				id: jF("l"),
 				from: e,
 				to: t,
 				label: n,
@@ -29456,7 +29614,7 @@ function DF(e = bF) {
 		},
 		reset() {
 			t = {
-				...xF,
+				...OF,
 				season: t.season
 			}, o(), a();
 		}
@@ -29464,10 +29622,10 @@ function DF(e = bF) {
 	return s;
 }
 // src/tools.ts
-var OF = {
-	x: nN.x,
-	z: nN.z
-}, kF = [
+var FF = {
+	x: rN.x,
+	z: rN.z
+}, IF = [
 	"tortoise",
 	"heron",
 	"beetle",
@@ -29477,10 +29635,10 @@ var OF = {
 	"rabbit",
 	"hedgehog",
 	"owl"
-], AF = [
+], LF = [
 	{
-		x: OF.x,
-		z: OF.z,
+		x: FF.x,
+		z: FF.z,
 		r: 3
 	},
 	{
@@ -29573,32 +29731,32 @@ var OF = {
 		z: 12.8,
 		r: 2.8
 	}
-], jF = (e) => typeof e == "string" ? e.trim() : "", MF = (e, t) => typeof e == "number" && Number.isFinite(e) ? e : typeof e == "string" && e.trim() && Number.isFinite(+e) ? +e : t, NF = (e) => lF(e)?.name ?? (e === "me" ? "You" : e === "caregiver" ? "Your caregiver" : e), PF = (e) => e === 0 ? "free" : `$${e.toFixed(2)}`;
-function FF(e, t) {
+], RF = (e) => typeof e == "string" ? e.trim() : "", zF = (e, t) => typeof e == "number" && Number.isFinite(e) ? e : typeof e == "string" && e.trim() && Number.isFinite(+e) ? +e : t, BF = (e) => gF(e)?.name ?? (e === "me" ? "You" : e === "caregiver" ? "Your caregiver" : e), VF = (e) => e === 0 ? "free" : `$${e.toFixed(2)}`;
+function HF(e, t) {
 	let n = e.toLowerCase();
-	return uF.map((e) => ({
+	return _F.map((e) => ({
 		d: e,
 		score: Math.max(0, ...e.words.map((e) => n.includes(e) ? e.length : 0), n.includes(e.id) ? 99 : 0)
-	})).filter((e) => e.score > 0).sort((e, t) => t.score - e.score)[0]?.d ?? uF.find((e) => e.seasons?.[0] === t) ?? uF[0];
+	})).filter((e) => e.score > 0).sort((e, t) => t.score - e.score)[0]?.d ?? _F.find((e) => e.seasons?.[0] === t) ?? _F[0];
 }
-function IF(e) {
+function UF(e) {
 	let t = e.toLowerCase();
-	return pF(t) ?? fF.find((e) => e.words.some((e) => t.includes(e)) || t.includes(e.name.toLowerCase()));
+	return bF(t) ?? yF.find((e) => e.words.some((e) => t.includes(e)) || t.includes(e.name.toLowerCase()));
 }
-function LF(e) {
+function WF(e) {
 	let t = e.toLowerCase();
-	if (hF(t)) return t;
-	let n = mF.flatMap((e) => e.words.filter((e) => t.includes(e)).map((t) => ({
+	if (SF(t)) return t;
+	let n = xF.flatMap((e) => e.words.filter((e) => t.includes(e)).map((t) => ({
 		k: e,
 		len: t.length
 	})));
 	return n.sort((e, t) => t.len - e.len), n[0]?.k.id;
 }
-function RF(e, t) {
+function GF(e, t) {
 	let n = (t, n, r) => {
 		e.get().active.includes(t) || (e.update((e) => ({ active: [...e.active, t] })), r && e.link(n === "me" ? "you" : n, t, r));
 	}, r = (t, n, r = !0) => e.update((e) => ({ notes: [...e.notes, {
-		id: wF("n"),
+		id: jF("n"),
 		text: t,
 		at: Date.now(),
 		by: n,
@@ -29607,7 +29765,7 @@ function RF(e, t) {
 	}] })), i = (t, n, r, i) => e.update((e) => ({ care: {
 		...e.care,
 		thread: [...e.care.thread, {
-			id: wF("c"),
+			id: jF("c"),
 			from: n,
 			text: t,
 			at: Date.now(),
@@ -29631,7 +29789,7 @@ function RF(e, t) {
 		let n = e.get().world, r = t === "waterair" ? 5.2 : t === "pond" || t === "cabin" || t === "fountain" || t === "trampoline" ? 3.4 : 2.2;
 		for (let e = 0; e < 80; e++) {
 			let e = Math.random() * Math.PI * 2, t = 4 + Math.random() * 13, i = Math.cos(e) * t, a = Math.sin(e) * t;
-			if (!AF.some((e) => Math.hypot(e.x - i, e.z - a) < e.r + r * .4) && !n.some((e) => Math.hypot(e.x - i, e.z - a) < r)) return {
+			if (!LF.some((e) => Math.hypot(e.x - i, e.z - a) < e.r + r * .4) && !n.some((e) => Math.hypot(e.x - i, e.z - a) < r)) return {
 				x: i,
 				z: a
 			};
@@ -29643,7 +29801,7 @@ function RF(e, t) {
 		};
 	}, s = (t, n, r, i, a) => {
 		let s = r ?? o(t), c = {
-			id: wF("w"),
+			id: jF("w"),
 			kind: t,
 			x: s.x,
 			z: s.z,
@@ -29676,8 +29834,8 @@ function RF(e, t) {
 					z: .42
 				}
 			], c = s("cup", "bea", {
-				x: OF.x + o[a % 3].x,
-				z: OF.z + o[a % 3].z
+				x: FF.x + o[a % 3].x,
+				z: FF.z + o[a % 3].z
 			}, n.color);
 			e.get().active.includes("world") && (e.link("cafe", "world", "Tall cup on the patio table"), t.current?.focus(c.x, c.z)), e.update((e) => ({ cups: {
 				...e.cups,
@@ -29686,14 +29844,14 @@ function RF(e, t) {
 		}, 6500);
 	}, d = (n) => {
 		if (n.kind === "drink") return u(n);
-		let i = pF(n.ref)?.bot;
+		let i = bF(n.ref)?.bot;
 		if (i) {
 			l(n.id, { status: "delivered" });
 			let a;
 			for (let e = 0; e < n.qty; e++) a = s("bot", "bea", void 0, void 0, i);
-			r(`${n.qty > 1 ? `${n.qty} × ` : ""}${n.title} joined the garden crew (${PF(n.price * n.qty)}).`, "bea"), e.link("shop", "world", `${n.icon} Bot joined the garden`), a && e.get().active.includes("world") && setTimeout(() => t.current?.focus(a.x, a.z), 300), e.toast(n.icon, `${n.title} is in the garden and at work.`, "good");
-		} else l(n.id, { status: "ordered" }), r(`Ordered ${n.qty} × ${n.title} (${PF(n.price * n.qty)}).`, "bea"), e.toast(n.icon, `${n.title} ordered. It should arrive in 2 days.`, "good");
-	}, f = (t, r) => (e.update((e) => ({ orders: [...e.orders, t] })), c() && t.price > 0 ? (n("caregiver", r), i(`Approval requested: ${t.qty > 1 ? `${t.qty} × ` : ""}${t.title} (${PF(t.price * t.qty)})`, "cal", "approval"), e.link(t.kind === "drink" ? "cafe" : "shop", "caregiver", "Asked for approval"), e.get().care.demoReplies && setTimeout(() => p(t.id, !0, "caregiver"), 4200), `${t.title} is waiting for ${e.get().care.name}'s approval.`) : (d(t), t.kind === "drink" ? `${t.title} is being made now. It'll be on your patio table in a moment.` : `${t.title} is ordered.`)), p = (t, n, r) => {
+			r(`${n.qty > 1 ? `${n.qty} × ` : ""}${n.title} joined the garden crew (${VF(n.price * n.qty)}).`, "bea"), e.link("shop", "world", `${n.icon} Bot joined the garden`), a && e.get().active.includes("world") && setTimeout(() => t.current?.focus(a.x, a.z), 300), e.toast(n.icon, `${n.title} is in the garden and at work.`, "good");
+		} else l(n.id, { status: "ordered" }), r(`Ordered ${n.qty} × ${n.title} (${VF(n.price * n.qty)}).`, "bea"), e.toast(n.icon, `${n.title} ordered. It should arrive in 2 days.`, "good");
+	}, f = (t, r) => (e.update((e) => ({ orders: [...e.orders, t] })), c() && t.price > 0 ? (n("caregiver", r), i(`Approval requested: ${t.qty > 1 ? `${t.qty} × ` : ""}${t.title} (${VF(t.price * t.qty)})`, "cal", "approval"), e.link(t.kind === "drink" ? "cafe" : "shop", "caregiver", "Asked for approval"), e.get().care.demoReplies && setTimeout(() => p(t.id, !0, "caregiver"), 4200), `${t.title} is waiting for ${e.get().care.name}'s approval.`) : (d(t), t.kind === "drink" ? `${t.title} is being made now. It'll be on your patio table in a moment.` : `${t.title} is ordered.`)), p = (t, n, r) => {
 		let a = e.get().orders.find((e) => e.id === t);
 		return !a || a.status !== "awaiting" ? "That order isn't waiting for approval." : n ? (i(`Approved: ${a.title} ✅`, "caregiver", "message"), e.link("caregiver", a.kind === "drink" ? "cafe" : "shop", "Approved"), d(a), `Approved ${a.title}.`) : (l(t, { status: "declined" }), i(`Declined: ${a.title}`, "caregiver", "message"), e.toast("🙅", `${a.title} was declined.`, "warn"), `Declined ${a.title}.`);
 	}, m = async (r, o, s) => {
@@ -29701,10 +29859,10 @@ function RF(e, t) {
 		let c = t.current?.snapshot();
 		if (!c) return "The world isn't ready for a picture yet. Try again in a moment.";
 		let l = {
-			id: wF("m"),
+			id: jF("m"),
 			src: c,
 			at: Date.now(),
-			caption: r || `My ${_F[e.get().season].name.toLowerCase()} garden`,
+			caption: r || `My ${wF[e.get().season].name.toLowerCase()} garden`,
 			shared: s
 		};
 		return e.update((e) => ({ moments: [...e.moments.slice(-7), l] })), n("moments", o), e.link("world", "moments", "New picture"), s && (i(l.caption, "me", "photo", c), e.link("moments", "caregiver", "Shared a picture"), a("photo")), e.toast("📸", s ? `Picture sent to ${e.get().care.name}.` : "Picture saved to Moments.", "good"), s ? `Took a picture and sent it to ${e.get().care.name}.` : "Took a picture of your world.";
@@ -29719,13 +29877,13 @@ function RF(e, t) {
 				type: "object",
 				properties: { season: {
 					type: "string",
-					enum: [...gF]
+					enum: [...CF]
 				} },
 				required: ["season"]
 			},
 			run(t) {
-				let n = jF(t.season).toLowerCase().replace("autumn", "fall"), r = gF.find((e) => e === n);
-				return r ? (e.update(() => ({ season: r })), e.link("season", "world", `${_F[r].icon} ${_F[r].name}`), `It's ${_F[r].name.toLowerCase()} now. ${_F[r].tagline}.`) : `Seasons are ${gF.join(", ")}.`;
+				let n = RF(t.season).toLowerCase().replace("autumn", "fall"), r = CF.find((e) => e === n);
+				return r ? (e.update(() => ({ season: r })), `It's ${wF[r].name.toLowerCase()} now. ${wF[r].tagline}.`) : `Seasons are ${CF.join(", ")}.`;
 			}
 		},
 		{
@@ -29733,23 +29891,23 @@ function RF(e, t) {
 			title: "Show or hide a plugin",
 			icon: "🧩",
 			module: "tools",
-			description: `Turn one of the kiosk's plugins on or off. Plugins: ${aF.map((e) => `${e.id} (${e.name})`).join(", ")}.`,
+			description: `Turn one of the kiosk's plugins on or off. Plugins: ${fF.map((e) => `${e.id} (${e.name})`).join(", ")}.`,
 			inputSchema: {
 				type: "object",
 				properties: {
 					plugin: {
 						type: "string",
-						enum: aF.map((e) => e.id)
+						enum: fF.map((e) => e.id)
 					},
 					on: { type: "boolean" }
 				},
 				required: ["plugin"]
 			},
 			run(t, n) {
-				let r = oF(jF(t.plugin)) ?? aF.find((e) => e.name.toLowerCase() === jF(t.plugin).toLowerCase());
+				let r = pF(RF(t.plugin)) ?? fF.find((e) => e.name.toLowerCase() === RF(t.plugin).toLowerCase());
 				if (!r) return "I don't know that plugin.";
 				let i = t.on !== !1;
-				return e.update((e) => ({ active: i ? e.active.includes(r.id) ? e.active : [...e.active, r.id] : e.active.filter((e) => e !== r.id) })), i && e.setLive(() => ({ focus: r.id })), `${r.name} is ${i ? "open" : "closed"}${n === "me" ? "" : ` (by ${NF(n)})`}.`;
+				return e.update((e) => ({ active: i ? e.active.includes(r.id) ? e.active : [...e.active, r.id] : e.active.filter((e) => e !== r.id) })), i && e.setLive(() => ({ focus: r.id })), `${r.name} is ${i ? "open" : "closed"}${n === "me" ? "" : ` (by ${BF(n)})`}.`;
 			}
 		},
 		{
@@ -29757,20 +29915,20 @@ function RF(e, t) {
 			title: "Choose a goal",
 			icon: "🎯",
 			module: "projects",
-			description: `Select or clear one of the person's goals; selecting opens the plugins it needs. Goals: ${sF.map((e) => `${e.id} (${e.name})`).join(", ")}.`,
+			description: `Select or clear one of the person's goals; selecting opens the plugins it needs. Goals: ${mF.map((e) => `${e.id} (${e.name})`).join(", ")}.`,
 			inputSchema: {
 				type: "object",
 				properties: {
 					goal: {
 						type: "string",
-						enum: sF.map((e) => e.id)
+						enum: mF.map((e) => e.id)
 					},
 					on: { type: "boolean" }
 				},
 				required: ["goal"]
 			},
 			run(t, r) {
-				let i = sF.find((e) => e.id === jF(t.goal));
+				let i = mF.find((e) => e.id === RF(t.goal));
 				if (!i) return "I don't know that goal.";
 				let a = t.on !== !1;
 				if (e.update((e) => ({
@@ -29793,13 +29951,13 @@ function RF(e, t) {
 			title: "Add to the 3D world",
 			icon: "🌳",
 			module: "world",
-			description: `Add things to the person's 3D garden. Kinds: ${mF.map((e) => e.id).join(", ")}. count is 1–6.`,
+			description: `Add things to the person's 3D garden. Kinds: ${xF.map((e) => e.id).join(", ")}. count is 1–6.`,
 			inputSchema: {
 				type: "object",
 				properties: {
 					kind: {
 						type: "string",
-						enum: mF.map((e) => e.id)
+						enum: xF.map((e) => e.id)
 					},
 					count: {
 						type: "number",
@@ -29810,14 +29968,14 @@ function RF(e, t) {
 				required: ["kind"]
 			},
 			run(r, i) {
-				let a = LF(jF(r.kind));
-				if (!a) return `I can add ${mF.map((e) => e.name.toLowerCase()).join(", ")}.`;
-				let o = Math.max(1, Math.min(6, Math.round(MF(r.count, 1))));
+				let a = WF(RF(r.kind));
+				if (!a) return `I can add ${xF.map((e) => e.name.toLowerCase()).join(", ")}.`;
+				let o = Math.max(1, Math.min(6, Math.round(zF(r.count, 1))));
 				n("world", i, "Building");
-				let c, l = a === "bot" ? kF.find((e) => jF(r.kind).toLowerCase().includes(e)) ?? "tortoise" : void 0;
+				let c, l = a === "bot" ? IF.find((e) => RF(r.kind).toLowerCase().includes(e)) ?? "tortoise" : void 0;
 				for (let e = 0; e < o; e++) c = s(a, i, void 0, void 0, l);
 				c && setTimeout(() => t.current?.focus(c.x, c.z), 120);
-				let u = hF(a);
+				let u = SF(a);
 				return e.link("world", "projects", `${u.icon} +${o}`), `Added ${o === 1 ? "a" : o} ${u.name.toLowerCase()}${o > 1 && !u.name.endsWith("s") ? "s" : ""} to your world.`;
 			}
 		},
@@ -29840,7 +29998,7 @@ function RF(e, t) {
 			title: "Order a drink",
 			icon: "🥤",
 			module: "cafe",
-			description: `Order a drink, served in a tall cup on the patio table of the 3D world. Drinks: ${uF.map((e) => `${e.id} (${e.name})`).join(", ")}.`,
+			description: `Order a drink, served in a tall cup on the patio table of the 3D world. Drinks: ${_F.map((e) => `${e.id} (${e.name})`).join(", ")}.`,
 			inputSchema: {
 				type: "object",
 				properties: {
@@ -29880,11 +30038,11 @@ function RF(e, t) {
 				required: ["drink"]
 			},
 			run(t, r) {
-				let i = e.get().season, a = dF(jF(t.drink)) ?? FF(jF(t.drink), i), o = jF(t.temperature), s = a.temps.includes(o) ? o : a.temps[0], c = [
+				let i = e.get().season, a = vF(RF(t.drink)) ?? HF(RF(t.drink), i), o = RF(t.temperature), s = a.temps.includes(o) ? o : a.temps[0], c = [
 					"short",
 					"tall",
 					"grande"
-				].includes(jF(t.size)) ? jF(t.size) : "tall", l = jF(t.milk), u = Math.round(MF(t.sweetness, 2)), d = [
+				].includes(RF(t.size)) ? RF(t.size) : "tall", l = RF(t.milk), u = Math.round(zF(t.sweetness, 2)), d = [
 					l && l !== "none" ? `${l} milk` : "",
 					t.decaf === !0 ? "decaf" : "",
 					[
@@ -29895,7 +30053,7 @@ function RF(e, t) {
 					][u] ?? ""
 				].filter(Boolean), p = `${c[0].toUpperCase()}${c.slice(1)} ${s === "iced" && !a.name.startsWith("Iced") && a.temps.length > 1 ? "Iced " : ""}${a.name}`;
 				return n("cafe", r, "Drink order"), f({
-					id: wF("o"),
+					id: jF("o"),
 					kind: "drink",
 					ref: a.id,
 					title: p,
@@ -29915,7 +30073,7 @@ function RF(e, t) {
 			title: "Order a product",
 			icon: "🛍️",
 			module: "shop",
-			description: `Order an everyday product; the caregiver approves it when that goal is on. Products: ${fF.map((e) => `${e.id} (${e.name})`).join(", ")}.`,
+			description: `Order an everyday product; the caregiver approves it when that goal is on. Products: ${yF.map((e) => `${e.id} (${e.name})`).join(", ")}.`,
 			inputSchema: {
 				type: "object",
 				properties: {
@@ -29929,11 +30087,11 @@ function RF(e, t) {
 				required: ["product"]
 			},
 			run(e, t) {
-				let r = IF(jF(e.product));
-				if (!r) return `I can order ${fF.map((e) => e.name.toLowerCase()).join(", ")}.`;
-				let i = Math.max(1, Math.min(6, Math.round(MF(e.quantity, 1))));
+				let r = UF(RF(e.product));
+				if (!r) return `I can order ${yF.map((e) => e.name.toLowerCase()).join(", ")}.`;
+				let i = Math.max(1, Math.min(6, Math.round(zF(e.quantity, 1))));
 				return n("shop", t, "Product order"), f({
-					id: wF("o"),
+					id: jF("o"),
 					kind: "product",
 					ref: r.id,
 					title: r.name,
@@ -29962,7 +30120,7 @@ function RF(e, t) {
 				required: ["order", "approve"]
 			},
 			run(e, t) {
-				return p(jF(e.order), e.approve === !0, t);
+				return p(RF(e.order), e.approve === !0, t);
 			}
 		},
 		{
@@ -29993,7 +30151,7 @@ function RF(e, t) {
 					"call",
 					"help",
 					"message"
-				].includes(jF(t.kind)) ? jF(t.kind) : "message", c = jF(t.text) || {
+				].includes(RF(t.kind)) ? RF(t.kind) : "message", c = RF(t.text) || {
 					ok: "I'm doing well today 😊",
 					call: "Could you give me a call? 📞",
 					help: "I need help, please come or call 🆘",
@@ -30014,7 +30172,7 @@ function RF(e, t) {
 				required: ["text"]
 			},
 			run(t, i) {
-				let a = jF(t.text);
+				let a = RF(t.text);
 				return a ? (n("notes", i, "Note"), r(a, i, !1), e.link(i === "me" ? "you" : i, "notes", "New note"), `Noted: “${a}”`) : "What should the note say?";
 			}
 		},
@@ -30033,12 +30191,12 @@ function RF(e, t) {
 				} }
 			},
 			run(t, r) {
-				let i = Math.round(MF(t.count, 1));
+				let i = Math.round(zF(t.count, 1));
 				n("counter", r), e.update((e) => ({ cups: {
 					...e.cups,
 					log: i >= 0 ? [...e.cups.log, ...Array.from({ length: i }, () => Date.now())] : e.cups.log.slice(0, Math.max(0, e.cups.log.length + i))
 				} })), e.link("counter", "vizz", i >= 0 ? `+${i}` : `${i}`);
-				let a = zF(e.get().cups.log), o = e.get().cups.goal;
+				let a = KF(e.get().cups.log), o = e.get().cups.goal;
 				return a >= o ? `That's ${a} cups today. You reached your goal! 🎉` : `That's ${a} of ${o} cups today.`;
 			}
 		},
@@ -30054,7 +30212,7 @@ function RF(e, t) {
 				required: ["mood"]
 			},
 			run(t, n) {
-				let r = jF(t.mood).toLowerCase() || "okay", o = /great|wonderful|excellent|happy/.test(r) ? 5 : /good|fine|well/.test(r) ? 4 : /ok|alright|so-so/.test(r) ? 3 : /tired|sleepy|bored/.test(r) ? 2 : 1;
+				let r = RF(t.mood).toLowerCase() || "okay", o = /great|wonderful|excellent|happy/.test(r) ? 5 : /good|fine|well/.test(r) ? 4 : /ok|alright|so-so/.test(r) ? 3 : /tired|sleepy|bored/.test(r) ? 2 : 1;
 				return e.update((e) => ({ moods: [...e.moods.slice(-40), {
 					at: Date.now(),
 					mood: r,
@@ -30083,7 +30241,7 @@ function RF(e, t) {
 				}
 			},
 			run(e, t) {
-				return m(jF(e.caption), t, e.share === !0);
+				return m(RF(e.caption), t, e.share === !0);
 			}
 		},
 		{
@@ -30097,7 +30255,7 @@ function RF(e, t) {
 				properties: {}
 			},
 			run() {
-				return JSON.stringify(BF(e));
+				return JSON.stringify(qF(e));
 			}
 		}
 	], g = new Map(h.map((e) => [e.name, e]));
@@ -30111,7 +30269,7 @@ function RF(e, t) {
 			o = !1, s = e instanceof Error ? e.message : String(e);
 		}
 		return r !== "me" && e.update((e) => ({ toolLog: [...e.toolLog.slice(-59), {
-			id: wF("x"),
+			id: jF("x"),
 			tool: i,
 			args: n,
 			by: r,
@@ -30128,11 +30286,11 @@ function RF(e, t) {
 		addObject: s
 	};
 }
-function zF(e) {
+function KF(e) {
 	let t = /* @__PURE__ */ new Date();
 	return t.setHours(0, 0, 0, 0), e.filter((e) => e >= t.getTime()).length;
 }
-function BF(e) {
+function qF(e) {
 	let t = e.get();
 	return {
 		season: t.season,
@@ -30140,7 +30298,7 @@ function BF(e) {
 		goals: t.goals,
 		world: Object.entries(t.world.reduce((e, t) => (e[t.kind] = (e[t.kind] ?? 0) + 1, e), {})).map(([e, t]) => `${t} ${e}`),
 		orders: t.orders.slice(-5).map((e) => `${e.title}: ${e.status}`),
-		cupsToday: zF(t.cups.log),
+		cupsToday: KF(t.cups.log),
 		cupGoal: t.cups.goal,
 		caregiver: `${t.care.name} (${t.care.relation})`,
 		lastCaregiverMessages: t.care.thread.slice(-3).map((e) => `${e.from}: ${e.text}`),
@@ -30148,32 +30306,32 @@ function BF(e) {
 	};
 }
 // src/brain.ts
-var VF = "http://localhost:3703/api/voice-chat";
-async function HF(e) {
+var JF = "http://localhost:3703/api/voice-chat";
+async function YF(e) {
 	try {
 		return (await e({
-			url: `${VF}/health`,
+			url: `${JF}/health`,
 			timeoutMs: 2500
 		})).status === 200;
 	} catch {
 		return !1;
 	}
 }
-var UF = cF.map((e) => e.name).join("|");
-function WF(e, t, n) {
-	let r = lF(t);
+var XF = hF.map((e) => e.name).join("|");
+function ZF(e, t, n) {
+	let r = gF(t);
 	return [
 		"[WorldSeasons kiosk] You are a crew of helpers on a full-screen kiosk used by an older adult, who builds a 3D garden,",
 		"orders drinks served in a tall cup and everyday products, and keeps in touch with their caregiver. The crew:",
-		...cF.map((e) => `- ${e.name}, ${e.role}: ${e.persona}.`),
+		...hF.map((e) => `- ${e.name}, ${e.role}: ${e.persona}.`),
 		r ? `Only ${r.name} answers this time.` : "Answer as whichever crew member fits best; a second may add one short line when their area is involved.",
-		`Begin each speaker's line with their name and a colon, like "${cF[2].name}: ...". Use 1-3 short, warm sentences each,`,
+		`Begin each speaker's line with their name and a colon, like "${hF[2].name}: ...". Use 1-3 short, warm sentences each,`,
 		"plain words a person hears aloud, no markdown or lists. When the person asks for something a page action does, use it:",
 		`${n.defs.map((e) => e.name).join(", ")}. Never claim something happened without its action.`,
-		`The kiosk now: ${JSON.stringify(BF(e))}`
+		`The kiosk now: ${JSON.stringify(qF(e))}`
 	].join("\n");
 }
-function GF(e) {
+function QF(e) {
 	let t = "", n = "";
 	for (let r of e.split("\n")) if (r.trim()) try {
 		let e = JSON.parse(r);
@@ -30193,8 +30351,8 @@ function GF(e) {
 		spoken: t.replace(/<(mood|action|important|summary)\b[^>]*>[\s\S]*?<\/\1>/g, "").replace(/\[\[|\]\]/g, "").trim()
 	};
 }
-function KF(e, t) {
-	let n = [], r = RegExp(`(?:^|\\n)\\s*\\**(${UF})\\**\\s*:\\s*`, "gi"), i = e.split(r);
+function $F(e, t) {
+	let n = [], r = RegExp(`(?:^|\\n)\\s*\\**(${XF})\\**\\s*:\\s*`, "gi"), i = e.split(r);
 	if (i.length < 3) return e ? [{
 		agent: t,
 		text: e
@@ -30204,7 +30362,7 @@ function KF(e, t) {
 		text: i[0].trim()
 	});
 	for (let e = 1; e < i.length; e += 2) {
-		let r = cF.find((t) => t.name.toLowerCase() === i[e].toLowerCase())?.id ?? t, a = i[e + 1]?.trim();
+		let r = hF.find((t) => t.name.toLowerCase() === i[e].toLowerCase())?.id ?? t, a = i[e + 1]?.trim();
 		a && n.push({
 			agent: r,
 			text: a
@@ -30212,15 +30370,15 @@ function KF(e, t) {
 	}
 	return n;
 }
-async function qF(e, t, n, r, i) {
+async function eI(e, t, n, r, i) {
 	let a = [...t.get().chat.slice(-10).map((e) => ({
 		role: e.from === "me" ? "user" : "assistant",
-		content: e.from === "me" ? e.text : `${lF(e.from)?.name ?? e.from}: ${e.text}`
+		content: e.from === "me" ? e.text : `${gF(e.from)?.name ?? e.from}: ${e.text}`
 	})), {
 		role: "user",
-		content: `${WF(t, i, n)}\n\nThe person says: ${r}`
+		content: `${ZF(t, i, n)}\n\nThe person says: ${r}`
 	}], o = await e({
-		url: VF,
+		url: JF,
 		method: "POST",
 		headers: { "content-type": "application/json" },
 		body: JSON.stringify({
@@ -30236,15 +30394,15 @@ async function qF(e, t, n, r, i) {
 		timeoutMs: 12e4
 	});
 	if (o.status !== 200) throw Error(`The bridge answered ${o.status}`);
-	let { actions: s, spoken: c } = GF(o.body), l = lF(i)?.id ?? XF(t, r);
+	let { actions: s, spoken: c } = QF(o.body), l = gF(i)?.id ?? rI(t, r);
 	for (let e of s) await n.run(e.name, e.input, l);
-	let u = KF(c, l);
+	let u = $F(c, l);
 	return !u.length && s.length ? [{
 		agent: l,
 		text: "Done!"
 	}] : u;
 }
-var JF = {
+var tI = {
 	a: 1,
 	an: 1,
 	one: 1,
@@ -30259,19 +30417,19 @@ var JF = {
 	six: 6,
 	several: 4
 };
-function YF(e) {
+function nI(e) {
 	let t = e.match(/\b(\d+|a|an|one|two|couple|pair|three|few|some|four|five|six|several)\b/);
-	return t ? Number.isFinite(+t[1]) ? Math.min(6, +t[1]) : JF[t[1]] ?? 1 : 1;
+	return t ? Number.isFinite(+t[1]) ? Math.min(6, +t[1]) : tI[t[1]] ?? 1 : 1;
 }
-function XF(e, t) {
+function rI(e, t) {
 	let n = t.toLowerCase();
-	return /\b(order|drink|coffee|tea|cocoa|latte|lemonade|cup|buy|shop|socks|blanket)\b/.test(n) ? "bea" : /\b(caregiver|call|message|tell|help|note|approve|share|send)\b/.test(n) || n.includes(e.get().care.name.toLowerCase()) ? "cal" : /\b(world|garden|tree|plant|build|bench|flower|pond|season|spring|summer|fall|autumn|winter)\b/.test(n) ? "juniper" : sF.find((t) => e.get().goals.includes(t.id))?.lead ?? "sage";
+	return /\b(order|drink|coffee|tea|cocoa|latte|lemonade|cup|buy|shop|socks|blanket)\b/.test(n) ? "bea" : /\b(caregiver|call|message|tell|help|note|approve|share|send)\b/.test(n) || n.includes(e.get().care.name.toLowerCase()) ? "cal" : /\b(world|garden|tree|plant|build|bench|flower|pond|season|spring|summer|fall|autumn|winter)\b/.test(n) ? "juniper" : mF.find((t) => e.get().goals.includes(t.id))?.lead ?? "sage";
 }
-async function ZF(e, t, n, r) {
+async function iI(e, t, n, r) {
 	let i = ` ${n.toLowerCase().replace(/[’']/g, "'")} `, a = e.get(), o = a.care.name, s = [], c = (e, t) => s.push({
-		agent: r in QF ? r : e,
+		agent: r in aI ? r : e,
 		text: t
-	}), l = async (e, n, i) => c(e, await t.run(n, i, r in QF ? r : e)), u = !1;
+	}), l = async (e, n, i) => c(e, await t.run(n, i, r in aI ? r : e)), u = !1;
 	if (/\b(help me|emergency|i fell|i've fallen|can't get up|chest pain|hurt myself)\b/.test(i)) return await l("cal", "message_caregiver", {
 		text: n.trim(),
 		kind: "help"
@@ -30285,22 +30443,22 @@ async function ZF(e, t, n, r) {
 	}), u = !0)), /\b(picture|photo|snapshot)\b/.test(i) && (await l("juniper", "take_picture", { share: /\b(send|share|show)\b/.test(i) }), u = !0);
 	let d = /\b(spring|summer|fall|autumn|winter)\b/.exec(i)?.[1];
 	d && (/\b(make|switch|change|set|turn|it's|let's|go to|show)\b/.test(i) || i.trim().split(/\s+/).length <= 3) && (await l("juniper", "set_season", { season: d }), u = !0);
-	let f = /\b(order|get me|want|would like|i'd like|have a|bring|make me|could i|can i|craving|thirsty)\b/.test(i), p = IF(i);
+	let f = /\b(order|get me|want|would like|i'd like|have a|bring|make me|could i|can i|craving|thirsty)\b/.test(i), p = UF(i);
 	p && /\b(order|buy|need|get|running low|out of|more)\b/.test(i) ? (await l("bea", "order_product", {
 		product: p.id,
-		quantity: YF(i.replace(/\b(a|an)\b/g, ""))
-	}), u = !0) : f && (/\b(drink|beverage|tall cup|cup of)\b/.test(i) || FF(i, a.season) && /\b(cocoa|chocolate|mocha|latte|coffee|cappuccino|tea|cider|lemonade|smoothie|water|peppermint|pumpkin)\b/.test(i)) ? (await l("bea", "order_drink", {
-		drink: FF(i, a.season).id,
+		quantity: nI(i.replace(/\b(a|an)\b/g, ""))
+	}), u = !0) : f && (/\b(drink|beverage|tall cup|cup of)\b/.test(i) || HF(i, a.season) && /\b(cocoa|chocolate|mocha|latte|coffee|cappuccino|tea|cider|lemonade|smoothie|water|peppermint|pumpkin)\b/.test(i)) ? (await l("bea", "order_drink", {
+		drink: HF(i, a.season).id,
 		temperature: /\b(iced|cold|ice)\b/.test(i) ? "iced" : /\b(hot|warm)\b/.test(i) ? "hot" : void 0,
 		size: /\bgrande|large|big\b/.test(i) ? "grande" : /\b(short|small)\b/.test(i) ? "short" : "tall",
 		milk: /\boat\b/.test(i) ? "oat" : /\balmond\b/.test(i) ? "almond" : /\b(whole )?milk\b/.test(i) ? "whole" : void 0,
 		sweetness: /\b(no sugar|unsweet|not sweet)\b/.test(i) ? 0 : /\b(not too sweet|lightly sweet|a little sweet)\b/.test(i) ? 1 : /\b(extra sweet|very sweet)\b/.test(i) ? 3 : 2,
 		decaf: /\bdecaf\b/.test(i)
-	}), r === "all" && a.active.includes("world") && c("juniper", "I'll make room on the patio table for it."), u = !0) : /\b(drank|finished|had|drink|drunk)\b.*\b(water|glass|cup|bottle)\b/.test(i) && !f && (await l("sage", "log_cup", { count: YF(i) }), u = !0);
-	let m = LF(i);
+	}), r === "all" && a.active.includes("world") && c("juniper", "I'll make room on the patio table for it."), u = !0) : /\b(drank|finished|had|drink|drunk)\b.*\b(water|glass|cup|bottle)\b/.test(i) && !f && (await l("sage", "log_cup", { count: nI(i) }), u = !0);
+	let m = WF(i);
 	m && /\b(add|plant|build|put|place|make|grow|give me|want|more|another)\b/.test(i) && !/\b(picture|photo)\b/.test(i) && (await l("juniper", "add_to_world", {
 		kind: m,
-		count: YF(i)
+		count: nI(i)
 	}), u = !0), /\b(clear|reset|start over|empty)\b.*\b(world|garden)\b/.test(i) && (await l("juniper", "clear_world", {}), u = !0);
 	let h = /\bi(?:'m| am| feel|'m feeling| am feeling)\s+(?:so |very |a bit |pretty |really |quite )?(great|wonderful|happy|good|fine|well|okay|ok|alright|tired|sleepy|bored|sad|lonely|down|anxious|worried|in pain)\b/.exec(i);
 	h && !u && (await l("sage", "check_in", { mood: h[1] }), u = !0);
@@ -30308,7 +30466,7 @@ async function ZF(e, t, n, r) {
 	g && (await l("cal", "add_note", { text: g }), u = !0);
 	let _ = /\b(open|show|turn on|start|bring up)\b/.test(i) ? !0 : !/\b(close|hide|turn off|put away)\b/.test(i) && null;
 	if (_ !== null && !u) {
-		let e = aF.find((e) => i.includes(e.name.toLowerCase()) || i.includes(` ${e.id} `) || e.id === "cafe" && /\bcaf[eé]\b/.test(i));
+		let e = fF.find((e) => i.includes(e.name.toLowerCase()) || i.includes(` ${e.id} `) || e.id === "cafe" && /\bcaf[eé]\b/.test(i));
 		e && (await l("sage", "toggle_plugin", {
 			plugin: e.id,
 			on: _
@@ -30319,21 +30477,21 @@ async function ZF(e, t, n, r) {
 		c("cal", t.length ? `${t.map((e) => e.title).join(", ")} ${t.length === 1 ? "is" : "are"} waiting for ${o}.` : `Nothing is waiting for ${o} right now.`), u = !0;
 	}
 	if (/\bhow many (cups|glasses)\b/.test(i) && (await l("sage", "log_cup", { count: 0 }), u = !0), u) return s;
-	let v = _F[a.season];
+	let v = wF[a.season];
 	if (/\b(what can you do|help|how does this work|what is this)\b/.test(i)) return c("sage", "We're your crew. Just say what you'd like, or tap the lists on the left."), r === "all" && (c("juniper", `I build your 3D garden. Try “plant three trees” or “make it ${v.id === "winter" ? "spring" : "winter"}”.`), c("bea", "I make drinks in a tall cup and order everyday things. Try “a tall hot cocoa”."), c("cal", `I keep ${o} in the loop, write care notes and handle approvals.`)), s;
 	if (r === "all" && /\b(everyone|all of you|everybody|crew|team)\b/.test(i)) {
-		let e = mF.filter((e) => !e.seasons || e.seasons.includes(a.season)), t = e[Math.floor(Math.random() * e.length)], n = FF("", a.season);
+		let e = xF.filter((e) => !e.seasons || e.seasons.includes(a.season)), t = e[Math.floor(Math.random() * e.length)], n = HF("", a.season);
 		return c("juniper", `How about ${t.icon} a ${t.name.toLowerCase()} for the ${v.name.toLowerCase()} garden?`), c("bea", `And a tall ${n.name.toLowerCase()} ${n.icon} to enjoy while we build.`), c("cal", `Then we can send ${o} a picture of it.`), c("sage", "Just say the word and we'll get started."), s;
 	}
 	if (/\b(hello|hi|hey|good morning|good afternoon|good evening)\b/.test(i)) return c("sage", `Hello! It's a lovely ${v.name.toLowerCase()} day in your garden. ${v.tagline}. What would you like to do?`), s;
 	if (/\b(thank|thanks)\b/.test(i)) return c("sage", "You're very welcome. I'm here whenever you need me."), s;
-	let y = sF.filter((e) => a.goals.includes(e.id)).flatMap((e) => e.prompts), b = y[Math.floor(Math.random() * y.length)];
+	let y = mF.filter((e) => a.goals.includes(e.id)).flatMap((e) => e.prompts), b = y[Math.floor(Math.random() * y.length)];
 	return c("sage", `I heard “${n.trim()}”. ${b ? `You could say “${b}”.` : "Tell me what you'd like to build, order or share."}`), s;
 }
-var QF = Object.fromEntries(cF.map((e) => [e.id, !0]));
-async function $F(e, t, n, r, i) {
+var aI = Object.fromEntries(hF.map((e) => [e.id, !0]));
+async function oI(e, t, n, r, i) {
 	if (e && t.live().bridge === "online") try {
-		let a = await qF(e, t, n, r, i);
+		let a = await eI(e, t, n, r, i);
 		if (a.length) return {
 			replies: a,
 			via: "claude"
@@ -30342,59 +30500,59 @@ async function $F(e, t, n, r, i) {
 		t.setLive(() => ({ bridge: "offline" }));
 	}
 	return {
-		replies: await ZF(t, n, r, i),
+		replies: await iI(t, n, r, i),
 		via: "local"
 	};
 }
 // src/diag.ts
-var eI = [], tI = 0, nI = /* @__PURE__ */ new Set(), rI = {
+var sI = [], cI = 0, lI = /* @__PURE__ */ new Set(), uI = {
 	log(e, t, n = "info") {
-		eI = [...eI.slice(-299), {
-			id: ++tI,
+		sI = [...sI.slice(-299), {
+			id: ++cI,
 			at: Date.now(),
 			area: e,
 			text: t,
 			level: n
-		}], nI.forEach((e) => e()), (n === "error" ? console.warn : console.debug)(`[WorldSeasons ${e}] ${t}`);
+		}], lI.forEach((e) => e()), (n === "error" ? console.warn : console.debug)(`[WorldSeasons ${e}] ${t}`);
 	},
-	entries: () => eI,
+	entries: () => sI,
 	subscribe(e) {
-		return nI.add(e), () => void nI.delete(e);
+		return lI.add(e), () => void lI.delete(e);
 	},
 	clear() {
-		eI = [], nI.forEach((e) => e());
+		sI = [], lI.forEach((e) => e());
 	}
 };
-function iI(e) {
+function dI(e) {
 	if (e && typeof e == "object") {
 		let { name: t, message: n } = e;
 		if (t || n) return [t, n].filter(Boolean).join(": ");
 	}
 	return String(e);
 }
-var aI = (e) => {
+var fI = (e) => {
 	let t = new Date(e);
 	return `${t.toLocaleTimeString([], { hour12: !1 })}.${String(t.getMilliseconds()).padStart(3, "0")}`;
-}, oI = () => globalThis.SpeechRecognition ?? globalThis.webkitSpeechRecognition, sI = !1, cI = (e) => !!oI() && !sI || e;
-function lI(e) {
-	return oI() && !sI ? "recognition" : e ? "record" : "dictation";
+}, pI = () => globalThis.SpeechRecognition ?? globalThis.webkitSpeechRecognition, mI = !1, hI = (e) => !!pI() && !mI || e;
+function gI(e) {
+	return pI() && !mI ? "recognition" : e ? "record" : "dictation";
 }
-function uI() {
+function _I() {
 	let e = globalThis;
 	return {
 		name: e.SpeechRecognition ? "SpeechRecognition" : e.webkitSpeechRecognition ? "webkitSpeechRecognition" : null,
-		refused: sI
+		refused: mI
 	};
 }
-function dI(e, t) {
-	e.onstart = () => rI.log(t, "recognition started"), e.onaudiostart = () => rI.log(t, "audio capture started", "good"), e.onsoundstart = () => rI.log(t, "sound heard"), e.onspeechstart = () => rI.log(t, "speech heard", "good"), e.onspeechend = () => rI.log(t, "speech ended"), e.onnomatch = () => rI.log(t, "no match for what was said", "warn");
+function vI(e, t) {
+	e.onstart = () => uI.log(t, "recognition started"), e.onaudiostart = () => uI.log(t, "audio capture started", "good"), e.onsoundstart = () => uI.log(t, "sound heard"), e.onspeechstart = () => uI.log(t, "speech heard", "good"), e.onspeechend = () => uI.log(t, "speech ended"), e.onnomatch = () => uI.log(t, "no match for what was said", "warn");
 }
-function fI(e) {
-	let t = !1, n = null, r = oI();
-	if (r && !sI) {
-		rI.log("voice", `listening with ${uI().name} (${navigator.language || "en-US"})`);
+function yI(e) {
+	let t = !1, n = null, r = pI();
+	if (r && !mI) {
+		uI.log("voice", `listening with ${_I().name} (${navigator.language || "en-US"})`);
 		let i = new r();
-		dI(i, "voice"), i.lang = navigator.language || "en-US", i.interimResults = !0, i.continuous = !1;
+		vI(i, "voice"), i.lang = navigator.language || "en-US", i.interimResults = !0, i.continuous = !1;
 		let a = "", o = !1, s, c = !1;
 		i.onresult = (t) => {
 			let n = "";
@@ -30402,7 +30560,7 @@ function fI(e) {
 				let r = t.results[e];
 				r.isFinal ? a += r[0].transcript : n += r[0].transcript;
 			}
-			e.onInterim((a + n).trim()), rI.log("voice", `heard: "${(a + n).trim().slice(0, 80)}"${n ? " (so far)" : ""}`);
+			e.onInterim((a + n).trim()), uI.log("voice", `heard: "${(a + n).trim().slice(0, 80)}"${n ? " (so far)" : ""}`);
 		};
 		let l = [], u = (t) => {
 			if (!o) {
@@ -30410,11 +30568,11 @@ function fI(e) {
 				try {
 					i.abort();
 				} catch {}
-				rI.log("voice", `recognition finished (${t})${a.trim() ? ` with "${a.trim().slice(0, 80)}"` : " with no words"}${c ? "; refused, so it won't be tried again" : ""}`, a.trim() ? "good" : "warn"), a.trim() && e.onFinal(a.trim()), e.onEnd(s, c);
+				uI.log("voice", `recognition finished (${t})${a.trim() ? ` with "${a.trim().slice(0, 80)}"` : " with no words"}${c ? "; refused, so it won't be tried again" : ""}`, a.trim() ? "good" : "warn"), a.trim() && e.onFinal(a.trim()), e.onEnd(s, c);
 			}
 		};
 		i.onerror = (e) => {
-			rI.log("voice", `recognition error: ${e.error}${e.message ? ` (${e.message})` : ""}`, e.error === "no-speech" || e.error === "aborted" ? "warn" : "error"), e.error === "service-not-allowed" || e.error === "not-allowed" ? sI = c = !0 : e.error !== "no-speech" && e.error !== "aborted" && (s = `Speech input stopped (${e.error}).`), l.push(setTimeout(() => u(`error ${e.error}`), 300));
+			uI.log("voice", `recognition error: ${e.error}${e.message ? ` (${e.message})` : ""}`, e.error === "no-speech" || e.error === "aborted" ? "warn" : "error"), e.error === "service-not-allowed" || e.error === "not-allowed" ? mI = c = !0 : e.error !== "no-speech" && e.error !== "aborted" && (s = `Speech input stopped (${e.error}).`), l.push(setTimeout(() => u(`error ${e.error}`), 300));
 		}, i.onend = () => u("ended");
 		let d = !1, f = i.onstart;
 		i.onstart = () => {
@@ -30423,14 +30581,14 @@ function fI(e) {
 		let p = i.onaudiostart;
 		i.onaudiostart = () => {
 			d = !0, p?.();
-		}, n = pI(e.onLevel);
+		}, n = bI(e.onLevel);
 		try {
 			i.start();
 		} catch (e) {
-			rI.log("voice", `recognition couldn't start: ${iI(e)}`, "error"), sI = c = !0, u("couldn't start");
+			uI.log("voice", `recognition couldn't start: ${dI(e)}`, "error"), mI = c = !0, u("couldn't start");
 		}
 		return l.push(setTimeout(() => {
-			d || o || (rI.log("voice", "recognition didn't start within 4 seconds", "error"), sI = c = !0, u("no start"));
+			d || o || (uI.log("voice", "recognition didn't start within 4 seconds", "error"), mI = c = !0, u("no start"));
 		}, 4e3)), l.push(setTimeout(() => u("time limit"), 3e4)), { stop: () => {
 			if (!t) {
 				t = !0;
@@ -30441,26 +30599,26 @@ function fI(e) {
 			}
 		} };
 	}
-	rI.log("voice", "recording for the bridge's speech to text");
+	uI.log("voice", "recording for the bridge's speech to text");
 	let i = null, a = null, o = [], s = 0, c = !1, l = async () => {
 		if (t) return;
 		t = !0, a?.getTracks().forEach((e) => e.stop());
 		let n = i?.sampleRate ?? 48e3;
-		if (i?.close(), !c) return rI.log("voice", "recording ended without hearing speech", "warn"), e.onEnd();
+		if (i?.close(), !c) return uI.log("voice", "recording ended without hearing speech", "warn"), e.onEnd();
 		e.onInterim("…");
 		try {
-			let t = mI(o, n, 16e3), r = await fetch(`${VF}/transcribe?lang=${encodeURIComponent(navigator.language || "en-US")}`, {
+			let t = xI(o, n, 16e3), r = await fetch(`${JF}/transcribe?lang=${encodeURIComponent(navigator.language || "en-US")}`, {
 				method: "POST",
 				body: t,
 				headers: { "content-type": "audio/wav" }
 			}), i = await r.json();
-			rI.log("voice", `bridge transcribed (${r.status}): ${i.text ? `"${i.text.slice(0, 80)}"` : i.error ?? "no text"}`, i.text ? "good" : "error"), i.text && e.onFinal(i.text), e.onEnd(i.error);
+			uI.log("voice", `bridge transcribed (${r.status}): ${i.text ? `"${i.text.slice(0, 80)}"` : i.error ?? "no text"}`, i.text ? "good" : "error"), i.text && e.onFinal(i.text), e.onEnd(i.error);
 		} catch (t) {
-			rI.log("voice", `bridge speech to text failed: ${iI(t)}`, "error"), e.onEnd("Voice needs the local bridge on this device. You can type instead.");
+			uI.log("voice", `bridge speech to text failed: ${dI(t)}`, "error"), e.onEnd("Voice needs the local bridge on this device. You can type instead.");
 		}
 	};
-	return navigator.mediaDevices?.getUserMedia || rI.log("voice", "this page has no microphone API (getUserMedia)", "error"), navigator.mediaDevices?.getUserMedia({ audio: !0 }).then((n) => {
-		if (rI.log("voice", `microphone open: ${n.getAudioTracks()[0]?.label || "unnamed"}`, "good"), t) return n.getTracks().forEach((e) => e.stop());
+	return navigator.mediaDevices?.getUserMedia || uI.log("voice", "this page has no microphone API (getUserMedia)", "error"), navigator.mediaDevices?.getUserMedia({ audio: !0 }).then((n) => {
+		if (uI.log("voice", `microphone open: ${n.getAudioTracks()[0]?.label || "unnamed"}`, "good"), t) return n.getTracks().forEach((e) => e.stop());
 		a = n, i = new AudioContext();
 		let r = i.createMediaStreamSource(n), u = i.createScriptProcessor(4096, 1, 1);
 		u.onaudioprocess = (t) => {
@@ -30472,10 +30630,10 @@ function fI(e) {
 			e.onLevel(a), a > .12 ? (c = !0, s = 0) : s += n.length / (i?.sampleRate ?? 48e3), (c && s > 1.3 || o.length * 4096 > (i?.sampleRate ?? 48e3) * 25) && l();
 		}, r.connect(u), u.connect(i.destination);
 	}).catch((t) => {
-		rI.log("voice", `microphone refused: ${iI(t)}`, "error"), e.onEnd("The microphone isn't available. You can type instead.");
+		uI.log("voice", `microphone refused: ${dI(t)}`, "error"), e.onEnd("The microphone isn't available. You can type instead.");
 	}), { stop: () => void l() };
 }
-function pI(e) {
+function bI(e) {
 	let t = 0, n = null, r = null, i = !1;
 	return navigator.mediaDevices?.getUserMedia({ audio: !0 }).then((a) => {
 		if (i) return a.getTracks().forEach((e) => e.stop());
@@ -30489,11 +30647,11 @@ function pI(e) {
 			e(Math.min(1, Math.sqrt(n / s.length) * 6)), t = requestAnimationFrame(c);
 		};
 		c();
-	}).catch((e) => rI.log("voice", `level meter: microphone refused: ${iI(e)}`, "warn")), { stop() {
+	}).catch((e) => uI.log("voice", `level meter: microphone refused: ${dI(e)}`, "warn")), { stop() {
 		i = !0, cancelAnimationFrame(t), n?.getTracks().forEach((e) => e.stop()), r?.close(), e(0);
 	} };
 }
-function mI(e, t, n) {
+function xI(e, t, n) {
 	let r = e.reduce((e, t) => e + t.length, 0), i = t / n, a = Math.floor(r / i), o = /* @__PURE__ */ new ArrayBuffer(44 + a * 2), s = new DataView(o), c = (e, t) => [...t].forEach((t, n) => s.setUint8(e + n, t.charCodeAt(0)));
 	c(0, "RIFF"), s.setUint32(4, 36 + a * 2, !0), c(8, "WAVE"), c(12, "fmt "), s.setUint32(16, 16, !0), s.setUint16(20, 1, !0), s.setUint16(22, 1, !0), s.setUint32(24, n, !0), s.setUint32(28, n * 2, !0), s.setUint16(32, 2, !0), s.setUint16(34, 16, !0), c(36, "data"), s.setUint32(40, a * 2, !0);
 	let l = new Float32Array(r), u = 0;
@@ -30504,8 +30662,8 @@ function mI(e, t, n) {
 	}
 	return new Blob([o], { type: "audio/wav" });
 }
-var hI = () => !!oI() || !!navigator.mediaDevices?.getUserMedia, gI = () => typeof speechSynthesis < "u";
-function _I(e) {
+var SI = () => !!pI() || !!navigator.mediaDevices?.getUserMedia, CI = () => typeof speechSynthesis < "u";
+function wI(e) {
 	let t = [], n = !1, r = () => {
 		let i = t.shift();
 		if (!i) {
@@ -30513,40 +30671,40 @@ function _I(e) {
 			return;
 		}
 		n = !0;
-		let a = new SpeechSynthesisUtterance(i.text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")), o = lF(i.agent), s = speechSynthesis.getVoices().filter((e) => e.lang.startsWith((navigator.language || "en").slice(0, 2))), c = o?.voice.prefer.map((e) => s.find((t) => t.name.includes(e))).find(Boolean) ?? s[0];
+		let a = new SpeechSynthesisUtterance(i.text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")), o = gF(i.agent), s = speechSynthesis.getVoices().filter((e) => e.lang.startsWith((navigator.language || "en").slice(0, 2))), c = o?.voice.prefer.map((e) => s.find((t) => t.name.includes(e))).find(Boolean) ?? s[0];
 		c && (a.voice = c), a.pitch = o?.voice.pitch ?? 1, a.rate = (o?.voice.rate ?? 1) * i.rate, a.onstart = () => e(i.agent), a.onend = () => r(), a.onerror = (e) => {
-			rI.log("speech", `speaking failed: ${e.error ?? "unknown"}`, "error"), r();
+			uI.log("speech", `speaking failed: ${e.error ?? "unknown"}`, "error"), r();
 		}, speechSynthesis.speak(a);
 	};
 	return {
 		say(e, i, a = 1) {
-			gI() && (t.push({
+			CI() && (t.push({
 				agent: e,
 				text: i,
 				rate: a
 			}), n || r());
 		},
 		stop() {
-			t.length = 0, gI() && speechSynthesis.cancel(), n = !1, e(null);
+			t.length = 0, CI() && speechSynthesis.cancel(), n = !1, e(null);
 		},
 		get busy() {
 			return n || t.length > 0;
 		}
 	};
 }
-async function vI(e, t = 4) {
-	if (!navigator.mediaDevices?.getUserMedia) return rI.log("test", "microphone: this page has no getUserMedia", "error"), "No microphone API here";
-	rI.log("test", "microphone: asking for it…");
+async function TI(e, t = 4) {
+	if (!navigator.mediaDevices?.getUserMedia) return uI.log("test", "microphone: this page has no getUserMedia", "error"), "No microphone API here";
+	uI.log("test", "microphone: asking for it…");
 	let n;
 	try {
 		n = await navigator.mediaDevices.getUserMedia({ audio: !0 });
 	} catch (e) {
-		return rI.log("test", `microphone refused: ${iI(e)}`, "error"), `Refused: ${iI(e)}`;
+		return uI.log("test", `microphone refused: ${dI(e)}`, "error"), `Refused: ${dI(e)}`;
 	}
 	let r = n.getAudioTracks()[0];
-	rI.log("test", `microphone open: ${r?.label || "unnamed"} (${r?.readyState ?? "?"}, muted ${r?.muted ?? "?"})`, "good");
+	uI.log("test", `microphone open: ${r?.label || "unnamed"} (${r?.readyState ?? "?"}, muted ${r?.muted ?? "?"})`, "good");
 	let i = new AudioContext();
-	i.state !== "running" && await i.resume().catch(() => {}), rI.log("test", `audio context ${i.state}, ${i.sampleRate} Hz`);
+	i.state !== "running" && await i.resume().catch(() => {}), uI.log("test", `audio context ${i.state}, ${i.sampleRate} Hz`);
 	let a = i.createAnalyser();
 	a.fftSize = 1024, i.createMediaStreamSource(n).connect(a);
 	let o = new Uint8Array(a.fftSize), s = 0;
@@ -30561,22 +30719,22 @@ async function vI(e, t = 4) {
 		i();
 	}), n.getTracks().forEach((e) => e.stop()), i.close(), e(0);
 	let c = Math.round(s * 100);
-	return rI.log("test", `microphone loudest level ${c}%`, c > 8 ? "good" : "warn"), c > 8 ? `Working: loudest level ${c}%` : `Open, but quiet: loudest level ${c}% (try speaking)`;
+	return uI.log("test", `microphone loudest level ${c}%`, c > 8 ? "good" : "warn"), c > 8 ? `Working: loudest level ${c}%` : `Open, but quiet: loudest level ${c}% (try speaking)`;
 }
-function yI() {
-	let e = oI();
+function EI() {
+	let e = pI();
 	return e ? new Promise((t) => {
 		let n = new e();
-		n.lang = navigator.language || "en-US", n.interimResults = !0, n.continuous = !1, dI(n, "test");
+		n.lang = navigator.language || "en-US", n.interimResults = !0, n.continuous = !1, vI(n, "test");
 		let r = "", i = "";
 		n.onresult = (e) => {
-			r = Array.from({ length: e.results.length }, (t, n) => e.results[n][0].transcript).join("").trim(), rI.log("test", `recognition heard: "${r.slice(0, 80)}"`, "good");
+			r = Array.from({ length: e.results.length }, (t, n) => e.results[n][0].transcript).join("").trim(), uI.log("test", `recognition heard: "${r.slice(0, 80)}"`, "good");
 		};
 		let a = !1, o = (e) => {
-			a || (a = !0, clearTimeout(s), rI.log("test", `recognition finished (${e})`), t(r ? `Heard: "${r}"` : i ? `Error: ${i}` : "Ended without hearing words"));
+			a || (a = !0, clearTimeout(s), uI.log("test", `recognition finished (${e})`), t(r ? `Heard: "${r}"` : i ? `Error: ${i}` : "Ended without hearing words"));
 		};
 		n.onerror = (e) => {
-			i = e.error, rI.log("test", `recognition error: ${e.error}${e.message ? ` (${e.message})` : ""}`, "error"), setTimeout(() => o(`error ${e.error}; no end event`), 300);
+			i = e.error, uI.log("test", `recognition error: ${e.error}${e.message ? ` (${e.message})` : ""}`, "error"), setTimeout(() => o(`error ${e.error}; no end event`), 300);
 		}, n.onend = () => o("ended");
 		let s = setTimeout(() => {
 			try {
@@ -30585,50 +30743,50 @@ function yI() {
 			setTimeout(() => o("time limit"), 1200);
 		}, 8e3);
 		try {
-			rI.log("test", `recognition: starting ${uI().name}, say something…`), n.start();
+			uI.log("test", `recognition: starting ${_I().name}, say something…`), n.start();
 		} catch (e) {
-			clearTimeout(s), rI.log("test", `recognition couldn't start: ${iI(e)}`, "error"), t(`Couldn't start: ${iI(e)}`);
+			clearTimeout(s), uI.log("test", `recognition couldn't start: ${dI(e)}`, "error"), t(`Couldn't start: ${dI(e)}`);
 		}
-	}) : (rI.log("test", "recognition: this page has none", "error"), Promise.resolve("No speech recognition here"));
+	}) : (uI.log("test", "recognition: this page has none", "error"), Promise.resolve("No speech recognition here"));
 }
-function bI() {
-	return gI() ? new Promise((e) => {
+function DI() {
+	return CI() ? new Promise((e) => {
 		let t = new SpeechSynthesisUtterance("Hello! This is WorldSeasons testing its voice."), n = speechSynthesis.getVoices();
-		rI.log("test", `speaking: ${n.length} voices; default ${n.find((e) => e.default)?.name ?? n[0]?.name ?? "none"}`), t.onstart = () => rI.log("test", "speaking started", "good"), t.onend = () => {
-			rI.log("test", "speaking finished", "good"), e("Spoke the test sentence");
+		uI.log("test", `speaking: ${n.length} voices; default ${n.find((e) => e.default)?.name ?? n[0]?.name ?? "none"}`), t.onstart = () => uI.log("test", "speaking started", "good"), t.onend = () => {
+			uI.log("test", "speaking finished", "good"), e("Spoke the test sentence");
 		}, t.onerror = (t) => {
-			rI.log("test", `speaking error: ${t.error}`, "error"), e(`Error: ${t.error}`);
+			uI.log("test", `speaking error: ${t.error}`, "error"), e(`Error: ${t.error}`);
 		}, speechSynthesis.cancel(), speechSynthesis.speak(t), setTimeout(() => e("No answer from the voice after 8 seconds"), 8e3);
-	}) : (rI.log("test", "speaking: no speechSynthesis here", "error"), Promise.resolve("No speech output here"));
+	}) : (uI.log("test", "speaking: no speechSynthesis here", "error"), Promise.resolve("No speech output here"));
 }
-var xI = null;
-function SI(e) {
+var OI = null;
+function kI(e) {
 	try {
-		xI ??= new AudioContext();
-		let t = xI;
+		OI ??= new AudioContext();
+		let t = OI;
 		t.state !== "running" && t.resume();
 		let n = e === "start" ? [660, 990] : [880, 587], r = t.currentTime + .01;
 		n.forEach((e, n) => {
 			let i = r + n * .09, a = t.createOscillator(), o = t.createGain();
 			a.type = "sine", a.frequency.setValueAtTime(e, i), o.gain.setValueAtTime(1e-4, i), o.gain.exponentialRampToValueAtTime(.22, i + .015), o.gain.exponentialRampToValueAtTime(1e-4, i + .28), a.connect(o).connect(t.destination), a.start(i), a.stop(i + .3);
-		}), rI.log("sound", `${e} chime (audio ${t.state})`);
+		}), uI.log("sound", `${e} chime (audio ${t.state})`);
 	} catch (e) {
-		rI.log("sound", `chime couldn't play: ${iI(e)}`, "warn");
+		uI.log("sound", `chime couldn't play: ${dI(e)}`, "warn");
 	}
 }
 // src/diagnostics.tsx
-async function CI(e) {
+async function AI(e) {
 	let t = [], n = (e, n, r) => t.push({
 		label: e,
 		value: n,
 		tone: r
 	});
 	n("Version", "WorldSeasons 1.188"), n("Page", `${location.protocol}//${location.host}${isSecureContext ? " (secure)" : " (not secure: no microphone)"}`, isSecureContext ? void 0 : "bad"), n("Browser", navigator.userAgent);
-	let r = e.net ? await HF(e.net).catch(() => !1) : !1;
+	let r = e.net ? await YF(e.net).catch(() => !1) : !1;
 	n("Claude bridge", r ? "Answering (localhost:3703)" : "Not reachable from here", r ? "good" : "warn");
-	let i = uI();
+	let i = _I();
 	n("Speech recognition", i.name ? i.refused ? `${i.name}, but this app refused it` : `${i.name} available` : "None in this app", i.name && !i.refused ? "good" : "warn");
-	let a = lI(r);
+	let a = gI(r);
 	n("Talk button uses", a === "recognition" ? "Speech recognition" : a === "record" ? "Recording, sent to the bridge's speech to text" : "The system's Dictation into the message box", a === "dictation" ? "warn" : "good");
 	let o = [...document.querySelectorAll(".ws-mic, .ws-talk-mic")].find((e) => e.getClientRects().length > 0) ?? null;
 	if (!o) n("Talk button", "Not on the page", "bad");
@@ -30648,13 +30806,13 @@ async function CI(e) {
 		let e = (await navigator.mediaDevices.enumerateDevices()).filter((e) => e.kind === "audioinput");
 		n("Microphones", e.length ? `${e.length} found${e[0].label ? `: ${e.map((e) => e.label).join(", ")}` : ""}` : "None found", e.length ? "good" : "bad");
 	} catch (e) {
-		n("Microphones", `Couldn't list: ${iI(e)}`, "warn");
+		n("Microphones", `Couldn't list: ${dI(e)}`, "warn");
 	}
-	n("Spoken replies", gI() ? `${speechSynthesis.getVoices().length} voices${e.store.get().settings.speak ? "" : " (turned off in the kiosk)"}` : "No speech output here", gI() ? "good" : "warn");
+	n("Spoken replies", CI() ? `${speechSynthesis.getVoices().length} voices${e.store.get().settings.speak ? "" : " (turned off in the kiosk)"}` : "No speech output here", CI() ? "good" : "warn");
 	let c = e.store.live();
 	return n("Buzz agents", c.buzzTools ? `Tools added; ${c.buzzAgents.length} agents listed` : "Not on this device", c.buzzTools ? "good" : void 0), n("Screen", `${innerWidth}×${innerHeight} at ${devicePixelRatio}×; 3D world ${e.scene.current ? "running" : "off"}`), t;
 }
-function wI(e, t, n) {
+function jI(e, t, n) {
 	return [
 		`WorldSeasons diagnostics, ${(/* @__PURE__ */ new Date()).toString()}`,
 		"",
@@ -30662,10 +30820,10 @@ function wI(e, t, n) {
 		"",
 		...Object.entries(t).map(([e, t]) => `Test ${e}: ${t}`),
 		"",
-		...n.map((e) => `${aI(e.at)} [${e.area}] ${e.level === "info" ? "" : `${e.level.toUpperCase()} `}${e.text}`)
+		...n.map((e) => `${fI(e.at)} [${e.area}] ${e.level === "info" ? "" : `${e.level.toUpperCase()} `}${e.text}`)
 	].join("\n");
 }
-var TI = [
+var MI = [
 	{
 		id: "microphone",
 		label: "🎤 Microphone"
@@ -30679,27 +30837,27 @@ var TI = [
 		label: "🔊 Speaking"
 	}
 ];
-function EI({ d: e }) {
-	let t = Q.useSyncExternalStore(rI.subscribe, rI.entries), [n, r] = Q.useState([]), [i, a] = Q.useState(!1), [o, s] = Q.useState(null), [c, l] = Q.useState({}), [u, d] = Q.useState(0), [f, p] = Q.useState(""), m = Q.useRef(null), h = async () => {
+function NI({ d: e }) {
+	let t = Q.useSyncExternalStore(uI.subscribe, uI.entries), [n, r] = Q.useState([]), [i, a] = Q.useState(!1), [o, s] = Q.useState(null), [c, l] = Q.useState({}), [u, d] = Q.useState(0), [f, p] = Q.useState(""), m = Q.useRef(null), h = async () => {
 		a(!0);
-		let t = await CI(e);
-		r(t), a(!1), rI.log("checks", `ran ${t.length} checks; ${t.filter((e) => e.tone === "bad").length} problems, ${t.filter((e) => e.tone === "warn").length} warnings`);
+		let t = await AI(e);
+		r(t), a(!1), uI.log("checks", `ran ${t.length} checks; ${t.filter((e) => e.tone === "bad").length} problems, ${t.filter((e) => e.tone === "warn").length} warnings`);
 	};
 	Q.useEffect(() => {
 		h();
 	}, []);
 	let g = async (e) => {
 		s(e);
-		let t = e === "microphone" ? await vI(d) : e === "recognition" ? await yI() : await bI();
+		let t = e === "microphone" ? await TI(d) : e === "recognition" ? await EI() : await DI();
 		l((n) => ({
 			...n,
 			[e]: t
 		})), s(null), h();
-	}, _ = wI(n, c, t), v = async () => {
+	}, _ = jI(n, c, t), v = async () => {
 		try {
 			await navigator.clipboard.writeText(_), p("Copied");
 		} catch (e) {
-			rI.log("checks", `copy failed (${iI(e)}); select the report text instead`, "warn"), m.current?.focus(), m.current?.select(), p("Selected: press ⌘C");
+			uI.log("checks", `copy failed (${dI(e)}); select the report text instead`, "warn"), m.current?.focus(), m.current?.select(), p("Selected: press ⌘C");
 		}
 		setTimeout(() => p(""), 3e3);
 	};
@@ -30718,7 +30876,7 @@ function EI({ d: e }) {
 	}, i ? "Checking…" : "🔁 Check again"), /* @__PURE__ */ Q.createElement("div", { className: "ws-sub" }, "Tests"), /* @__PURE__ */ Q.createElement("p", {
 		className: "ws-muted",
 		style: { marginTop: 0 }
-	}, "Each one tries a single part on its own. Speak when a test is listening."), /* @__PURE__ */ Q.createElement("div", { className: "ws-diag-tests" }, TI.map((e) => /* @__PURE__ */ Q.createElement("button", {
+	}, "Each one tries a single part on its own. Speak when a test is listening."), /* @__PURE__ */ Q.createElement("div", { className: "ws-diag-tests" }, MI.map((e) => /* @__PURE__ */ Q.createElement("button", {
 		key: e.id,
 		type: "button",
 		className: "ws-chip",
@@ -30742,7 +30900,7 @@ function EI({ d: e }) {
 	}, f || "📋 Copy report"), /* @__PURE__ */ Q.createElement("button", {
 		type: "button",
 		className: "ws-chip",
-		onClick: () => rI.clear()
+		onClick: () => uI.clear()
 	}, "Clear")), /* @__PURE__ */ Q.createElement("div", {
 		className: "ws-diag-log",
 		role: "log",
@@ -30750,7 +30908,7 @@ function EI({ d: e }) {
 	}, t.length === 0 && /* @__PURE__ */ Q.createElement("div", { className: "ws-muted" }, "Nothing yet. Tap the talk button, then look here."), [...t].reverse().map((e) => /* @__PURE__ */ Q.createElement("div", {
 		key: e.id,
 		"data-level": e.level
-	}, /* @__PURE__ */ Q.createElement("span", null, aI(e.at)), " ", /* @__PURE__ */ Q.createElement("b", null, e.area), " ", e.text))), /* @__PURE__ */ Q.createElement("details", { className: "ws-diag-details" }, /* @__PURE__ */ Q.createElement("summary", null, "Report as text"), /* @__PURE__ */ Q.createElement("textarea", {
+	}, /* @__PURE__ */ Q.createElement("span", null, fI(e.at)), " ", /* @__PURE__ */ Q.createElement("b", null, e.area), " ", e.text))), /* @__PURE__ */ Q.createElement("details", { className: "ws-diag-details" }, /* @__PURE__ */ Q.createElement("summary", null, "Report as text"), /* @__PURE__ */ Q.createElement("textarea", {
 		ref: m,
 		className: "ws-input ws-diag-report",
 		readOnly: !0,
@@ -30758,7 +30916,7 @@ function EI({ d: e }) {
 	})));
 }
 // src/vizz.tsx
-function DI({ log: e }) {
+function PI({ log: e }) {
 	let t = /* @__PURE__ */ new Date();
 	t.setHours(0, 0, 0, 0);
 	let n = Array.from({ length: 17 }, (e, t) => t + 6), r = n.map((n) => e.filter((e) => e >= t.getTime() && new Date(e).getHours() === n).length), i = Math.max(2, ...r), a = 318 / n.length;
@@ -30799,7 +30957,7 @@ function DI({ log: e }) {
 		}, n[t] % 12 || 12, n[t] < 12 ? "a" : "p"));
 	}));
 }
-function OI({ moods: e }) {
+function FI({ moods: e }) {
 	let t = e.slice(-10);
 	if (t.length === 0) return /* @__PURE__ */ Q.createElement("div", { className: "ws-empty" }, "Check in with Sage or ", "your caregiver", " to see your mood here.");
 	let n = (e) => 24 + (t.length === 1 ? 158 : e / (t.length - 1) * 306), r = (e) => 110 - (e - 1) / 4 * 94 - 4, i = [
@@ -30853,8 +31011,8 @@ function OI({ moods: e }) {
 		}
 	}, t.at(-1).mood));
 }
-function kI({ world: e }) {
-	let t = mF.map((t) => ({
+function II({ world: e }) {
+	let t = xF.map((t) => ({
 		k: t,
 		n: e.filter((e) => e.kind === t.id).length
 	})).filter((e) => e.n > 0).sort((e, t) => t.n - e.n).slice(0, 6);
@@ -30884,8 +31042,8 @@ function kI({ world: e }) {
 		}, e.n));
 	}));
 }
-function AI({ s: e }) {
-	let t = zF(e.cups.log), n = e.orders.filter((e) => e.status === "delivered" || e.status === "ordered").reduce((e, t) => e + t.price * t.qty, 0), [r, i] = Q.useState("charts");
+function LI({ s: e }) {
+	let t = KF(e.cups.log), n = e.orders.filter((e) => e.status === "delivered" || e.status === "ordered").reduce((e, t) => e + t.price * t.qty, 0), [r, i] = Q.useState("charts");
 	return /* @__PURE__ */ Q.createElement(Q.Fragment, null, /* @__PURE__ */ Q.createElement("div", { className: "ws-stats" }, /* @__PURE__ */ Q.createElement("div", { className: "ws-stat" }, /* @__PURE__ */ Q.createElement("b", null, t, "/", e.cups.goal), /* @__PURE__ */ Q.createElement("small", null, "cups today")), /* @__PURE__ */ Q.createElement("div", { className: "ws-stat" }, /* @__PURE__ */ Q.createElement("b", null, e.world.filter((e) => e.kind !== "cup").length), /* @__PURE__ */ Q.createElement("small", null, "things built")), /* @__PURE__ */ Q.createElement("div", { className: "ws-stat" }, /* @__PURE__ */ Q.createElement("b", null, "$", n.toFixed(0)), /* @__PURE__ */ Q.createElement("small", null, "ordered"))), /* @__PURE__ */ Q.createElement("div", {
 		className: "ws-row",
 		style: { margin: "10px 0 0" },
@@ -30901,7 +31059,7 @@ function AI({ s: e }) {
 		className: "ws-chip",
 		"aria-pressed": r === "table",
 		onClick: () => i("table")
-	}, "Table")), r === "charts" ? /* @__PURE__ */ Q.createElement(Q.Fragment, null, /* @__PURE__ */ Q.createElement("div", { className: "ws-sub" }, "Cups by hour, today"), /* @__PURE__ */ Q.createElement(DI, { log: e.cups.log }), /* @__PURE__ */ Q.createElement("div", { className: "ws-sub" }, "Mood check-ins"), /* @__PURE__ */ Q.createElement(OI, { moods: e.moods }), /* @__PURE__ */ Q.createElement("div", { className: "ws-sub" }, "Your world"), /* @__PURE__ */ Q.createElement(kI, { world: e.world.filter((e) => e.kind !== "cup") })) : /* @__PURE__ */ Q.createElement("table", { style: {
+	}, "Table")), r === "charts" ? /* @__PURE__ */ Q.createElement(Q.Fragment, null, /* @__PURE__ */ Q.createElement("div", { className: "ws-sub" }, "Cups by hour, today"), /* @__PURE__ */ Q.createElement(PI, { log: e.cups.log }), /* @__PURE__ */ Q.createElement("div", { className: "ws-sub" }, "Mood check-ins"), /* @__PURE__ */ Q.createElement(FI, { moods: e.moods }), /* @__PURE__ */ Q.createElement("div", { className: "ws-sub" }, "Your world"), /* @__PURE__ */ Q.createElement(II, { world: e.world.filter((e) => e.kind !== "cup") })) : /* @__PURE__ */ Q.createElement("table", { style: {
 		width: "100%",
 		marginTop: 10,
 		borderCollapse: "collapse",
@@ -30910,7 +31068,7 @@ function AI({ s: e }) {
 		["Cups today", `${t} of ${e.cups.goal}`],
 		["Latest mood", e.moods.at(-1)?.mood ?? "—"],
 		["Check-ins", String(e.moods.length)],
-		...mF.map((t) => [t.name, String(e.world.filter((e) => e.kind === t.id).length)]).filter(([, e]) => e !== "0"),
+		...xF.map((t) => [t.name, String(e.world.filter((e) => e.kind === t.id).length)]).filter(([, e]) => e !== "0"),
 		["Orders", String(e.orders.length)],
 		["Notes", String(e.notes.length)]
 	].map(([e, t]) => /* @__PURE__ */ Q.createElement("tr", {
@@ -30922,7 +31080,7 @@ function AI({ s: e }) {
 	} }, t))))));
 }
 // src/pos.tsx
-var jI = {
+var RI = {
 	world: {
 		name: "Garden",
 		title: "Garden Design",
@@ -30983,7 +31141,7 @@ var jI = {
 		title: "Diagnostics",
 		blurb: "Checks, tests and a log"
 	}
-}, MI = (e) => e.settings.persona ?? "store", NI = (e, t) => (t === "store" ? jI[e.id]?.name : void 0) ?? e.name, PI = (e, t) => (t === "store" ? jI[e.id]?.title : void 0) ?? e.title ?? e.name, FI = {
+}, zI = (e) => e.settings.persona ?? "store", BI = (e, t) => (t === "store" ? RI[e.id]?.name : void 0) ?? e.name, VI = (e, t) => (t === "store" ? RI[e.id]?.title : void 0) ?? e.title ?? e.name, HI = {
 	world: "radial-gradient(120% 90% at 30% 20%, #9fc78a 0%, #4f7d43 45%, #23401f 100%)",
 	cafe: "radial-gradient(120% 90% at 70% 20%, #e8c9a2 0%, #a66d3f 50%, #4a2a17 100%)",
 	caregiver: "radial-gradient(120% 90% at 30% 20%, #bcd3e8 0%, #5d86ad 50%, #243a55 100%)",
@@ -30997,18 +31155,18 @@ var jI = {
 	shortcuts: "radial-gradient(120% 90% at 30% 20%, #e8e8e8 0%, #999 50%, #333 100%)",
 	market: "radial-gradient(120% 90% at 30% 20%, #f3dda0 0%, #c29a32 50%, #574315 100%)",
 	diag: "radial-gradient(120% 90% at 70% 20%, #d4e9ef 0%, #6b9fae 50%, #24424c 100%)"
-}, II = .0825, LI = (e) => e.toLocaleString("en-US", {
+}, UI = .0825, WI = (e) => e.toLocaleString("en-US", {
 	style: "currency",
 	currency: "USD"
-}), RI = (e, t) => e.store.setLive((e) => ({ shop: {
+}), GI = (e, t) => e.store.setLive((e) => ({ shop: {
 	...e.shop,
 	cart: t
 } }));
-function zI({ s: e, live: t, d: n, goalsOpen: r, onGoals: i, onGarden: a, onTile: o, onToggle: s, onClose: c, goals: l }) {
-	let u = MI(e), [d, f] = Q.useState(!1), p = t.shop.cart, m = Object.entries(p).filter(([, e]) => e > 0).map(([e, t]) => ({
-		p: fF.find((t) => t.id === e),
+function KI({ s: e, live: t, d: n, goalsOpen: r, onGoals: i, onGarden: a, onTile: o, onToggle: s, onClose: c, goals: l }) {
+	let u = zI(e), [d, f] = Q.useState(!1), p = t.shop.cart, m = Object.entries(p).filter(([, e]) => e > 0).map(([e, t]) => ({
+		p: yF.find((t) => t.id === e),
 		n: t
-	})).filter((e) => e.p), h = m.reduce((e, t) => e + t.n, 0), g = m.reduce((e, t) => e + t.p.price * t.n, 0), _ = Math.round(g * II * 100) / 100, v = (e) => RI(n, {
+	})).filter((e) => e.p), h = m.reduce((e, t) => e + t.n, 0), g = m.reduce((e, t) => e + t.p.price * t.n, 0), _ = Math.round(g * UI * 100) / 100, v = (e) => GI(n, {
 		...p,
 		[e]: (p[e] ?? 0) + 1
 	}), y = async () => {
@@ -31016,13 +31174,13 @@ function zI({ s: e, live: t, d: n, goalsOpen: r, onGoals: i, onGarden: a, onTile
 			product: e.p.id,
 			quantity: e.n
 		}, "me");
-		RI(n, {});
+		GI(n, {});
 	}, b = e.goals.includes("approve"), x = u === "care" ? b ? `Ask ${e.care.name} to approve` : "Place order" : "Pay", S = u === "store" ? [
 		"bot-tortoise",
 		"bot-hummingbird",
 		"roses",
 		"wildseed"
-	].map((e) => fF.find((t) => t.id === e)).filter(Boolean) : fF.filter((t) => !t.bot && !t.garden && (!t.seasons || t.seasons.includes(e.season))).slice(0, 4), C = (e) => n.store.update((t) => ({ settings: {
+	].map((e) => yF.find((t) => t.id === e)).filter(Boolean) : yF.filter((t) => !t.bot && !t.garden && (!t.seasons || t.seasons.includes(e.season))).slice(0, 4), C = (e) => n.store.update((t) => ({ settings: {
 		...t.settings,
 		persona: e
 	} }));
@@ -31058,28 +31216,28 @@ function zI({ s: e, live: t, d: n, goalsOpen: r, onGoals: i, onGarden: a, onTile
 	}, /* @__PURE__ */ Q.createElement("path", { d: "M6 6l12 12M18 6L6 18" })))), /* @__PURE__ */ Q.createElement("div", { className: "ws-pos-body" }, /* @__PURE__ */ Q.createElement("section", {
 		className: "ws-pos-tiles",
 		"aria-label": u === "store" ? "Garden Store plugins" : "CareCraft plugins"
-	}, /* @__PURE__ */ Q.createElement("div", { className: "ws-pos-grid" }, aF.filter((e) => e.id !== "shortcuts").map((t) => {
+	}, /* @__PURE__ */ Q.createElement("div", { className: "ws-pos-grid" }, fF.filter((e) => e.id !== "shortcuts").map((t) => {
 		let n = e.active.includes(t.id);
 		return /* @__PURE__ */ Q.createElement("div", {
 			key: t.id,
 			className: "ws-pos-tile",
 			"data-on": n,
-			style: { background: FI[t.id] }
+			style: { background: HI[t.id] }
 		}, /* @__PURE__ */ Q.createElement("button", {
 			type: "button",
 			className: "ws-pos-open",
 			onClick: () => o(t.id),
-			title: u === "store" ? jI[t.id]?.blurb ?? t.blurb : t.blurb,
-			"aria-label": `Open ${PI(t, u)}`
+			title: u === "store" ? RI[t.id]?.blurb ?? t.blurb : t.blurb,
+			"aria-label": `Open ${VI(t, u)}`
 		}, /* @__PURE__ */ Q.createElement("span", {
 			className: "ws-pos-art",
 			"aria-hidden": "true"
-		}, t.icon), /* @__PURE__ */ Q.createElement("span", { className: "ws-pos-label" }, PI(t, u))), /* @__PURE__ */ Q.createElement("button", {
+		}, t.icon), /* @__PURE__ */ Q.createElement("span", { className: "ws-pos-label" }, VI(t, u))), /* @__PURE__ */ Q.createElement("button", {
 			type: "button",
 			role: "checkbox",
 			"aria-checked": n,
 			className: "ws-pos-check",
-			"aria-label": `${PI(t, u)} on`,
+			"aria-label": `${VI(t, u)} on`,
 			onClick: () => s(t.id)
 		}, /* @__PURE__ */ Q.createElement("svg", {
 			viewBox: "0 0 20 20",
@@ -31102,7 +31260,7 @@ function zI({ s: e, live: t, d: n, goalsOpen: r, onGoals: i, onGarden: a, onTile
 		"aria-expanded": r,
 		"aria-controls": "ws-goals",
 		onClick: i
-	}, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, "🎯"), "My Goals ", /* @__PURE__ */ Q.createElement("em", null, sF.filter((t) => e.goals.includes(t.id)).length)), n.spring && /* @__PURE__ */ Q.createElement("button", {
+	}, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, "🎯"), "My Goals ", /* @__PURE__ */ Q.createElement("em", null, mF.filter((t) => e.goals.includes(t.id)).length)), n.spring && /* @__PURE__ */ Q.createElement("button", {
 		type: "button",
 		className: "ws-pos-pastel",
 		"data-tone": "green",
@@ -31156,16 +31314,16 @@ function zI({ s: e, live: t, d: n, goalsOpen: r, onGoals: i, onGarden: a, onTile
 		role: "menuitem",
 		disabled: !h,
 		onClick: () => {
-			f(!1), RI(n, {});
+			f(!1), GI(n, {});
 		}
 	}, "Clear the order")))), /* @__PURE__ */ Q.createElement("div", { className: "ws-pos-card ws-pos-lines" }, m.length ? m.map(({ p: e, n: t }) => /* @__PURE__ */ Q.createElement("div", {
 		key: e.id,
 		className: "ws-pos-line"
-	}, /* @__PURE__ */ Q.createElement("div", null, /* @__PURE__ */ Q.createElement("b", null, e.name, t > 1 && /* @__PURE__ */ Q.createElement("span", null, " × ", t)), /* @__PURE__ */ Q.createElement("small", null, e.blurb ?? (e.bot ? "Caretaker bot · ceramic finish" : e.garden ? "Garden goods" : "Everyday goods"))), /* @__PURE__ */ Q.createElement("span", { className: "ws-pos-price" }, LI(e.price * t)), /* @__PURE__ */ Q.createElement("button", {
+	}, /* @__PURE__ */ Q.createElement("div", null, /* @__PURE__ */ Q.createElement("b", null, e.name, t > 1 && /* @__PURE__ */ Q.createElement("span", null, " × ", t)), /* @__PURE__ */ Q.createElement("small", null, e.blurb ?? (e.bot ? "Caretaker bot · ceramic finish" : e.garden ? "Garden goods" : "Everyday goods"))), /* @__PURE__ */ Q.createElement("span", { className: "ws-pos-price" }, WI(e.price * t)), /* @__PURE__ */ Q.createElement("button", {
 		type: "button",
 		className: "ws-pos-minus",
 		"aria-label": `Remove one ${e.name}`,
-		onClick: () => RI(n, {
+		onClick: () => GI(n, {
 			...p,
 			[e.id]: t - 1
 		})
@@ -31174,22 +31332,22 @@ function zI({ s: e, live: t, d: n, goalsOpen: r, onGoals: i, onGarden: a, onTile
 		type: "button",
 		className: "ws-pos-line ws-pos-suggest",
 		onClick: () => v(e.id)
-	}, /* @__PURE__ */ Q.createElement("div", null, /* @__PURE__ */ Q.createElement("b", null, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, e.icon, " "), e.name), /* @__PURE__ */ Q.createElement("small", null, e.blurb ?? (e.garden ? "Garden goods" : "Everyday goods"))), /* @__PURE__ */ Q.createElement("span", { className: "ws-pos-price" }, LI(e.price)), /* @__PURE__ */ Q.createElement("span", {
+	}, /* @__PURE__ */ Q.createElement("div", null, /* @__PURE__ */ Q.createElement("b", null, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, e.icon, " "), e.name), /* @__PURE__ */ Q.createElement("small", null, e.blurb ?? (e.garden ? "Garden goods" : "Everyday goods"))), /* @__PURE__ */ Q.createElement("span", { className: "ws-pos-price" }, WI(e.price)), /* @__PURE__ */ Q.createElement("span", {
 		className: "ws-pos-plus",
 		"aria-hidden": "true"
-	}, "+"))))), /* @__PURE__ */ Q.createElement("div", { className: "ws-pos-card ws-pos-totals" }, /* @__PURE__ */ Q.createElement("div", null, /* @__PURE__ */ Q.createElement("span", null, "Subtotal"), /* @__PURE__ */ Q.createElement("span", null, LI(g))), /* @__PURE__ */ Q.createElement("div", null, /* @__PURE__ */ Q.createElement("span", null, "Tax"), /* @__PURE__ */ Q.createElement("span", null, LI(_))), /* @__PURE__ */ Q.createElement("div", { className: "ws-pos-total" }, /* @__PURE__ */ Q.createElement("span", null, "Total"), /* @__PURE__ */ Q.createElement("span", null, LI(g + _)))), /* @__PURE__ */ Q.createElement("button", {
+	}, "+"))))), /* @__PURE__ */ Q.createElement("div", { className: "ws-pos-card ws-pos-totals" }, /* @__PURE__ */ Q.createElement("div", null, /* @__PURE__ */ Q.createElement("span", null, "Subtotal"), /* @__PURE__ */ Q.createElement("span", null, WI(g))), /* @__PURE__ */ Q.createElement("div", null, /* @__PURE__ */ Q.createElement("span", null, "Tax"), /* @__PURE__ */ Q.createElement("span", null, WI(_))), /* @__PURE__ */ Q.createElement("div", { className: "ws-pos-total" }, /* @__PURE__ */ Q.createElement("span", null, "Total"), /* @__PURE__ */ Q.createElement("span", null, WI(g + _)))), /* @__PURE__ */ Q.createElement("button", {
 		type: "button",
 		className: "ws-pos-pay",
 		disabled: !h,
 		onClick: y
-	}, h ? `${x} · ${LI(g + _)}` : x))));
+	}, h ? `${x} · ${WI(g + _)}` : x))));
 }
 // src/cards.tsx
-var BI = (e) => new Date(e).toLocaleTimeString([], {
+var qI = (e) => new Date(e).toLocaleTimeString([], {
 	hour: "numeric",
 	minute: "2-digit"
-}), VI = (e) => e === 0 ? "Free" : `$${e.toFixed(2)}`, HI = (e, t) => e === "me" ? "You" : e === "caregiver" ? t.care.name : e.startsWith("buzz:") ? e.slice(5) : lF(e)?.name ?? e;
-function UI({ size: e = 18 }) {
+}), JI = (e) => e === 0 ? "Free" : `$${e.toFixed(2)}`, YI = (e, t) => e === "me" ? "You" : e === "caregiver" ? t.care.name : e.startsWith("buzz:") ? e.slice(5) : gF(e)?.name ?? e;
+function XI({ size: e = 18 }) {
 	return /* @__PURE__ */ Q.createElement("svg", {
 		className: "ws-mic-icon",
 		viewBox: "0 0 24 24",
@@ -31210,8 +31368,8 @@ function UI({ size: e = 18 }) {
 		fill: "currentColor"
 	}), /* @__PURE__ */ Q.createElement("path", { d: "M5 11a7 7 0 0 0 14 0M12 18v3" }));
 }
-function WI(e) {
-	let t = oF(e.id), n = Q.useRef(null);
+function ZI(e) {
+	let t = pF(e.id), n = Q.useRef(null);
 	return Q.useEffect(() => {
 		e.focus && n.current?.scrollIntoView({
 			behavior: "smooth",
@@ -31239,7 +31397,7 @@ function WI(e) {
 		"aria-hidden": "true"
 	}, /* @__PURE__ */ Q.createElement("path", { d: "M5.5 5.5l13 13M18.5 5.5l-13 13" })))), e.children);
 }
-function GI(e) {
+function QI(e) {
 	let t = Math.max(0, Math.min(1, e.fill ?? 1)), n = 30 + (1 - t) * 150, r = Q.useId().replace(/:/g, "");
 	return /* @__PURE__ */ Q.createElement("svg", {
 		viewBox: "0 0 120 200",
@@ -31317,12 +31475,12 @@ function GI(e) {
 		strokeWidth: "2"
 	}));
 }
-function KI({ s: e, live: t, d: n }) {
-	let r = e.world.reduce((e, t) => (e[t.kind] = (e[t.kind] ?? 0) + 1, e), {}), i = mF.filter((t) => !t.seasons || t.seasons.includes(e.season));
+function $I({ s: e, live: t, d: n }) {
+	let r = e.world.reduce((e, t) => (e[t.kind] = (e[t.kind] ?? 0) + 1, e), {}), i = xF.filter((t) => !t.seasons || t.seasons.includes(e.season));
 	return /* @__PURE__ */ Q.createElement(Q.Fragment, null, /* @__PURE__ */ Q.createElement("p", {
 		className: "ws-muted",
 		style: { margin: "0 0 10px" }
-	}, t.placing ? `Tap the ground in your world to place the ${mF.find((e) => e.id === t.placing)?.name.toLowerCase()}. Hold ⌘ while tapping to place more than one.` : "Choose something, then tap the ground to place it. Double-click anything in your garden to move or turn it."), /* @__PURE__ */ Q.createElement("div", { className: "ws-grid" }, i.map((e) => /* @__PURE__ */ Q.createElement("button", {
+	}, t.placing ? `Tap the ground in your world to place the ${xF.find((e) => e.id === t.placing)?.name.toLowerCase()}. Hold ⌘ while tapping to place more than one.` : "Choose something, then tap the ground to place it. Double-click anything in your garden to move or turn it."), /* @__PURE__ */ Q.createElement("div", { className: "ws-grid" }, i.map((e) => /* @__PURE__ */ Q.createElement("button", {
 		key: e.id,
 		type: "button",
 		className: "ws-tile",
@@ -31347,9 +31505,9 @@ function KI({ s: e, live: t, d: n }) {
 				await n.tools.run("add_to_world", { kind: t.id }, "juniper"), await new Promise((e) => setTimeout(e, 450));
 			}
 			n.store.update((e) => ({ chat: [...e.chat, {
-				id: wF("a"),
+				id: jF("a"),
 				from: "juniper",
-				text: `I added a few ${_F[e.season].name.toLowerCase()} touches. Drag the world to look around!`,
+				text: `I added a few ${wF[e.season].name.toLowerCase()} touches. Drag the world to look around!`,
 				at: Date.now()
 			}] }));
 		}
@@ -31375,7 +31533,7 @@ function KI({ s: e, live: t, d: n }) {
 		onClick: () => n.tools.run("clear_world", {}, "me")
 	}, "Clear")));
 }
-var qI = {
+var eL = {
 	awaiting: {
 		label: "Waiting for approval",
 		tone: "warn",
@@ -31405,8 +31563,8 @@ var qI = {
 		step: 0
 	}
 };
-function JI({ o: e, s: t }) {
-	let n = qI[e.status];
+function tL({ o: e, s: t }) {
+	let n = eL[e.status];
 	return /* @__PURE__ */ Q.createElement("li", {
 		className: "ws-item",
 		style: { gridTemplateColumns: "auto 1fr" }
@@ -31420,9 +31578,9 @@ function JI({ o: e, s: t }) {
 		"data-tone": n.tone
 	}, n.label)), /* @__PURE__ */ Q.createElement("small", null, [
 		e.detail,
-		VI(e.price * e.qty),
-		`by ${HI(e.by, t)}`,
-		BI(e.at)
+		JI(e.price * e.qty),
+		`by ${YI(e.by, t)}`,
+		qI(e.at)
 	].filter(Boolean).join(" · ")), e.kind === "drink" && e.status !== "declined" && /* @__PURE__ */ Q.createElement("div", {
 		className: "ws-steps",
 		"aria-label": n.label
@@ -31437,8 +31595,8 @@ function JI({ o: e, s: t }) {
 		"data-now": t === n.step && n.step < 4 && e.status !== "awaiting"
 	})))));
 }
-function YI({ s: e, d: t }) {
-	let n = uF.filter((t) => t.seasons?.includes(e.season)), [r, i] = Q.useState(n[0]?.id ?? uF[0].id), a = dF(r) ?? uF[0], [o, s] = Q.useState(a.temps[0]), [c, l] = Q.useState("tall"), [u, d] = Q.useState("none"), [f, p] = Q.useState(2), [m, h] = Q.useState(!1);
+function nL({ s: e, d: t }) {
+	let n = _F.filter((t) => t.seasons?.includes(e.season)), [r, i] = Q.useState(n[0]?.id ?? _F[0].id), a = vF(r) ?? _F[0], [o, s] = Q.useState(a.temps[0]), [c, l] = Q.useState("tall"), [u, d] = Q.useState("none"), [f, p] = Q.useState(2), [m, h] = Q.useState(!1);
 	Q.useEffect(() => {
 		a.temps.includes(o) || s(a.temps[0]);
 	}, [r]);
@@ -31446,13 +31604,13 @@ function YI({ s: e, d: t }) {
 	return /* @__PURE__ */ Q.createElement(Q.Fragment, null, /* @__PURE__ */ Q.createElement("div", {
 		className: "ws-sub",
 		style: { marginTop: 0 }
-	}, _F[e.season].icon, " ", _F[e.season].name, " specials"), /* @__PURE__ */ Q.createElement("div", { className: "ws-grid" }, [...n, ...uF.filter((t) => !t.seasons?.includes(e.season))].slice(0, 8).map((e) => /* @__PURE__ */ Q.createElement("button", {
+	}, wF[e.season].icon, " ", wF[e.season].name, " specials"), /* @__PURE__ */ Q.createElement("div", { className: "ws-grid" }, [...n, ..._F.filter((t) => !t.seasons?.includes(e.season))].slice(0, 8).map((e) => /* @__PURE__ */ Q.createElement("button", {
 		key: e.id,
 		type: "button",
 		className: "ws-tile",
 		"aria-pressed": r === e.id,
 		onClick: () => i(e.id)
-	}, /* @__PURE__ */ Q.createElement("span", null, e.icon), e.name, /* @__PURE__ */ Q.createElement("em", null, VI(e.price))))), /* @__PURE__ */ Q.createElement("div", { className: "ws-drink" }, /* @__PURE__ */ Q.createElement(GI, {
+	}, /* @__PURE__ */ Q.createElement("span", null, e.icon), e.name, /* @__PURE__ */ Q.createElement("em", null, JI(e.price))))), /* @__PURE__ */ Q.createElement("div", { className: "ws-drink" }, /* @__PURE__ */ Q.createElement(QI, {
 		color: a.color,
 		iced: o === "iced",
 		fill: c === "short" ? .62 : c === "grande" ? .96 : .82,
@@ -31516,22 +31674,22 @@ function YI({ s: e, d: t }) {
 			sweetness: f,
 			decaf: m
 		}, "me")
-	}, "Order ", VI(a.price), " ", e.goals.includes("approve") && a.price > 0 ? `· ${e.care.name} approves` : ""), g.length > 0 && /* @__PURE__ */ Q.createElement("ul", {
+	}, "Order ", JI(a.price), " ", e.goals.includes("approve") && a.price > 0 ? `· ${e.care.name} approves` : ""), g.length > 0 && /* @__PURE__ */ Q.createElement("ul", {
 		className: "ws-items",
 		style: { marginTop: 12 }
-	}, g.map((t) => /* @__PURE__ */ Q.createElement(JI, {
+	}, g.map((t) => /* @__PURE__ */ Q.createElement(tL, {
 		key: t.id,
 		o: t,
 		s: e
 	}))));
 }
-var XI = (e) => {
-	let t = [...fF.filter((t) => t.seasons?.includes(e.season)), ...fF.filter((t) => !t.seasons?.includes(e.season))];
-	return MI(e) === "store" ? [...t.filter((e) => e.garden), ...t.filter((e) => !e.garden)] : [...t.filter((e) => !e.bot), ...t.filter((e) => e.bot)];
-}, ZI = (e, t) => e.seasons?.includes(t.season) ? " · in season" : "", QI = (e, t) => e.store.setLive((e) => ({ shop: {
+var rL = (e) => {
+	let t = [...yF.filter((t) => t.seasons?.includes(e.season)), ...yF.filter((t) => !t.seasons?.includes(e.season))];
+	return zI(e) === "store" ? [...t.filter((e) => e.garden), ...t.filter((e) => !e.garden)] : [...t.filter((e) => !e.bot), ...t.filter((e) => e.bot)];
+}, iL = (e, t) => e.seasons?.includes(t.season) ? " · in season" : "", aL = (e, t) => e.store.setLive((e) => ({ shop: {
 	...e.shop,
 	...t
-} })), $I = [
+} })), oL = [
 	{
 		id: "grid",
 		label: "Grid",
@@ -31548,28 +31706,28 @@ var XI = (e) => {
 		path: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"
 	}
 ];
-function eL({ s: e, live: t, d: n }) {
-	let { view: r, cart: i } = t.shop, a = (e) => QI(n, { cart: {
+function sL({ s: e, live: t, d: n }) {
+	let { view: r, cart: i } = t.shop, a = (e) => aL(n, { cart: {
 		...i,
 		[e]: (i[e] ?? 0) + 1
-	} }), o = XI(e), s = Object.entries(i).filter(([, e]) => e > 0), c = s.reduce((e, [t, n]) => e + (fF.find((e) => e.id === t)?.price ?? 0) * n, 0), l = async () => {
+	} }), o = rL(e), s = Object.entries(i).filter(([, e]) => e > 0), c = s.reduce((e, [t, n]) => e + (yF.find((e) => e.id === t)?.price ?? 0) * n, 0), l = async () => {
 		for (let [e, t] of s) await n.tools.run("order_product", {
 			product: e,
 			quantity: t
 		}, "me");
-		QI(n, { cart: {} });
+		aL(n, { cart: {} });
 	}, u = e.orders.filter((e) => e.kind === "product").slice(-4).reverse();
 	return /* @__PURE__ */ Q.createElement(Q.Fragment, null, /* @__PURE__ */ Q.createElement("div", {
 		className: "ws-views",
 		role: "group",
 		"aria-label": "Layout"
-	}, $I.map((e) => /* @__PURE__ */ Q.createElement("button", {
+	}, oL.map((e) => /* @__PURE__ */ Q.createElement("button", {
 		key: e.id,
 		type: "button",
 		"aria-pressed": r === e.id,
 		"aria-label": e.label,
 		title: e.label,
-		onClick: () => QI(n, e.id === "photo" ? {
+		onClick: () => aL(n, e.id === "photo" ? {
 			view: e.id,
 			back: r === "photo" ? t.shop.back : r
 		} : { view: e.id })
@@ -31591,24 +31749,24 @@ function eL({ s: e, live: t, d: n }) {
 	}, /* @__PURE__ */ Q.createElement("span", {
 		className: "ws-prod-pic",
 		"aria-hidden": "true"
-	}, t.icon), /* @__PURE__ */ Q.createElement("span", { className: "ws-prod-text" }, /* @__PURE__ */ Q.createElement("b", null, t.name), /* @__PURE__ */ Q.createElement("small", null, VI(t.price), ZI(t, e)), /* @__PURE__ */ Q.createElement("em", null, i[t.id] ? `${i[t.id]} in cart` : "Tap to add to cart")))))) : /* @__PURE__ */ Q.createElement("div", { className: "ws-grid" }, o.slice(0, 9).map((e) => /* @__PURE__ */ Q.createElement("button", {
+	}, t.icon), /* @__PURE__ */ Q.createElement("span", { className: "ws-prod-text" }, /* @__PURE__ */ Q.createElement("b", null, t.name), /* @__PURE__ */ Q.createElement("small", null, JI(t.price), iL(t, e)), /* @__PURE__ */ Q.createElement("em", null, i[t.id] ? `${i[t.id]} in cart` : "Tap to add to cart")))))) : /* @__PURE__ */ Q.createElement("div", { className: "ws-grid" }, o.slice(0, 9).map((e) => /* @__PURE__ */ Q.createElement("button", {
 		key: e.id,
 		type: "button",
 		className: "ws-tile",
 		"aria-pressed": !!i[e.id],
 		onClick: () => a(e.id)
-	}, /* @__PURE__ */ Q.createElement("span", null, e.icon), e.name, /* @__PURE__ */ Q.createElement("em", null, i[e.id] ? `${i[e.id]} in cart` : VI(e.price))))), s.length > 0 && /* @__PURE__ */ Q.createElement("div", {
+	}, /* @__PURE__ */ Q.createElement("span", null, e.icon), e.name, /* @__PURE__ */ Q.createElement("em", null, i[e.id] ? `${i[e.id]} in cart` : JI(e.price))))), s.length > 0 && /* @__PURE__ */ Q.createElement("div", {
 		className: "ws-row",
 		style: {
 			marginTop: 12,
 			justifyContent: "space-between"
 		}
-	}, /* @__PURE__ */ Q.createElement("span", null, /* @__PURE__ */ Q.createElement("b", null, s.reduce((e, [, t]) => e + t, 0), " items"), " · ", VI(c)), /* @__PURE__ */ Q.createElement("div", { className: "ws-row" }, /* @__PURE__ */ Q.createElement("button", {
+	}, /* @__PURE__ */ Q.createElement("span", null, /* @__PURE__ */ Q.createElement("b", null, s.reduce((e, [, t]) => e + t, 0), " items"), " · ", JI(c)), /* @__PURE__ */ Q.createElement("div", { className: "ws-row" }, /* @__PURE__ */ Q.createElement("button", {
 		type: "button",
 		className: "ws-btn",
 		"data-variant": "soft",
 		"data-size": "sm",
-		onClick: () => QI(n, { cart: {} })
+		onClick: () => aL(n, { cart: {} })
 	}, "Empty"), /* @__PURE__ */ Q.createElement("button", {
 		type: "button",
 		className: "ws-btn",
@@ -31616,7 +31774,7 @@ function eL({ s: e, live: t, d: n }) {
 	}, e.goals.includes("approve") ? `Ask ${e.care.name}` : "Order"))), u.length > 0 && /* @__PURE__ */ Q.createElement("ul", {
 		className: "ws-items",
 		style: { marginTop: 12 }
-	}, u.map((t) => /* @__PURE__ */ Q.createElement(JI, {
+	}, u.map((t) => /* @__PURE__ */ Q.createElement(tL, {
 		key: t.id,
 		o: t,
 		s: e
@@ -31625,8 +31783,8 @@ function eL({ s: e, live: t, d: n }) {
 		style: { marginBottom: 0 }
 	}, "Orders here are requests: nothing is charged from the kiosk."));
 }
-function tL({ s: e, live: t, d: n }) {
-	let r = XI(e), i = r.length, a = (t.shop.index % i + i) % i, o = r[a], s = t.shop.cart[o.id] ?? 0, c = (e) => QI(n, { index: (a + e + i) % i }), l = () => QI(n, { view: t.shop.back });
+function cL({ s: e, live: t, d: n }) {
+	let r = rL(e), i = r.length, a = (t.shop.index % i + i) % i, o = r[a], s = t.shop.cart[o.id] ?? 0, c = (e) => aL(n, { index: (a + e + i) % i }), l = () => aL(n, { view: t.shop.back });
 	return Q.useEffect(() => {
 		let e = (e) => {
 			e.key === "ArrowRight" ? (e.preventDefault(), c(1)) : e.key === "ArrowLeft" ? (e.preventDefault(), c(-1)) : e.key === "Escape" && l();
@@ -31655,10 +31813,10 @@ function tL({ s: e, live: t, d: n }) {
 		key: o.id,
 		className: "ws-photo-pic",
 		"aria-hidden": "true"
-	}, o.icon), /* @__PURE__ */ Q.createElement("div", { className: "ws-photo-text" }, /* @__PURE__ */ Q.createElement("b", null, o.name), /* @__PURE__ */ Q.createElement("span", null, VI(o.price), ZI(o, e)), /* @__PURE__ */ Q.createElement("button", {
+	}, o.icon), /* @__PURE__ */ Q.createElement("div", { className: "ws-photo-text" }, /* @__PURE__ */ Q.createElement("b", null, o.name), /* @__PURE__ */ Q.createElement("span", null, JI(o.price), iL(o, e)), /* @__PURE__ */ Q.createElement("button", {
 		type: "button",
 		className: "ws-btn",
-		onClick: () => QI(n, { cart: {
+		onClick: () => aL(n, { cart: {
 			...t.shop.cart,
 			[o.id]: s + 1
 		} })
@@ -31697,7 +31855,7 @@ function tL({ s: e, live: t, d: n }) {
 		"aria-hidden": "true"
 	}, /* @__PURE__ */ Q.createElement("path", { d: "M9 5l7 7-7 7" })))));
 }
-function nL({ s: e, d: t }) {
+function lL({ s: e, d: t }) {
 	let [n, r] = Q.useState(""), [i, a] = Q.useState(!1), o = Q.useRef(null);
 	Q.useEffect(() => {
 		o.current?.scrollTo({
@@ -31770,7 +31928,7 @@ function nL({ s: e, d: t }) {
 	}, /* @__PURE__ */ Q.createElement("span", null, "🆘"), "I need help")), s.length > 0 && /* @__PURE__ */ Q.createElement(Q.Fragment, null, /* @__PURE__ */ Q.createElement("div", { className: "ws-sub" }, "Waiting for ", e.care.name), /* @__PURE__ */ Q.createElement("ul", { className: "ws-items" }, s.map((e) => /* @__PURE__ */ Q.createElement("li", {
 		key: e.id,
 		className: "ws-item"
-	}, /* @__PURE__ */ Q.createElement("span", { style: { fontSize: 26 } }, e.icon), /* @__PURE__ */ Q.createElement("div", null, /* @__PURE__ */ Q.createElement("b", null, e.title), /* @__PURE__ */ Q.createElement("small", null, VI(e.price * e.qty))), /* @__PURE__ */ Q.createElement("div", { className: "ws-row" }, /* @__PURE__ */ Q.createElement("button", {
+	}, /* @__PURE__ */ Q.createElement("span", { style: { fontSize: 26 } }, e.icon), /* @__PURE__ */ Q.createElement("div", null, /* @__PURE__ */ Q.createElement("b", null, e.title), /* @__PURE__ */ Q.createElement("small", null, JI(e.price * e.qty))), /* @__PURE__ */ Q.createElement("div", { className: "ws-row" }, /* @__PURE__ */ Q.createElement("button", {
 		type: "button",
 		className: "ws-btn",
 		"data-size": "sm",
@@ -31793,7 +31951,7 @@ function nL({ s: e, d: t }) {
 	}, t.image && /* @__PURE__ */ Q.createElement("img", {
 		src: t.image,
 		alt: t.text
-	}), t.text, /* @__PURE__ */ Q.createElement("small", null, t.from === "caregiver" ? e.care.name : t.from === "cal" ? "Cal, for you" : "You", " · ", BI(t.at))))), /* @__PURE__ */ Q.createElement("form", {
+	}), t.text, /* @__PURE__ */ Q.createElement("small", null, t.from === "caregiver" ? e.care.name : t.from === "cal" ? "Cal, for you" : "You", " · ", qI(t.at))))), /* @__PURE__ */ Q.createElement("form", {
 		className: "ws-compose",
 		style: { marginTop: 10 },
 		onSubmit: (e) => {
@@ -31818,7 +31976,7 @@ function nL({ s: e, d: t }) {
 		} }))
 	}), "Demo replies from ", e.care.name, " (until they join in Buzz)"));
 }
-function rL({ s: e, d: t }) {
+function uL({ s: e, d: t }) {
 	let [n, r] = Q.useState(""), [i, a] = Q.useState(null);
 	return /* @__PURE__ */ Q.createElement(Q.Fragment, null, /* @__PURE__ */ Q.createElement("form", {
 		className: "ws-compose",
@@ -31837,7 +31995,7 @@ function rL({ s: e, d: t }) {
 		"aria-label": "Speak a note",
 		onClick: () => {
 			if (i) return i.stop();
-			a(fI({
+			a(yI({
 				onInterim: (e) => r(e),
 				onFinal: (e) => r(e),
 				onLevel: () => {},
@@ -31846,7 +32004,7 @@ function rL({ s: e, d: t }) {
 				}
 			}));
 		}
-	}, i ? "■" : /* @__PURE__ */ Q.createElement(UI, { size: 22 })), /* @__PURE__ */ Q.createElement("button", { className: "ws-btn" }, "Add")), /* @__PURE__ */ Q.createElement("ul", {
+	}, i ? "■" : /* @__PURE__ */ Q.createElement(XI, { size: 22 })), /* @__PURE__ */ Q.createElement("button", { className: "ws-btn" }, "Add")), /* @__PURE__ */ Q.createElement("ul", {
 		className: "ws-items",
 		style: {
 			marginTop: 12,
@@ -31854,7 +32012,7 @@ function rL({ s: e, d: t }) {
 			overflowY: "auto"
 		}
 	}, e.notes.length === 0 && /* @__PURE__ */ Q.createElement("li", { className: "ws-empty" }, "What's inspiring you today?"), [...e.notes].reverse().slice(0, 12).map((n) => {
-		let r = lF(n.by);
+		let r = gF(n.by);
 		return /* @__PURE__ */ Q.createElement("li", {
 			key: n.id,
 			className: "ws-item"
@@ -31866,7 +32024,7 @@ function rL({ s: e, d: t }) {
 				height: 34,
 				fontSize: 16
 			}
-		}, r?.icon ?? "🙂"), /* @__PURE__ */ Q.createElement("div", null, n.text, /* @__PURE__ */ Q.createElement("small", null, HI(n.by, e), " · ", BI(n.at), n.auto ? " · logged automatically" : "")), /* @__PURE__ */ Q.createElement("button", {
+		}, r?.icon ?? "🙂"), /* @__PURE__ */ Q.createElement("div", null, n.text, /* @__PURE__ */ Q.createElement("small", null, YI(n.by, e), " · ", qI(n.at), n.auto ? " · logged automatically" : "")), /* @__PURE__ */ Q.createElement("button", {
 			type: "button",
 			className: "ws-x",
 			"aria-label": "Delete note",
@@ -31874,9 +32032,9 @@ function rL({ s: e, d: t }) {
 		}, "×"));
 	})));
 }
-function iL({ s: e, d: t }) {
-	let n = zF(e.cups.log), r = e.orders.filter((e) => e.kind === "drink" && e.status === "delivered").at(-1);
-	return /* @__PURE__ */ Q.createElement("div", { className: "ws-split" }, /* @__PURE__ */ Q.createElement("div", { className: "ws-cupviz" }, /* @__PURE__ */ Q.createElement(GI, {
+function dL({ s: e, d: t }) {
+	let n = KF(e.cups.log), r = e.orders.filter((e) => e.kind === "drink" && e.status === "delivered").at(-1);
+	return /* @__PURE__ */ Q.createElement("div", { className: "ws-split" }, /* @__PURE__ */ Q.createElement("div", { className: "ws-cupviz" }, /* @__PURE__ */ Q.createElement(QI, {
 		color: r?.color ?? "#6cc3e0",
 		fill: n / e.cups.goal,
 		iced: !0,
@@ -31916,8 +32074,8 @@ function iL({ s: e, d: t }) {
 		} }))
 	}, n)))));
 }
-var aL = [
-	...aF.map((e) => ({
+var fL = [
+	...fF.map((e) => ({
 		key: e.key,
 		label: e.keyLabel ?? e.name
 	})),
@@ -31942,24 +32100,24 @@ var aL = [
 		label: "Day or night"
 	}
 ];
-function oL({ s: e }) {
+function pL({ s: e }) {
 	let t = Object.values(e.keys).reduce((e, t) => e + t, 0);
 	return /* @__PURE__ */ Q.createElement(Q.Fragment, null, /* @__PURE__ */ Q.createElement("p", {
 		className: "ws-muted",
 		style: { marginTop: 0 }
-	}, "Press a key anywhere (outside a text box). ", t ? `${t} presses so far.` : ""), /* @__PURE__ */ Q.createElement("div", { className: "ws-keys" }, aL.map((t) => /* @__PURE__ */ Q.createElement("div", {
+	}, "Press a key anywhere (outside a text box). ", t ? `${t} presses so far.` : ""), /* @__PURE__ */ Q.createElement("div", { className: "ws-keys" }, fL.map((t) => /* @__PURE__ */ Q.createElement("div", {
 		key: t.key,
 		className: "ws-key"
 	}, /* @__PURE__ */ Q.createElement("kbd", null, t.key), /* @__PURE__ */ Q.createElement("b", null, t.label), e.keys[t.key] ? /* @__PURE__ */ Q.createElement("small", { className: "ws-muted" }, e.keys[t.key], "×") : null))));
 }
-function sL(e) {
-	let t = (t) => e.world.filter((e) => t.includes(e.kind)).length, n = (/* @__PURE__ */ new Date()).setHours(0, 0, 0, 0), r = zF(e.cups.log), i = e.care.thread.filter((e) => e.at >= n);
+function mL(e) {
+	let t = (t) => e.world.filter((e) => t.includes(e.kind)).length, n = (/* @__PURE__ */ new Date()).setHours(0, 0, 0, 0), r = KF(e.cups.log), i = e.care.thread.filter((e) => e.at >= n);
 	return [
 		{
 			id: "garden",
 			goal: "build",
-			name: `${_F[e.season].name} garden`,
-			icon: _F[e.season].icon,
+			name: `${wF[e.season].name} garden`,
+			icon: wF[e.season].icon,
 			tasks: [
 				{
 					text: "Plant three trees",
@@ -32046,7 +32204,7 @@ function sL(e) {
 		}
 	];
 }
-function cL({ value: e }) {
+function hL({ value: e }) {
 	let t = 2 * Math.PI * 22;
 	return /* @__PURE__ */ Q.createElement("svg", {
 		className: "ws-ring",
@@ -32081,14 +32239,14 @@ function cL({ value: e }) {
 		}
 	}, Math.round(e * 100), "%"));
 }
-function lL({ s: e, d: t }) {
-	let [n, r] = Q.useState(""), i = sL(e), a = i.filter((t) => e.goals.includes(t.goal) || t.goal === "checkin" && e.goals.includes("share") || t.goal === "drink" && e.goals.includes("wellness"));
+function gL({ s: e, d: t }) {
+	let [n, r] = Q.useState(""), i = mL(e), a = i.filter((t) => e.goals.includes(t.goal) || t.goal === "checkin" && e.goals.includes("share") || t.goal === "drink" && e.goals.includes("wellness"));
 	return /* @__PURE__ */ Q.createElement(Q.Fragment, null, (a.length ? a : i.slice(0, 2)).map((e) => {
 		let t = e.tasks.filter((e) => e.done).length;
 		return /* @__PURE__ */ Q.createElement("div", {
 			key: e.id,
 			className: "ws-project"
-		}, /* @__PURE__ */ Q.createElement("div", { className: "ws-project-head" }, /* @__PURE__ */ Q.createElement(cL, { value: t / e.tasks.length }), /* @__PURE__ */ Q.createElement("div", null, /* @__PURE__ */ Q.createElement("b", null, e.icon, " ", e.name), /* @__PURE__ */ Q.createElement("div", { className: "ws-muted" }, t, " of ", e.tasks.length, " done"))), e.tasks.map((e) => /* @__PURE__ */ Q.createElement("div", {
+		}, /* @__PURE__ */ Q.createElement("div", { className: "ws-project-head" }, /* @__PURE__ */ Q.createElement(hL, { value: t / e.tasks.length }), /* @__PURE__ */ Q.createElement("div", null, /* @__PURE__ */ Q.createElement("b", null, e.icon, " ", e.name), /* @__PURE__ */ Q.createElement("div", { className: "ws-muted" }, t, " of ", e.tasks.length, " done"))), e.tasks.map((e) => /* @__PURE__ */ Q.createElement("div", {
 			key: e.text,
 			className: "ws-task",
 			"data-done": e.done
@@ -32116,7 +32274,7 @@ function lL({ s: e, d: t }) {
 		style: { marginTop: 6 },
 		onSubmit: (e) => {
 			e.preventDefault(), n.trim() && (t.store.update((e) => ({ tasks: [...e.tasks, {
-				id: wF("k"),
+				id: jF("k"),
 				text: n.trim(),
 				done: !1
 			}] })), r(""));
@@ -32132,7 +32290,7 @@ function lL({ s: e, d: t }) {
 		"data-size": "sm"
 	}, "Add"))));
 }
-function uL({ s: e, d: t }) {
+function _L({ s: e, d: t }) {
 	return /* @__PURE__ */ Q.createElement(Q.Fragment, null, /* @__PURE__ */ Q.createElement("div", {
 		className: "ws-row",
 		style: { marginBottom: 10 }
@@ -32148,7 +32306,7 @@ function uL({ s: e, d: t }) {
 	}, "Send one to ", e.care.name)), e.moments.length === 0 ? /* @__PURE__ */ Q.createElement("div", { className: "ws-empty" }, "Pictures of your world show here.") : /* @__PURE__ */ Q.createElement("div", { className: "ws-gallery" }, [...e.moments].reverse().map((e) => /* @__PURE__ */ Q.createElement("figure", { key: e.id }, /* @__PURE__ */ Q.createElement("img", {
 		src: e.src,
 		alt: e.caption
-	}), /* @__PURE__ */ Q.createElement("figcaption", null, /* @__PURE__ */ Q.createElement("span", null, e.caption, /* @__PURE__ */ Q.createElement("br", null), /* @__PURE__ */ Q.createElement("span", { className: "ws-muted" }, BI(e.at))), e.shared ? /* @__PURE__ */ Q.createElement("span", {
+	}), /* @__PURE__ */ Q.createElement("figcaption", null, /* @__PURE__ */ Q.createElement("span", null, e.caption, /* @__PURE__ */ Q.createElement("br", null), /* @__PURE__ */ Q.createElement("span", { className: "ws-muted" }, qI(e.at))), e.shared ? /* @__PURE__ */ Q.createElement("span", {
 		className: "ws-badge",
 		"data-tone": "good"
 	}, "Sent") : /* @__PURE__ */ Q.createElement("button", {
@@ -32164,7 +32322,7 @@ function uL({ s: e, d: t }) {
 				care: {
 					...t.care,
 					thread: [...t.care.thread, {
-						id: wF("c"),
+						id: jF("c"),
 						from: "me",
 						text: e.caption,
 						at: Date.now(),
@@ -32176,7 +32334,7 @@ function uL({ s: e, d: t }) {
 		}
 	}, "Send"))))));
 }
-function dL({ s: e, live: t, d: n }) {
+function vL({ s: e, live: t, d: n }) {
 	let r = e.toolLog.reduce((e, t) => (e[t.tool] = (e[t.tool] ?? 0) + 1, e), {});
 	return /* @__PURE__ */ Q.createElement(Q.Fragment, null, /* @__PURE__ */ Q.createElement("div", {
 		className: "ws-row",
@@ -32212,9 +32370,9 @@ function dL({ s: e, live: t, d: n }) {
 	})), /* @__PURE__ */ Q.createElement("div", { className: "ws-sub" }, "What agents did"), /* @__PURE__ */ Q.createElement("div", { className: "ws-log" }, e.toolLog.length === 0 && /* @__PURE__ */ Q.createElement("div", { className: "ws-empty" }, "Nothing yet."), [...e.toolLog].reverse().slice(0, 12).map((t) => /* @__PURE__ */ Q.createElement("div", {
 		key: t.id,
 		"data-ok": t.ok
-	}, /* @__PURE__ */ Q.createElement("b", null, HI(t.by, e)), " · ", n.tools.defs.find((e) => e.name === t.tool)?.title ?? t.tool, " · ", /* @__PURE__ */ Q.createElement("span", { className: "ws-muted" }, BI(t.at)), /* @__PURE__ */ Q.createElement("br", null), t.result.length > 140 ? `${t.result.slice(0, 140)}…` : t.result))));
+	}, /* @__PURE__ */ Q.createElement("b", null, YI(t.by, e)), " · ", n.tools.defs.find((e) => e.name === t.tool)?.title ?? t.tool, " · ", /* @__PURE__ */ Q.createElement("span", { className: "ws-muted" }, qI(t.at)), /* @__PURE__ */ Q.createElement("br", null), t.result.length > 140 ? `${t.result.slice(0, 140)}…` : t.result))));
 }
-var fL = "https://raw.githubusercontent.com/block/buzz-plugins/index/index.json", pL = {
+var yL = "https://raw.githubusercontent.com/block/buzz-plugins/index/index.json", bL = {
 	"github.com/block/buzz-app/examples/plugins/counter": "counter",
 	"github.com/block/buzz-app/examples/plugins/notes": "notes",
 	"github.com/block/buzz-app/examples/plugins/shortcut-counter": "shortcuts",
@@ -32222,7 +32380,7 @@ var fL = "https://raw.githubusercontent.com/block/buzz-plugins/index/index.json"
 	"github.com/block/buzz-vizz": "vizz",
 	"github.com/panosdigital/buzz-plugin-codex-with-mcp": "tools"
 };
-function mL({ s: e, d: t }) {
+function xL({ s: e, d: t }) {
 	let [n, r] = Q.useState(null), [i, a] = Q.useState(""), [o, s] = Q.useState("");
 	Q.useEffect(() => {
 		let e = !0;
@@ -32230,7 +32388,7 @@ function mL({ s: e, d: t }) {
 			try {
 				if (!t.net) throw Error("No network here");
 				let n = await t.net({
-					url: fL,
+					url: yL,
 					timeoutMs: 15e3
 				});
 				if (n.status !== 200) throw Error(`The directory answered ${n.status}`);
@@ -32270,7 +32428,7 @@ function mL({ s: e, d: t }) {
 		className: "ws-muted",
 		style: { marginTop: 0 }
 	}, "The Buzz plugin directory. Plugins marked “In WorldSeasons” already work here."), !n && !i && /* @__PURE__ */ Q.createElement("div", { className: "ws-empty" }, "Loading the directory…"), i && /* @__PURE__ */ Q.createElement("div", { className: "ws-empty" }, "Couldn't load the directory (", i, ")."), /* @__PURE__ */ Q.createElement("div", { className: "ws-market" }, n?.map((e, n) => {
-		let r = pL[e.key];
+		let r = bL[e.key];
 		return /* @__PURE__ */ Q.createElement("div", {
 			key: e.key,
 			className: "ws-listing"
@@ -32281,7 +32439,7 @@ function mL({ s: e, d: t }) {
 			type: "button",
 			className: "ws-chip",
 			onClick: () => t.store.update((e) => ({ active: e.active.includes(r) ? e.active : [...e.active, r] }))
-		}, oF(r).icon, " In WorldSeasons") : t.installer ? /* @__PURE__ */ Q.createElement("button", {
+		}, pF(r).icon, " In WorldSeasons") : t.installer ? /* @__PURE__ */ Q.createElement("button", {
 			type: "button",
 			className: "ws-btn",
 			"data-size": "sm",
@@ -32290,21 +32448,21 @@ function mL({ s: e, d: t }) {
 		}, "Add to Buzz") : null);
 	})));
 }
-var hL = {
-	world: KI,
-	cafe: YI,
-	shop: eL,
-	caregiver: nL,
-	notes: rL,
-	counter: iL,
-	shortcuts: oL,
-	projects: lL,
-	vizz: AI,
-	tools: dL,
-	market: mL,
-	moments: uL,
-	diag: EI
-}, gL = /*@__PURE__*/ new BS(), _L = /*@__PURE__*/ new D(), vL = /*@__PURE__*/ new D(1, 0), yL = /*@__PURE__*/ new D(0, 1), bL, xL = class extends Cc {
+var SL = {
+	world: $I,
+	cafe: nL,
+	shop: sL,
+	caregiver: lL,
+	notes: uL,
+	counter: dL,
+	shortcuts: pL,
+	projects: gL,
+	vizz: LI,
+	tools: vL,
+	market: xL,
+	moments: _L,
+	diag: NI
+}, CL = /*@__PURE__*/ new BS(), wL = /*@__PURE__*/ new T(), TL = /*@__PURE__*/ new T(1, 0), EL = /*@__PURE__*/ new T(0, 1), DL, OL = class extends Cc {
 	static get type() {
 		return "BloomNode";
 	}
@@ -32337,12 +32495,12 @@ var hL = {
 	}
 	updateBefore(e) {
 		let { renderer: t } = e;
-		bL = zT.resetRendererState(t, bL);
-		let n = t.getDrawingBufferSize(_L);
-		this.setSize(n.width, n.height), t.setRenderTarget(this._renderTargetBright), gL.material = this._highPassFilterMaterial, gL.render(t);
+		DL = zT.resetRendererState(t, DL);
+		let n = t.getDrawingBufferSize(wL);
+		this.setSize(n.width, n.height), t.setRenderTarget(this._renderTargetBright), CL.material = this._highPassFilterMaterial, CL.render(t);
 		let r = this._renderTargetBright;
-		for (let e = 0; e < this._nMips; e++) gL.material = this._separableBlurMaterials[e], this._separableBlurMaterials[e].colorTexture.value = r.texture, this._separableBlurMaterials[e].direction.value = vL, t.setRenderTarget(this._renderTargetsHorizontal[e]), gL.render(t), this._separableBlurMaterials[e].colorTexture.value = this._renderTargetsHorizontal[e].texture, this._separableBlurMaterials[e].direction.value = yL, t.setRenderTarget(this._renderTargetsVertical[e]), gL.render(t), r = this._renderTargetsVertical[e];
-		t.setRenderTarget(this._renderTargetsHorizontal[0]), gL.material = this._compositeMaterial, gL.render(t), zT.restoreRendererState(t, bL);
+		for (let e = 0; e < this._nMips; e++) CL.material = this._separableBlurMaterials[e], this._separableBlurMaterials[e].colorTexture.value = r.texture, this._separableBlurMaterials[e].direction.value = TL, t.setRenderTarget(this._renderTargetsHorizontal[e]), CL.render(t), this._separableBlurMaterials[e].colorTexture.value = this._renderTargetsHorizontal[e].texture, this._separableBlurMaterials[e].direction.value = EL, t.setRenderTarget(this._renderTargetsVertical[e]), CL.render(t), r = this._renderTargetsVertical[e];
+		t.setRenderTarget(this._renderTargetsHorizontal[0]), CL.material = this._compositeMaterial, CL.render(t), zT.restoreRendererState(t, DL);
 	}
 	setup(e) {
 		let t = Mj(() => {
@@ -32365,11 +32523,11 @@ var hL = {
 			.4,
 			.2
 		]), i = hM([
-			new O(1, 1, 1),
-			new O(1, 1, 1),
-			new O(1, 1, 1),
-			new O(1, 1, 1),
-			new O(1, 1, 1)
+			new D(1, 1, 1),
+			new D(1, 1, 1),
+			new D(1, 1, 1),
+			new D(1, 1, 1),
+			new D(1, 1, 1)
 		]), a = Mj(([e, t]) => Zj(e, Uj(1.2).sub(e), t)).setLayout({
 			name: "lerpBloomFactor",
 			type: "float",
@@ -32394,7 +32552,7 @@ var hL = {
 	_getSeparableBlurMaterial(e, t) {
 		let n = [], r = t / 3;
 		for (let e = 0; e < t; e++) n.push(.39894 * Math.exp(-.5 * e * e / (r * r)) / r);
-		let i = fM(null), a = hM(n), o = mM(new D()), s = mM(new D(.5, .5)), c = gM(), l = (e) => i.sample(e), u = Mj(() => {
+		let i = fM(null), a = hM(n), o = mM(new T()), s = mM(new T(.5, .5)), c = gM(), l = (e) => i.sample(e), u = Mj(() => {
 			let e = l(c).rgb.mul(a.element(0)).toVar();
 			return Nj({
 				start: Jj(1),
@@ -32408,10 +32566,10 @@ var hL = {
 		}), d = new Z_();
 		return d.fragmentNode = u().context(e.getSharedContext()), d.name = "Bloom_separable", d.needsUpdate = !0, d.colorTexture = i, d.direction = s, d.invSize = o, d;
 	}
-}, SL = (e, t, n, r) => eM(new xL(eM(e), t, n, r)), CL = class extends Ur {
+}, kL = (e, t, n, r) => eM(new OL(eM(e), t, n, r)), AL = class extends Ur {
 	constructor() {
 		let e = new Z_();
-		super(new k(1, 1, 1), e), this.turbidity = mM(2), this.rayleigh = mM(1), this.mieCoefficient = mM(.005), this.mieDirectionalG = mM(.8), this.sunPosition = mM(new O()), this.upUniform = mM(new O(0, 1, 0)), this.isSky = !0;
+		super(new k(1, 1, 1), e), this.turbidity = mM(2), this.rayleigh = mM(1), this.mieCoefficient = mM(.005), this.mieDirectionalG = mM(.8), this.sunPosition = mM(new D()), this.upUniform = mM(new D(0, 1, 0)), this.isSky = !0;
 		let t = _M("vec3"), n = _M("float"), r = _M("float"), i = _M("vec3"), a = _M("vec3"), o = /*@__PURE__*/ Mj(() => {
 			let e = Uj(2.718281828459045), o = yM(5804542996261093e-21, 13562911419845635e-21, 30265902468824876e-21), s = yM(183999185144339.78, 277980239196605.28, 407904795438610.94), c = Uj(1.6110731556870734), l = Uj(1.5), u = Uj(1e3), d = rM(this.sunPosition);
 			t.assign(d);
@@ -32433,14 +32591,14 @@ var hL = {
 		})();
 		e.side = 1, e.depthWrite = !1, e.vertexNode = o, e.colorNode = s;
 	}
-}, wL = new Po({
+}, jL = new Po({
 	color: 16773846,
 	emissive: 16761966,
 	emissiveIntensity: .15,
 	roughness: .3,
 	transparent: !0,
 	opacity: .92
-}), TL = new Po({
+}), ML = new Po({
 	color: 15005439,
 	emissive: 8373472,
 	emissiveIntensity: .25,
@@ -32448,20 +32606,20 @@ var hL = {
 	transparent: !0,
 	opacity: .5,
 	depthWrite: !1
-}), EL = new Po({
+}), NL = new Po({
 	color: 12580607,
 	emissive: 5429503,
 	emissiveIntensity: 1.6
-}), DL = RN(MM.shingle(), 16777215, .7);
-RN(null, 7316885, .5);
-var OL = AN(0, .6), kL = AN(0, .35);
-function AL(e = 1.6) {
-	return CP(e);
+}), PL = BN(MM.shingle(), 16777215, .7);
+BN(null, 7316885, .5);
+var FL = MN(0, .6), IL = MN(0, .35);
+function LL(e = 1.6) {
+	return OP(e);
 }
-function jL() {
-	return SP();
+function RL() {
+	return DP();
 }
-function ML(e = 1) {
+function zL(e = 1) {
 	let t = new BM();
 	t.add(LM([
 		[2.95, 0],
@@ -32472,7 +32630,7 @@ function ML(e = 1) {
 		[2.7, .5],
 		[2.68, .16],
 		[0, .16]
-	], 64), J.stone(), void 0, .6), t.add(new A(2.69, 2.69, .02, 64), OL, Y(0, .46, 0)), t.add(LM([
+	], 64), J.stone(), void 0, .6), t.add(new A(2.69, 2.69, .02, 64), FL, Y(0, .46, 0)), t.add(LM([
 		[.55, .16],
 		[.4, .4],
 		[.22, .8],
@@ -32487,7 +32645,7 @@ function ML(e = 1) {
 		[.34, 3],
 		[.3, 3.04],
 		[.04, 2.96]
-	], 32), J.verdigrisCopper()), t.add(new A(.7, .7, .02, 32), OL, Y(0, 2.17, 0));
+	], 32), J.verdigrisCopper()), t.add(new A(.7, .7, .02, 32), FL, Y(0, 2.17, 0));
 	for (let e = 0; e < 3; e++) {
 		let n = e / 3 * Math.PI * 2, r = Math.cos(n), i = Math.sin(n);
 		t.add(IM([
@@ -32520,7 +32678,7 @@ function ML(e = 1) {
 	}
 	let n = t.build(), r = new si();
 	r.name = "jet";
-	let i = new Ur(new ia(.07, .9, 10, 1, !0), TL);
+	let i = new Ur(new ia(.07, .9, 10, 1, !0), ML);
 	i.position.y = 3.4, r.add(i);
 	for (let e = 0; e < 6; e++) {
 		let t = e / 6 * Math.PI * 2 + .3, n = Math.cos(t), i = Math.sin(t);
@@ -32545,17 +32703,17 @@ function ML(e = 1) {
 				.5,
 				i * 1.75
 			]
-		], .022, 20, 5), TL));
+		], .022, 20, 5), ML));
 	}
 	return n.add(r), n.scale.setScalar(e), n;
 }
-var NL = () => kM(512, 256, (e, t, n) => {
+var BL = () => kM(512, 256, (e, t, n) => {
 	let r = e.createLinearGradient(0, 0, t, n);
 	r.addColorStop(0, "#152a55"), r.addColorStop(1, "#0d1a38"), e.fillStyle = r, e.fillRect(0, 0, t, n), e.strokeStyle = "rgba(214,178,98,.85)", e.lineWidth = 3;
 	for (let r = 0; r < 9; r++) e.beginPath(), e.moveTo(0, n / 2), e.quadraticCurveTo(t * .5, r / 8 * n, t, r / 8 * n), e.stroke();
 	for (let r = 0; r <= t; r += t / 10) e.beginPath(), e.moveTo(r, 0), e.lineTo(r, n), e.stroke();
 });
-function PL(e, t, n, r, i = 1) {
+function VL(e, t, n, r, i = 1) {
 	e.add(LM([
 		[.22, 0],
 		[.55, .12],
@@ -32564,7 +32722,7 @@ function PL(e, t, n, r, i = 1) {
 		[.38, 1.08],
 		[.12, 1.32],
 		[.03, 1.55]
-	].map(([e, t]) => [e * i, t * i]), 40), J.chrome(), Y(t, n, r)), e.add(new jo(.6 * i, .035 * i, 8, 48), EL, Y(t, n + .2 * i, r, Math.PI / 2, 0, 0)), e.add(LM([
+	].map(([e, t]) => [e * i, t * i]), 40), J.chrome(), Y(t, n, r)), e.add(new jo(.6 * i, .035 * i, 8, 48), NL, Y(t, n + .2 * i, r, Math.PI / 2, 0, 0)), e.add(LM([
 		[.06, 0],
 		[.1, .1],
 		[.03, .3],
@@ -32572,7 +32730,7 @@ function PL(e, t, n, r, i = 1) {
 		[0, .6]
 	].map(([e, t]) => [e * i, t * i]), 10), J.brass(), Y(t, n + 1.5 * i, r));
 }
-function FL(e = 1) {
+function HL(e = 1) {
 	let t = new BM();
 	for (let n = 0; n < 18; n++) {
 		let r = n / 18 * Math.PI * 2;
@@ -32582,11 +32740,11 @@ function FL(e = 1) {
 	let n = t.build();
 	return n.name = "fins", n;
 }
-function IL() {
+function UL() {
 	let e = new BM();
-	e.add(new FN(1.7, .16, 1.4, 2, .05), J.stone(), Y(0, .08, 0), .6), e.add(new FN(1, 1.5, .8, 3, .12), J.ceramic(), Y(0, .91, 0)), e.add(new FN(1.04, .1, .84, 2, .04), J.chrome(), Y(0, .3, 0)), e.add(new A(.07, .07, .9, 16, 1, !0), J.glass(), Y(-.22, 1, .41)), e.add(new A(.06, .06, .6, 16), J.waterGlass(), Y(-.22, .85, .41));
+	e.add(new LN(1.7, .16, 1.4, 2, .05), J.stone(), Y(0, .08, 0), .6), e.add(new LN(1, 1.5, .8, 3, .12), J.ceramic(), Y(0, .91, 0)), e.add(new LN(1.04, .1, .84, 2, .04), J.chrome(), Y(0, .3, 0)), e.add(new A(.07, .07, .9, 16, 1, !0), J.glass(), Y(-.22, 1, .41)), e.add(new A(.06, .06, .6, 16), J.waterGlass(), Y(-.22, .85, .41));
 	for (let t of [.55, 1.45]) e.add(new A(.085, .085, .04, 16), J.brass(), Y(-.22, t, .41));
-	e.add(new A(.48, .52, .5, 32), J.chrome(), Y(0, 1.91, 0)), e.add(new jo(.5, .025, 8, 40), EL, Y(0, 1.8, 0, Math.PI / 2, 0, 0)), e.add(new A(.06, .06, .2, 10), J.brass(), Y(0, 2.25, 0)), e.add(IM([
+	e.add(new A(.48, .52, .5, 32), J.chrome(), Y(0, 1.91, 0)), e.add(new jo(.5, .025, 8, 40), NL, Y(0, 1.8, 0, Math.PI / 2, 0, 0)), e.add(new A(.06, .06, .2, 10), J.brass(), Y(0, 2.25, 0)), e.add(IM([
 		[
 			.5,
 			.75,
@@ -32603,14 +32761,14 @@ function IL() {
 			0
 		]
 	], .03, 12, 6), J.brass());
-	let t = e.build(), n = FL(.5);
+	let t = e.build(), n = HL(.5);
 	n.position.y = 2.2, t.add(n);
-	let r = new Ur(new A(.018, .03, .55, 8, 1, !0), TL);
+	let r = new Ur(new A(.018, .03, .55, 8, 1, !0), ML);
 	return r.position.set(.68, .33, 0), r.name = "jet", t.add(r), t;
 }
-function LL() {
+function WL() {
 	let e = new BM(), t = 5.6, n = 2.3, r = n / 2;
-	e.add(new k(5.8999999999999995, 1.35, 2.5999999999999996), J.stone(), Y(0, -.45 / 2, 0), .6), e.add(new FN(t, 2.25, n, 3, .24), J.ceramic(), Y(0, 1.575, 0)), e.add(new FN(5.64, .26, 2.34, 2, .1), J.chrome(), Y(0, .95, 0)), e.add(new FN(5.6499999999999995, .04, 2.3499999999999996, 1, .02), J.brass(), Y(0, 1.1300000000000001, 0));
+	e.add(new k(5.8999999999999995, 1.35, 2.5999999999999996), J.stone(), Y(0, -.45 / 2, 0), .6), e.add(new LN(t, 2.25, n, 3, .24), J.ceramic(), Y(0, 1.575, 0)), e.add(new LN(5.64, .26, 2.34, 2, .1), J.chrome(), Y(0, .95, 0)), e.add(new LN(5.6499999999999995, .04, 2.3499999999999996, 1, .02), J.brass(), Y(0, 1.1300000000000001, 0));
 	for (let r of [-1, 1]) for (let i of [-1, 1]) {
 		let a = r * t / 2, o = i * n / 2;
 		e.add(IM([
@@ -32647,7 +32805,7 @@ function LL() {
 		], .04, 40, 6), J.iron());
 	}
 	let i = -.45;
-	e.add(new k(2.5, 1, .04), wL, Y(i, 1.8, 1.1549999999999998)), e.add(new k(2.5, .36, .05), J.stained(), Y(i, 2.5, 1.16)), e.add(IM([
+	e.add(new k(2.5, 1, .04), jL, Y(i, 1.8, 1.1549999999999998)), e.add(new k(2.5, .36, .05), J.stained(), Y(i, 2.5, 1.16)), e.add(IM([
 		[
 			-1.75,
 			1.3,
@@ -32683,7 +32841,7 @@ function LL() {
 			1.3,
 			1.19
 		]
-	], .04, 50, 6), J.iron()), e.add(new FN(2.9, .07, .58, 2, .03), J.brass(), Y(i, 1.3, 1.42));
+	], .04, 50, 6), J.iron()), e.add(new LN(2.9, .07, .58, 2, .03), J.brass(), Y(i, 1.3, 1.42));
 	let a = 1.45, o = (t, n, r) => {
 		e.add(new A(.13, .13, .42, 24), new Fo({
 			color: n,
@@ -32799,7 +32957,7 @@ function LL() {
 	let d = new Ia();
 	d.moveTo(0, 0), d.bezierCurveTo(.6, .55, 2, .7, 2.5, .35), d.bezierCurveTo(2.7, .1, 2.2, -.25, 1.4, -.2), d.bezierCurveTo(.8, -.2, .3, -.12, 0, 0);
 	let f = new Oo(d, 24), p = new Fo({
-		map: NL(),
+		map: BL(),
 		roughness: .15,
 		metalness: .3,
 		clearcoat: 1,
@@ -32814,11 +32972,11 @@ function LL() {
 		[.16, .4],
 		[.14, 1.3],
 		[.2, 1.45]
-	], 24), J.chrome(), Y(m, 2.7, 0)), PL(e, m, 4.15, 0, .85);
-	let h = e.build(), g = FL(.85);
+	], 24), J.chrome(), Y(m, 2.7, 0)), VL(e, m, 4.15, 0, .85);
+	let h = e.build(), g = HL(.85);
 	return g.position.set(m, 4.5, 0), h.add(g), h;
 }
-function RL(e = 1) {
+function GL(e = 1) {
 	let t = CM(e), n = new BM();
 	n.add(new A(1.75, 1.85, .5, 6), J.stone(), Y(0, .05, 0, 0, Math.PI / 6, 0), .6), n.add(new A(1.45, 1.45, 2.3, 6), J.clapboard(), Y(0, 1.45, 0, 0, Math.PI / 6, 0), .5), n.add(new A(1.6, 1.6, .18, 6), J.paint(), Y(0, 2.6, 0, 0, Math.PI / 6, 0));
 	let r = new BM();
@@ -32828,7 +32986,7 @@ function RL(e = 1) {
 		[1.1, .9],
 		[.5, 1.6],
 		[.08, 2.2]
-	], 6), DL, Y(0, 2.66, 0, 0, Math.PI / 6, 0), .55), n.add(LM([
+	], 6), PL, Y(0, 2.66, 0, 0, Math.PI / 6, 0), .55), n.add(LM([
 		[.08, 0],
 		[.13, .1],
 		[.04, .3],
@@ -32842,7 +33000,7 @@ function RL(e = 1) {
 	let i = n.build();
 	return i.add(r.build()), i.rotation.y = t() * .2, i;
 }
-function zL() {
+function KL() {
 	let e = new BM();
 	e.add(LM([
 		[.42, 0],
@@ -32855,7 +33013,7 @@ function zL() {
 		[.75, 1.2],
 		[.62, 1.18],
 		[0, 1.08]
-	], 32), J.stone(), void 0, .8), e.add(new A(.62, .62, .02, 28), OL, Y(0, 1.16, 0));
+	], 32), J.stone(), void 0, .8), e.add(new A(.62, .62, .02, 28), FL, Y(0, 1.16, 0));
 	let t = e.build(), n = new si(), r = new Ur(new Ao(.09, 14, 10), new Po({
 		color: 5926794,
 		roughness: .7
@@ -32871,7 +33029,7 @@ function zL() {
 	let o = new Ur(new ia(.015, .05, 6), new Po({ color: 2763306 }));
 	return o.rotation.z = -Math.PI / 2, o.position.set(.19, .07, 0), n.add(r, i, a, o), n.position.set(.66, 1.3, 0), n.name = "bird", t.add(n), t;
 }
-function BL(t = () => 0) {
+function qL(t = () => 0) {
 	let n = new BM(), r = new Po({
 		color: 12173510,
 		metalness: .8,
@@ -32885,10 +33043,10 @@ function BL(t = () => 0) {
 	}), o = new Po({
 		color: 1579034,
 		roughness: .95
-	}), s = new O(0, 1, 0), c = (e, t, r, i) => {
-		let a = t.clone().sub(e), o = a.length(), c = new hn().compose(e.clone().add(t).multiplyScalar(.5), new pt().setFromUnitVectors(s, a.normalize()), new O(1, 1, 1));
+	}), s = new D(0, 1, 0), c = (e, t, r, i) => {
+		let a = t.clone().sub(e), o = a.length(), c = new hn().compose(e.clone().add(t).multiplyScalar(.5), new E().setFromUnitVectors(s, a.normalize()), new D(1, 1, 1));
 		n.add(new A(r, r, o, 10), i, c);
-	}, l = 1.83, u = .9, d = (e, t, n) => new O(Math.sin(e) * t, n, Math.cos(e) * t);
+	}, l = 1.83, u = .9, d = (e, t, n) => new D(Math.sin(e) * t, n, Math.cos(e) * t);
 	n.add(new jo(l, .03, 8, 64), r, Y(0, u, 0, Math.PI / 2, 0, 0)), n.add(new ra(1.58, 48), o, Y(0, .89, 0, -Math.PI / 2, 0, 0)), n.add(LM([
 		[1.86, .88],
 		[1.87, .92],
@@ -32908,7 +33066,7 @@ function BL(t = () => 0) {
 	let f = .2;
 	n.add(new jo(1.88, .014, 6, 64, Math.PI * 2 - 2 * f).rotateX(Math.PI / 2).rotateY(-Math.PI / 2 - f), i, Y(0, 2.7, 0));
 	let p = t(0, 2.4);
-	for (let e of [-1, 1]) c(new O(e * .22, p - .05, 2.42), new O(e * .22, .86, 2), .018, r);
+	for (let e of [-1, 1]) c(new D(e * .22, p - .05, 2.42), new D(e * .22, .86, 2), .018, r);
 	for (let e = 1; e <= 2; e++) {
 		let t = e / 3;
 		n.add(new k(.44, .025, .1), r, Y(0, p + (u - p) * t, 2.42 - .42 * t));
@@ -32926,9 +33084,9 @@ function BL(t = () => 0) {
 	}), _ = new Ur(new A(1.88, 1.88, 1.75, 64, 1, !0, f, Math.PI * 2 - 2 * f), g);
 	return _.position.y = 1.83, _.name = "net", m.add(_), m;
 }
-function VL(e = 1) {
+function JL(e = 1) {
 	let t = CM(e), n = new BM();
-	n.add(new ra(2.05, 40), kL, Y(0, .05, 0, -Math.PI / 2, 0, 0));
+	n.add(new ra(2.05, 40), IL, Y(0, .05, 0, -Math.PI / 2, 0, 0));
 	for (let e = 0; e < 22; e++) {
 		let r = e / 22 * Math.PI * 2 + t() * .1, i = .22 + t() * .16;
 		n.add(new oa(i, 1), J.stone(), Y(Math.cos(r) * 2.15, .02, Math.sin(r) * 2.15, t(), t(), t(), 1, .6, 1), 1.5);
@@ -32955,12 +33113,12 @@ function VL(e = 1) {
 	let c = new Ur(new k(.12, .03, .07), new Po({ color: 14725690 }));
 	return c.position.set(.37, .18, 0), a.add(o, s, c), a.position.y = .12, a.name = "duck", i.add(a), i;
 }
-function HL() {
-	let e = new si(), t = (t, n = 0, r = 0, i = 0, a) => (t.position.set(n, a ?? SN(n, r), r), t.rotation.y = i, e.add(t), t), n = kP();
-	e.add(n.group), QM.forEach((e, n) => t(IL(), e.x, e.z, n ? 2.36 : -1.9, SN(e.x, e.z) - .05)), t(LL(), 38.5, 26.5, -.35, SN(38.5, 26.5) + .02), t(VL(9), ZM.x, ZM.z, 0, SN(ZM.x, ZM.z) + .02), t(zL(), -7.6, 7.6, 0);
-	let r = KM, i = SN(r.x, r.z);
-	t(BL((e, t) => SN(r.x + e, r.z + t) - i), r.x, r.z, 0, i);
-	let a = new Ur(UL ??= WL(), AN(1));
+function YL() {
+	let e = new si(), t = (t, n = 0, r = 0, i = 0, a) => (t.position.set(n, a ?? CN(n, r), r), t.rotation.y = i, e.add(t), t), n = IP();
+	e.add(n.group), QM.forEach((e, n) => t(UL(), e.x, e.z, n ? 2.36 : -1.9, CN(e.x, e.z) - .05)), t(WL(), 38.5, 26.5, -.35, CN(38.5, 26.5) + .02), t(JL(9), ZM.x, ZM.z, 0, CN(ZM.x, ZM.z) + .02), t(KL(), -7.6, 7.6, 0);
+	let r = KM, i = CN(r.x, r.z);
+	t(qL((e, t) => CN(r.x + e, r.z + t) - i), r.x, r.z, 0, i);
+	let a = new Ur(XL ??= ZL(), MN(1));
 	a.receiveShadow = !0, e.add(a);
 	let o = [], s = [];
 	return e.traverse((e) => {
@@ -32976,16 +33134,16 @@ function HL() {
 		home: n
 	};
 }
-var UL;
-function WL() {
-	let e = MN([...JM, ...YM], 1.05), t = MN(XM, .6), n = e.toNonIndexed(), r = t.toNonIndexed(), i = new jr(), a = (e, t) => {
+var XL;
+function ZL() {
+	let e = PN([...JM, ...YM], 1.05), t = PN(XM, .6), n = e.toNonIndexed(), r = t.toNonIndexed(), i = new jr(), a = (e, t) => {
 		let a = n.attributes[e].array, o = r.attributes[e].array, s = new Float32Array(a.length + o.length);
 		s.set(a), s.set(o, a.length), i.setAttribute(e, new yr(s, t));
 	};
 	return a("position", 3), a("normal", 3), a("uv", 2), i;
 }
 // src/world-bots.ts
-var GL = [
+var QL = [
 	{
 		id: "tortoise",
 		name: "Tortoise Planter",
@@ -33049,14 +33207,14 @@ var GL = [
 		icon: "🦉",
 		price: 610
 	}
-], KL = (e) => GL.find((t) => t.id === e), qL = (e, t = 1, n = 1, r = 1, i = !1) => {
+], $L = (e) => QL.find((t) => t.id === e), eR = (e, t = 1, n = 1, r = 1, i = !1) => {
 	let a = new Ao(e, 28, 18, 0, Math.PI * 2, 0, i ? Math.PI / 2 : Math.PI);
 	return a.scale(t, n, r), a;
-}, JL = (e, t, n, r = 14) => new A(t, e, n, r), $ = (e, t, n, r = 0, i = 0, a = 0, o = 0, s = 0, c = 0) => {
+}, tR = (e, t, n, r = 14) => new A(t, e, n, r), $ = (e, t, n, r = 0, i = 0, a = 0, o = 0, s = 0, c = 0) => {
 	let l = new Ur(t, n);
 	return l.position.set(r, i, a), l.rotation.set(o, s, c), l.castShadow = !0, e.add(l), l;
 };
-function YL(e, t, n, r, i, a) {
+function nR(e, t, n, r, i, a) {
 	let o = new Po({
 		color: 9433343,
 		emissive: 6281456,
@@ -33065,25 +33223,25 @@ function YL(e, t, n, r, i, a) {
 	a?.push(o);
 	for (let a of [-1, 1]) {
 		let s = new si();
-		s.position.set(t, n, a * r), s.rotation.y = -a * .35, $(s, qL(i), J.eye()), $(s, new jo(i * .62, i * .09, 6, 24), o, i * .62, 0, 0, 0, Math.PI / 2), $(s, qL(i * .24), J.glint(), i * .78, i * .38, -a * i * .2), $(s, new jo(i * 1.02, i * .16, 8, 28), J.wood(), i * .15, 0, 0, 0, Math.PI / 2), s.name = "eye", e.add(s);
+		s.position.set(t, n, a * r), s.rotation.y = -a * .35, $(s, eR(i), J.eye()), $(s, new jo(i * .62, i * .09, 6, 24), o, i * .62, 0, 0, 0, Math.PI / 2), $(s, eR(i * .24), J.glint(), i * .78, i * .38, -a * i * .2), $(s, new jo(i * 1.02, i * .16, 8, 28), J.wood(), i * .15, 0, 0, 0, Math.PI / 2), s.name = "eye", e.add(s);
 	}
 }
-function XL(e, t, n, r = 1, i = 1) {
+function rR(e, t, n, r = 1, i = 1) {
 	let a = $(e, new jo(t, .011 + t * .012, 6, 48), J.ringActive(), 0, n, 0, Math.PI / 2);
 	return a.scale.set(r, i, 1), a.castShadow = !1, a.name = "ring", a;
 }
-function ZL(e, t, n, r, i, a) {
+function iR(e, t, n, r, i, a) {
 	let o = new si();
-	return o.position.set(t, n, r), $(o, qL(a * 1.25), J.brass()), $(o, JL(a, a * .9, i * .5), J.wood(), 0, -i * .25), $(o, qL(a * 1.05), J.brass(), 0, -i * .5), $(o, JL(a * .95, a * .8, i * .5), J.ceramic(), 0, -i * .75), $(o, qL(a * 1.5, 1.3, .55, 1.2), J.wood(), a * .3, -i), e.add(o), o;
+	return o.position.set(t, n, r), $(o, eR(a * 1.25), J.brass()), $(o, tR(a, a * .9, i * .5), J.wood(), 0, -i * .25), $(o, eR(a * 1.05), J.brass(), 0, -i * .5), $(o, tR(a * .95, a * .8, i * .5), J.ceramic(), 0, -i * .75), $(o, eR(a * 1.5, 1.3, .55, 1.2), J.wood(), a * .3, -i), e.add(o), o;
 }
-function QL(e) {
+function aR(e) {
 	let t = {
 		legs: [],
 		wings: [],
 		glow: [],
 		hover: 0
 	};
-	$(e, qL(.44, 1, .62, .8, !0), J.ceramic(), 0, .17), $(e, qL(.45, 1, .16, .82), J.wood(), 0, .17);
+	$(e, eR(.44, 1, .62, .8, !0), J.ceramic(), 0, .17), $(e, eR(.45, 1, .16, .82), J.wood(), 0, .17);
 	for (let [t, n, r] of [
 		[
 			0,
@@ -33110,30 +33268,30 @@ function QL(e) {
 			-.13,
 			.08
 		]
-	]) $(e, qL(r, 1, .25, 1), J.wood(), t, .17 + .27 * Math.sqrt(1 - (t * t + n * n) / .15), n);
-	$(e, JL(.1, .09, .07, 20), J.brass(), -.04, .47), $(e, qL(.08, 1, .8, 1, !0), J.glass(), -.04, .5);
+	]) $(e, eR(r, 1, .25, 1), J.wood(), t, .17 + .27 * Math.sqrt(1 - (t * t + n * n) / .15), n);
+	$(e, tR(.1, .09, .07, 20), J.brass(), -.04, .47), $(e, eR(.08, 1, .8, 1, !0), J.glass(), -.04, .5);
 	let n = new si();
-	n.position.set(.47, .22, 0), $(n, JL(.06, .05, .14), J.wood(), -.06, 0, 0, 0, 0, Math.PI / 2), $(n, qL(.12, 1.2, .95, 1), J.ceramic(), .05, .04), YL(n, .13, .08, .065, .045, t.glow);
-	let r = $(n, JL(.012, .004, .22, 8), J.brass(), .1, -.1);
+	n.position.set(.47, .22, 0), $(n, tR(.06, .05, .14), J.wood(), -.06, 0, 0, 0, 0, Math.PI / 2), $(n, eR(.12, 1.2, .95, 1), J.ceramic(), .05, .04), nR(n, .13, .08, .065, .045, t.glow);
+	let r = $(n, tR(.012, .004, .22, 8), J.brass(), .1, -.1);
 	r.name = "dibber", t.tool = r, e.add(n), t.head = n;
 	for (let [n, r] of [
 		[.24, .23],
 		[.24, -.23],
 		[-.24, .23],
 		[-.24, -.23]
-	]) t.legs.push(ZL(e, n, .17, r, .17, .045));
-	return XL(e, .45, .17, 1, .82), $(e, qL(.035), J.accent(), -.42, .22, 0), t;
+	]) t.legs.push(iR(e, n, .17, r, .17, .045));
+	return rR(e, .45, .17, 1, .82), $(e, eR(.035), J.accent(), -.42, .22, 0), t;
 }
-function $L(e) {
+function oR(e) {
 	let t = {
 		legs: [],
 		wings: [],
 		glow: [],
 		hover: 0
 	}, n = new si();
-	n.position.y = 1, e.add(n), $(n, qL(.26, 1, .6, .55), J.ceramic());
+	n.position.y = 1, e.add(n), $(n, eR(.26, 1, .6, .55), J.ceramic());
 	for (let e of [-1, 1]) {
-		let r = $(n, qL(.22, 1.2, .45, .18), J.wood(), -.05, .03, e * .13, 0, 0, -.2);
+		let r = $(n, eR(.22, 1.2, .45, .18), J.wood(), -.05, .03, e * .13, 0, 0, -.2);
 		t.wings.push(r);
 	}
 	$(n, new ia(.08, .22, 12), J.wood(), -.3, .02, 0, 0, 0, Math.PI / 2 + .3);
@@ -33145,94 +33303,94 @@ function $L(e) {
 	];
 	for (let e = 0; e < r.length - 1; e++) {
 		let [t, i] = r[e], [a, o] = r[e + 1];
-		$(n, JL(.04, .035, Math.hypot(a - t, o - i)), J.ceramic(), (t + a) / 2, (i + o) / 2, 0, 0, 0, -Math.atan2(a - t, o - i)), $(n, qL(.045), J.brass(), a, o);
+		$(n, tR(.04, .035, Math.hypot(a - t, o - i)), J.ceramic(), (t + a) / 2, (i + o) / 2, 0, 0, 0, -Math.atan2(a - t, o - i)), $(n, eR(.045), J.brass(), a, o);
 	}
 	let i = new si();
-	i.position.set(.27, .68, 0), $(i, qL(.08, 1.3, .85, .85), J.ceramic()), $(i, new ia(.025, .3, 10), J.brass(), .22, -.01, 0, 0, 0, -Math.PI / 2), YL(i, .06, .03, .05, .03, t.glow);
-	let a = $(i, qL(.03), J.accent(), .38, -.01);
+	i.position.set(.27, .68, 0), $(i, eR(.08, 1.3, .85, .85), J.ceramic()), $(i, new ia(.025, .3, 10), J.brass(), .22, -.01, 0, 0, 0, -Math.PI / 2), nR(i, .06, .03, .05, .03, t.glow);
+	let a = $(i, eR(.03), J.accent(), .38, -.01);
 	a.name = "mist", t.tool = a, n.add(i), t.head = i;
-	for (let n of [-1, 1]) t.legs.push(ZL(e, 0, .92, n * .08, .92, .02));
-	return XL(n, .27, 0, 1, .6), t;
+	for (let n of [-1, 1]) t.legs.push(iR(e, 0, .92, n * .08, .92, .02));
+	return rR(n, .27, 0, 1, .6), t;
 }
-function eR(e) {
+function sR(e) {
 	let t = {
 		legs: [],
 		wings: [],
 		glow: [],
 		hover: .35
 	};
-	$(e, qL(.3, 1, .42, .75), J.ceramic());
-	for (let t of [-1, 1]) $(e, qL(.27, 1, .42, .38, !0), J.wood(), -.04, .02, t * .11);
-	$(e, JL(.1, .1, .16, 20), J.glass(), -.02, .2), $(e, JL(.085, .085, .1, 16), new Po({
+	$(e, eR(.3, 1, .42, .75), J.ceramic());
+	for (let t of [-1, 1]) $(e, eR(.27, 1, .42, .38, !0), J.wood(), -.04, .02, t * .11);
+	$(e, tR(.1, .1, .16, 20), J.glass(), -.02, .2), $(e, tR(.085, .085, .1, 16), new Po({
 		color: 13148256,
 		roughness: .9
-	}), -.02, .17), $(e, JL(.11, .11, .025, 20), J.brass(), -.02, .29);
+	}), -.02, .17), $(e, tR(.11, .11, .025, 20), J.brass(), -.02, .29);
 	let n = new si();
-	n.position.set(.27, .02, 0), $(n, qL(.1, 1, .8, 1.1), J.ceramic()), YL(n, .08, .04, .06, .04, t.glow);
+	n.position.set(.27, .02, 0), $(n, eR(.1, 1, .8, 1.1), J.ceramic()), nR(n, .08, .04, .06, .04, t.glow);
 	for (let e of [-1, 1]) $(n, new jo(.08, .008, 5, 16, Math.PI * .7), J.brass(), .05, .08, e * .04, 0, e * .3, 0);
-	return e.add(n), t.head = n, $(e, JL(.07, .07, .01, 20), J.accent(), 0, -.125), XL(e, .3, 0, 1, .75), t;
+	return e.add(n), t.head = n, $(e, tR(.07, .07, .01, 20), J.accent(), 0, -.125), rR(e, .3, 0, 1, .75), t;
 }
-function tR(e, t, n) {
+function cR(e, t, n) {
 	let r = new si();
-	r.position.z = t, $(r, qL(.06, 1.2, .7, .9), J.ceramic(), 0, .06), $(r, qL(.04, 1, .5, 1.2), J.wood(), -.01, .09);
+	r.position.z = t, $(r, eR(.06, 1.2, .7, .9), J.ceramic(), 0, .06), $(r, eR(.04, 1, .5, 1.2), J.wood(), -.01, .09);
 	let i = new Po({
 		color: 16187312,
 		emissive: 14221162,
 		emissiveIntensity: 1
 	});
-	n.glow.push(i), $(r, qL(.022), i, -.07, .06), YL(r, .06, .075, .025, .018);
+	n.glow.push(i), $(r, eR(.022), i, -.07, .06), nR(r, .06, .075, .025, .018);
 	for (let e of [-1, 1]) for (let t of [
 		-1,
 		0,
 		1
-	]) $(r, JL(.004, .003, .08, 4), J.brass(), t * .035, .03, e * .05, e * .9, 0, 0);
-	for (let e of [-1, 1]) $(r, JL(.004, .002, .05, 4), J.brass(), .09, .06, e * .012, 0, 0, -1);
-	XL(r, .065, .06, 1.2, .9), e.add(r), n.legs.push(r);
+	]) $(r, tR(.004, .003, .08, 4), J.brass(), t * .035, .03, e * .05, e * .9, 0, 0);
+	for (let e of [-1, 1]) $(r, tR(.004, .002, .05, 4), J.brass(), .09, .06, e * .012, 0, 0, -1);
+	rR(r, .065, .06, 1.2, .9), e.add(r), n.legs.push(r);
 }
-function nR(e) {
+function lR(e) {
 	let t = {
 		legs: [],
 		wings: [],
 		glow: [],
 		hover: 0
 	};
-	return tR(e, -.16, t), tR(e, .16, t), t;
+	return cR(e, -.16, t), cR(e, .16, t), t;
 }
-function rR(e) {
+function uR(e) {
 	let t = {
 		legs: [],
 		wings: [],
 		glow: [],
 		hover: 0
 	}, n = new si();
-	n.position.y = 1.75, e.add(n), $(n, qL(.3, 1, .7, .75), J.ceramic()), $(n, qL(.3, 1.02, .2, .77), J.wood());
+	n.position.y = 1.75, e.add(n), $(n, eR(.3, 1, .7, .75), J.ceramic()), $(n, eR(.3, 1.02, .2, .77), J.wood());
 	for (let e of [-1, 1]) {
 		let r = new si();
-		r.position.set(.1, -.05, e * .24), $(r, JL(.025, .02, .45, 8), J.wood(), .12, -.2, 0, 0, 0, .5), $(r, qL(.035), J.brass(), .24, -.4);
+		r.position.set(.1, -.05, e * .24), $(r, tR(.025, .02, .45, 8), J.wood(), .12, -.2, 0, 0, 0, .5), $(r, eR(.035), J.brass(), .24, -.4);
 		let i = $(r, new A(.13, .09, .16, 16, 1, !0), J.wood(), .3, -.5);
 		i.material.side = 2, $(r, new jo(.13, .012, 5, 20), J.brass(), .3, -.42, 0, Math.PI / 2), n.add(r), t.wings.push(r);
 	}
-	$(n, JL(.04, .035, .5), J.ceramic(), .25, .3, 0, 0, 0, -.5);
+	$(n, tR(.04, .035, .5), J.ceramic(), .25, .3, 0, 0, 0, -.5);
 	let r = new si();
-	r.position.set(.38, .55, 0), $(r, qL(.09, 1.3, .9, .9), J.ceramic()), $(r, new ia(.02, .18, 8), J.brass(), .17, 0, 0, 0, 0, -Math.PI / 2), $(r, qL(.05, 1, .5, 1), new Po({
+	r.position.set(.38, .55, 0), $(r, eR(.09, 1.3, .9, .9), J.ceramic()), $(r, new ia(.02, .18, 8), J.brass(), .17, 0, 0, 0, 0, -Math.PI / 2), $(r, eR(.05, 1, .5, 1), new Po({
 		color: 13125178,
 		roughness: .5
-	}), -.02, .07), YL(r, .07, .03, .055, .032, t.glow), n.add(r), t.head = r;
+	}), -.02, .07), nR(r, .07, .03, .055, .032, t.glow), n.add(r), t.head = r;
 	for (let [n, r] of [
 		[.12, .2],
 		[.12, -.2],
 		[-.24, 0]
-	]) t.legs.push(ZL(e, n, 1.65, r, 1.62, .028));
-	return XL(n, .31, -.02, 1, .75), t;
+	]) t.legs.push(iR(e, n, 1.65, r, 1.62, .028));
+	return rR(n, .31, -.02, 1, .75), t;
 }
-function iR(e) {
+function dR(e) {
 	let t = {
 		legs: [],
 		wings: [],
 		glow: [],
 		hover: 1.3
 	};
-	$(e, qL(.08, 1.4, .7, .7), J.ceramic()), $(e, qL(.06, 1.4, .4, .75), J.wood(), -.02, .03), $(e, new ia(.008, .16, 8), J.brass(), .17, .01, 0, 0, 0, -Math.PI / 2), $(e, new ia(.035, .1, 10), J.wood(), -.13, 0, 0, 0, 0, Math.PI / 2 + .2), YL(e, .08, .025, .035, .022, t.glow);
+	$(e, eR(.08, 1.4, .7, .7), J.ceramic()), $(e, eR(.06, 1.4, .4, .75), J.wood(), -.02, .03), $(e, new ia(.008, .16, 8), J.brass(), .17, .01, 0, 0, 0, -Math.PI / 2), $(e, new ia(.035, .1, 10), J.wood(), -.13, 0, 0, 0, 0, Math.PI / 2 + .2), nR(e, .08, .025, .035, .022, t.glow);
 	let n = new Fo({
 		color: 16447730,
 		roughness: .25,
@@ -33243,22 +33401,22 @@ function iR(e) {
 	});
 	for (let r of [-1, 1]) {
 		let i = new si();
-		i.position.set(.01, .04, r * .04), $(i, qL(.1, .45, .06, 1), n, 0, 0, r * .09), e.add(i), t.wings.push(i);
+		i.position.set(.01, .04, r * .04), $(i, eR(.1, .45, .06, 1), n, 0, 0, r * .09), e.add(i), t.wings.push(i);
 	}
-	return XL(e, .085, 0, 1.4, .75), t;
+	return rR(e, .085, 0, 1.4, .75), t;
 }
-function aR(e) {
+function fR(e) {
 	let t = {
 		legs: [],
 		wings: [],
 		glow: [],
 		hover: 0
 	}, n = new si();
-	n.position.y = .24, e.add(n), $(n, qL(.2, 1.1, .95, .85), J.ceramic()), $(n, qL(.08), J.ceramic(), -.22, .04), $(n, qL(.2, .9, .5, .88), J.wood(), -.03, -.1);
+	n.position.y = .24, e.add(n), $(n, eR(.2, 1.1, .95, .85), J.ceramic()), $(n, eR(.08), J.ceramic(), -.22, .04), $(n, eR(.2, .9, .5, .88), J.wood(), -.03, -.1);
 	let r = new si();
-	r.position.set(.17, .2, 0), $(r, qL(.12, 1.05, .95, 1), J.ceramic());
-	for (let e of [-1, 1]) $(r, qL(.05, .5, 2.6, .9), J.ceramic(), -.03, .2, e * .055, e * .15, 0, -.15), $(r, qL(.032, .3, 2.2, .6), J.wood(), -.005, .2, e * .058, e * .15, 0, -.15);
-	$(r, qL(.018), J.brass(), .12, -.02), YL(r, .08, .04, .065, .04, t.glow), n.add(r), t.head = r, t.tool = $(n, JL(.008, .008, .1, 6), J.brass(), .18, -.08, 0, 0, 0, 1.2);
+	r.position.set(.17, .2, 0), $(r, eR(.12, 1.05, .95, 1), J.ceramic());
+	for (let e of [-1, 1]) $(r, eR(.05, .5, 2.6, .9), J.ceramic(), -.03, .2, e * .055, e * .15, 0, -.15), $(r, eR(.032, .3, 2.2, .6), J.wood(), -.005, .2, e * .058, e * .15, 0, -.15);
+	$(r, eR(.018), J.brass(), .12, -.02), nR(r, .08, .04, .065, .04, t.glow), n.add(r), t.head = r, t.tool = $(n, tR(.008, .008, .1, 6), J.brass(), .18, -.08, 0, 0, 0, 1.2);
 	for (let [n, r, i] of [[
 		.1,
 		.07,
@@ -33267,43 +33425,43 @@ function aR(e) {
 		.1,
 		-.07,
 		.04
-	]]) t.legs.push($(e, qL(i, 1.3, .7, 1), J.wood(), n, .03, r));
-	for (let n of [-1, 1]) t.legs.push($(e, qL(.07, 1.6, .6, .9), J.wood(), -.12, .05, n * .1));
-	return XL(n, .21, -.04, 1.1, .85), t;
+	]]) t.legs.push($(e, eR(i, 1.3, .7, 1), J.wood(), n, .03, r));
+	for (let n of [-1, 1]) t.legs.push($(e, eR(.07, 1.6, .6, .9), J.wood(), -.12, .05, n * .1));
+	return rR(n, .21, -.04, 1.1, .85), t;
 }
-function oR(e) {
+function pR(e) {
 	let t = {
 		legs: [],
 		wings: [],
 		glow: [],
 		hover: 0
 	};
-	$(e, qL(.24, 1.15, .75, .9, !0), J.ceramic(), 0, .07);
+	$(e, eR(.24, 1.15, .75, .9, !0), J.ceramic(), 0, .07);
 	for (let t = 0; t < 26; t++) {
 		let n = t / 26 * Math.PI * 2 * 3, r = -.18 + t % 9 / 9 * .32, i = Math.sin(n) * .15, a = .07 + .18 * Math.sqrt(Math.max(0, 1 - r * r / .08 - i * i / .05));
 		$(e, new ia(.025, .09, 6), J.wood(), r, a + .03, i, i * 2, 0, .5 - r);
 	}
 	let n = new si();
-	n.position.set(.24, .12, 0), $(n, new ia(.09, .2, 18), J.ceramic(), .06, 0, 0, 0, 0, -Math.PI / 2), $(n, qL(.022), J.brass(), .17, 0), YL(n, 0, .05, .06, .03, t.glow), e.add(n), t.head = n, t.tool = $(e, JL(.06, .07, .04, 16), J.wood(), .16, .02, 0, 0, 0, 0);
+	n.position.set(.24, .12, 0), $(n, new ia(.09, .2, 18), J.ceramic(), .06, 0, 0, 0, 0, -Math.PI / 2), $(n, eR(.022), J.brass(), .17, 0), nR(n, 0, .05, .06, .03, t.glow), e.add(n), t.head = n, t.tool = $(e, tR(.06, .07, .04, 16), J.wood(), .16, .02, 0, 0, 0, 0);
 	for (let [n, r] of [
 		[.12, .12],
 		[.12, -.12],
 		[-.12, .12],
 		[-.12, -.12]
-	]) t.legs.push(ZL(e, n, .08, r, .08, .022));
-	return XL(e, .25, .075, 1.15, .9), t;
+	]) t.legs.push(iR(e, n, .08, r, .08, .022));
+	return rR(e, .25, .075, 1.15, .9), t;
 }
-function sR(e) {
+function mR(e) {
 	let t = {
 		legs: [],
 		wings: [],
 		glow: [],
 		hover: 0
 	};
-	$(e, qL(.15, .95, 1.4, 1), J.ceramic(), 0, .22);
-	for (let n of [-1, 1]) t.wings.push($(e, qL(.12, .6, 1.3, .3), J.wood(), -.02, .2, n * .13));
+	$(e, eR(.15, .95, 1.4, 1), J.ceramic(), 0, .22);
+	for (let n of [-1, 1]) t.wings.push($(e, eR(.12, .6, 1.3, .3), J.wood(), -.02, .2, n * .13));
 	let n = new si();
-	n.position.set(0, .44, 0), $(n, qL(.14, .95, .85, 1.05), J.ceramic()), $(n, JL(.12, .12, .02, 24), J.wood(), .11, 0, 0, 0, 0, Math.PI / 2);
+	n.position.set(0, .44, 0), $(n, eR(.14, .95, .85, 1.05), J.ceramic()), $(n, tR(.12, .12, .02, 24), J.wood(), .11, 0, 0, 0, 0, Math.PI / 2);
 	for (let e of [-1, 1]) $(n, new ia(.035, .1, 8), J.wood(), 0, .12, e * .08, e * .4, 0, 0);
 	$(n, new ia(.015, .04, 6), J.brass(), .14, -.03, 0, 0, 0, -Math.PI / 2 - .4);
 	let r = new Po({
@@ -33313,21 +33471,21 @@ function sR(e) {
 	});
 	t.glow.push(r);
 	for (let e of [-1, 1]) $(n, new jo(.05, .008, 6, 24), r, .125, .01, e * .055, 0, Math.PI / 2);
-	YL(n, .12, .01, .055, .04), e.add(n), t.head = n;
-	for (let t of [-1, 1]) $(e, qL(.035, 1.4, .5, 1), J.brass(), .03, .02, t * .05);
-	return XL(e, .15, .1, .95, 1), t;
+	nR(n, .12, .01, .055, .04), e.add(n), t.head = n;
+	for (let t of [-1, 1]) $(e, eR(.035, 1.4, .5, 1), J.brass(), .03, .02, t * .05);
+	return rR(e, .15, .1, .95, 1), t;
 }
-var cR = {
-	tortoise: QL,
-	heron: $L,
-	beetle: eR,
-	firefly: nR,
-	crane: rR,
-	hummingbird: iR,
-	rabbit: aR,
-	hedgehog: oR,
-	owl: sR
-}, lR = {
+var hR = {
+	tortoise: aR,
+	heron: oR,
+	beetle: sR,
+	firefly: lR,
+	crane: uR,
+	hummingbird: dR,
+	rabbit: fR,
+	hedgehog: pR,
+	owl: mR
+}, gR = {
 	tortoise: .32,
 	heron: .45,
 	beetle: .6,
@@ -33337,7 +33495,7 @@ var cR = {
 	rabbit: .9,
 	hedgehog: .4,
 	owl: 1.2
-}, uR = class {
+}, _R = class {
 	kind;
 	zone;
 	ok;
@@ -33345,15 +33503,15 @@ var cR = {
 	root = new si();
 	body = new si();
 	parts;
-	pos = new D();
+	pos = new T();
 	heading = Math.random() * Math.PI * 2;
-	target = new D();
+	target = new T();
 	wait = Math.random() * 3;
 	phase = Math.random() * 10;
 	seed = Math.random() * 100;
 	charging = !1;
 	constructor(e, t, n = () => !0, r) {
-		this.kind = e, this.zone = t, this.ok = n, this.perch = r, this.parts = cR[e](this.body), this.root.add(this.body), this.root.traverse((e) => {
+		this.kind = e, this.zone = t, this.ok = n, this.perch = r, this.parts = hR[e](this.body), this.root.add(this.body), this.root.traverse((e) => {
 			e.isMesh && (e.receiveShadow = !0);
 		});
 		let i = Math.random() * Math.PI * 2, a = Math.random() * t.r * .8;
@@ -33390,7 +33548,7 @@ var cR = {
 				for (; i > Math.PI;) i -= Math.PI * 2;
 				for (; i < -Math.PI;) i += Math.PI * 2;
 				this.heading += i * Math.min(1, e * 3);
-				let s = Math.max(.15, 1 - Math.abs(i)), c = Math.min(r, lR[a] * s * e);
+				let s = Math.max(.15, 1 - Math.abs(i)), c = Math.min(r, gR[a] * s * e);
 				this.pos.x += t / r * c, this.pos.y += n / r * c, this.phase += c * (a === "heron" || a === "crane" ? 4 : a === "rabbit" ? 5 : 14), o = !0;
 			}
 		}
@@ -33399,7 +33557,7 @@ var cR = {
 			let e = Math.cos(r.rotation.y), t = Math.sin(r.rotation.y);
 			c = r.position.x + this.pos.x * e + this.pos.y * t, l = r.position.z - this.pos.x * t + this.pos.y * e;
 		}
-		let u = SN(c, l);
+		let u = CN(c, l);
 		this.perch && !this.charging && Math.sin(t * .05 + this.seed) < .75 && (u = this.perch.y);
 		let d = i.hover;
 		if (a === "owl" && !(this.perch && Math.sin(t * .05 + this.seed) < .75) && (d = 2.4), d && (u += d + Math.sin(t * 2.1 + this.seed) * (a === "hummingbird" ? .06 : .03)), a === "rabbit" && o && (u += Math.abs(Math.sin(this.phase)) * .12), this.root.position.set(this.pos.x, u - (r ? r.position.y : 0), this.pos.y), this.root.rotation.y = this.heading, (a === "beetle" || a === "hummingbird") && (this.body.rotation.z = o ? -.15 : 0), i.legs.forEach((e, t) => {
@@ -33423,7 +33581,7 @@ var cR = {
 		}
 	}
 };
-function dR(e, t, n) {
+function vR(e, t, n) {
 	let r = [
 		["tortoise", {
 			x: -9.5,
@@ -33475,18 +33633,18 @@ function dR(e, t, n) {
 			z: 9,
 			r: 1
 		}]
-	].map(([t, n]) => new uR(t, n, t === "hedgehog" ? (e) => Math.abs(e) < .9 : e));
+	].map(([t, n]) => new _R(t, n, t === "hedgehog" ? (e) => Math.abs(e) < .9 : e));
 	r[r.length - 1].setZone({
 		x: 0,
 		z: 6,
 		r: 9
-	}), r.push(new uR("owl", {
+	}), r.push(new _R("owl", {
 		x: t.x,
 		z: t.z,
 		r: 6
 	}, e, t));
 	for (let [e, t] of ["tortoise", "hedgehog"].entries()) {
-		let i = n[e * 2], a = new uR(t, {
+		let i = n[e * 2], a = new _R(t, {
 			x: i.x,
 			z: i.z,
 			r: 0
@@ -33496,7 +33654,7 @@ function dR(e, t, n) {
 	return r;
 }
 // src/world.ts
-var fR = {
+var yR = {
 	spring: {
 		el: 38,
 		az: 30,
@@ -33601,7 +33759,7 @@ var fR = {
 		farLeaf: 8022616,
 		snow: .85
 	}
-}, pR = {
+}, bR = {
 	el: -3.2,
 	turbidity: 2,
 	rayleigh: 3,
@@ -33614,7 +33772,7 @@ var fR = {
 	fogD: 7e-4,
 	env: .35,
 	exposure: .95
-}, mR = (e) => new sr(e), hR = class e {
+}, xR = (e) => new sr(e), SR = class e {
 	host;
 	onPlace;
 	renderer;
@@ -33645,7 +33803,7 @@ var fR = {
 	particlePos = null;
 	particleVel = null;
 	fireflyHome = null;
-	lakeMat = Object.assign(AN(0, .05), {
+	lakeMat = Object.assign(MN(0, .05), {
 		roughness: .12,
 		clearcoat: .1,
 		specularIntensity: .3
@@ -33655,11 +33813,11 @@ var fR = {
 	smokePos;
 	theme = null;
 	night = !1;
-	look = { ...fR.spring };
-	want = { ...fR.spring };
+	look = { ...yR.spring };
+	want = { ...yR.spring };
 	blend = 1;
 	envDirty = !0;
-	lightDir = new O(0, 1, 0);
+	lightDir = new D(0, 1, 0);
 	envRT = null;
 	pmrem = null;
 	envSky;
@@ -33667,6 +33825,7 @@ var fR = {
 	quality = 2;
 	static START_THETA = .3 + 15 * Math.PI / 180;
 	static START_PHI = 1.3;
+	static MAX_PHI = 2;
 	orbit = {
 		theta: e.START_THETA,
 		phi: e.START_PHI,
@@ -33690,7 +33849,7 @@ var fR = {
 	focusUntil = 0;
 	lastInput = 0;
 	drag = null;
-	pointer = new D();
+	pointer = new T();
 	ray = new Rs();
 	sparkles = [];
 	placing = null;
@@ -33712,7 +33871,7 @@ var fR = {
 			powerPreference: "high-performance"
 		}), this.renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1)), this.renderer.toneMapping = 4, this.renderer.toneMappingExposure = .62, this.renderer.shadowMap.enabled = !0, this.renderer.shadowMap.type = 2;
 		let n = this.renderer.domElement;
-		n.className = "ws-world-canvas", n.setAttribute("aria-label", "Your 3D garden. Drag to look around."), e.append(n), this.sky = new CL(), this.sky.scale.setScalar(5e3), this.sky.material.fog = !1, this.scene.add(this.sky), this.envSky = new CL(), this.envSky.scale.setScalar(4e3), this.scene.fog = new ui(13293798, 45e-5), this.hemi = new rs(14083839, 5925690, 1), this.scene.add(this.hemi), this.sun = new _s(16773856, 3), this.sun.castShadow = !0, this.sun.shadow.mapSize.set(2048, 2048), Object.assign(this.sun.shadow.camera, {
+		n.className = "ws-world-canvas", n.setAttribute("aria-label", "Your 3D garden. Drag to look around."), e.append(n), this.sky = new AL(), this.sky.scale.setScalar(5e3), this.sky.material.fog = !1, this.scene.add(this.sky), this.envSky = new AL(), this.envSky.scale.setScalar(4e3), this.scene.fog = new ui(13293798, 45e-5), this.hemi = new rs(14083839, 5925690, 1), this.scene.add(this.hemi), this.sun = new _s(16773856, 3), this.sun.castShadow = !0, this.sun.shadow.mapSize.set(2048, 2048), Object.assign(this.sun.shadow.camera, {
 			left: -32,
 			right: 32,
 			top: 32,
@@ -33720,20 +33879,20 @@ var fR = {
 			near: 1,
 			far: 160
 		}), this.sun.shadow.bias = -4e-4, this.sun.shadow.normalBias = .05, this.scene.add(this.sun, this.sun.target);
-		let r = ON();
-		this.ground = r.near, this.scene.add(r.near, r.far, kN());
+		let r = AN();
+		this.ground = r.near, this.scene.add(r.near, r.far, jN());
 		let i = new Ur(new Eo(4e3, 4e3), this.lakeMat);
-		i.rotation.x = -Math.PI / 2, i.position.y = qM, i.receiveShadow = !0, this.scene.add(i), this.estate = HL(), this.scene.add(this.estate.group);
-		let a = qN();
+		i.rotation.x = -Math.PI / 2, i.position.y = qM, i.receiveShadow = !0, this.scene.add(i), this.estate = YL(), this.scene.add(this.estate.group);
+		let a = YN();
 		this.bedBlooms = a.blooms, this.scene.add(a.shrubs, a.blooms);
-		let o = YN();
-		this.meadowFlowers = o.wild, this.scene.add(o.leaves, o.wild, ZN()), this.roofs = this.estate.home.cutaway, this.attic = this.estate.home.attic;
-		for (let e of QN()) {
-			let t = e.type === "cypress" || e.type === "spruce" || e.type === "yew" ? WN(e.type, e.seed, e.size) : UN(e.type, e.seed, e.size);
-			t.position.set(e.x, SN(e.x, e.z) - .05, e.z), t.rotation.y = e.seed, this.scene.add(t), this.trees.push(t);
+		let o = ZN();
+		this.meadowFlowers = o.wild, this.scene.add(o.leaves, o.wild, $N()), this.roofs = this.estate.home.cutaway, this.attic = this.estate.home.attic;
+		for (let e of eP()) {
+			let t = e.type === "cypress" || e.type === "spruce" || e.type === "yew" ? KN(e.type, e.seed, e.size) : GN(e.type, e.seed, e.size);
+			t.position.set(e.x, CN(e.x, e.z) - .05, e.z), t.rotation.y = e.seed, this.scene.add(t), this.trees.push(t);
 		}
-		let s = X, c = GM, l = (e, t) => !(Math.hypot(e, t - 2) > 28 || Math.abs(e - s.x) < s.w / 2 + .8 && t > s.z - s.d / 2 - .8 && t < s.front + 4.2 + .6 || e > WM.x0 - .8 && e < WM.x1 + 1.8 && t > s.z - s.d / 2 - WM.d - .8 && t < s.z - s.d / 2 || Math.abs(e - c.x) < c.w / 2 + .5 && t > c.z - c.d / 2 - .5 && t < c.z + c.d / 2 - 1.2 || Math.hypot(e - nN.x, t - nN.z) < 1.6 || Math.hypot(e - ZM.x, t - ZM.z) < ZM.r || QM.some((n) => Math.hypot(e - n.x, t - n.z) < 1.6) || iN.some(([n, r, i, a]) => e > n - .2 && e < r + .2 && t > i - .2 && t < a + .2));
-		this.bots = dR((e, t) => l(e, t) && cN(e, t, JM) > .35 && cN(e, t, YM) > .35 && cN(e, t, $M) > 1.4 && uN(e, t) > 4, this.estate.home.perch, this.estate.home.pads);
+		let s = X, c = GM, l = (e, t) => !(Math.hypot(e, t - 2) > 28 || Math.abs(e - s.x) < s.w / 2 + .8 && t > s.z - s.d / 2 - .8 && t < s.front + 4.2 + .6 || e > WM.x0 - .8 && e < WM.x1 + 1.8 && t > s.z - s.d / 2 - WM.d - .8 && t < s.z - s.d / 2 || Math.abs(e - c.x) < c.w / 2 + .5 && t > c.z - c.d / 2 - .5 && t < c.z + c.d / 2 - 1.2 || Math.hypot(e - rN.x, t - rN.z) < 1.6 || Math.hypot(e - ZM.x, t - ZM.z) < ZM.r || QM.some((n) => Math.hypot(e - n.x, t - n.z) < 1.6) || aN.some(([n, r, i, a]) => e > n - .2 && e < r + .2 && t > i - .2 && t < a + .2));
+		this.bots = vR((e, t) => l(e, t) && lN(e, t, JM) > .35 && lN(e, t, YM) > .35 && lN(e, t, $M) > 1.4 && dN(e, t) > 4, this.estate.home.perch, this.estate.home.pads);
 		for (let e of this.bots) this.scene.add(e.root);
 		for (let e of this.estate.lamps.filter((e, t) => t % 2 == 0).slice(0, 4)) {
 			let t = new ms(16761466, 0, 10, 2);
@@ -33785,7 +33944,7 @@ var fR = {
 	}
 	setupPost() {
 		let e = new jj(this.renderer), t = iM(this.scene, this.camera).getTextureNode("output");
-		e.outputNode = t.add(SL(t, .16, .3, 1.15)), this.post = e;
+		e.outputNode = t.add(kL(t, .16, .3, 1.15)), this.post = e;
 	}
 	govern(e) {
 		if (this.frames.push(e), this.frames.length < 90) return;
@@ -33812,7 +33971,7 @@ var fR = {
 		};
 		switch (e.kind) {
 			case "tree":
-				n.add(UN([
+				n.add(GN([
 					"oak",
 					"maple",
 					"cherry",
@@ -33821,12 +33980,12 @@ var fR = {
 				][Math.floor(t() * 5)], Math.floor(t() * 1e3), .7));
 				break;
 			case "pine":
-				n.add(WN(t() < .5 ? "spruce" : "cypress", Math.floor(t() * 1e3), .6));
+				n.add(KN(t() < .5 ? "spruce" : "cypress", Math.floor(t() * 1e3), .6));
 				break;
 			case "flowers": {
 				let e = new BM();
 				e.add(new jo(1.05, .13, 8, 40), J.stone(), Y(0, .06, 0, Math.PI / 2, 0, 0), 2), e.add(new A(1, 1, .12, 32), J.soil(), Y(0, .05, 0)), n.add(e.build());
-				let i = new Bi(new wo(.22, 1), zN, 9), a = new Bi(new wo(.07, 1), new Po({ roughness: .6 }), 36), o = new hn(), s = new sr(), c = [
+				let i = new Bi(new wo(.22, 1), VN, 9), a = new Bi(new wo(.07, 1), new Po({ roughness: .6 }), 36), o = new hn(), s = new sr(), c = [
 					13116474,
 					15975375,
 					16116440,
@@ -33835,7 +33994,7 @@ var fR = {
 				];
 				for (let e = 0; e < 9; e++) {
 					let n = e / 9 * Math.PI * 2, r = e ? .6 : 0;
-					o.compose(new O(Math.cos(n) * r, .3, Math.sin(n) * r), new pt(), new O(1, .85, 1)), i.setMatrixAt(e, o);
+					o.compose(new D(Math.cos(n) * r, .3, Math.sin(n) * r), new E(), new D(1, .85, 1)), i.setMatrixAt(e, o);
 					for (let i = 0; i < 4; i++) o.makeTranslation(Math.cos(n) * r + (t() - .5) * .35, .42 + t() * .15, Math.sin(n) * r + (t() - .5) * .35), a.setMatrixAt(e * 4 + i, o), a.setColorAt(e * 4 + i, s.setHex(c[(e + i) % c.length]));
 				}
 				n.add(i, a), r.blooms = [a];
@@ -33866,28 +34025,28 @@ var fR = {
 				break;
 			}
 			case "bench":
-				n.add(AL());
+				n.add(LL());
 				break;
 			case "lamp":
-				n.add(jL());
+				n.add(RL());
 				break;
 			case "birdbath":
-				n.add(zL());
+				n.add(KL());
 				break;
 			case "pond":
-				n.add(VL(Math.floor(t() * 100)));
+				n.add(JL(Math.floor(t() * 100)));
 				break;
 			case "fountain":
-				n.add(ML(.55));
+				n.add(zL(.55));
 				break;
 			case "trampoline":
-				n.add(BL());
+				n.add(qL());
 				break;
 			case "cabin":
-				n.add(RL(Math.floor(t() * 100)));
+				n.add(GL(Math.floor(t() * 100)));
 				break;
 			case "waterair":
-				n.add(LL());
+				n.add(WL());
 				break;
 			case "pumpkin": {
 				let e = new Po({
@@ -33934,7 +34093,7 @@ var fR = {
 				break;
 			}
 			case "bot": {
-				let t = KL(e.variant ?? "")?.id ?? "tortoise", i = new uR(t, {
+				let t = $L(e.variant ?? "")?.id ?? "tortoise", i = new _R(t, {
 					x: 0,
 					z: 0,
 					r: t === "hummingbird" || t === "owl" ? 3.5 : 2.4
@@ -33991,11 +34150,11 @@ var fR = {
 		for (let t of e) {
 			let e = this.objects.get(t.id);
 			if (e) {
-				e.o = t, t.kind !== "cup" && this.moving?.id !== t.id && (e.group.position.set(t.x, SN(t.x, t.z), t.z), e.rot = t.r);
+				e.o = t, t.kind !== "cup" && this.moving?.id !== t.id && (e.group.position.set(t.x, CN(t.x, t.z), t.z), e.rot = t.r);
 				continue;
 			}
 			let n = this.build(t), r = n.group, i = t.kind === "cup";
-			r.position.set(t.x, i ? SN(nN.x, nN.z) + .98 : SN(t.x, t.z), t.z), r.rotation.y = i ? 0 : t.r, r.userData.base = r.scale.x, r.userData.wid = t.id, r.scale.setScalar(.001), this.scene.add(r);
+			r.position.set(t.x, i ? CN(rN.x, rN.z) + .98 : CN(t.x, t.z), t.z), r.rotation.y = i ? 0 : t.r, r.userData.base = r.scale.x, r.userData.wid = t.id, r.scale.setScalar(.001), this.scene.add(r);
 			let a = Date.now() - t.at < 4e3;
 			n.born = a ? performance.now() : performance.now() - 5e3, this.objects.set(t.id, n), this.applyOnly(n), a && this.sparkle(r.position);
 		}
@@ -34012,7 +34171,7 @@ var fR = {
 			opacity: 1,
 			depthWrite: !1
 		}));
-		t.rotation.x = Math.PI / 2, t.position.copy(e).add(new O(0, .15, 0)), this.scene.add(t), this.sparkles.push({
+		t.rotation.x = Math.PI / 2, t.position.copy(e).add(new D(0, .15, 0)), this.scene.add(t), this.sparkles.push({
 			mesh: t,
 			born: performance.now()
 		});
@@ -34021,12 +34180,12 @@ var fR = {
 		this.night = n;
 		let r = !this.theme;
 		this.theme = e, this.want = {
-			...fR[e.id] ?? fR.spring,
-			...n ? pR : {}
-		}, n && (this.want.snow = fR[e.id]?.snow ?? 0), this.blend = t || r ? 1 : 0, (t || r) && (this.look = { ...this.want }), this.applyLook(1);
-		let i = LN[e.id] ?? LN.spring;
-		for (let [e, t] of Object.entries(IN)) t.userData.want = mR(i[e] ?? 5208626);
-		if (t || r) for (let e of Object.values(IN)) e.color.copy(e.userData.want);
+			...yR[e.id] ?? yR.spring,
+			...n ? bR : {}
+		}, n && (this.want.snow = yR[e.id]?.snow ?? 0), this.blend = t || r ? 1 : 0, (t || r) && (this.look = { ...this.want }), this.applyLook(1);
+		let i = zN[e.id] ?? zN.spring;
+		for (let [e, t] of Object.entries(RN)) t.userData.want = xR(i[e] ?? 5208626);
+		if (t || r) for (let e of Object.values(RN)) e.color.copy(e.userData.want);
 		let a = e.world.bare, o = (e) => {
 			let t = e.getObjectByName("leaves"), n = e.userData.type;
 			t && (t.visible = !(a && n !== "conifer" && n !== "shrub"));
@@ -34035,10 +34194,10 @@ var fR = {
 		for (let e of this.objects.values()) e.group.traverse((e) => {
 			e.userData.type && o(e);
 		}), this.applyOnly(e);
-		let s = e.id === "spring" || e.id === "summer", c = n ? mR(e.world.water).multiplyScalar(.55) : mR(e.world.water).lerp(mR(1994676), .6);
-		this.lakeMat.color.copy(c), this.lakeMat.emissive.copy(n ? mR(0) : c.clone().multiplyScalar(.55)), this.meadowFlowers.visible = s, this.bedBlooms.visible = s;
+		let s = e.id === "spring" || e.id === "summer", c = n ? xR(e.world.water).multiplyScalar(.55) : xR(e.world.water).lerp(xR(1994676), .6);
+		this.lakeMat.color.copy(c), this.lakeMat.emissive.copy(n ? xR(0) : c.clone().multiplyScalar(.55)), this.meadowFlowers.visible = s, this.bedBlooms.visible = s;
 		for (let e of this.estate.blooms) e.visible = s;
-		this.estate.umbrella && (this.estate.umbrella.visible = s), FM().emissiveIntensity = n ? 2.4 : e.id === "winter" ? .5 : e.id === "fall" ? .3 : .05, dP().emissiveIntensity = n ? .5 : 0, wL.emissiveIntensity = n ? 3.2 : .15, EL.emissiveIntensity = n ? 2.6 : 1.2, J.accent().emissiveIntensity = n ? 2.4 : 1.2;
+		this.estate.umbrella && (this.estate.umbrella.visible = s), FM().emissiveIntensity = n ? 2.4 : e.id === "winter" ? .5 : e.id === "fall" ? .3 : .05, pP().emissiveIntensity = n ? .5 : 0, jL.emissiveIntensity = n ? 3.2 : .15, NL.emissiveIntensity = n ? 2.6 : 1.2, J.accent().emissiveIntensity = n ? 2.4 : 1.2;
 		for (let e of this.lampLights) e.intensity = n ? 7 : 0;
 		this.makeParticles(e), this.envDirty = !0;
 	}
@@ -34060,14 +34219,14 @@ var fR = {
 				"grassBase",
 				"grassTip",
 				"farLeaf"
-			].includes(r) ? mR(t[r]).lerp(mR(i), e).getHex() : t[r] + (i - t[r]) * e;
+			].includes(r) ? xR(t[r]).lerp(xR(i), e).getHex() : t[r] + (i - t[r]) * e;
 		}
-		let r = this.look, i = ft.degToRad(r.el), a = ft.degToRad(r.az), o = new O(Math.cos(i) * Math.sin(a), Math.sin(i), Math.cos(i) * Math.cos(a));
-		this.sky.sunPosition.value.copy(o), this.sky.turbidity.value = r.turbidity, this.sky.rayleigh.value = r.rayleigh, this.sky.mieCoefficient.value = r.mie, this.sky.mieDirectionalG.value = .82, this.lightDir.copy(this.night ? new O(-.4, .75, -.5).normalize() : o), this.sun.position.copy(this.sun.target.position).addScaledVector(this.lightDir, 70), this.sun.color.setHex(r.sun), this.sun.intensity = Math.max(0, r.sunI), this.hemi.color.setHex(r.hemiSky), this.hemi.groundColor.setHex(r.hemiGround), this.hemi.intensity = r.hemiI;
+		let r = this.look, i = mt.degToRad(r.el), a = mt.degToRad(r.az), o = new D(Math.cos(i) * Math.sin(a), Math.sin(i), Math.cos(i) * Math.cos(a));
+		this.sky.sunPosition.value.copy(o), this.sky.turbidity.value = r.turbidity, this.sky.rayleigh.value = r.rayleigh, this.sky.mieCoefficient.value = r.mie, this.sky.mieDirectionalG.value = .82, this.lightDir.copy(this.night ? new D(-.4, .75, -.5).normalize() : o), this.sun.position.copy(this.sun.target.position).addScaledVector(this.lightDir, 70), this.sun.color.setHex(r.sun), this.sun.intensity = Math.max(0, r.sunI), this.hemi.color.setHex(r.hemiSky), this.hemi.groundColor.setHex(r.hemiGround), this.hemi.intensity = r.hemiI;
 		let s = this.scene.fog;
 		s.color.setHex(r.fog), s.density = r.fogD, this.scene.environmentIntensity = r.env, this.renderer.toneMappingExposure = r.exposure;
-		let c = wN;
-		c.lawn.value.setHex(r.lawn), c.lawnDry.value.setHex(r.lawnDry), c.meadow.value.setHex(r.meadow), c.gravel.value.setHex(r.gravel), c.soil.value.setHex(r.soil), c.forest.value.setHex(r.forest), c.snow.value = r.snow, XN.color.setHex(r.farLeaf), this.stars.visible = this.night;
+		let c = TN;
+		c.lawn.value.setHex(r.lawn), c.lawnDry.value.setHex(r.lawnDry), c.meadow.value.setHex(r.meadow), c.gravel.value.setHex(r.gravel), c.soil.value.setHex(r.soil), c.forest.value.setHex(r.forest), c.snow.value = r.snow, QN.color.setHex(r.farLeaf), this.stars.visible = this.night;
 	}
 	makeParticles(e) {
 		this.particles && (this.scene.remove(this.particles), this.particles.material.dispose());
@@ -34079,7 +34238,7 @@ var fR = {
 		this.fireflyHome = o.length ? new Float32Array(n * 3) : null;
 		for (let e = 0; e < n; e++) {
 			if (this.fireflyHome) {
-				let t = o[Math.floor(Math.random() * o.length)].position, n = Math.random() * Math.PI * 2, i = 1 + Math.random() * 4.5, a = t.x + Math.cos(n) * i, s = t.z + Math.sin(n) * i, c = SN(a, s) + .4 + Math.random() * 2.6;
+				let t = o[Math.floor(Math.random() * o.length)].position, n = Math.random() * Math.PI * 2, i = 1 + Math.random() * 4.5, a = t.x + Math.cos(n) * i, s = t.z + Math.sin(n) * i, c = CN(a, s) + .4 + Math.random() * 2.6;
 				this.fireflyHome.set([
 					a,
 					c,
@@ -34116,22 +34275,22 @@ var fR = {
 			id: e.pointerId
 		}, this.stopGuide(), e.target.setPointerCapture?.(e.pointerId), this.lastInput = performance.now();
 	};
-	move = (e) => {
-		if (this.moving && this.moving.pid === e.pointerId) {
-			let t = this.hit(e);
-			if (t) {
-				let e = Math.max(-118, Math.min(118, t.x + this.moving.dx)), n = Math.max(-118, Math.min(118, t.z + this.moving.dz));
-				this.objects.get(this.moving.id)?.group.position.set(e, SN(e, n), n);
+	move = (t) => {
+		if (this.moving && this.moving.pid === t.pointerId) {
+			let e = this.hit(t);
+			if (e) {
+				let t = Math.max(-118, Math.min(118, e.x + this.moving.dx)), n = Math.max(-118, Math.min(118, e.z + this.moving.dz));
+				this.objects.get(this.moving.id)?.group.position.set(t, CN(t, n), n);
 			}
 			this.lastInput = performance.now();
 		} else {
-			if (this.selected && !this.drag && !this.placing && (this.renderer.domElement.style.cursor = this.pick(e) === this.selected ? "move" : "grab"), this.drag && this.drag.id === e.pointerId) {
-				let t = e.clientX - this.drag.x, n = e.clientY - this.drag.y;
-				this.drag.moved += Math.abs(t) + Math.abs(n), this.drag.x = e.clientX, this.drag.y = e.clientY, this.goal.theta -= t * .006, this.goal.phi = Math.max(.5, Math.min(1.47, this.goal.phi - n * .004)), this.focusUntil = 0, this.lastInput = performance.now();
+			if (this.selected && !this.drag && !this.placing && (this.renderer.domElement.style.cursor = this.pick(t) === this.selected ? "move" : "grab"), this.drag && this.drag.id === t.pointerId) {
+				let n = t.clientX - this.drag.x, r = t.clientY - this.drag.y;
+				this.drag.moved += Math.abs(n) + Math.abs(r), this.drag.x = t.clientX, this.drag.y = t.clientY, this.goal.theta -= n * .006, this.goal.phi = Math.max(.5, Math.min(e.MAX_PHI, this.goal.phi - r * .004)), this.focusUntil = 0, this.lastInput = performance.now();
 			}
 			if (this.placing) {
-				let t = this.hit(e);
-				this.ghost.visible = !!t, t && this.ghost.position.set(t.x, SN(t.x, t.z) + .06, t.z);
+				let e = this.hit(t);
+				this.ghost.visible = !!e, e && this.ghost.position.set(e.x, CN(e.x, e.z) + .06, e.z);
 			}
 		}
 	};
@@ -34186,7 +34345,7 @@ var fR = {
 	select(e) {
 		let t = e ? this.objects.get(e) : void 0;
 		if (this.selected = t ? e : null, this.moving = null, this.selRing.visible = !!t, t) {
-			let e = new Vt().setFromObject(t.group).getSize(new O());
+			let e = new Vt().setFromObject(t.group).getSize(new D());
 			this.selRing.scale.setScalar(Math.min(6, Math.max(e.x, e.z) / 2 + .4)), this.lastInput = performance.now();
 		}
 		this.renderer.domElement.style.cursor = this.placing ? "copy" : "grab", this.onSelect(t ? {
@@ -34216,7 +34375,7 @@ var fR = {
 	closeUp(e, t = 720, n = 450) {
 		let r = this.objects.get(e);
 		if (!r || !this.ready) return null;
-		let i = new Vt().setFromObject(r.group), a = i.getCenter(new O()), o = Math.max(.7, i.getSize(new O()).length() / 2), s = this.renderer.domElement, c = s.width / s.height, l = c > t / n ? s.height * (t / n) : s.width, u = c > t / n ? s.height : s.width / (t / n), d = Math.atan(Math.tan(34 * Math.PI / 360) * (u / s.height)), f = Math.atan(Math.tan(34 * Math.PI / 360) * c * (l / s.width)), p = o / Math.sin(Math.min(d, f)) * .7, m = new ti(34, c, .1, 7e3), h = r.group.rotation.y + .55, g = .36;
+		let i = new Vt().setFromObject(r.group), a = i.getCenter(new D()), o = Math.max(.7, i.getSize(new D()).length() / 2), s = this.renderer.domElement, c = s.width / s.height, l = c > t / n ? s.height * (t / n) : s.width, u = c > t / n ? s.height : s.width / (t / n), d = Math.atan(Math.tan(34 * Math.PI / 360) * (u / s.height)), f = Math.atan(Math.tan(34 * Math.PI / 360) * c * (l / s.width)), p = o / Math.sin(Math.min(d, f)) * .7, m = new ti(34, c, .1, 7e3), h = r.group.rotation.y + .55, g = .36;
 		m.position.set(a.x + Math.sin(h) * Math.cos(g) * p, a.y + Math.sin(g) * p, a.z + Math.cos(h) * Math.cos(g) * p), m.lookAt(a);
 		let _ = this.selRing.visible, v = this.ghost.visible;
 		this.selRing.visible = this.ghost.visible = !1, this.renderer.render(this.scene, m);
@@ -34251,10 +34410,10 @@ var fR = {
 		let t = Math.min(.05, this.clock.getDelta()), n = performance.now(), r = n / 1e3;
 		if (this.blend < 1) {
 			this.blend = Math.min(1, this.blend + t * .9), this.applyLook(.08);
-			for (let e of Object.values(IN)) e.userData.want && e.color.lerp(e.userData.want, .08);
+			for (let e of Object.values(RN)) e.userData.want && e.color.lerp(e.userData.want, .08);
 			if (this.blend >= 1) {
 				this.look = { ...this.want }, this.applyLook(1);
-				for (let e of Object.values(IN)) e.userData.want && e.color.copy(e.userData.want);
+				for (let e of Object.values(RN)) e.userData.want && e.color.copy(e.userData.want);
 				this.envDirty = !0;
 			}
 		}
@@ -34267,13 +34426,13 @@ var fR = {
 		}
 		let i = this.orbit, a = 1 - .02 ** t;
 		i.theta += (this.goal.theta - i.theta) * a, i.phi += (this.goal.phi - i.phi) * a, i.radius += (this.goal.radius - i.radius) * a, i.tx += (this.goal.tx - i.tx) * a, i.tz += (this.goal.tz - i.tz) * a, i.ty += (this.goal.ty - i.ty) * a;
-		let o = i.tx + i.radius * Math.sin(i.phi) * Math.sin(i.theta), s = i.tz + i.radius * Math.sin(i.phi) * Math.cos(i.theta), c = Math.max(i.ty + i.radius * Math.cos(i.phi), SN(o, s) + 1.6);
-		this.camera.position.set(o, c, s), this.camera.lookAt(i.tx, i.ty, i.tz);
-		let l = Math.hypot(o - X.x, s - X.z) - 4, u = this.forceCut ?? (Math.hypot(i.tx - X.x, i.tz - X.z) < 9 ? i.radius < 11 || l < 6 ? 2 : +(i.radius < 16 || l < 10) : 0);
-		if (u !== this.cut) {
-			this.cut = u;
-			for (let e of this.roofs) e.visible = u < 1;
-			for (let e of this.attic) e.visible = u < 2;
+		let o = i.tx + i.radius * Math.sin(i.phi) * Math.sin(i.theta), s = i.tz + i.radius * Math.sin(i.phi) * Math.cos(i.theta), c = i.ty + i.radius * Math.cos(i.phi), l = Math.max(c, CN(o, s) + 1.6 - wM(1.3, 1.6, i.phi));
+		this.camera.position.set(o, l, s), this.camera.lookAt(i.tx, i.ty + (l - c) * wM(1.45, 1.7, i.phi), i.tz);
+		let u = Math.hypot(o - X.x, s - X.z) - 4, d = this.forceCut ?? (i.phi < 1.5 && Math.hypot(i.tx - X.x, i.tz - X.z) < 9 ? i.radius < 11 || u < 6 ? 2 : +(i.radius < 16 || u < 10) : 0);
+		if (d !== this.cut) {
+			this.cut = d;
+			for (let e of this.roofs) e.visible = d < 1;
+			for (let e of this.attic) e.visible = d < 2;
 		}
 		this.sun.target.position.set(i.tx * .6, 0, i.tz * .6), this.sun.position.copy(this.sun.target.position).addScaledVector(this.lightDir, 70);
 		for (let e of this.bots) e.update(t, r, this.night);
@@ -34317,8 +34476,8 @@ var fR = {
 			}
 			this.particlePos.needsUpdate = !0;
 		}
-		let d = (this.theme?.id === "winter" || this.theme?.id === "fall") && !this.night;
-		if (this.smoke.visible = d, d) {
+		let f = (this.theme?.id === "winter" || this.theme?.id === "fall") && !this.night;
+		if (this.smoke.visible = f, f) {
 			let e = this.smokePos.array, t = this.estate.chimneys;
 			for (let n = 0; n < 40; n++) {
 				let i = t[n % t.length], a = (r * .18 + n / 40 + n % 2 * .37) % 1;
@@ -34338,7 +34497,7 @@ var fR = {
 		];
 	}
 	view(e, t = !1, n = 3e4) {
-		this.goal.tx = e.x, this.goal.tz = e.z, this.goal.ty = 1.6, this.goal.radius = e.radius ?? 14, this.goal.phi = e.phi ?? 1, e.theta != null && (this.goal.theta = e.theta), this.forceCut = e.cut ?? null, this.focusUntil = performance.now() + n, this.lastInput = performance.now(), t && Object.assign(this.orbit, this.goal);
+		this.goal.tx = e.x, this.goal.tz = e.z, this.goal.ty = e.y ?? 1.6, this.goal.radius = e.radius ?? 14, this.goal.phi = e.phi ?? 1, e.theta != null && (this.goal.theta = e.theta), this.forceCut = e.cut ?? null, this.focusUntil = performance.now() + n, this.lastInput = performance.now(), t && Object.assign(this.orbit, this.goal);
 	}
 	useKeys(e) {
 		if (this.keys) return;
@@ -34358,42 +34517,42 @@ var fR = {
 		};
 	}
 	unkeys = () => {};
-	steer(e, t) {
+	steer(t, n) {
 		if (!this.keys || !this.held.size) return;
-		let n = (e) => +!!this.held.has(e), r = this.keys.map.move, i = this.keys.map.look, a = this.keys.mode.swapped, o = a ? [
-			i.up,
-			i.down,
+		let r = (e) => +!!this.held.has(e), i = this.keys.map.move, a = this.keys.map.look, o = this.keys.mode.swapped, s = o ? [
+			a.up,
+			a.down,
+			a.left,
+			a.right
+		] : [
+			i.forward,
+			i.back,
+			i.left,
+			i.right
+		], c = o ? [
+			i.forward,
+			i.back,
 			i.left,
 			i.right
 		] : [
-			r.forward,
-			r.back,
-			r.left,
-			r.right
-		], s = a ? [
-			r.forward,
-			r.back,
-			r.left,
-			r.right
-		] : [
-			i.up,
-			i.down,
-			i.left,
-			i.right
-		], c = n(o[0]) - n(o[1]), l = n(o[3]) - n(o[2]), u = n(r.up) - n(r.down), d = n(s[3]) - n(s[2]), f = n(s[0]) - n(s[1]);
-		if (!c && !l && !u && !d && !f) return;
-		let p = this.held.has("ShiftLeft") || this.held.has("ShiftRight"), m = this.goal;
-		if (this.focusUntil = 0, this.forceCut = null, this.lastInput = t, d) {
-			let t = m.radius * Math.sin(m.phi), n = m.tx + t * Math.sin(m.theta), r = m.tz + t * Math.cos(m.theta);
-			m.theta -= d * 1 * e * (p ? 2 : 1), m.tx = n - t * Math.sin(m.theta), m.tz = r - t * Math.cos(m.theta);
+			a.up,
+			a.down,
+			a.left,
+			a.right
+		], l = r(s[0]) - r(s[1]), u = r(s[3]) - r(s[2]), d = r(i.up) - r(i.down), f = r(c[3]) - r(c[2]), p = r(c[0]) - r(c[1]);
+		if (!l && !u && !d && !f && !p) return;
+		let m = this.held.has("ShiftLeft") || this.held.has("ShiftRight"), h = this.goal;
+		if (this.focusUntil = 0, this.forceCut = null, this.lastInput = n, f) {
+			let e = h.radius * Math.sin(h.phi), n = h.tx + e * Math.sin(h.theta), r = h.tz + e * Math.cos(h.theta);
+			h.theta -= f * 1 * t * (m ? 2 : 1), h.tx = n - e * Math.sin(h.theta), h.tz = r - e * Math.cos(h.theta);
 		}
-		f && (m.phi = Math.max(.5, Math.min(1.47, m.phi + f * .7 * e * (p ? 2 : 1))));
-		let h = 9 * e * (p ? 3.5 : 1);
-		if (c || l) {
-			let e = Math.sin(m.theta), t = Math.cos(m.theta);
-			m.tx = Math.max(-118, Math.min(118, m.tx + (-e * c + t * l) * h)), m.tz = Math.max(-118, Math.min(118, m.tz + (-t * c - e * l) * h));
+		p && (h.phi = Math.max(.5, Math.min(e.MAX_PHI, h.phi + p * .7 * t * (m ? 2 : 1))));
+		let g = 9 * t * (m ? 3.5 : 1);
+		if (l || u) {
+			let e = Math.sin(h.theta), t = Math.cos(h.theta);
+			h.tx = Math.max(-118, Math.min(118, h.tx + (-e * l + t * u) * g)), h.tz = Math.max(-118, Math.min(232, h.tz + (-t * l - e * u) * g));
 		}
-		u && (m.ty = Math.max(.5, Math.min(40, m.ty + u * h * .6)));
+		d && (h.ty = Math.max(Math.max(CN(h.tx, h.tz), qM) + .5, Math.min(40, h.ty + d * g * .6)));
 	}
 	startGuide() {
 		let t = e.FLIGHT, n = e.CENTER, r = this.orbit, i = 0, a = Infinity;
@@ -34434,8 +34593,8 @@ var fR = {
 		[40, 22],
 		[28, 27],
 		[12, 22]
-	].map(([e, t]) => new O(e, 0, t)), !0, "centripetal");
-	static CENTER = new O(3, 0, -9);
+	].map(([e, t]) => new D(e, 0, t)), !0, "centripetal");
+	static CENTER = new D(3, 0, -9);
 	static VIEW = {
 		radius: 30,
 		phi: 1.15,
@@ -34472,9 +34631,9 @@ var fR = {
 			Array.isArray(n) ? n.forEach((e) => e.dispose()) : n?.dispose();
 		}), this.envRT?.dispose(), this.pmrem?.dispose(), this.renderer.dispose(), this.renderer.domElement.remove();
 	}
-}, gR = "#c9a663", _R = "#273935", vR = `
-.wsc-logo-btn { flex: none; display: grid; place-items: center; padding: 0; border: 1px solid #ffffff30; border-radius: 7px; background: ${_R}; cursor: pointer; overflow: hidden; line-height: 0; transition: border-color .15s, transform .15s; }
-.wsc-logo-btn:hover, .wsc-logo-btn:focus-visible { border-color: ${gR}; outline: none; transform: scale(1.04); }
+}, CR = "#c9a663", wR = "#273935", TR = `
+.wsc-logo-btn { flex: none; display: grid; place-items: center; padding: 0; border: 1px solid #ffffff30; border-radius: 7px; background: ${wR}; cursor: pointer; overflow: hidden; line-height: 0; transition: border-color .15s, transform .15s; }
+.wsc-logo-btn:hover, .wsc-logo-btn:focus-visible { border-color: ${CR}; outline: none; transform: scale(1.04); }
 .wsc-logo-btn img { display: block; width: auto; max-width: none; }
 .wsc-small img { height: 26px; }
 .wsc-badge { position: absolute; z-index: 6; border-radius: 12px; box-shadow: 0 6px 18px -8px #000c; opacity: .92; }
@@ -34482,7 +34641,7 @@ var fR = {
 .wsc-badge:hover, .wsc-badge:focus-visible { opacity: 1; }
 .wsc-pop { position: fixed; inset: 0; z-index: 2147483600; display: grid; place-items: center; padding: 16px; background: #0b120fa8; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: wsc-in .2s ease-out; }
 @keyframes wsc-in { from { opacity: 0; } }
-.wsc-card { position: relative; width: min(440px, 100%); max-height: 100%; overflow: auto; box-sizing: border-box; padding: 30px 34px 28px; border: 1px solid ${gR}55; border-radius: 22px; background: radial-gradient(90% 55% at 50% 118%, #bb975826, transparent 70%), ${_R}; color: #eef1ec; text-align: center; font: 400 15px/1.5 "Avenir Next", "Segoe UI", system-ui, sans-serif; box-shadow: 0 30px 70px -20px #000e, inset 0 1px 0 #ffffff14; animation: wsc-up .25s ease-out; }
+.wsc-card { position: relative; width: min(440px, 100%); max-height: 100%; overflow: auto; box-sizing: border-box; padding: 30px 34px 28px; border: 1px solid ${CR}55; border-radius: 22px; background: radial-gradient(90% 55% at 50% 118%, #bb975826, transparent 70%), ${wR}; color: #eef1ec; text-align: center; font: 400 15px/1.5 "Avenir Next", "Segoe UI", system-ui, sans-serif; box-shadow: 0 30px 70px -20px #000e, inset 0 1px 0 #ffffff14; animation: wsc-up .25s ease-out; }
 @keyframes wsc-up { from { transform: translateY(12px) scale(.98); } }
 .wsc-card * { box-sizing: border-box; }
 .wsc-x { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: #ffffff12; color: #eef1ec; font: 20px/1 system-ui, sans-serif; cursor: pointer; }
@@ -34490,34 +34649,34 @@ var fR = {
 .wsc-card a.wsc-big { display: block; width: min(320px, 100%); margin: 0 auto; border: 0; border-radius: 12px; outline: none; }
 .wsc-card a.wsc-big:focus-visible { outline: 1px solid #c9a66388; outline-offset: 4px; }
 .wsc-big img { display: block; width: 100%; height: auto; }
-.wsc-intro { margin: 14px 0 0; padding-bottom: 18px; border-bottom: 1px solid ${gR}44; font-size: 15px; color: #d9e2dd; }
+.wsc-intro { margin: 14px 0 0; padding-bottom: 18px; border-bottom: 1px solid ${CR}44; font-size: 15px; color: #d9e2dd; }
 .wsc-person { margin: 18px 0 0; font: 400 25px/1.2 Georgia, "Times New Roman", serif; letter-spacing: .02em; color: #fff; }
 .wsc-role { margin: 5px 0 14px; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #a9bbb3; }
 /* The E and P lines: left-aligned with each other, the two as a block centered on the card */
 .wsc-lines { width: fit-content; margin: 0 auto; text-align: left; }
 .wsc-line { margin: 4px 0 0; font-size: 15px; color: #eef1ec; }
-.wsc-line b { display: inline-block; width: 1.4em; color: ${gR}; font-weight: 800; }
-.wsc-line i { padding: 0 .45em; font-style: normal; color: ${gR}aa; }
+.wsc-line b { display: inline-block; width: 1.4em; color: ${CR}; font-weight: 800; }
+.wsc-line i { padding: 0 .45em; font-style: normal; color: ${CR}aa; }
 .wsc-card a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
-.wsc-card a:hover, .wsc-card a:focus-visible { border-bottom-color: ${gR}; outline: none; }
-.wsc-motto { margin: 18px 0 0; font: italic 400 17px/1.3 Georgia, "Times New Roman", serif; letter-spacing: .01em; color: ${gR}; }
-`, yR = (e) => e.replace(/[&<>"']/g, (e) => `&#${e.charCodeAt(0)};`);
-function bR(e) {
-	let t = e.site ? `<a href="${yR(e.link)}" target="_blank" rel="noopener">${yR(e.site)}</a>` : "", n = e.phone ? `<a href="tel:${yR(e.phone.replace(/[^\d+]/g, ""))}">${yR(e.phone)}</a>` : "";
-	return `<button type="button" class="wsc-x" aria-label="Close">×</button><a class="wsc-big" href="${yR(e.link)}" target="_blank" rel="noopener" title="${yR(e.name)}: ${yR(e.link.replace(/^https?:\/\//, ""))}"><img src="${e.logo}" alt="${yR(e.name)}"></a>` + (e.intro ? `<p class="wsc-intro">${yR(e.intro)}</p>` : "") + (e.person ? `<p class="wsc-person">${yR(e.person)}</p>` : "") + (e.role ? `<p class="wsc-role">${yR(e.role)}</p>` : "") + (e.email || n || t ? "<div class=\"wsc-lines\">" + (e.email ? `<p class="wsc-line"><b>E</b><a href="mailto:${yR(e.email)}">${yR(e.email)}</a></p>` : "") + (n || t ? `<p class="wsc-line"><b>P</b>${[n, t].filter(Boolean).join("<i>·</i>")}</p>` : "") + "</div>" : "") + (e.motto ? `<p class="wsc-motto">${yR(e.motto)}</p>` : "");
+.wsc-card a:hover, .wsc-card a:focus-visible { border-bottom-color: ${CR}; outline: none; }
+.wsc-motto { margin: 18px 0 0; font: italic 400 17px/1.3 Georgia, "Times New Roman", serif; letter-spacing: .01em; color: ${CR}; }
+`, ER = (e) => e.replace(/[&<>"']/g, (e) => `&#${e.charCodeAt(0)};`);
+function DR(e) {
+	let t = e.site ? `<a href="${ER(e.link)}" target="_blank" rel="noopener">${ER(e.site)}</a>` : "", n = e.phone ? `<a href="tel:${ER(e.phone.replace(/[^\d+]/g, ""))}">${ER(e.phone)}</a>` : "";
+	return `<button type="button" class="wsc-x" aria-label="Close">×</button><a class="wsc-big" href="${ER(e.link)}" target="_blank" rel="noopener" title="${ER(e.name)}: ${ER(e.link.replace(/^https?:\/\//, ""))}"><img src="${e.logo}" alt="${ER(e.name)}"></a>` + (e.intro ? `<p class="wsc-intro">${ER(e.intro)}</p>` : "") + (e.person ? `<p class="wsc-person">${ER(e.person)}</p>` : "") + (e.role ? `<p class="wsc-role">${ER(e.role)}</p>` : "") + (e.email || n || t ? "<div class=\"wsc-lines\">" + (e.email ? `<p class="wsc-line"><b>E</b><a href="mailto:${ER(e.email)}">${ER(e.email)}</a></p>` : "") + (n || t ? `<p class="wsc-line"><b>P</b>${[n, t].filter(Boolean).join("<i>·</i>")}</p>` : "") + "</div>" : "") + (e.motto ? `<p class="wsc-motto">${ER(e.motto)}</p>` : "");
 }
-function xR(e) {
+function OR(e) {
 	let t = e.getRootNode(), n = t instanceof Document ? t.head : t;
 	if (!n || n.querySelector?.("style[data-wsc]")) return;
 	let r = (e.ownerDocument ?? document).createElement("style");
-	r.dataset.wsc = "", r.textContent = vR, n.append(r);
+	r.dataset.wsc = "", r.textContent = TR, n.append(r);
 }
-function SR(e, t, n) {
-	xR(t);
+function kR(e, t, n) {
+	OR(t);
 	let r = t.ownerDocument, i = r.defaultView ?? window;
 	t.querySelector(".wsc-pop")?.remove();
 	let a = r.createElement("div"), o = r.createElement("div");
-	a.className = "wsc-pop", o.className = "wsc-card", o.setAttribute("role", "dialog"), o.setAttribute("aria-modal", "true"), o.setAttribute("aria-label", e.name), o.innerHTML = bR(e), a.append(o);
+	a.className = "wsc-pop", o.className = "wsc-card", o.setAttribute("role", "dialog"), o.setAttribute("aria-modal", "true"), o.setAttribute("aria-label", e.name), o.innerHTML = DR(e), a.append(o);
 	let s = () => {
 		a.remove(), i.removeEventListener("keydown", c, !0), n?.focus?.();
 	}, c = (e) => {
@@ -34528,8 +34687,8 @@ function SR(e, t, n) {
 	}), o.querySelector(".wsc-x").addEventListener("click", s), t.append(a), o.querySelector(".wsc-big")?.focus();
 }
 // src/episodes.tsx
-var CR = "worldseasons-spring.episode";
-function wR(e) {
+var AR = "worldseasons-spring.episode";
+function jR(e) {
 	try {
 		let t = new URLSearchParams(location.hash.slice(1)), n = t.get("scene");
 		return n && e.worlds[n] ? {
@@ -34541,7 +34700,7 @@ function wR(e) {
 		return null;
 	}
 }
-function TR(e) {
+function MR(e) {
 	try {
 		let t = new URLSearchParams(location.hash.slice(1));
 		e ? t.set("scene", e.world) : t.delete("scene"), e?.tour ? t.set("tour", "1") : t.delete("tour");
@@ -34549,14 +34708,14 @@ function TR(e) {
 		n !== location.hash.slice(1) && history.replaceState(history.state, "", n ? `#${n}` : location.pathname + location.search);
 	} catch {}
 }
-function ER(e) {
+function NR(e) {
 	try {
-		let t = localStorage.getItem(CR);
+		let t = localStorage.getItem(AR);
 		if (t && e.worlds[t]) return t;
 	} catch {}
 	return e.order[0];
 }
-function DR(e) {
+function PR(e) {
 	let t = e.closest(".ws-root");
 	if (!t) return null;
 	let n = e.getBoundingClientRect(), r = (e) => {
@@ -34577,7 +34736,7 @@ function DR(e) {
 	for (let e in d) d[e] = Math.round(d[e]);
 	return d;
 }
-function OR({ spring: e, trip: t, onTrip: n, onHome: r, onFly: i, onPanel: a, flyAsk: o }) {
+function FR({ spring: e, trip: t, onTrip: n, onHome: r, onFly: i, onPanel: a, flyAsk: o }) {
 	let s = Q.useRef(null), c = Q.useRef(r);
 	c.current = r;
 	let [l, u] = Q.useState(null);
@@ -34593,12 +34752,12 @@ function OR({ spring: e, trip: t, onTrip: n, onHome: r, onFly: i, onPanel: a, fl
 			html: l
 		}), i("none"), a(!1);
 		try {
-			localStorage.setItem(CR, t.world);
+			localStorage.setItem(AR, t.world);
 		} catch {}
 		return () => n.forEach((e) => URL.revokeObjectURL(e));
 	}, [t]);
 	let d = Q.useRef(""), f = Q.useCallback((e = !1) => {
-		let t = s.current, n = t && DR(t);
+		let t = s.current, n = t && PR(t);
 		if (!t || !n) return;
 		let r = JSON.stringify(n);
 		(e || r !== d.current) && (d.current = r, t.contentWindow?.postMessage({ wsLayout: n }, "*"));
@@ -34630,7 +34789,7 @@ function OR({ spring: e, trip: t, onTrip: n, onHome: r, onFly: i, onPanel: a, fl
 			let r = t.data ?? {};
 			r.wsReady && f(!0);
 			let o = r.wsCreator ? e.creators?.creators[r.wsCreator] : void 0;
-			o && s.current ? SR(o, s.current.closest(".ws-root") ?? document.body, s.current) : r.wsHome || r.buzzWorld && r.buzzWorld === e.home?.story ? c.current() : (r.wsFly && i(r.wsFly), typeof r.wsPanel == "boolean" && a(r.wsPanel), r.buzzWorld && e.worlds[r.buzzWorld] && n({
+			o && s.current ? kR(o, s.current.closest(".ws-root") ?? document.body, s.current) : r.wsHome || r.buzzWorld && r.buzzWorld === e.home?.story ? c.current() : (r.wsFly && i(r.wsFly), typeof r.wsPanel == "boolean" && a(r.wsPanel), r.buzzWorld && e.worlds[r.buzzWorld] && n({
 				world: r.buzzWorld,
 				from: r.goalsFrom && e.worlds[r.goalsFrom] ? r.goalsFrom : null,
 				tour: !!r.goalsTour
@@ -34651,22 +34810,22 @@ function OR({ spring: e, trip: t, onTrip: n, onHome: r, onFly: i, onPanel: a, fl
 		}
 	}) : null;
 }
-var kR = {
+var IR = {
 	episodes: "Episodes",
 	interaction: "Interaction",
 	goals: "Goals"
-}, AR = "worldseasons-spring.episodes-tab";
-function jR({ spring: e, tools: t, at: n, onPick: r, onHome: i, onClose: a }) {
+}, LR = "worldseasons-spring.episodes-tab";
+function RR({ spring: e, tools: t, at: n, onPick: r, onHome: i, onClose: a }) {
 	let o = Q.useRef(null), [s, c] = Q.useState(() => {
 		try {
-			let e = sessionStorage.getItem(AR);
-			if (e && e in kR) return e;
+			let e = sessionStorage.getItem(LR);
+			if (e && e in IR) return e;
 		} catch {}
 		return "episodes";
 	}), l = (e) => {
 		c(e);
 		try {
-			sessionStorage.setItem(AR, e);
+			sessionStorage.setItem(LR, e);
 		} catch {}
 	};
 	return Q.useEffect(() => {
@@ -34675,7 +34834,7 @@ function jR({ spring: e, tools: t, at: n, onPick: r, onHome: i, onClose: a }) {
 		}, t = (e) => {
 			e.key === "Escape" && a();
 		};
-		return document.addEventListener("pointerdown", e), document.addEventListener("keydown", t), o.current?.querySelector("[role=tab][aria-selected=true]")?.focus(), o.current && xR(o.current), () => {
+		return document.addEventListener("pointerdown", e), document.addEventListener("keydown", t), o.current?.querySelector("[role=tab][aria-selected=true]")?.focus(), o.current && OR(o.current), () => {
 			document.removeEventListener("pointerdown", e), document.removeEventListener("keydown", t);
 		};
 	}, []), /* @__PURE__ */ Q.createElement("div", {
@@ -34697,10 +34856,10 @@ function jR({ spring: e, tools: t, at: n, onPick: r, onHome: i, onClose: a }) {
 		role: "tablist",
 		"aria-label": "Episodes, interaction and goals",
 		onKeyDown: (e) => {
-			let t = Object.keys(kR), n = t.indexOf(s), r = e.key === "ArrowRight" ? t[(n + 1) % t.length] : e.key === "ArrowLeft" ? t[(n + t.length - 1) % t.length] : e.key === "Home" ? t[0] : e.key === "End" ? t[t.length - 1] : null;
+			let t = Object.keys(IR), n = t.indexOf(s), r = e.key === "ArrowRight" ? t[(n + 1) % t.length] : e.key === "ArrowLeft" ? t[(n + t.length - 1) % t.length] : e.key === "Home" ? t[0] : e.key === "End" ? t[t.length - 1] : null;
 			r && (e.preventDefault(), l(r), o.current?.querySelector(`#ws-tab-${r}`)?.focus());
 		}
-	}, Object.entries(kR).map(([e, t]) => /* @__PURE__ */ Q.createElement("button", {
+	}, Object.entries(IR).map(([e, t]) => /* @__PURE__ */ Q.createElement("button", {
 		key: e,
 		type: "button",
 		role: "tab",
@@ -34729,17 +34888,17 @@ function jR({ spring: e, tools: t, at: n, onPick: r, onHome: i, onClose: a }) {
 		className: "ws-episodes-side",
 		role: "tabpanel",
 		"aria-labelledby": `ws-tab-${s}`
-	}, s === "episodes" && /* @__PURE__ */ Q.createElement(NR, {
+	}, s === "episodes" && /* @__PURE__ */ Q.createElement(BR, {
 		spring: e,
 		onPick: r,
 		onHome: i
-	}), s === "interaction" && /* @__PURE__ */ Q.createElement(IR, { tools: t }), s === "goals" && /* @__PURE__ */ Q.createElement(qR, {
+	}), s === "interaction" && /* @__PURE__ */ Q.createElement(UR, { tools: t }), s === "goals" && /* @__PURE__ */ Q.createElement(ez, {
 		spring: e,
 		onPick: r
 	})));
 }
-var MR = (e, t) => t.label ?? e.charAt(0).toUpperCase() + e.slice(1);
-function NR({ spring: e, onPick: t, onHome: n }) {
+var zR = (e, t) => t.label ?? e.charAt(0).toUpperCase() + e.slice(1);
+function BR({ spring: e, onPick: t, onHome: n }) {
 	return /* @__PURE__ */ Q.createElement(Q.Fragment, null, /* @__PURE__ */ Q.createElement("p", { className: "ws-episodes-hint" }, "Each episode is a world for one of the goals. Pick one to go there."), /* @__PURE__ */ Q.createElement("ol", null, /* @__PURE__ */ Q.createElement("li", null, /* @__PURE__ */ Q.createElement("button", {
 		type: "button",
 		className: "ws-episode-pick",
@@ -34768,12 +34927,12 @@ function NR({ spring: e, onPick: t, onHome: n }) {
 			style: { background: i.color },
 			"aria-hidden": "true",
 			dangerouslySetInnerHTML: { __html: i.icon }
-		}), /* @__PURE__ */ Q.createElement("span", null, /* @__PURE__ */ Q.createElement("b", null, MR(n, i)), /* @__PURE__ */ Q.createElement("small", null, i.line ?? `Goal ${i.goal} · ${i.name}`))), a && /* @__PURE__ */ Q.createElement("button", {
+		}), /* @__PURE__ */ Q.createElement("span", null, /* @__PURE__ */ Q.createElement("b", null, zR(n, i)), /* @__PURE__ */ Q.createElement("small", null, i.line ?? `Goal ${i.goal} · ${i.name}`))), a && /* @__PURE__ */ Q.createElement("button", {
 			type: "button",
 			className: "wsc-logo-btn wsc-small",
 			title: `${a.name}: who made this scene`,
 			"aria-label": `${a.name}: who made this scene`,
-			onClick: (e) => SR(a, e.currentTarget.closest(".ws-root") ?? document.body, e.currentTarget)
+			onClick: (e) => kR(a, e.currentTarget.closest(".ws-root") ?? document.body, e.currentTarget)
 		}, /* @__PURE__ */ Q.createElement("img", {
 			src: a.logo,
 			alt: ""
@@ -34788,15 +34947,15 @@ function NR({ spring: e, onPick: t, onHome: n }) {
 		})
 	}, "▶ Tour all episodes"));
 }
-var PR = (e) => e.charAt(0).toUpperCase() + e.slice(1), FR = (e) => PR(String(e).replace(/[-_]/g, " "));
-function IR({ tools: e }) {
-	return /* @__PURE__ */ Q.createElement(Q.Fragment, null, /* @__PURE__ */ Q.createElement("p", { className: "ws-episodes-hint" }, "Claude and the crew can run these too: ask by voice, or type it to the crew."), e.defs.map((t) => /* @__PURE__ */ Q.createElement(LR, {
+var VR = (e) => e.charAt(0).toUpperCase() + e.slice(1), HR = (e) => VR(String(e).replace(/[-_]/g, " "));
+function UR({ tools: e }) {
+	return /* @__PURE__ */ Q.createElement(Q.Fragment, null, /* @__PURE__ */ Q.createElement("p", { className: "ws-episodes-hint" }, "Claude and the crew can run these too: ask by voice, or type it to the crew."), e.defs.map((t) => /* @__PURE__ */ Q.createElement(WR, {
 		key: t.name,
 		tools: e,
 		def: t
 	})));
 }
-function LR({ tools: e, def: t }) {
+function WR({ tools: e, def: t }) {
 	let [n, r] = Q.useState(null), i = async (n) => {
 		try {
 			r({
@@ -34810,7 +34969,7 @@ function LR({ tools: e, def: t }) {
 			});
 		}
 	}, a = t.inputSchema;
-	return /* @__PURE__ */ Q.createElement("article", { className: "ws-command" }, /* @__PURE__ */ Q.createElement("h3", null, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, t.icon), " ", t.title, " ", /* @__PURE__ */ Q.createElement("code", null, t.name)), /* @__PURE__ */ Q.createElement("div", { className: "ws-command-run" }, /* @__PURE__ */ Q.createElement(RR, {
+	return /* @__PURE__ */ Q.createElement("article", { className: "ws-command" }, /* @__PURE__ */ Q.createElement("h3", null, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, t.icon), " ", t.title, " ", /* @__PURE__ */ Q.createElement("code", null, t.name)), /* @__PURE__ */ Q.createElement("div", { className: "ws-command-run" }, /* @__PURE__ */ Q.createElement(GR, {
 		schema: a,
 		run: i
 	})), n && /* @__PURE__ */ Q.createElement("p", {
@@ -34818,7 +34977,7 @@ function LR({ tools: e, def: t }) {
 		role: "status"
 	}, n.text), /* @__PURE__ */ Q.createElement("details", null, /* @__PURE__ */ Q.createElement("summary", null, "About"), /* @__PURE__ */ Q.createElement("p", null, t.description)));
 }
-function RR({ schema: e, run: t }) {
+function GR({ schema: e, run: t }) {
 	let n = Object.entries(e.properties ?? {}), r = e.required ?? [], [i, a] = Q.useState({}), [o, s] = Q.useState(() => {
 		let e = n[0]?.[1];
 		return e && e.type === "number" && e.minimum != null && e.maximum != null ? String(e.default ?? (e.minimum + e.maximum) / 2) : "";
@@ -34829,7 +34988,7 @@ function RR({ schema: e, run: t }) {
 			key: String(n),
 			type: "button",
 			onClick: () => t({ [e]: n })
-		}, FR(n))));
+		}, HR(n))));
 		if (r.type === "boolean") return /* @__PURE__ */ Q.createElement(Q.Fragment, null, /* @__PURE__ */ Q.createElement("button", {
 			type: "button",
 			onClick: () => t({ [e]: !0 })
@@ -34858,7 +35017,7 @@ function RR({ schema: e, run: t }) {
 			...n,
 			[e]: t
 		}));
-		return /* @__PURE__ */ Q.createElement("label", { key: e }, FR(e), " ", n ? /* @__PURE__ */ Q.createElement("select", {
+		return /* @__PURE__ */ Q.createElement("label", { key: e }, HR(e), " ", n ? /* @__PURE__ */ Q.createElement("select", {
 			value: i[e] ?? c(e, t),
 			onChange: (e) => o(e.target.value)
 		}, !r.includes(e) && /* @__PURE__ */ Q.createElement("option", { value: "" }), n.map((e) => /* @__PURE__ */ Q.createElement("option", {
@@ -34884,7 +35043,7 @@ function RR({ schema: e, run: t }) {
 		}
 	}, "Run"));
 }
-var zR = {
+var KR = {
 	bladerunner: "Blade Runner",
 	primaries: "Primaries",
 	utopia: "Utopia",
@@ -34892,7 +35051,7 @@ var zR = {
 	blueprint: "Blueprint",
 	goldenhour: "Golden Hour",
 	letterpress: "Letterpress"
-}, BR = "goals.world_style", VR = "goals.world_numbers", HR = "goals.world_checked", UR = {
+}, qR = "goals.world_style", JR = "goals.world_numbers", YR = "goals.world_checked", XR = {
 	"": {
 		label: "All Goals",
 		title: "Show all the goals",
@@ -34909,38 +35068,38 @@ var zR = {
 		next: ""
 	}
 };
-function WR(e, t) {
+function ZR(e, t) {
 	try {
 		return JSON.parse(localStorage.getItem(e) || "null") ?? t;
 	} catch {
 		return t;
 	}
 }
-function GR(e, t) {
+function QR(e, t) {
 	try {
 		localStorage.setItem(e, JSON.stringify(t));
 	} catch {}
 	document.dispatchEvent(new CustomEvent("goals-world:changed"));
 }
-var KR = () => {
-	let e = WR(HR, []);
+var $R = () => {
+	let e = ZR(YR, []);
 	return Array.isArray(e) ? e.filter((e) => typeof e == "string") : [];
 };
-function qR({ spring: e, onPick: t }) {
+function ez({ spring: e, onPick: t }) {
 	let [n, r] = Q.useState("grid"), [, i] = Q.useState(0);
 	Q.useEffect(() => {
 		let e = () => i((e) => e + 1), t = (t) => {
 			(t.key === null || [
-				BR,
-				VR,
-				HR
+				qR,
+				JR,
+				YR
 			].includes(t.key)) && e();
 		};
 		return document.addEventListener("goals-world:changed", e), window.addEventListener("storage", t), () => {
 			document.removeEventListener("goals-world:changed", e), window.removeEventListener("storage", t);
 		};
 	}, []);
-	let a = KR(), o = WR(BR, ""), s = !!WR(VR, !1), c = Object.hasOwn(zR, o) ? o : Object.keys(zR)[0], l = e.goals.filter((e) => n || a.includes(e.key)), u = e.goals.find((e) => e.story && a.includes(e.key))?.story ?? e.order[0], d = (n) => {
+	let a = $R(), o = ZR(qR, ""), s = !!ZR(JR, !1), c = Object.hasOwn(KR, o) ? o : Object.keys(KR)[0], l = e.goals.filter((e) => n || a.includes(e.key)), u = e.goals.find((e) => e.story && a.includes(e.key))?.story ?? e.order[0], d = (n) => {
 		n.story ? t({
 			world: n.story,
 			from: null,
@@ -34948,7 +35107,7 @@ function qR({ spring: e, onPick: t }) {
 		}) : window.open(`${e.site}/project/goals/world/${n.key}/`, "_blank", "noopener");
 	}, f = (e, t) => {
 		let n = a.filter((t) => t !== e);
-		GR(HR, t ? [...n, e] : n);
+		QR(YR, t ? [...n, e] : n);
 	}, p = [
 		"goals-world",
 		n === "grid" && "goals-world-rows",
@@ -34962,25 +35121,25 @@ function qR({ spring: e, onPick: t }) {
 	}, /* @__PURE__ */ Q.createElement("div", { className: "goals-world-head" }, /* @__PURE__ */ Q.createElement("label", { className: "goals-world-style" }, /* @__PURE__ */ Q.createElement("span", { className: "goals-sr" }, "Style"), /* @__PURE__ */ Q.createElement("select", {
 		value: a.length ? c : "",
 		onChange: (e) => {
-			GR(BR, e.target.value), !a.length && !n && r("grid");
+			QR(qR, e.target.value), !a.length && !n && r("grid");
 		}
 	}, /* @__PURE__ */ Q.createElement("option", {
 		value: "",
 		hidden: !0
-	}, "Choose your goals..."), Object.entries(zR).map(([e, t]) => /* @__PURE__ */ Q.createElement("option", {
+	}, "Choose your goals..."), Object.entries(KR).map(([e, t]) => /* @__PURE__ */ Q.createElement("option", {
 		key: e,
 		value: e
 	}, t)))), /* @__PURE__ */ Q.createElement("button", {
 		type: "button",
 		className: "goals-view",
 		"aria-pressed": !!n,
-		title: UR[n].title,
-		onClick: () => r(UR[n].next)
-	}, UR[n].label), /* @__PURE__ */ Q.createElement("button", {
+		title: XR[n].title,
+		onClick: () => r(XR[n].next)
+	}, XR[n].label), /* @__PURE__ */ Q.createElement("button", {
 		type: "button",
 		className: "goals-view",
 		"aria-pressed": s,
-		onClick: () => GR(VR, !s)
+		onClick: () => QR(JR, !s)
 	}, "Numbers"), a.length > 0 && /* @__PURE__ */ Q.createElement("a", {
 		className: "goals-view goals-world-go",
 		href: "#",
@@ -35021,7 +35180,7 @@ function qR({ spring: e, onPick: t }) {
 	}))))));
 }
 // src/app.tsx
-var JR = {
+var tz = {
 	spring: [
 		"🌸",
 		"🌷",
@@ -35051,13 +35210,13 @@ var JR = {
 		"✦"
 	]
 };
-function YR(e) {
+function nz(e) {
 	return {
 		s: Q.useSyncExternalStore(e.store.subscribe, e.store.get, e.store.get),
 		live: Q.useSyncExternalStore(e.store.subscribe, e.store.live, e.store.live)
 	};
 }
-var XR = () => /* @__PURE__ */ Q.createElement("svg", {
+var rz = () => /* @__PURE__ */ Q.createElement("svg", {
 	viewBox: "0 0 20 20",
 	"aria-hidden": "true"
 }, /* @__PURE__ */ Q.createElement("path", {
@@ -35065,7 +35224,7 @@ var XR = () => /* @__PURE__ */ Q.createElement("svg", {
 	strokeLinecap: "round",
 	strokeLinejoin: "round"
 }));
-function ZR(e) {
+function iz(e) {
 	return e.onOpen ? /* @__PURE__ */ Q.createElement("li", null, /* @__PURE__ */ Q.createElement("div", { className: "ws-check" }, /* @__PURE__ */ Q.createElement("button", {
 		type: "button",
 		role: "checkbox",
@@ -35073,7 +35232,7 @@ function ZR(e) {
 		className: "ws-check-box",
 		"aria-label": `${e.title} on`,
 		onClick: e.onChange
-	}, /* @__PURE__ */ Q.createElement("span", { className: "ws-box" }, /* @__PURE__ */ Q.createElement(XR, null))), /* @__PURE__ */ Q.createElement("button", {
+	}, /* @__PURE__ */ Q.createElement("span", { className: "ws-box" }, /* @__PURE__ */ Q.createElement(rz, null))), /* @__PURE__ */ Q.createElement("button", {
 		type: "button",
 		className: "ws-check-open",
 		onClick: e.onOpen,
@@ -35090,7 +35249,7 @@ function ZR(e) {
 		"aria-checked": e.checked,
 		className: "ws-check",
 		onClick: e.onChange
-	}, /* @__PURE__ */ Q.createElement("span", { className: "ws-box" }, /* @__PURE__ */ Q.createElement(XR, null)), /* @__PURE__ */ Q.createElement("span", {
+	}, /* @__PURE__ */ Q.createElement("span", { className: "ws-box" }, /* @__PURE__ */ Q.createElement(rz, null)), /* @__PURE__ */ Q.createElement("span", {
 		className: "ws-check-icon",
 		"aria-hidden": "true"
 	}, e.icon), /* @__PURE__ */ Q.createElement("span", { className: "ws-check-text" }, /* @__PURE__ */ Q.createElement("b", null, e.title), e.detail && /* @__PURE__ */ Q.createElement("small", null, e.detail)), e.kbd ? /* @__PURE__ */ Q.createElement("span", {
@@ -35098,9 +35257,9 @@ function ZR(e) {
 		"aria-hidden": "true"
 	}, e.kbd) : /* @__PURE__ */ Q.createElement("span", null)));
 }
-var QR = () => !!globalThis.matchMedia?.("(prefers-color-scheme: dark)").matches, $R = (e) => e === "dark" || e === "auto" && QR();
-function ez(e) {
-	let [t, n] = Q.useState(QR);
+var az = () => !!globalThis.matchMedia?.("(prefers-color-scheme: dark)").matches, oz = (e) => e === "dark" || e === "auto" && az();
+function sz(e) {
+	let [t, n] = Q.useState(az);
 	return Q.useEffect(() => {
 		let e = globalThis.matchMedia?.("(prefers-color-scheme: dark)");
 		if (!e) return;
@@ -35108,7 +35267,7 @@ function ez(e) {
 		return e.addEventListener("change", t), () => e.removeEventListener("change", t);
 	}, []), e === "dark" || e === "auto" && t;
 }
-function tz() {
+function cz() {
 	let [e, t] = Q.useState(null);
 	return {
 		style: e ? {
@@ -35135,10 +35294,10 @@ function tz() {
 		reset: () => t(null)
 	};
 }
-function nz({ d: e, s: t, live: n, dark: r, panelPing: i, onTrip: a }) {
+function lz({ d: e, s: t, live: n, dark: r, panelPing: i, onTrip: a }) {
 	let o = Q.useRef(a);
 	o.current = a;
-	let s = Q.useRef(null), c = Q.useRef(null), [l, u] = Q.useState(null), [d, f] = Q.useState(null), p = d ? hF(d.kind)?.about : void 0;
+	let s = Q.useRef(null), c = Q.useRef(null), [l, u] = Q.useState(null), [d, f] = Q.useState(null), p = d ? SF(d.kind)?.about : void 0;
 	Q.useEffect(() => {
 		i && f(null);
 	}, [i]);
@@ -35162,12 +35321,12 @@ function nz({ d: e, s: t, live: n, dark: r, panelPing: i, onTrip: a }) {
 	}, [l]), Q.useEffect(() => {
 		let t;
 		try {
-			t = new hR(s.current, (t, n, r) => {
+			t = new SR(s.current, (t, n, r) => {
 				let i = e.store.live().placing;
 				i && (e.tools.addObject(i, "me", {
 					x: t,
 					z: n
-				}), r || e.store.setLive(() => ({ placing: null })), e.store.link("you", "world", `${hF(i)?.icon ?? ""} Placed`));
+				}), r || e.store.setLive(() => ({ placing: null })), e.store.link("you", "world", `${SF(i)?.icon ?? ""} Placed`));
 			});
 		} catch {
 			e.store.toast("🧊", "This screen can't show the 3D world, so the garden stays in 2D.", "warn");
@@ -35183,12 +35342,12 @@ function nz({ d: e, s: t, live: n, dark: r, panelPing: i, onTrip: a }) {
 		n && t.useKeys(n), e.scene.current = {
 			snapshot: () => t.snapshot(),
 			focus: (e, n) => t.focus(e, n),
-			room: (e) => NP(t, e)?.name ?? null,
+			room: (e) => BP(t, e)?.name ?? null,
 			...n ? { guide: () => (t.guiding ? t.stopGuide() : t.startGuide(), t.guiding) } : {}
-		}, t.setSeason(_F[e.store.get().season], !0, r), t.sync(e.store.get().world), t.tour = e.store.get().settings.tour;
+		}, t.setSeason(wF[e.store.get().season], !0, r), t.sync(e.store.get().world), t.tour = e.store.get().settings.tour;
 		let i = s.current.closest("#fullscreen"), a = () => {};
 		if (e.spring?.shared && i) try {
-			a = zP(i, t, e.spring, e.tools, (e) => o.current?.(e));
+			a = KP(i, t, e.spring, e.tools, (e) => o.current?.(e));
 		} catch (e) {
 			console.warn("WorldSeasons: the shared navigation couldn't start", e);
 		}
@@ -35196,7 +35355,7 @@ function nz({ d: e, s: t, live: n, dark: r, panelPing: i, onTrip: a }) {
 			a(), t.dispose(), c.current = null, e.scene.current = null, e.store.setLive(() => ({ placing: null }));
 		};
 	}, []), Q.useEffect(() => {
-		c.current?.setSeason(_F[t.season], !1, r);
+		c.current?.setSeason(wF[t.season], !1, r);
 	}, [t.season, r]), Q.useEffect(() => {
 		c.current?.sync(t.world);
 	}, [t.world]), Q.useEffect(() => {
@@ -35204,7 +35363,7 @@ function nz({ d: e, s: t, live: n, dark: r, panelPing: i, onTrip: a }) {
 	}, [n.placing]), Q.useEffect(() => {
 		c.current && (c.current.tour = t.settings.tour);
 	}, [t.settings.tour]);
-	let g = l ? hF(l.kind) : void 0, _ = (e) => c.current?.rotateSelected(e), [v, y] = Q.useState(!1);
+	let g = l ? SF(l.kind) : void 0, _ = (e) => c.current?.rotateSelected(e), [v, y] = Q.useState(!1);
 	return Q.useEffect(() => y(!1), [l?.id]), Q.useEffect(() => {
 		if (!v) return;
 		let e = setTimeout(() => y(!1), 4e3);
@@ -35215,13 +35374,13 @@ function nz({ d: e, s: t, live: n, dark: r, panelPing: i, onTrip: a }) {
 	}), n.placing && /* @__PURE__ */ Q.createElement("div", {
 		className: "ws-placing ws-glass",
 		role: "status"
-	}, /* @__PURE__ */ Q.createElement("span", null, hF(n.placing)?.icon, " Tap the ground to place the ", hF(n.placing)?.name.toLowerCase(), ". Hold ⌘ while tapping to place more than one."), /* @__PURE__ */ Q.createElement("button", {
+	}, /* @__PURE__ */ Q.createElement("span", null, SF(n.placing)?.icon, " Tap the ground to place the ", SF(n.placing)?.name.toLowerCase(), ". Hold ⌘ while tapping to place more than one."), /* @__PURE__ */ Q.createElement("button", {
 		type: "button",
 		className: "ws-btn",
 		"data-variant": "soft",
 		onClick: () => e.store.setLive(() => ({ placing: null }))
 	}, "Done")), d && p && !l && (() => {
-		let e = hF(d.kind);
+		let e = SF(d.kind);
 		return /* @__PURE__ */ Q.createElement("div", {
 			className: "ws-asset-pop ws-glass",
 			role: "dialog",
@@ -35313,7 +35472,7 @@ function nz({ d: e, s: t, live: n, dark: r, panelPing: i, onTrip: a }) {
 		onClick: () => c.current?.select(null)
 	}, "Done")));
 }
-function rz({ src: e, fallback: t }) {
+function uz({ src: e, fallback: t }) {
 	let [n, r] = Q.useState(!1);
 	return Q.useEffect(() => r(!1), [e]), n ? /* @__PURE__ */ Q.createElement(Q.Fragment, null, t) : /* @__PURE__ */ Q.createElement("img", {
 		src: e,
@@ -35321,7 +35480,7 @@ function rz({ src: e, fallback: t }) {
 		onError: () => r(!0)
 	});
 }
-function iz({ season: e }) {
+function dz({ season: e }) {
 	let t = Q.useMemo(() => Array.from({ length: 22 }, (e, t) => ({
 		i: t,
 		left: Math.random() * 100,
@@ -35344,10 +35503,10 @@ function iz({ season: e }) {
 			"--dx": `${t.dx}px`,
 			"--rot": `${t.rot}deg`
 		}
-	}, JR[e][t.i % JR[e].length])));
+	}, tz[e][t.i % tz[e].length])));
 }
-function az({ id: e, size: t }) {
-	let n = lF(e);
+function fz({ id: e, size: t }) {
+	let n = gF(e);
 	return /* @__PURE__ */ Q.createElement("span", {
 		className: "ws-agent-face",
 		style: {
@@ -35358,18 +35517,18 @@ function az({ id: e, size: t }) {
 		"aria-hidden": "true"
 	}, n?.icon ?? (e === "me" ? "🙂" : "🐝"));
 }
-function oz({ m: e, old: t }) {
-	let n = e.from === "me", r = lF(e.from), i = n ? "You" : r ? `${r.name} · ${r.role}` : e.from.startsWith("buzz:") ? `${e.from.slice(5)} · Buzz agent` : e.from;
+function pz({ m: e, old: t }) {
+	let n = e.from === "me", r = gF(e.from), i = n ? "You" : r ? `${r.name} · ${r.role}` : e.from.startsWith("buzz:") ? `${e.from.slice(5)} · Buzz agent` : e.from;
 	return /* @__PURE__ */ Q.createElement("div", {
 		className: "ws-bubble",
 		"data-me": n,
 		"data-old": t,
 		style: { "--a": r?.color ?? "#b8860b" }
-	}, /* @__PURE__ */ Q.createElement("p", null, !n && /* @__PURE__ */ Q.createElement(az, { id: e.from }), /* @__PURE__ */ Q.createElement("span", null, /* @__PURE__ */ Q.createElement("b", null, i), e.text)));
+	}, /* @__PURE__ */ Q.createElement("p", null, !n && /* @__PURE__ */ Q.createElement(fz, { id: e.from }), /* @__PURE__ */ Q.createElement("span", null, /* @__PURE__ */ Q.createElement("b", null, i), e.text)));
 }
-function sz(e) {
+function mz(e) {
 	return function() {
-		let { s: t, live: n } = YR(e), r = Q.useRef(null), [i, a] = Q.useState(!1), [o, s] = Q.useState(!1), [c, l] = Q.useState(!1), [u, d] = Q.useState(!1), [f, p] = Q.useState(!1), m = () => {
+		let { s: t, live: n } = nz(e), r = Q.useRef(null), [i, a] = Q.useState(!1), [o, s] = Q.useState(!1), [c, l] = Q.useState(!1), [u, d] = Q.useState(!1), [f, p] = Q.useState(!1), m = () => {
 			h.current && g.current ? s(!1) : (l(!0), s(!0));
 		}, h = Q.useRef(!1), g = Q.useRef(!1);
 		h.current = o, g.current = c;
@@ -35381,7 +35540,7 @@ function sz(e) {
 			};
 			return document.addEventListener("keydown", e), () => document.removeEventListener("keydown", e);
 		}, [x]);
-		let C = tz();
+		let C = cz();
 		Q.useEffect(() => {
 			x || C.reset();
 		}, [x]);
@@ -35416,7 +35575,7 @@ function sz(e) {
 			let t = () => {
 				let t = e.querySelector(".ws-suggest"), n = e.querySelector(".ws-hello"), r = e.querySelector(".ws-agents"), i = (t, n) => {
 					e.style.getPropertyValue(t) !== `${n}px` && e.style.setProperty(t, `${n}px`);
-				}, a = e.querySelector(".ws-talk");
+				}, a = e.querySelector(".ws-talk, .ws-talk-show");
 				if (a && a.getClientRects().length && i("--ws-chat-b", Math.round(e.getBoundingClientRect().bottom - a.getBoundingClientRect().top + 12)), !t || window.innerWidth <= 820) {
 					for (let t of [
 						"--ws-lower-shift",
@@ -35442,7 +35601,7 @@ function sz(e) {
 			n.observe(e);
 			let r = e.querySelector(".ws-suggest");
 			r && n.observe(r);
-			let i = e.querySelector(".ws-talk");
+			let i = e.querySelector(".ws-talk, .ws-talk-show");
 			return i && n.observe(i), () => n.disconnect();
 		}), Q.useEffect(() => {
 			if (!_) return;
@@ -35467,13 +35626,13 @@ function sz(e) {
 				document.removeEventListener("pointerdown", e), document.removeEventListener("keydown", t);
 			};
 		}, [o]);
-		let [se, ce] = Q.useState(() => /* @__PURE__ */ new Date()), [le, ue] = Q.useState(""), [de, fe] = Q.useState(!1), [pe, me] = Q.useState(() => e.spring ? wR(e.spring) : null);
+		let [se, ce] = Q.useState(() => /* @__PURE__ */ new Date()), [le, ue] = Q.useState(""), [de, fe] = Q.useState(!1), [pe, me] = Q.useState(() => e.spring ? jR(e.spring) : null);
 		Q.useEffect(() => {
-			e.spring && TR(pe);
+			e.spring && MR(pe);
 		}, [pe]), Q.useEffect(() => {
 			if (!e.spring) return;
 			let t = () => {
-				let t = wR(e.spring);
+				let t = jR(e.spring);
 				me((e) => e?.world === t?.world && e?.tour === t?.tour ? e : t);
 			};
 			return window.addEventListener("hashchange", t), () => window.removeEventListener("hashchange", t);
@@ -35538,11 +35697,11 @@ function sz(e) {
 		}, [n.focus]);
 		let [Ae, je] = Q.useState(null), [Me, Ne] = Q.useState(null), Pe = Q.useRef(null), Fe = Q.useRef(null), [Ie, Le] = Q.useState(!1), Re = Q.useRef(!1), ze = (e) => {
 			Re.current = e, Le(e);
-		}, Be = Q.useRef(!1), Ve = Q.useMemo(() => _I((t) => e.store.setLive(() => ({ speaking: t }))), []), He = _F[t.season], Ue = ez(t.settings.mode);
+		}, Be = Q.useRef(!1), Ve = Q.useMemo(() => wI((t) => e.store.setLive(() => ({ speaking: t }))), []), He = wF[t.season], Ue = sz(t.settings.mode);
 		Q.useEffect(() => {
 			let t = setInterval(() => ce(/* @__PURE__ */ new Date()), 15e3), n = !1, r = async () => {
 				if (!e.net || n) return;
-				let t = await HF(e.net);
+				let t = await YF(e.net);
 				n || e.store.setLive(() => ({ bridge: t ? "online" : "offline" }));
 			};
 			r(), e.store.get().settings.panel && e.store.update((e) => ({ settings: {
@@ -35553,9 +35712,9 @@ function sz(e) {
 				e.store.live().bridge !== "online" && r();
 			}, 45e3);
 			return e.store.get().chat.length || e.store.update((e) => ({ chat: [{
-				id: wF("a"),
+				id: jF("a"),
 				from: "sage",
-				text: `${vF()}! It's ${_F[e.season].name.toLowerCase()} in your garden. Tap the microphone or type, and the crew will help.`,
+				text: `${TF()}! It's ${wF[e.season].name.toLowerCase()} in your garden. Tap the microphone or type, and the crew will help.`,
 				at: Date.now()
 			}] })), () => {
 				n = !0, clearInterval(t), clearInterval(i), Ve.stop(), Pe.current?.stop();
@@ -35563,12 +35722,12 @@ function sz(e) {
 		}, []);
 		let We = (t) => e.store.update((e) => ({ chat: [...e.chat.slice(-80), {
 			...t,
-			id: wF("m"),
+			id: jF("m"),
 			at: Date.now()
 		}] })), Ge = async (t, n) => {
 			let r = t.trim();
 			if (!r) return;
-			rI.log("talk", `sending by ${n} to ${e.store.get().settings.target}: "${r.slice(0, 80)}"`), ue(""), Be.current = n === "voice";
+			uI.log("talk", `sending by ${n} to ${e.store.get().settings.target}: "${r.slice(0, 80)}"`), ue(""), Be.current = n === "voice";
 			let i = e.store.get().settings.target, a = i === "me" ? "all" : i;
 			if (We({
 				from: "me",
@@ -35584,27 +35743,27 @@ function sz(e) {
 					from: `buzz:${n}`,
 					text: t,
 					buzz: !0
-				}), Ye && KP(t);
+				}), Ye && $P(t);
 				return;
 			}
-			e.store.setLive(() => ({ thinking: a === "all" ? cF.map((e) => e.id) : [a] }));
-			let { replies: o } = await $F(e.net, e.store, e.tools, r, a);
+			e.store.setLive(() => ({ thinking: a === "all" ? hF.map((e) => e.id) : [a] }));
+			let { replies: o } = await oI(e.net, e.store, e.tools, r, a);
 			e.store.setLive(() => ({ thinking: [] }));
 			let s = e.store.get();
-			Ye && o.length && KP(o[o.length - 1].text);
+			Ye && o.length && $P(o[o.length - 1].text);
 			for (let [e, t] of o.entries()) setTimeout(() => We({
 				from: t.agent,
 				text: t.text
 			}), e * 420), s.settings.speak && Ve.say(t.agent, t.text, s.settings.rate);
 			!s.settings.speak && Be.current && s.settings.handsFree && setTimeout(Je, 900);
 		}, Ke = () => {
-			rI.log("talk", "dictation: message box ready for the system's dictation"), Ve.stop(), ue(""), ze(!0), requestAnimationFrame(() => Fe.current?.focus());
+			uI.log("talk", "dictation: message box ready for the system's dictation"), Ve.stop(), ue(""), ze(!0), requestAnimationFrame(() => Fe.current?.focus());
 		}, qe = () => {
-			rI.log("talk", "dictation: stopped"), ze(!1), Fe.current?.blur();
+			uI.log("talk", "dictation: stopped"), ze(!1), Fe.current?.blur();
 		};
 		Q.useEffect(() => {
 			if (!Ie || !le.trim()) return;
-			rI.log("talk", `dictation: text in the box (${le.trim().length} characters); sends after a pause`);
+			uI.log("talk", `dictation: text in the box (${le.trim().length} characters); sends after a pause`);
 			let e = setTimeout(() => {
 				qe(), Ge(le, "voice");
 			}, 2400);
@@ -35612,21 +35771,21 @@ function sz(e) {
 		}, [Ie, le]);
 		let Je = () => {
 			let t = e.store.live().bridge;
-			if (rI.log("talk", `talk: ${Re.current ? "stop dictation" : Pe.current ? "stop listening" : `start, using ${lI(t === "online")} (bridge ${t})`}`), Re.current) return qe();
+			if (uI.log("talk", `talk: ${Re.current ? "stop dictation" : Pe.current ? "stop listening" : `start, using ${gI(t === "online")} (bridge ${t})`}`), Re.current) return qe();
 			if (Pe.current) Pe.current.stop();
 			else {
-				if (!cI(t === "online")) return Ke();
+				if (!hI(t === "online")) return Ke();
 				Ve.stop(), e.store.setLive(() => ({
 					listening: !0,
 					interim: ""
-				})), Pe.current = fI({
+				})), Pe.current = yI({
 					onInterim: (t) => e.store.setLive(() => ({ interim: t })),
 					onFinal: (t) => {
 						e.store.setLive(() => ({ interim: "" })), Ge(t, "voice");
 					},
 					onLevel: (t) => e.store.setLive(() => ({ level: t })),
 					onEnd: (t, n) => {
-						if (rI.log("talk", `listening ended${t ? `: ${t}` : ""}${n ? " (refused; trying the next way)" : ""}`, t ? "error" : "info"), Pe.current = null, e.store.setLive(() => ({
+						if (uI.log("talk", `listening ended${t ? `: ${t}` : ""}${n ? " (refused; trying the next way)" : ""}`, t ? "error" : "info"), Pe.current = null, e.store.setLive(() => ({
 							listening: !1,
 							level: 0,
 							interim: ""
@@ -35638,23 +35797,23 @@ function sz(e) {
 		}, Ye = !!e.spring?.shared?.talkCss, Xe = t.settings.micSmall || Ye, Ze = Q.useRef("idle"), Qe = Q.useRef((e) => {});
 		Qe.current = (t) => {
 			let n = !!Pe.current || Re.current;
-			if (!n && !hI()) Fe.current?.focus();
+			if (!n && !SI()) Fe.current?.focus();
 			else {
 				if (!n) {
 					Ve.stop();
-					let n = e.store.get(), r = cF.some((e) => e.id === n.settings.target) ? n.settings.target : cF[0].id;
+					let n = e.store.get(), r = hF.some((e) => e.id === n.settings.target) ? n.settings.target : hF[0].id;
 					n.chat[n.chat.length - 1]?.text !== t && We({
 						from: r,
 						text: t
 					});
 				}
-				SI(n ? "stop" : "start"), Je();
+				kI(n ? "stop" : "start"), Je();
 			}
 		}, Q.useEffect(() => {
-			if (Ye && r.current) return qP(r.current, {
+			if (Ye && r.current) return eF(r.current, {
 				ask: (e) => Qe.current(e),
 				get canListen() {
-					return hI();
+					return SI();
 				},
 				get state() {
 					return Ze.current;
@@ -35664,7 +35823,7 @@ function sz(e) {
 		}, []), Q.useEffect(() => {
 			if (!Ye) return;
 			let e = n.listening || Ie ? "listening" : n.thinking.length ? "thinking" : n.speaking ? "speaking" : "idle";
-			e !== Ze.current && (Ze.current = e, GP(e));
+			e !== Ze.current && (Ze.current = e, QP(e));
 		}, [
 			n.listening,
 			Ie,
@@ -35689,7 +35848,7 @@ function sz(e) {
 			if (t === e.store.get().season) return;
 			let i = r.current?.getBoundingClientRect();
 			je({
-				key: wF("w"),
+				key: jF("w"),
 				x: n && i ? n.clientX - i.left : (i?.width ?? 0) / 2,
 				y: n && i ? n.clientY - i.top : 120
 			}), e.tools.run("set_season", { season: t }, "me");
@@ -35720,18 +35879,18 @@ function sz(e) {
 					e.scene.current.guide(), o(a);
 					return;
 				}
-				let s = aF.find((e) => e.key === a);
+				let s = fF.find((e) => e.key === a);
 				if (s) $e(s.id), o(a);
 				else if (a === "V") Je(), o(a);
 				else if (a === "Y") {
-					let t = gF.indexOf(e.store.get().season);
-					tt(gF[(t + 1) % 4]), o(a);
+					let t = CF.indexOf(e.store.get().season);
+					tt(CF[(t + 1) % 4]), o(a);
 				} else a === "L" ? (e.store.update((e) => ({ settings: {
 					...e.settings,
 					panel: !e.settings.panel
 				} })), o(a)) : a === "X" ? (nt(), o(a)) : a === "N" ? (e.store.update((e) => ({ settings: {
 					...e.settings,
-					mode: $R(e.settings.mode) ? "light" : "dark"
+					mode: oz(e.settings.mode) ? "light" : "dark"
 				} })), o(a)) : a === "Escape" && (e.store.setLive(() => ({ placing: null })), fe(!1), Re.current && qe());
 			};
 			return window.addEventListener("keydown", n), () => window.removeEventListener("keydown", n);
@@ -35758,48 +35917,48 @@ function sz(e) {
 			};
 			return document.addEventListener("pointerdown", n), () => document.removeEventListener("pointerdown", n);
 		}, [t.settings.panel, rt]);
-		let st = [...new Set(sF.filter((e) => t.goals.includes(e.id)).flatMap((e) => e.prompts))].slice(0, 6), ct = t.chat.slice(de ? -40 : -8), lt = t.settings.target === "me" && !!n.me, T = t.settings.target === "me" ? "all" : t.settings.target, E = T === "all" ? "the crew" : lF(T)?.name ?? n.buzzAgents.find((e) => `buzz:${e.key}` === T)?.name ?? "the crew", ut = n.buzzAgents.find((e) => `buzz:${e.key}` === T), dt = lt ? n.me?.picture ? /* @__PURE__ */ Q.createElement(rz, {
+		let st = [...new Set(mF.filter((e) => t.goals.includes(e.id)).flatMap((e) => e.prompts))].slice(0, 6), ct = t.chat.slice(de ? -40 : -8), lt = t.settings.target === "me" && !!n.me, ut = t.settings.target === "me" ? "all" : t.settings.target, dt = ut === "all" ? "the crew" : gF(ut)?.name ?? n.buzzAgents.find((e) => `buzz:${e.key}` === ut)?.name ?? "the crew", ft = n.buzzAgents.find((e) => `buzz:${e.key}` === ut), pt = lt ? n.me?.picture ? /* @__PURE__ */ Q.createElement(uz, {
 			src: n.me.picture,
 			fallback: "🙂"
-		}) : "🙂" : T === "all" ? null : lF(T)?.icon ?? (ut ? ut.picture ? /* @__PURE__ */ Q.createElement(rz, {
-			src: ut.picture,
+		}) : "🙂" : ut === "all" ? null : gF(ut)?.icon ?? (ft ? ft.picture ? /* @__PURE__ */ Q.createElement(uz, {
+			src: ft.picture,
 			fallback: "🐝"
-		}) : "🐝" : null), ft = T === "all" ? "The whole crew" : lF(T)?.role ?? (n.buzzAgents.some((e) => `buzz:${e.key}` === T) ? "Buzz agent" : "The whole crew"), D = (t) => {
+		}) : "🐝" : null), mt = ut === "all" ? "The whole crew" : gF(ut)?.role ?? (n.buzzAgents.some((e) => `buzz:${e.key}` === ut) ? "Buzz agent" : "The whole crew"), T = (t) => {
 			e.store.update((e) => ({ settings: {
 				...e.settings,
 				target: t,
 				micSmall: !1
-			} })), Ye && UP();
-		}, pt = lF(T), O = lt && n.me ? {
+			} })), Ye && XP();
+		}, E = gF(ut), D = lt && n.me ? {
 			key: "me",
 			name: n.me.name,
 			icon: "🙂",
 			picture: n.me.picture || void 0,
 			color: "var(--ws-accent-2)"
-		} : pt ? {
-			key: pt.id,
-			name: pt.name,
-			icon: pt.icon,
-			color: pt.color
-		} : ut ? {
-			key: `buzz:${ut.key}`,
-			name: ut.name,
+		} : E ? {
+			key: E.id,
+			name: E.name,
+			icon: E.icon,
+			color: E.color
+		} : ft ? {
+			key: `buzz:${ft.key}`,
+			name: ft.name,
 			icon: "🐝",
-			picture: ut.picture || void 0,
+			picture: ft.picture || void 0,
 			color: "#d9a514"
 		} : null;
 		Q.useEffect(() => {
-			Ye && WP(O);
+			Ye && ZP(D);
 		}, [
 			Ye,
-			O?.key,
-			O?.picture,
-			O?.color
+			D?.key,
+			D?.picture,
+			D?.color
 		]);
-		let mt = (t) => e.store.update((e) => ({ settings: {
+		let O = (t) => e.store.update((e) => ({ settings: {
 			...e.settings,
 			...t
-		} })), ht = !t.settings.ideasHidden, gt = t.settings.helloHidden || ht, _t = () => mt({ ideasHidden: ht }), vt = t.settings.listView ?? "rows", yt = gt && !_ && !pe ? st.slice(0, 2) : [];
+		} })), ht = !t.settings.ideasHidden, gt = t.settings.helloHidden || ht, _t = () => O({ ideasHidden: ht }), vt = t.settings.listView ?? "rows", yt = gt && !_ && !pe ? st.slice(0, 2) : [];
 		return /* @__PURE__ */ Q.createElement("div", {
 			ref: ae,
 			className: `ws-root ws-${t.season}`,
@@ -35817,7 +35976,7 @@ function sz(e) {
 			id: "fullscreen",
 			ref: r,
 			className: `ws-stage${i ? " ws-kiosk" : ""}`
-		}, e.spring && pe ? /* @__PURE__ */ Q.createElement(OR, {
+		}, e.spring && pe ? /* @__PURE__ */ Q.createElement(FR, {
 			spring: e.spring,
 			trip: pe,
 			onTrip: me,
@@ -35825,14 +35984,14 @@ function sz(e) {
 			onFly: ge,
 			onPanel: ve,
 			flyAsk: ye
-		}) : t.active.includes("world") ? /* @__PURE__ */ Q.createElement(nz, {
+		}) : t.active.includes("world") ? /* @__PURE__ */ Q.createElement(lz, {
 			d: e,
 			s: t,
 			live: n,
 			dark: Ue,
 			panelPing: it,
 			onTrip: me
-		}) : /* @__PURE__ */ Q.createElement(iz, { season: t.season }), Ae && /* @__PURE__ */ Q.createElement("div", {
+		}) : /* @__PURE__ */ Q.createElement(dz, { season: t.season }), Ae && /* @__PURE__ */ Q.createElement("div", {
 			key: Ae.key,
 			className: "ws-wipe",
 			style: {
@@ -35849,21 +36008,21 @@ function sz(e) {
 			className: "ws-hello-seasons",
 			role: "group",
 			"aria-label": "Choose a season"
-		}, gF.map((e) => /* @__PURE__ */ Q.createElement("button", {
+		}, CF.map((e) => /* @__PURE__ */ Q.createElement("button", {
 			key: e,
 			type: "button",
 			className: "ws-hello-season",
 			"aria-pressed": e === t.season,
 			onClick: (n) => {
-				e !== t.season && tt(e, n), v(!1), t.settings.helloHidden && mt({ helloHidden: !1 });
+				e !== t.season && tt(e, n), v(!1), t.settings.helloHidden && O({ helloHidden: !1 });
 			},
-			"aria-label": _F[e].name,
-			title: _F[e].name
-		}, _F[e].icon)), /* @__PURE__ */ Q.createElement("button", {
+			"aria-label": wF[e].name,
+			title: wF[e].name
+		}, wF[e].icon)), /* @__PURE__ */ Q.createElement("button", {
 			type: "button",
 			className: "ws-hello-x",
 			onClick: () => {
-				v(!1), mt({ helloHidden: !0 });
+				v(!1), O({ helloHidden: !0 });
 			},
 			"aria-label": "Close the greeting",
 			title: "Close"
@@ -35890,10 +36049,10 @@ function sz(e) {
 			onClick: () => v(!0),
 			"aria-label": `${He.name}: change season`,
 			title: "Change season"
-		}, He.icon), /* @__PURE__ */ Q.createElement("div", null, /* @__PURE__ */ Q.createElement("b", null, vF(se), /* @__PURE__ */ Q.createElement("span", null, " – WorldSeasons ", "1.188")), /* @__PURE__ */ Q.createElement("small", null, xe ? `${xe.title} · Goal ${xe.goal}: ${xe.name}` : `${He.name} · ${He.tagline}`)), /* @__PURE__ */ Q.createElement("button", {
+		}, He.icon), /* @__PURE__ */ Q.createElement("div", null, /* @__PURE__ */ Q.createElement("b", null, TF(se), /* @__PURE__ */ Q.createElement("span", null, " – WorldSeasons ", "1.188")), /* @__PURE__ */ Q.createElement("small", null, xe ? `${xe.title} · Goal ${xe.goal}: ${xe.name}` : `${He.name} · ${He.tagline}`)), /* @__PURE__ */ Q.createElement("button", {
 			type: "button",
 			className: "ws-hello-x ws-hello-corner-x",
-			onClick: () => mt({ helloHidden: !0 }),
+			onClick: () => O({ helloHidden: !0 }),
 			"aria-label": "Close the greeting",
 			title: "Close"
 		}, /* @__PURE__ */ Q.createElement("svg", {
@@ -35941,7 +36100,7 @@ function sz(e) {
 		})))), /* @__PURE__ */ Q.createElement("header", { className: "ws-top" }, /* @__PURE__ */ Q.createElement("div", { className: "ws-spacer" }), /* @__PURE__ */ Q.createElement("button", {
 			type: "button",
 			className: "ws-pill ws-pill-icon",
-			onClick: () => mt({ mode: Ue ? "light" : "dark" }),
+			onClick: () => O({ mode: Ue ? "light" : "dark" }),
 			"aria-label": Ue ? "Night: switch to day" : "Day: switch to night",
 			title: "Day or night (N)"
 		}, Ue ? /* @__PURE__ */ Q.createElement("svg", {
@@ -35968,7 +36127,7 @@ function sz(e) {
 			className: "ws-pill ws-pill-icon",
 			"aria-pressed": t.settings.speak,
 			onClick: () => {
-				t.settings.speak && Ve.stop(), mt({ speak: !t.settings.speak });
+				t.settings.speak && Ve.stop(), O({ speak: !t.settings.speak });
 			},
 			"aria-label": "Speak replies",
 			title: t.settings.speak ? "Spoken replies on" : "Spoken replies off"
@@ -36033,13 +36192,13 @@ function sz(e) {
 			className: "ws-seasons",
 			role: "group",
 			"aria-label": "Season"
-		}, gF.map((e) => /* @__PURE__ */ Q.createElement("button", {
+		}, CF.map((e) => /* @__PURE__ */ Q.createElement("button", {
 			key: e,
 			type: "button",
 			className: "ws-season",
 			"aria-pressed": t.season === e,
 			onClick: (t) => tt(e, t)
-		}, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, _F[e].icon), _F[e].name))), /* @__PURE__ */ Q.createElement("div", {
+		}, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, wF[e].icon), wF[e].name))), /* @__PURE__ */ Q.createElement("div", {
 			className: "ws-modes",
 			role: "group",
 			"aria-label": "Day or night"
@@ -36064,7 +36223,7 @@ function sz(e) {
 			type: "button",
 			className: "ws-chip",
 			"aria-pressed": t.settings.mode === e,
-			onClick: () => mt({ mode: e })
+			onClick: () => O({ mode: e })
 		}, n, " ", r)))), /* @__PURE__ */ Q.createElement("div", { className: "ws-set-row" }, /* @__PURE__ */ Q.createElement("b", null, "Replies"), /* @__PURE__ */ Q.createElement("span", { className: "ws-set-status" }, /* @__PURE__ */ Q.createElement("span", {
 			className: "ws-dot",
 			"data-on": n.bridge === "online"
@@ -36076,18 +36235,18 @@ function sz(e) {
 			type: "button",
 			className: "ws-chip",
 			"aria-pressed": t.settings.textScale <= 1,
-			onClick: () => mt({ textScale: 1 })
+			onClick: () => O({ textScale: 1 })
 		}, "A Normal"), /* @__PURE__ */ Q.createElement("button", {
 			type: "button",
 			className: "ws-chip",
 			"aria-pressed": t.settings.textScale > 1,
-			onClick: () => mt({ textScale: 1.22 })
+			onClick: () => O({ textScale: 1.22 })
 		}, /* @__PURE__ */ Q.createElement("span", { style: { fontSize: "1.3em" } }, "A"), " Larger"))), /* @__PURE__ */ Q.createElement("div", { className: "ws-set-row" }, /* @__PURE__ */ Q.createElement("b", null, "Big Keys"), /* @__PURE__ */ Q.createElement("div", { className: "ws-set-choices" }, /* @__PURE__ */ Q.createElement("button", {
 			type: "button",
 			className: "ws-chip",
 			"aria-expanded": c,
 			onClick: () => l(!c)
-		}, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, "⌨️"), " ", c ? "Hide shortcut keys" : "Show shortcut keys")), c && /* @__PURE__ */ Q.createElement(cz, {
+		}, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, "⌨️"), " ", c ? "Hide shortcut keys" : "Show shortcut keys")), c && /* @__PURE__ */ Q.createElement(hz, {
 			s: t,
 			hot: Me,
 			legend: e.spring?.shared?.keys?.legend({
@@ -36119,13 +36278,13 @@ function sz(e) {
 			type: "button",
 			className: "ws-agent ws-agents-open",
 			"aria-expanded": !1,
-			onClick: () => mt({ agentsHidden: !1 }),
+			onClick: () => O({ agentsHidden: !1 }),
 			title: "Show everyone you can talk to",
-			"aria-label": `Talking to ${T === "all" ? "everyone" : E}: show everyone you can talk to`
+			"aria-label": `Talking to ${ut === "all" ? "everyone" : dt}: show everyone you can talk to`
 		}, /* @__PURE__ */ Q.createElement("span", {
 			className: "ws-agent-face",
-			style: { "--a": t.settings.target === "me" ? "var(--ws-accent-2)" : lF(T)?.color ?? (ut ? "#d9a514" : "var(--ws-accent)") }
-		}, lt || T !== "all" && dt ? dt : "👥"), /* @__PURE__ */ Q.createElement("svg", {
+			style: { "--a": t.settings.target === "me" ? "var(--ws-accent-2)" : gF(ut)?.color ?? (ft ? "#d9a514" : "var(--ws-accent)") }
+		}, lt || ut !== "all" && pt ? pt : "👥"), /* @__PURE__ */ Q.createElement("svg", {
 			className: "ws-agents-chev",
 			viewBox: "0 0 24 24",
 			width: "16",
@@ -36140,26 +36299,26 @@ function sz(e) {
 			type: "button",
 			className: "ws-agent ws-me",
 			"aria-pressed": t.settings.target === "me",
-			onClick: () => D("me"),
+			onClick: () => T("me"),
 			title: "You: your picture in the talk circle, talking to the whole crew",
 			"aria-label": `You, ${n.me.name}`
-		}, /* @__PURE__ */ Q.createElement("span", { className: "ws-agent-face" }, n.me.picture ? /* @__PURE__ */ Q.createElement(rz, {
+		}, /* @__PURE__ */ Q.createElement("span", { className: "ws-agent-face" }, n.me.picture ? /* @__PURE__ */ Q.createElement(uz, {
 			src: n.me.picture,
 			fallback: "🙂"
 		}) : "🙂"), /* @__PURE__ */ Q.createElement("span", { className: "ws-agent-name" }, n.me.name.split(/\s+/)[0])), /* @__PURE__ */ Q.createElement("button", {
 			type: "button",
 			className: "ws-agent",
 			"aria-pressed": t.settings.target === "all",
-			onClick: () => D("all"),
+			onClick: () => T("all"),
 			title: "The whole crew",
 			style: { "--a": "var(--ws-accent)" }
-		}, /* @__PURE__ */ Q.createElement("span", { className: "ws-agent-face" }, "👥"), /* @__PURE__ */ Q.createElement("span", { className: "ws-agent-name" }, "Everyone")), cF.map((e) => /* @__PURE__ */ Q.createElement("button", {
+		}, /* @__PURE__ */ Q.createElement("span", { className: "ws-agent-face" }, "👥"), /* @__PURE__ */ Q.createElement("span", { className: "ws-agent-name" }, "Everyone")), hF.map((e) => /* @__PURE__ */ Q.createElement("button", {
 			key: e.id,
 			type: "button",
 			className: "ws-agent",
 			"aria-pressed": t.settings.target === e.id,
 			"data-speaking": n.speaking === e.id,
-			onClick: () => D(e.id),
+			onClick: () => T(e.id),
 			title: e.role,
 			"aria-label": `${e.name}, ${e.role}`,
 			style: { "--a": e.color }
@@ -36168,18 +36327,18 @@ function sz(e) {
 			type: "button",
 			className: "ws-agent",
 			"aria-pressed": t.settings.target === `buzz:${e.key}`,
-			onClick: () => D(`buzz:${e.key}`),
+			onClick: () => T(`buzz:${e.key}`),
 			title: "Buzz agent",
 			"aria-label": `${e.name}, Buzz agent`,
 			style: { "--a": "#d9a514" }
-		}, /* @__PURE__ */ Q.createElement("span", { className: "ws-agent-face" }, e.picture ? /* @__PURE__ */ Q.createElement(rz, {
+		}, /* @__PURE__ */ Q.createElement("span", { className: "ws-agent-face" }, e.picture ? /* @__PURE__ */ Q.createElement(uz, {
 			src: e.picture,
 			fallback: "🐝"
 		}) : "🐝"), /* @__PURE__ */ Q.createElement("span", { className: "ws-agent-name" }, e.name), n.thinking.includes(`buzz:${e.key}`) && /* @__PURE__ */ Q.createElement("span", { className: "ws-think" }, /* @__PURE__ */ Q.createElement("i", null), /* @__PURE__ */ Q.createElement("i", null), /* @__PURE__ */ Q.createElement("i", null)))), /* @__PURE__ */ Q.createElement("button", {
 			type: "button",
 			className: "ws-agents-toggle",
 			"aria-expanded": !0,
-			onClick: () => mt({ agentsHidden: !0 }),
+			onClick: () => O({ agentsHidden: !0 }),
 			title: "Minimize these circles",
 			"aria-label": "Minimize these circles"
 		}, /* @__PURE__ */ Q.createElement("svg", {
@@ -36237,7 +36396,7 @@ function sz(e) {
 			strokeLinejoin: "round",
 			"aria-hidden": "true"
 		}, /* @__PURE__ */ Q.createElement("path", { d: "M15 5l-7 7 7 7" }))), t.active.filter((e) => e !== "shortcuts").map((e) => {
-			let n = oF(e);
+			let n = pF(e);
 			return /* @__PURE__ */ Q.createElement("button", {
 				key: e,
 				type: "button",
@@ -36245,16 +36404,16 @@ function sz(e) {
 				className: `ws-tab${e === "caregiver" ? " ws-tab-care" : " ws-tab-extra"}`,
 				"aria-selected": t.settings.panel && rt === e,
 				onClick: () => ot(e),
-				title: NI(n, MI(t))
-			}, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, n.icon), /* @__PURE__ */ Q.createElement("b", { className: "ws-tab-name" }, NI(n, MI(t))));
+				title: BI(n, zI(t))
+			}, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, n.icon), /* @__PURE__ */ Q.createElement("b", { className: "ws-tab-name" }, BI(n, zI(t))));
 		}), !t.active.includes("caregiver") && (() => {
-			let e = oF("caregiver");
+			let e = pF("caregiver");
 			return /* @__PURE__ */ Q.createElement("button", {
 				type: "button",
 				className: "ws-tab ws-tab-care ws-tab-narrow",
 				onClick: () => $e("caregiver"),
-				title: NI(e, MI(t))
-			}, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, e.icon), /* @__PURE__ */ Q.createElement("b", { className: "ws-tab-name" }, NI(e, MI(t))));
+				title: BI(e, zI(t))
+			}, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, e.icon), /* @__PURE__ */ Q.createElement("b", { className: "ws-tab-name" }, BI(e, zI(t))));
 		})(), (() => {
 			let e = t.active.filter((e) => e !== "shortcuts" && e !== "caregiver");
 			return e.length ? /* @__PURE__ */ Q.createElement("div", {
@@ -36292,7 +36451,7 @@ function sz(e) {
 				role: "menu",
 				"aria-label": "More panels"
 			}, (() => {
-				let e = oF("caregiver"), n = t.active.includes("caregiver");
+				let e = pF("caregiver"), n = t.active.includes("caregiver");
 				return /* @__PURE__ */ Q.createElement("button", {
 					type: "button",
 					role: "menuitem",
@@ -36301,9 +36460,9 @@ function sz(e) {
 					onClick: () => {
 						ne(!1), n ? ot("caregiver") : $e("caregiver");
 					}
-				}, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, e.icon), NI(e, MI(t)));
+				}, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, e.icon), BI(e, zI(t)));
 			})(), e.map((e) => {
-				let n = oF(e);
+				let n = pF(e);
 				return /* @__PURE__ */ Q.createElement("button", {
 					key: e,
 					type: "button",
@@ -36312,7 +36471,7 @@ function sz(e) {
 					onClick: () => {
 						ne(!1), ot(e);
 					}
-				}, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, n.icon), NI(n, MI(t)));
+				}, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, n.icon), BI(n, zI(t)));
 			}))) : null;
 		})(), e.spring && !pe && /* @__PURE__ */ Q.createElement("button", {
 			type: "button",
@@ -36341,7 +36500,7 @@ function sz(e) {
 			fill: "none",
 			stroke: "currentColor",
 			strokeWidth: "1.4"
-		})))), e.spring && Se && !pe && /* @__PURE__ */ Q.createElement(jR, {
+		})))), e.spring && Se && !pe && /* @__PURE__ */ Q.createElement(RR, {
 			spring: e.spring,
 			tools: e.tools,
 			at: Se,
@@ -36361,7 +36520,7 @@ function sz(e) {
 		}, rt === "lists" ? f ? /* @__PURE__ */ Q.createElement("div", {
 			className: "ws-panel-scroll ws-panel-lists ws-panel-pos",
 			role: "tabpanel"
-		}, /* @__PURE__ */ Q.createElement(zI, {
+		}, /* @__PURE__ */ Q.createElement(KI, {
 			s: t,
 			live: n,
 			d: e,
@@ -36374,13 +36533,13 @@ function sz(e) {
 			goals: /* @__PURE__ */ Q.createElement("section", {
 				id: "ws-goals",
 				"aria-label": "My Goals"
-			}, ["production", "communication"].map((e) => /* @__PURE__ */ Q.createElement("div", { key: e }, /* @__PURE__ */ Q.createElement("div", { className: "ws-goal-group" }, e === "production" ? "What I'd like to make or get" : "How I'd like to stay in touch"), /* @__PURE__ */ Q.createElement("ul", { className: "ws-list" }, sF.filter((t) => t.group === e).map((e) => /* @__PURE__ */ Q.createElement(ZR, {
+			}, ["production", "communication"].map((e) => /* @__PURE__ */ Q.createElement("div", { key: e }, /* @__PURE__ */ Q.createElement("div", { className: "ws-goal-group" }, e === "production" ? "What I'd like to make or get" : "How I'd like to stay in touch"), /* @__PURE__ */ Q.createElement("ul", { className: "ws-list" }, mF.filter((t) => t.group === e).map((e) => /* @__PURE__ */ Q.createElement(iz, {
 				key: e.id,
 				checked: t.goals.includes(e.id),
 				onChange: () => et(e.id),
 				icon: e.icon,
 				title: e.name,
-				detail: e.modules.length ? `Opens ${e.modules.map((e) => oF(e).name).join(", ")} · ${lF(e.lead).name} leads` : `${lF(e.lead).name} leads`
+				detail: e.modules.length ? `Opens ${e.modules.map((e) => pF(e).name).join(", ")} · ${gF(e.lead).name} leads` : `${gF(e.lead).name} leads`
 			}))))))
 		})) : /* @__PURE__ */ Q.createElement("div", {
 			className: "ws-panel-scroll ws-panel-lists",
@@ -36389,7 +36548,7 @@ function sz(e) {
 			className: "ws-x ws-card-x ws-panel-x",
 			type: "button",
 			"aria-label": "Close Lists",
-			onClick: () => mt({ panel: !1 })
+			onClick: () => O({ panel: !1 })
 		}, /* @__PURE__ */ Q.createElement("svg", {
 			viewBox: "0 0 24 24",
 			fill: "none",
@@ -36403,7 +36562,7 @@ function sz(e) {
 			"aria-expanded": u,
 			"aria-controls": "ws-goals",
 			onClick: () => d(!u)
-		}, "🎯 My Goals ", /* @__PURE__ */ Q.createElement("span", { className: "ws-muted" }, sF.filter((e) => t.goals.includes(e.id)).length)), e.spring && /* @__PURE__ */ Q.createElement("button", {
+		}, "🎯 My Goals ", /* @__PURE__ */ Q.createElement("span", { className: "ws-muted" }, mF.filter((e) => t.goals.includes(e.id)).length)), e.spring && /* @__PURE__ */ Q.createElement("button", {
 			type: "button",
 			className: "ws-chip",
 			onClick: we
@@ -36436,28 +36595,28 @@ function sz(e) {
 			key: e,
 			type: "button",
 			"aria-pressed": e !== "register" && vt === e,
-			onClick: () => e === "register" ? p(!0) : mt({ listView: e }),
+			onClick: () => e === "register" ? p(!0) : O({ listView: e }),
 			title: e === "register" ? "The Garden Store POS" : `Show the plugins as ${n.toLowerCase()}`
 		}, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, t), n)), /* @__PURE__ */ Q.createElement("button", {
 			type: "button",
 			className: "ws-views-sort",
 			"aria-pressed": !!t.settings.listOnFirst,
-			onClick: () => mt({ listOnFirst: !t.settings.listOnFirst }),
+			onClick: () => O({ listOnFirst: !t.settings.listOnFirst }),
 			title: "Show the plugins that are on first"
 		}, "On first")), u && /* @__PURE__ */ Q.createElement("section", {
 			id: "ws-goals",
 			"aria-label": "My Goals"
-		}, ["production", "communication"].map((e) => /* @__PURE__ */ Q.createElement("div", { key: e }, /* @__PURE__ */ Q.createElement("div", { className: "ws-goal-group" }, e === "production" ? "What I'd like to make or get" : "How I'd like to stay in touch"), /* @__PURE__ */ Q.createElement("ul", { className: "ws-list" }, sF.filter((t) => t.group === e).map((e) => /* @__PURE__ */ Q.createElement(ZR, {
+		}, ["production", "communication"].map((e) => /* @__PURE__ */ Q.createElement("div", { key: e }, /* @__PURE__ */ Q.createElement("div", { className: "ws-goal-group" }, e === "production" ? "What I'd like to make or get" : "How I'd like to stay in touch"), /* @__PURE__ */ Q.createElement("ul", { className: "ws-list" }, mF.filter((t) => t.group === e).map((e) => /* @__PURE__ */ Q.createElement(iz, {
 			key: e.id,
 			checked: t.goals.includes(e.id),
 			onChange: () => et(e.id),
 			icon: e.icon,
 			title: e.name,
-			detail: e.modules.length ? `Opens ${e.modules.map((e) => oF(e).name).join(", ")} · ${lF(e.lead).name} leads` : `${lF(e.lead).name} leads`
+			detail: e.modules.length ? `Opens ${e.modules.map((e) => pF(e).name).join(", ")} · ${gF(e.lead).name} leads` : `${gF(e.lead).name} leads`
 		})))))), /* @__PURE__ */ Q.createElement("section", null, /* @__PURE__ */ Q.createElement("ul", {
 			className: "ws-list",
 			"data-view": vt
-		}, aF.filter((e) => e.id !== "shortcuts").sort((e, n) => t.settings.listOnFirst ? +t.active.includes(n.id) - t.active.includes(e.id) : 0).map((e) => /* @__PURE__ */ Q.createElement(ZR, {
+		}, fF.filter((e) => e.id !== "shortcuts").sort((e, n) => t.settings.listOnFirst ? +t.active.includes(n.id) - t.active.includes(e.id) : 0).map((e) => /* @__PURE__ */ Q.createElement(iz, {
 			key: e.id,
 			checked: t.active.includes(e.id),
 			onChange: () => $e(e.id, !1),
@@ -36479,12 +36638,12 @@ function sz(e) {
 			className: "ws-panel-scroll",
 			role: "tabpanel"
 		}, (() => {
-			let r = hL[rt];
-			return /* @__PURE__ */ Q.createElement(WI, {
+			let r = SL[rt];
+			return /* @__PURE__ */ Q.createElement(ZI, {
 				key: rt,
 				id: rt,
 				focus: !1,
-				onClose: () => rt === "world" ? mt({ panel: !1 }) : $e(rt)
+				onClose: () => rt === "world" ? O({ panel: !1 }) : $e(rt)
 			}, /* @__PURE__ */ Q.createElement(r, {
 				s: t,
 				live: n,
@@ -36494,7 +36653,7 @@ function sz(e) {
 			className: "ws-ribbon",
 			"aria-live": "polite"
 		}, n.links.map((e) => {
-			let t = oF(e.from), n = oF(e.to), r = t ? `${t.icon} ${t.name}` : lF(e.from) ? `${lF(e.from).icon} ${lF(e.from).name}` : e.from === "you" ? "🙂 You" : e.from === "season" ? "🗓️ Season" : `🐝 ${e.from.replace(/^buzz:/, "")}`;
+			let t = pF(e.from), n = pF(e.to), r = t ? `${t.icon} ${t.name}` : gF(e.from) ? `${gF(e.from).icon} ${gF(e.from).name}` : e.from === "you" ? "🙂 You" : e.from === "season" ? "🗓️ Season" : `🐝 ${e.from.replace(/^buzz:/, "")}`;
 			return /* @__PURE__ */ Q.createElement("div", {
 				key: e.id,
 				className: "ws-link ws-glass"
@@ -36564,20 +36723,20 @@ function sz(e) {
 			role: "menuitemcheckbox",
 			"aria-checked": t.settings.handsFree,
 			onClick: () => {
-				mt({ handsFree: !t.settings.handsFree }), b(!1);
+				O({ handsFree: !t.settings.handsFree }), b(!1);
 			}
-		}, /* @__PURE__ */ Q.createElement(UI, { size: 18 }), " Hands-free", t.settings.handsFree && /* @__PURE__ */ Q.createElement("span", { className: "ws-more-on" }, "On")), /* @__PURE__ */ Q.createElement("button", {
+		}, /* @__PURE__ */ Q.createElement(XI, { size: 18 }), " Hands-free", t.settings.handsFree && /* @__PURE__ */ Q.createElement("span", { className: "ws-more-on" }, "On")), /* @__PURE__ */ Q.createElement("button", {
 			type: "button",
 			role: "menuitemcheckbox",
 			"aria-checked": de,
 			onClick: () => {
-				!de && t.settings.chatHidden && mt({ chatHidden: !1 }), fe(!de), b(!1);
+				!de && t.settings.chatHidden && O({ chatHidden: !1 }), fe(!de), b(!1);
 			}
 		}, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, "💬"), " History", de && /* @__PURE__ */ Q.createElement("span", { className: "ws-more-on" }, "On")), t.settings.micSmall && !Ye && /* @__PURE__ */ Q.createElement("button", {
 			type: "button",
 			role: "menuitem",
 			onClick: () => {
-				mt({ micSmall: !1 }), b(!1);
+				O({ micSmall: !1 }), b(!1);
 			}
 		}, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, "⭕"), " Show talk circle"), /* @__PURE__ */ Q.createElement("button", {
 			type: "button",
@@ -36588,7 +36747,7 @@ function sz(e) {
 		}, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, "🤝"), " Get Involved"))), t.settings.chatHidden ? /* @__PURE__ */ Q.createElement("button", {
 			type: "button",
 			className: "ws-chat-show",
-			onClick: () => mt({ chatHidden: !1 }),
+			onClick: () => O({ chatHidden: !1 }),
 			title: "Show the conversation"
 		}, /* @__PURE__ */ Q.createElement("svg", {
 			viewBox: "0 0 24 24",
@@ -36604,7 +36763,7 @@ function sz(e) {
 			type: "button",
 			className: "ws-chat-x",
 			onClick: () => {
-				fe(!1), mt({ chatHidden: !0 });
+				fe(!1), O({ chatHidden: !0 });
 			},
 			"aria-label": "Close the conversation",
 			title: "Close the conversation"
@@ -36624,18 +36783,18 @@ function sz(e) {
 			"data-hidden": o || t.settings.chatHidden,
 			"aria-live": "polite",
 			"aria-label": "Conversation"
-		}, ct.map((e, t) => /* @__PURE__ */ Q.createElement(oz, {
+		}, ct.map((e, t) => /* @__PURE__ */ Q.createElement(pz, {
 			key: e.id,
 			m: e,
 			old: !de && t < ct.length - 3
 		})), n.thinking.length > 0 && /* @__PURE__ */ Q.createElement("div", {
 			className: "ws-bubble",
-			style: { "--a": lF(n.thinking[0])?.color ?? "#b8860b" }
-		}, /* @__PURE__ */ Q.createElement("p", null, /* @__PURE__ */ Q.createElement(az, { id: n.thinking[0] }), /* @__PURE__ */ Q.createElement("span", { className: "ws-think" }, /* @__PURE__ */ Q.createElement("i", null), /* @__PURE__ */ Q.createElement("i", null), /* @__PURE__ */ Q.createElement("i", null))))), /* @__PURE__ */ Q.createElement("div", { className: "ws-toasts" }, n.toasts.map((e) => /* @__PURE__ */ Q.createElement("div", {
+			style: { "--a": gF(n.thinking[0])?.color ?? "#b8860b" }
+		}, /* @__PURE__ */ Q.createElement("p", null, /* @__PURE__ */ Q.createElement(fz, { id: n.thinking[0] }), /* @__PURE__ */ Q.createElement("span", { className: "ws-think" }, /* @__PURE__ */ Q.createElement("i", null), /* @__PURE__ */ Q.createElement("i", null), /* @__PURE__ */ Q.createElement("i", null))))), /* @__PURE__ */ Q.createElement("div", { className: "ws-toasts" }, n.toasts.map((e) => /* @__PURE__ */ Q.createElement("div", {
 			key: e.id,
 			className: "ws-toast ws-glass",
 			"data-tone": e.tone
-		}, /* @__PURE__ */ Q.createElement("span", null, e.icon), e.text))), n.shop.view === "photo" && t.active.includes("shop") && /* @__PURE__ */ Q.createElement(tL, {
+		}, /* @__PURE__ */ Q.createElement("span", null, e.icon), e.text))), n.shop.view === "photo" && t.active.includes("shop") && /* @__PURE__ */ Q.createElement(cL, {
 			s: t,
 			live: n,
 			d: e
@@ -36697,7 +36856,7 @@ function sz(e) {
 		}, /* @__PURE__ */ Q.createElement("path", { d: "M5.5 5.5l13 13M18.5 5.5l-13 13" }))), /* @__PURE__ */ Q.createElement("b", null, "Speak now"), /* @__PURE__ */ Q.createElement("span", null, "Press the ", /* @__PURE__ */ Q.createElement("kbd", null, "🎤"), " dictation key, or ", /* @__PURE__ */ Q.createElement("kbd", null, "🌐 fn"), " twice, and talk. It sends when you pause."), /* @__PURE__ */ Q.createElement("small", null, "Dictation is turned on in System Settings → Keyboard. Tap the microphone again to stop.")), !Xe && /* @__PURE__ */ Q.createElement("button", {
 			type: "button",
 			className: "ws-mic-x",
-			onClick: () => mt({ micSmall: !0 }),
+			onClick: () => O({ micSmall: !0 }),
 			"aria-label": "Close the talk circle",
 			title: "Close the talk circle (talk with the microphone by “Talk to”)"
 		}, /* @__PURE__ */ Q.createElement("svg", {
@@ -36713,12 +36872,12 @@ function sz(e) {
 			type: "button",
 			className: "ws-mic",
 			"data-on": n.listening || Ie,
-			onPointerDown: () => rI.log("talk", "talk button pressed"),
+			onPointerDown: () => uI.log("talk", "talk button pressed"),
 			onClick: () => {
-				SI(n.listening || Ie ? "stop" : "start"), Je();
+				kI(n.listening || Ie ? "stop" : "start"), Je();
 			},
-			disabled: !hI() && !Ie,
-			"aria-label": n.listening ? "Stop listening" : Ie ? "Stop dictation" : `Talk to ${E}`
+			disabled: !SI() && !Ie,
+			"aria-label": n.listening ? "Stop listening" : Ie ? "Stop dictation" : `Talk to ${dt}`
 		}, /* @__PURE__ */ Q.createElement("svg", {
 			className: "ws-mic-level",
 			viewBox: "0 0 100 100",
@@ -36741,11 +36900,11 @@ function sz(e) {
 			width: "12",
 			height: "12",
 			rx: "3"
-		})) : dt ? /* @__PURE__ */ Q.createElement("span", {
+		})) : pt ? /* @__PURE__ */ Q.createElement("span", {
 			key: t.settings.target,
 			className: "ws-mic-face",
 			"aria-hidden": "true"
-		}, dt, /* @__PURE__ */ Q.createElement("svg", {
+		}, pt, /* @__PURE__ */ Q.createElement("svg", {
 			className: "ws-mic-badge",
 			viewBox: "0 0 24 24",
 			fill: "none",
@@ -36834,7 +36993,7 @@ function sz(e) {
 			className: "ws-suggest-season ws-suggest-world",
 			tabIndex: t.settings.ideasHidden ? -1 : void 0,
 			onClick: () => me(pe ? null : {
-				world: ER(e.spring),
+				world: NR(e.spring),
 				from: null,
 				tour: !1
 			})
@@ -36843,16 +37002,39 @@ function sz(e) {
 			type: "button",
 			tabIndex: t.settings.ideasHidden ? -1 : void 0,
 			onClick: () => void Ge(e, "text")
-		}, "“", e, "”"))))), /* @__PURE__ */ Q.createElement("div", { className: "ws-talk ws-glass" }, /* @__PURE__ */ Q.createElement("div", { className: "ws-talk-head" }, Xe && /* @__PURE__ */ Q.createElement("button", {
+		}, "“", e, "”"))))), t.settings.talkHidden ? /* @__PURE__ */ Q.createElement("button", {
+			type: "button",
+			className: "ws-talk-show ws-glass",
+			onClick: () => {
+				O({ talkHidden: !1 }), requestAnimationFrame(() => Fe.current?.focus());
+			},
+			title: "Show the Talk to box"
+		}, /* @__PURE__ */ Q.createElement("svg", {
+			viewBox: "0 0 24 24",
+			width: "18",
+			height: "18",
+			fill: "none",
+			stroke: "currentColor",
+			strokeWidth: "2.2",
+			strokeLinecap: "round",
+			strokeLinejoin: "round",
+			"aria-hidden": "true"
+		}, /* @__PURE__ */ Q.createElement("rect", {
+			x: "3",
+			y: "6",
+			width: "18",
+			height: "12",
+			rx: "3"
+		}), /* @__PURE__ */ Q.createElement("path", { d: "M7 10h.01M11 10h.01M15 10h.01M8 14h8" })), "Talk to ", ut === "all" ? "everyone" : dt) : /* @__PURE__ */ Q.createElement("div", { className: "ws-talk ws-glass" }, /* @__PURE__ */ Q.createElement("div", { className: "ws-talk-head" }, Xe && /* @__PURE__ */ Q.createElement("button", {
 			type: "button",
 			className: "ws-talk-mic",
 			"data-on": n.listening || Ie,
-			onPointerDown: () => rI.log("talk", "talk button pressed"),
+			onPointerDown: () => uI.log("talk", "talk button pressed"),
 			onClick: () => {
-				SI(n.listening || Ie ? "stop" : "start"), Je();
+				kI(n.listening || Ie ? "stop" : "start"), Je();
 			},
-			disabled: !hI() && !Ie,
-			"aria-label": n.listening ? "Stop listening" : Ie ? "Stop dictation" : `Talk to ${E}`,
+			disabled: !SI() && !Ie,
+			"aria-label": n.listening ? "Stop listening" : Ie ? "Stop dictation" : `Talk to ${dt}`,
 			title: n.listening ? "Stop listening" : "Tap to talk"
 		}, n.listening || Ie ? /* @__PURE__ */ Q.createElement("svg", {
 			viewBox: "0 0 24 24",
@@ -36882,7 +37064,22 @@ function sz(e) {
 			height: "11",
 			rx: "3",
 			fill: "currentColor"
-		}), /* @__PURE__ */ Q.createElement("path", { d: "M5 11a7 7 0 0 0 14 0M12 18v3" }))), /* @__PURE__ */ Q.createElement("span", { className: "ws-talk-to" }, "Talk to ", /* @__PURE__ */ Q.createElement("b", null, T === "all" ? "everyone" : E), /* @__PURE__ */ Q.createElement("small", null, " – ", ft))), /* @__PURE__ */ Q.createElement("form", {
+		}), /* @__PURE__ */ Q.createElement("path", { d: "M5 11a7 7 0 0 0 14 0M12 18v3" }))), /* @__PURE__ */ Q.createElement("span", { className: "ws-talk-to" }, "Talk to ", /* @__PURE__ */ Q.createElement("b", null, ut === "all" ? "everyone" : dt), /* @__PURE__ */ Q.createElement("small", null, " – ", mt)), /* @__PURE__ */ Q.createElement("button", {
+			type: "button",
+			className: "ws-talk-x",
+			onClick: () => O({ talkHidden: !0 }),
+			"aria-label": "Close the Talk to box",
+			title: "Close"
+		}, /* @__PURE__ */ Q.createElement("svg", {
+			viewBox: "0 0 24 24",
+			width: "20",
+			height: "20",
+			fill: "none",
+			stroke: "currentColor",
+			strokeWidth: "2.2",
+			strokeLinecap: "round",
+			"aria-hidden": "true"
+		}, /* @__PURE__ */ Q.createElement("path", { d: "M6 6l12 12M18 6L6 18" })))), /* @__PURE__ */ Q.createElement("form", {
 			className: "ws-compose",
 			onSubmit: (e) => {
 				e.preventDefault(), Ge(le, "text");
@@ -36894,8 +37091,8 @@ function sz(e) {
 			value: n.listening ? n.interim || "Listening…" : le,
 			readOnly: n.listening,
 			onChange: (e) => ue(e.target.value),
-			placeholder: Ie ? "Speak now…" : `Say or type to ${E}… “a tall hot cocoa”, “plant three trees”`,
-			"aria-label": `Message ${E}`
+			placeholder: Ie ? "Speak now…" : `Say or type to ${dt}… “a tall hot cocoa”, “plant three trees”`,
+			"aria-label": `Message ${dt}`
 		}), /* @__PURE__ */ Q.createElement("button", {
 			className: "ws-send",
 			"aria-label": "Send"
@@ -36909,19 +37106,19 @@ function sz(e) {
 		}, /* @__PURE__ */ Q.createElement("path", { d: "M5 12h14M13 6l6 6-6 6" }))))))));
 	};
 }
-function cz({ s: e, hot: t, legend: n }) {
+function hz({ s: e, hot: t, legend: n }) {
 	let r = Object.values(e.keys).reduce((e, t) => e + t, 0);
 	return /* @__PURE__ */ Q.createElement(Q.Fragment, null, /* @__PURE__ */ Q.createElement("p", {
 		className: "ws-muted",
 		style: { marginTop: 0 }
-	}, "Press a key anywhere outside a text box. In the garden, 1 to 9 and 0 fly into the bungalow's rooms; with My Desktop's menu open, they open these.", r ? ` ${r} presses so far.` : ""), /* @__PURE__ */ Q.createElement("div", { className: "ws-keys" }, aL.map((n) => /* @__PURE__ */ Q.createElement("div", {
+	}, "Press a key anywhere outside a text box. In the garden, 1 to 9 and 0 fly into the bungalow's rooms; with My Desktop's menu open, they open these.", r ? ` ${r} presses so far.` : ""), /* @__PURE__ */ Q.createElement("div", { className: "ws-keys" }, fL.map((n) => /* @__PURE__ */ Q.createElement("div", {
 		key: n.key,
 		className: "ws-key",
 		"data-hot": t === n.key
 	}, /* @__PURE__ */ Q.createElement("kbd", null, n.key), /* @__PURE__ */ Q.createElement("b", null, n.label), e.keys[n.key] ? /* @__PURE__ */ Q.createElement("small", { className: "ws-muted" }, e.keys[n.key], "×") : null))), n?.length ? /* @__PURE__ */ Q.createElement(Q.Fragment, null, /* @__PURE__ */ Q.createElement("h4", { className: "ws-legend-head" }, "Moving around, as in every episode"), /* @__PURE__ */ Q.createElement("div", { className: "ws-legend" }, n.map((e) => /* @__PURE__ */ Q.createElement(Q.Fragment, { key: e.keys }, /* @__PURE__ */ Q.createElement("b", null, e.keys), /* @__PURE__ */ Q.createElement("span", null, e.does.split("\n").map((e, t) => /* @__PURE__ */ Q.createElement(Q.Fragment, { key: t }, t ? /* @__PURE__ */ Q.createElement("br", null) : null, e))))))) : null);
 }
 // src/buzz.ts
-function lz(e, t, n) {
+function gz(e, t, n) {
 	let r = null, i = null, a = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Set(), s = null, c = (e) => {
 		if (typeof e == "string" && e) {
 			if (e.startsWith("data:image/")) return e.startsWith("data:image/svg") ? void 0 : e;
@@ -36994,7 +37191,7 @@ function lz(e, t, n) {
 	let u = (e, n, r, i) => {
 		o.has(n) || typeof e?.subscribeIncoming != "function" || (o.add(n), e.subscribeIncoming((e) => {
 			for (let a of e) a.channelId === n && a.authorId === r && t.update((e) => ({ chat: [...e.chat, {
-				id: wF("b"),
+				id: jF("b"),
 				from: `buzz:${i}`,
 				text: String(a.previewContent ?? ""),
 				at: Date.now(),
@@ -37019,17 +37216,17 @@ function lz(e, t, n) {
 	} };
 }
 // src/slots.ts
-var uz = {
+var _z = {
 	right: 56,
 	logo: 66,
 	gap: 12
-}, dz = () => ({
-	"--ws-slot-right": `${uz.right}px`,
-	"--ws-logo-h": `${uz.logo}px`,
-	"--ws-slot-gap": `${uz.gap}px`
-}), fz = `${`
-html.ws-spring { ${Object.entries(dz()).map(([e, t]) => `${e}: ${t};`).join(" ")} }
-.ws-root { ${Object.entries(dz()).map(([e, t]) => `${e}: ${t};`).join(" ")} --ws-top-b: 68px; }
+}, vz = () => ({
+	"--ws-slot-right": `${_z.right}px`,
+	"--ws-logo-h": `${_z.logo}px`,
+	"--ws-slot-gap": `${_z.gap}px`
+}), yz = `${`
+html.ws-spring { ${Object.entries(vz()).map(([e, t]) => `${e}: ${t};`).join(" ")} }
+.ws-root { ${Object.entries(vz()).map(([e, t]) => `${e}: ${t};`).join(" ")} --ws-top-b: 68px; }
 html.ws-spring, .ws-root { --ws-avatar-top: var(--ws-top-b, 68px); --ws-slot-w: min(210px, 22vw, calc((100vh - var(--ws-top-b, 68px) - var(--ws-fly-b, 140px) - 230px) * .75)); }
 html.ws-spring.ws-has-logo { --ws-avatar-top: calc(var(--ws-top-b, 68px) + var(--ws-logo-h) + var(--ws-slot-gap)); }
 html.ws-spring .wsc-badge { top: var(--ws-top-b, 68px); right: calc(var(--ws-slot-right) - 2px); width: calc(var(--ws-slot-w) + 4px); }
@@ -37546,6 +37743,11 @@ button.ws-check { width: 100%; border: 0; background: none; font: inherit; color
 .ws-more-menu button:hover { background: var(--ws-fill-hi); }
 .ws-more-on { margin-left: auto; font-size: .75em; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--ws-accent); color: var(--ws-accent-ink); }
 .ws-talk-to { font-size: 1.25em; }
+/* The Talk to box's close X, at the right of its head; closed, a small button in its place, at the dock's right, brings it back. */
+.ws-talk-x { position: relative; flex: none; margin-left: auto; width: 36px; height: 36px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--ws-fill-hi); color: var(--ws-ink); cursor: pointer; transition: background .15s, transform .15s; }
+.ws-talk-x:hover, .ws-talk-x:focus-visible { background: var(--ws-solid); transform: scale(1.06); }
+.ws-talk-show { grid-column: 2; justify-self: end; align-self: end; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 14px; border-radius: 999px; border: 1px solid var(--ws-line); color: var(--ws-ink); cursor: pointer; font: inherit; font-size: .9em; font-weight: 700; }
+.ws-talk-show:hover { background: var(--ws-glass-strong); }
 .ws-talk-to small { font-size: .9em; font-weight: 600; color: var(--ws-ink-soft); }
 .ws-agent-face { position: relative; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; background: var(--a, var(--ws-accent)); color: white; overflow: hidden; }
 .ws-agent-face img { width: 100%; height: 100%; object-fit: cover; }
@@ -37728,7 +37930,7 @@ button.ws-check { width: 100%; border: 0; background: none; font: inherit; color
   .ws-hello b span { display: block; font-size: .8em; }
   .ws-root { --ws-dock-h: calc(170px + 26px * var(--ws-scale)); }
   .ws-dock { padding-left: 100px; grid-template-columns: 1fr; }
-  .ws-talk { grid-column: 1; }
+  .ws-talk, .ws-talk-show { grid-column: 1; }
   .ws-suggest { grid-column: 1; grid-row: 2; margin-bottom: 0; flex-wrap: nowrap; }
   .ws-suggest-items { overflow-x: auto; scrollbar-width: none; }
   .ws-suggest-track { flex-wrap: nowrap; width: max-content; }
@@ -37792,29 +37994,29 @@ button.ws-check { width: 100%; border: 0; background: none; font: inherit; color
   .ws-root *, .ws-root *::before, .ws-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
   .ws-drift { display: none; }
 }
-`, pz = [
+`, bz = [
 	"react",
 	"pages",
 	"host"
-], mz = "data:image/svg+xml;base64," + btoa("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"><style>svg{color:#525252}@media (prefers-color-scheme:dark){svg{color:#c7c7c7}}</style><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3a9 9 0 0 1 0 18\"/><path d=\"M12 7.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3\"/></svg>");
-function hz(e) {
-	gz(e, null);
+], xz = "data:image/svg+xml;base64," + btoa("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"><style>svg{color:#525252}@media (prefers-color-scheme:dark){svg{color:#c7c7c7}}</style><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3a9 9 0 0 1 0 18\"/><path d=\"M12 7.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3\"/></svg>");
+function Sz(e) {
+	Cz(e, null);
 }
-function gz(e, t) {
-	rF(e.react);
+function Cz(e, t) {
+	uF(e.react);
 	let n = document.createElement("style");
 	n.dataset.plugin = t ? "earth.model.worldseasons.spring" : "earth.model.worldseasons", n.textContent = t ? [
-		fz,
+		yz,
 		t.goalsCss,
 		t.shared?.css ?? "",
-		t.shared ? BP : "",
-		t.shared?.talkCss ? t.shared.talkCss + "\n" + nF : ""
-	].join("\n") : fz, document.head.append(n), e.effect?.(() => () => n.remove());
-	let r = (e) => rI.log("page", `error: ${e.message}${e.filename ? ` (${e.filename.split("/").pop()}:${e.lineno})` : ""}`, "error"), i = (e) => rI.log("page", `unhandled rejection: ${iI(e.reason)}`, "error");
+		t.shared ? qP : "",
+		t.shared?.talkCss ? t.shared.talkCss + "\n" + lF : ""
+	].join("\n") : yz, document.head.append(n), e.effect?.(() => () => n.remove());
+	let r = (e) => uI.log("page", `error: ${e.message}${e.filename ? ` (${e.filename.split("/").pop()}:${e.lineno})` : ""}`, "error"), i = (e) => uI.log("page", `unhandled rejection: ${dI(e.reason)}`, "error");
 	window.addEventListener("error", r), window.addEventListener("unhandledrejection", i), e.effect?.(() => () => {
 		window.removeEventListener("error", r), window.removeEventListener("unhandledrejection", i);
-	}), rI.log("start", `WorldSeasons 1.188 started at ${location.protocol}//${location.host}`);
-	let a = DF(t ? "worldseasons-spring.v1" : void 0), o = { current: null }, s = RF(a, o), c = async (t) => {
+	}), uI.log("start", `WorldSeasons 1.188 started at ${location.protocol}//${location.host}`);
+	let a = PF(t ? "worldseasons-spring.v1" : void 0), o = { current: null }, s = GF(a, o), c = async (t) => {
 		let n = await e.host.request({
 			url: t.url,
 			method: t.method ?? "GET",
@@ -37830,7 +38032,7 @@ function gz(e, t) {
 		store: a,
 		tools: s,
 		net: c,
-		buzz: lz(e, a, s),
+		buzz: gz(e, a, s),
 		installer: typeof l?.requestInstall == "function" ? l : null,
 		scene: o,
 		spring: t,
@@ -37841,8 +38043,8 @@ function gz(e, t) {
 		title: "WorldSeasons 1.188",
 		layout: "workspace",
 		primary: !0,
-		icon: mz,
-		component: sz(u)
+		icon: xz,
+		component: mz(u)
 	});
 }
-export { hz as apply, pz as inject, gz as start };
+export { Sz as apply, bz as inject, Cz as start };

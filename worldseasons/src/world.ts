@@ -6,7 +6,7 @@ import type { WorldKind } from "./catalog";
 import type { SeasonTheme } from "./seasons";
 import type { WorldObject } from "./store";
 import type { SharedKeys } from "./keys";
-import { MAT, TEX, Batch, M, lathe, rng, windowMat, shadow } from "./world-kit";
+import { MAT, TEX, Batch, M, lathe, rng, smooth, windowMat, shadow } from "./world-kit";
 import { GLASS } from "./world-home";
 import { BACK_PORCH, DRIVE, GARAGE, HOUSE, PORCH, LAKE_Y, OUTFLOW, PATIO, POND, REACH, STREAM, TOWERS, BEDS, groundColors, heightAt, lineDist, makeGround, makeMountains, roadDist, waterMaterial } from "./world-land";
 import { FOLIAGE, FOLIAGE_SEASON, HEDGE, bedPlanting, broadleaf, conifer, farForest, farLeaf, meadow, treePlan, type TreeType } from "./world-nature";
@@ -23,7 +23,7 @@ export { heightAt } from "./world-land";
 
 
 /** A view the camera flies to: what it looks at, how far and high, from which side, and how far the bungalow opens. */
-export type View = { x: number; z: number; radius?: number; phi?: number; theta?: number; cut?: 0 | 1 | 2 | null };
+export type View = { x: number; z: number; radius?: number; phi?: number; theta?: number; cut?: 0 | 1 | 2 | null; /** the height it looks at, where the land is far below the garden (as at the lake); 1.6 if left out */ y?: number };
 
 type Look = {
   el: number; az: number; turbidity: number; rayleigh: number; mie: number;
@@ -101,6 +101,8 @@ export class WorldScene {
   private static START_THETA = 0.3 + (15 * Math.PI) / 180;
   /** Its tilt (0 overhead, pi/2 level): about 15 degrees down, from about 12m up, rather than 19 (1.24) */
   private static START_PHI = 1.30;
+  /** How far the view tilts up: past level (pi/2) by about 25 degrees, the camera low, looking up */
+  private static MAX_PHI = 2.0;
   private orbit = { theta: WorldScene.START_THETA, phi: WorldScene.START_PHI, radius: 40, tx: 0, tz: 0, ty: 1.6 };
   private goal = { theta: WorldScene.START_THETA, phi: WorldScene.START_PHI, radius: 40, tx: 0, tz: 0, ty: 1.6 };
   /** The keys the episodes share (project/goals/world/keymap.js, in WorldSeasons Spring), and those held that move and look. */
@@ -670,7 +672,7 @@ export class WorldScene {
       this.drag.x = e.clientX;
       this.drag.y = e.clientY;
       this.goal.theta -= dx * 0.006;
-      this.goal.phi = Math.max(0.5, Math.min(1.47, this.goal.phi - dy * 0.004));
+      this.goal.phi = Math.max(0.5, Math.min(WorldScene.MAX_PHI, this.goal.phi - dy * 0.004));
       this.focusUntil = 0;
       this.lastInput = performance.now();
     }
@@ -887,13 +889,16 @@ export class WorldScene {
     o.tz += (this.goal.tz - o.tz) * k;
     o.ty += (this.goal.ty - o.ty) * k;
     const cx = o.tx + o.radius * Math.sin(o.phi) * Math.sin(o.theta), cz = o.tz + o.radius * Math.sin(o.phi) * Math.cos(o.theta);
-    // Never below the ground (or the roofs' height near the house).
-    const cy = Math.max(o.ty + o.radius * Math.cos(o.phi), heightAt(cx, cz) + 1.6);
+    // Never below the ground: 1.6 m above it looking down, coming down to 0.6 m as the view tilts past level. Tilted up
+    // (phi past pi/2), the camera stays low and keeps its angle, looking up (under the porch's roof, into the trees).
+    const want = o.ty + o.radius * Math.cos(o.phi);
+    const cy = Math.max(want, heightAt(cx, cz) + 1.6 - smooth(1.3, 1.6, o.phi));
     this.camera.position.set(cx, cy, cz);
-    this.camera.lookAt(o.tx, o.ty, o.tz);
+    this.camera.lookAt(o.tx, o.ty + (cy - want) * smooth(1.45, 1.7, o.phi), o.tz);
     // Close in on the bungalow, the roofs and dormers lift away to show the attic bedrooms; closer still, the attic too.
     const toHouse = Math.hypot(cx - HOUSE.x, cz - HOUSE.z) - 4;
-    const cut = this.forceCut ?? (Math.hypot(o.tx - HOUSE.x, o.tz - HOUSE.z) < 9 ? (o.radius < 11 || toHouse < 6 ? 2 : o.radius < 16 || toHouse < 10 ? 1 : 0) : 0);
+    // Not while looking level or up, from low: the roofs stay, to be seen from under.
+    const cut = this.forceCut ?? (o.phi < 1.5 && Math.hypot(o.tx - HOUSE.x, o.tz - HOUSE.z) < 9 ? (o.radius < 11 || toHouse < 6 ? 2 : o.radius < 16 || toHouse < 10 ? 1 : 0) : 0);
     if (cut !== this.cut) {
       this.cut = cut;
       for (const r of this.roofs) r.visible = cut < 1;
@@ -1006,7 +1011,7 @@ export class WorldScene {
   view(v: View, instant = false, hold = 30000) {
     this.goal.tx = v.x;
     this.goal.tz = v.z;
-    this.goal.ty = 1.6;
+    this.goal.ty = v.y ?? 1.6;
     this.goal.radius = v.radius ?? 14;
     this.goal.phi = v.phi ?? 1.0;
     if (v.theta != null) this.goal.theta = v.theta;
@@ -1059,14 +1064,14 @@ export class WorldScene {
       g.tz = cz - hz * Math.cos(g.theta);
     }
     // Tilting up looks out more level, down looks down from higher.
-    if (tilt) g.phi = Math.max(0.5, Math.min(1.47, g.phi + tilt * 0.7 * dt * (fast ? 2 : 1)));
+    if (tilt) g.phi = Math.max(0.5, Math.min(WorldScene.MAX_PHI, g.phi + tilt * 0.7 * dt * (fast ? 2 : 1)));
     const v = 9 * dt * (fast ? 3.5 : 1);
     if (f || r) {
       const sn = Math.sin(g.theta), cs = Math.cos(g.theta);
       g.tx = Math.max(-118, Math.min(118, g.tx + (-sn * f + cs * r) * v));
-      g.tz = Math.max(-118, Math.min(118, g.tz + (-cs * f - sn * r) * v));
+      g.tz = Math.max(-118, Math.min(232, g.tz + (-cs * f - sn * r) * v)); // south as far as the lake's dock
     }
-    if (u) g.ty = Math.max(0.5, Math.min(40, g.ty + u * v * 0.6));
+    if (u) g.ty = Math.max(Math.max(heightAt(g.tx, g.tz), LAKE_Y) + 0.5, Math.min(40, g.ty + u * v * 0.6)); // no lower than half a meter over the ground or the lake
   }
 
   /** T: a fly-through, high round the estate in one smooth loop, the camera outside it looking in across the bungalow, the

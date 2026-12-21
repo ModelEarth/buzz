@@ -36,6 +36,11 @@ export const TOWERS = [{ x: -15.2, z: -18.6 }, { x: 10.2, z: 14.2 }] as const;
 export const DRIVE: readonly P2[] = [[15.5, -7.6], [15.8, -2], [17.6, 4.5], [22, 11], [28.5, 16.5], [36, 20], [43, 21.5]];
 /** The road the driveway meets (north to south), and the road that crosses it (east to west). */
 export const ROAD_X = 46.5, CROSS_Z = 74;
+/** The north-south road is a gravel lane: from a rounded end a little north of the driveway (short of the cottage behind the
+ *  house), south past the driveway, across the paved crossroad and down the valley to the lake, where it ends at a dock. */
+export const LANE_N = 10, LANE_S = 212, LANE_W = 5;
+/** The dock: from the lane's end, out over the lake. */
+export const DOCK = { x: ROAD_X, z0: 209.5, z1: 224, w: 2.2 };
 /** The walk of flagstones from the porch steps to the driveway, and its branch to the patio. */
 export const WALK: readonly P2[] = [[0, -0.8], [0, 1.9], [6.5, 2.0], [11.5, 2.7], [16.6, 2.4]];
 /** The patio by the café table, west of the beds, under the big oak. */
@@ -61,8 +66,8 @@ export function lineDist(x: number, z: number, line: readonly P2[]) {
   return d;
 }
 const box = (x: number, z: number, x0: number, x1: number, z0: number, z1: number) => Math.max(x0 - x, x - x1, z0 - z, z - z1);
-/** How far a point is from the roads (either), in meters. */
-export const roadDist = (x: number, z: number) => Math.min(Math.abs(x - ROAD_X), Math.abs(z - CROSS_Z));
+/** How far a point is from the roads (either: the gravel lane, between its ends, and the paved crossroad), in meters. */
+export const roadDist = (x: number, z: number) => Math.min(Math.hypot(x - ROAD_X, z - Math.max(LANE_N, Math.min(LANE_S, z))), Math.abs(z - CROSS_Z));
 
 /** Flagstones: the walk from the porch, the patio, and the aprons before the porch steps and the garage. */
 export function pavingMask(x: number, z: number) {
@@ -123,12 +128,11 @@ export function heightAt(x: number, z: number) {
   h += (PAD - h) * hm;
   const gm = 1 - smooth(0, 5, box(x, z, GARAGE.x - GARAGE.w / 2 - 1, GARAGE.x + GARAGE.w / 2 + 1, GARAGE.z - GARAGE.d / 2 - 1, GARAGE.z + GARAGE.d / 2 + 3));
   h += (GPAD - h) * gm;
-  // The roads are graded smooth: their own height, averaged along them.
-  const rd = roadDist(x, z);
-  if (rd < 12) {
-    const along = Math.abs(x - ROAD_X) < Math.abs(z - CROSS_Z) ? terrain(ROAD_X, z) * 0.5 + terrain(ROAD_X + 3, z) * 0.25 + terrain(ROAD_X - 3, z) * 0.25 : terrain(x, CROSS_Z) * 0.5 + terrain(x, CROSS_Z + 3) * 0.25 + terrain(x, CROSS_Z - 3) * 0.25;
-    h += (along - h) * (1 - smooth(4, 12, rd));
-  }
+  // The roads are graded smooth: their own height, averaged along them. The lane first, then the paved road over it, so
+  // where they cross the pavement lies level across, as its own mesh does (graded the other way it stood in the ground).
+  const dLane = Math.hypot(x - ROAD_X, z - Math.max(LANE_N, Math.min(LANE_S, z))), dPaved = Math.abs(z - CROSS_Z);
+  if (dLane < 12) h += (terrain(ROAD_X, z) * 0.5 + terrain(ROAD_X + 3, z) * 0.25 + terrain(ROAD_X - 3, z) * 0.25 - h) * (1 - smooth(4, 12, dLane));
+  if (dPaved < 12) h += (terrain(x, CROSS_Z) * 0.5 + terrain(x, CROSS_Z + 3) * 0.25 + terrain(x, CROSS_Z - 3) * 0.25 - h) * (1 - smooth(4, 12, dPaved));
   // The stream runs in a shallow channel, and the pond sits in a bowl.
   const sd = Math.min(lineDist(x, z, STREAM), lineDist(x, z, OUTFLOW));
   if (sd < 1.4) h -= 0.36 * (1 - smooth(0.25, 1.4, sd));
@@ -222,6 +226,8 @@ function zoneAttrs(g: THREE.BufferGeometry, near: boolean) {
 }
 
 /** The ground near the garden (fine), and the land out to the hills (coarse, with a hole under the near ground). */
+/** The fine ground under the lane past the near ground, on the far ground's 12 m grid (from -1200) so its sunk cells stay under it. */
+const LANE_STRIP = { x0: 24, x1: 72, z0: 120, z1: 240 };
 export function makeGround() {
   const mat = groundMaterial();
   const near = new THREE.PlaneGeometry(240, 240, 360, 360);
@@ -233,13 +239,26 @@ export function makeGround() {
   const nearMesh = new THREE.Mesh(near, mat);
   nearMesh.receiveShadow = true;
 
+  // The lane's south end, down to the lake past the near ground, on fine ground of its own (the far ground's 12 m
+  // triangles would cover the gravel): from the near ground's edge to past the shore, one far-ground cell wider each side.
+  const L = LANE_STRIP, lane = new THREE.PlaneGeometry(L.x1 - L.x0, L.z1 - L.z0, Math.round((L.x1 - L.x0) * 1.5), Math.round((L.z1 - L.z0) * 1.5));
+  lane.rotateX(-Math.PI / 2);
+  lane.translate((L.x0 + L.x1) / 2, 0, (L.z0 + L.z1) / 2);
+  const lp = lane.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < lp.count; i++) lp.setY(i, heightAt(lp.getX(i), lp.getZ(i)));
+  lane.computeVertexNormals();
+  zoneAttrs(lane, true);
+  const laneMesh = new THREE.Mesh(lane, mat);
+  laneMesh.receiveShadow = true;
+  nearMesh.add(laneMesh);
+
   const far = new THREE.PlaneGeometry(2400, 2400, 200, 200);
   far.rotateX(-Math.PI / 2);
   const fp = far.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < fp.count; i++) {
     const x = fp.getX(i), z = fp.getZ(i);
-    // Under the near ground, sink out of sight.
-    const inside = Math.max(Math.abs(x), Math.abs(z)) < 118;
+    // Under the near ground and the lane's strip, sink out of sight.
+    const inside = Math.max(Math.abs(x), Math.abs(z)) < 118 || (x > L.x0 + 1 && x < L.x1 - 1 && z > L.z0 + 1 && z < L.z1 - 1);
     fp.setY(i, heightAt(x, z) - (inside ? 3 : 0));
   }
   far.computeVertexNormals();
@@ -310,8 +329,8 @@ export function makeDriveway() {
   m.opacityNode = smoothstep(0, 0.32, edge.add(fine.sub(0.5).mul(0.16)));
   const lift = 0.035, pos: number[] = [], edges: number[] = [], idx: number[] = [];
   const quad = (a: number, b: number, c2: number, d: number) => idx.push(a, b, c2, b, d, c2);
-  // The drive: across, 9 points from edge to edge; along, every half meter, on past the road's edge (the road covers it).
-  const curve = new THREE.CatmullRomCurve3([...DRIVE, [44.8, 21.9] as P2].map(([x, z]) => new THREE.Vector3(x, 0, z)), false, "centripetal");
+  // The drive: across, 9 points from edge to edge; along, every half meter, on into the lane.
+  const curve = new THREE.CatmullRomCurve3([...DRIVE, [45.2, 21.9] as P2].map(([x, z]) => new THREE.Vector3(x, 0, z)), false, "centripetal");
   const n = Math.round(curve.getLength() / 0.5), A = 9;
   for (let i = 0; i <= n; i++) {
     const t = i / n, p = curve.getPointAt(t), tan = curve.getTangentAt(t);
@@ -321,6 +340,20 @@ export function makeDriveway() {
       edges.push(DRIVE_W / 2 - Math.abs(s));
     }
     if (i < n) for (let j = 0; j < A - 1; j++) { const a = i * A + j; quad(a, a + 1, a + A, a + A + 1); }
+  }
+  // The lane: straight, north to south, in two lengths either side of the paved crossroad, rounded at its far ends (by
+  // the driveway, and at the lake) and square against the pavement.
+  for (const [za, zb, ra, rb] of [[LANE_N, CROSS_Z - 3.47, true, false], [CROSS_Z + 3.47, LANE_S, false, true]] as const) {
+    const base = pos.length / 3, A = 13, z0 = ra ? za - LANE_W / 2 : za, z1 = rb ? zb + LANE_W / 2 : zb, n = Math.round((z1 - z0) / 0.5);
+    for (let i = 0; i <= n; i++) {
+      const z = z0 + (i / n) * (z1 - z0), cz = Math.max(za, Math.min(zb, z));
+      for (let j = 0; j < A; j++) {
+        const s = (j / (A - 1) - 0.5) * LANE_W, x = ROAD_X + s;
+        pos.push(x, heightAt(x, z) + lift + 0.025, z);
+        edges.push(LANE_W / 2 - Math.hypot(s, z - cz));
+      }
+      if (i < n) for (let j = 0; j < A - 1; j++) { const a = base + i * A + j; quad(a, a + A, a + 1, a + A + 1); }
+    }
   }
   // The apron: rounded at its two front corners, and square against the garage's doors.
   const base = pos.length / 3, S = 0.25, R = 1.2, { x0, x1, z0, z1 } = APRON;

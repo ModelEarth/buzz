@@ -352,7 +352,7 @@ export function createApp(d: Deps) {
         const agents = root.querySelector<HTMLElement>(".ws-agents");
         const set = (name: string, px: number) => { if (root.style.getPropertyValue(name) !== `${px}px`) root.style.setProperty(name, `${px}px`); };
         // The conversation ends 12px above the Talk to panel, measured rather than estimated, at every width.
-        const talk = root.querySelector<HTMLElement>(".ws-talk");
+        const talk = root.querySelector<HTMLElement>(".ws-talk, .ws-talk-show");
         if (talk && talk.getClientRects().length) set("--ws-chat-b", Math.round(root.getBoundingClientRect().bottom - talk.getBoundingClientRect().top + 12));
         if (!sug || window.innerWidth <= 820) {
           for (const v of ["--ws-lower-shift", "--ws-face", "--ws-corner", "--ws-suggest-mb", "--ws-hello-h"]) root.style.removeProperty(v);
@@ -383,7 +383,7 @@ export function createApp(d: Deps) {
       ro.observe(root);
       const sug = root.querySelector(".ws-suggest");
       if (sug) ro.observe(sug);
-      const talk = root.querySelector(".ws-talk");
+      const talk = root.querySelector(".ws-talk, .ws-talk-show");
       if (talk) ro.observe(talk);
       return () => ro.disconnect();
     });
@@ -1184,6 +1184,13 @@ export function createApp(d: Deps) {
                 </div>
               </div>
             </div>
+            {s.settings.talkHidden ? (
+              // Closed with its X: a small button in its place brings it back.
+              <button type="button" className="ws-talk-show ws-glass" onClick={() => { settings({ talkHidden: false }); requestAnimationFrame(() => input.current?.focus()); }} title="Show the Talk to box">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3" /><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8" /></svg>
+                Talk to {routed === "all" ? "everyone" : targetName}
+              </button>
+            ) : (
             <div className="ws-talk ws-glass">
               <div className="ws-talk-head">
                 {/* With the talk circle closed, its microphone sits here, before "Talk to". */}
@@ -1197,6 +1204,9 @@ export function createApp(d: Deps) {
                   </button>
                 )}
                 <span className="ws-talk-to">Talk to <b>{routed === "all" ? "everyone" : targetName}</b><small> – {targetRole}</small></span>
+                <button type="button" className="ws-talk-x" onClick={() => settings({ talkHidden: true })} aria-label="Close the Talk to box" title="Close">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                </button>
               </div>
               <form className="ws-compose" onSubmit={(e) => { e.preventDefault(); void send(text, "text"); }}>
                 <input ref={input} data-dictating={dictating} className={`ws-input${live.listening ? " ws-interim" : ""}`} value={live.listening ? live.interim || "Listening…" : text} readOnly={live.listening}
@@ -1204,6 +1214,7 @@ export function createApp(d: Deps) {
                 <button className="ws-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
               </form>
             </div>
+            )}
           </footer>
         </div>
       </div>
