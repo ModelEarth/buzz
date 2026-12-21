@@ -179,6 +179,14 @@ const clean = (s, most, what) => {
 };
 const defaultLine = ({ host, topic }) => (host ? `Website · ${host}` : topic ? `Scene · ${topic}` : 'Scene');
 
+/** The studio an episode names (creator): a key in studios.json here, or "" for none */
+async function studioKey(creator) {
+  const key = String(creator || '').trim();
+  if (!key) return '';
+  const studios = JSON.parse(await readFile(path.join(HERE, 'studios.json'), 'utf8'));
+  if (!Object.hasOwn(studios, key)) throw new Error(`There's no studio called ${key} in studios.json.`);
+  return key;
+}
 async function readContent() {
   const dir = REPOS.content.dir, file = path.join(dir, 'episodes.json');
   if (!existsSync(path.join(dir, '.git'))) throw new Error('Clone your content repo first.');
@@ -192,7 +200,8 @@ async function readContent() {
 
 /** Adds { name, page, line, icon } to the content repo's episodes.json. icon: one of the goals' icons, "auto", or "text" (with
  *  iconText, up to three characters). */
-async function addEpisode({ name, page, line, icon: pick, iconText }) {
+async function addEpisode({ name, page, line, icon: pick, iconText, creator }) {
+  creator = await studioKey(creator);
   name = clean(name, 80, 'the name');
   if (!name) throw new Error('Give the episode a name.');
   line = clean(line, 120, 'the second line');
@@ -201,7 +210,7 @@ async function addEpisode({ name, page, line, icon: pick, iconText }) {
   let story = slug(name), n = 2;
   while (data.episodes.some((e) => e.story === story)) story = `${slug(name)}-${n++}`;
   const { icon, color, how } = await iconFor(pick, at, iconText);
-  const episode = { story, title: name, label: name, line: line || defaultLine(at), page: at.page, icon, color: color || TOPIC_COLORS[at.topic] || '#4a6a82' };
+  const episode = { story, title: name, label: name, line: line || defaultLine(at), page: at.page, icon, color: color || TOPIC_COLORS[at.topic] || '#4a6a82', ...(creator ? { creator } : {}) };
   data.episodes.push(episode);
   await save();
   return { episode, href: episode.page, icon: how };
@@ -210,7 +219,8 @@ async function addEpisode({ name, page, line, icon: pick, iconText }) {
 /** Edits an episode: list "content" (episodes.json: its name, second line, link and icon; icon "keep" leaves it) or "goals"
  *  (episodes.js: its name in the list, second line and link; its icon is its goal's). Returns the episode as saved, and href,
  *  its page as a path on this site or a full URL. */
-async function editEpisode({ list, story, name, line, page, icon: pick, iconText }) {
+async function editEpisode({ list, story, name, line, page, icon: pick, iconText, creator }) {
+  creator = await studioKey(creator);
   name = clean(name, 80, 'the name');
   if (!name) throw new Error('Give the episode a name.');
   line = clean(line, 120, 'the second line');
@@ -222,6 +232,7 @@ async function editEpisode({ list, story, name, line, page, icon: pick, iconText
     if (data.episodes.some((x) => x !== e && x.page === at.page)) throw new Error(`${at.page} is already in your list.`);
     const moved = e.page !== at.page;
     Object.assign(e, { title: name, label: name, line: line || defaultLine(at), page: at.page });
+    if (creator) e.creator = creator; else delete e.creator;
     let how = 'kept';
     if ((pick && pick !== 'keep') || !e.icon) {
       const got = await iconFor(pick === 'keep' ? 'auto' : pick, at, iconText);
@@ -231,13 +242,14 @@ async function editEpisode({ list, story, name, line, page, icon: pick, iconText
     await save();
     return { episode: e, href: e.page, icon: how };
   }
-  if (list === 'goals') return editGoal(story, { name, line, at });
+  if (list === 'goals') return editGoal(story, { name, line, at, creator });
   throw new Error('No such list.');
 }
 
 /** Rewrites one entry of EPISODES in project/goals/world/episodes.js, which is one line each: its label (the name in the list),
- *  line (removed when empty, so the list shows its goal) and page (written relative to episodes.js, as the others are). */
-async function editGoal(story, { name, line, at }) {
+ *  line (removed when empty, so the list shows its goal), creator (its studio, removed for none) and page (written relative
+ *  to episodes.js, as the others are). */
+async function editGoal(story, { name, line, at, creator }) {
   if (at.host) throw new Error('A goals episode links to a page on this site: give a path that starts with /.');
   const file = path.join(GOALS, 'episodes.js');
   const src = await readFile(file, 'utf8');
@@ -261,11 +273,12 @@ async function editGoal(story, { name, line, at }) {
   if (at.page.endsWith('/')) rel += '/';
   set('label', name, 'line', 'intro', 'goal', 'name', 'page');
   if (line) set('line', line, 'intro', 'goal', 'name', 'page'); else drop('line');
+  if (creator) set('creator', creator, 'page'); else drop('creator');
   set('page', rel || './');
   lines[i] = row.slice(0, open + 1) + body + row.slice(close);
   await writeFile(file, src.replace(list[1], () => lines.join('\n')));
   const get = (key) => body.match(new RegExp(`\\b${key}:\\s*(${STR})`))?.[1];
-  return { episode: { story, title: get('title') && JSON.parse(get('title')), label: name, line: line || null, page: rel }, href: at.page, icon: "its goal's" };
+  return { episode: { story, title: get('title') && JSON.parse(get('title')), label: name, line: line || null, page: rel, creator: creator || null }, href: at.page, icon: "its goal's" };
 }
 
 async function readBody(req) {

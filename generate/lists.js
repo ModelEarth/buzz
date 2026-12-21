@@ -9,9 +9,7 @@ export const LISTS = [
     module: "/project/goals/world/episodes.js",
     source: "https://github.com/ModelEarth/project/blob/main/goals/world/episodes.js",
     sourceLabel: "project/goals/world/episodes.js",
-    edit: "goals", // its rows' Edit saves to episodes.js, through the bridge
-    // Each episode's creator, as SOURCES gives it in buzz/worldseasons/build-world.mjs (creator)
-    creators: { canopy: "senara", meridian: "senara", mars: "senara" },
+    edit: "goals", // its rows' Edit saves to episodes.js, through the bridge; an episode names its studio there (creator)
   },
   {
     title: "My Desktop",
@@ -20,7 +18,7 @@ export const LISTS = [
     sourceLabel: "DesktopFolders/content",
     guide: true, // the steps to fork and clone it (repos.js), above the list
     edit: "content", // its rows' Edit saves to content/episodes.json, through the bridge
-    // An episode there names its creator itself (creator), a key in creators.json
+    // An episode there names its studio itself (creator), a key in studios.json
     missing: "No episode list in content/ yet: add an episodes.json there to use your own list.",
   },
 ];
@@ -29,7 +27,11 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const cap = (s) => String(s || "").replace(/^./, (c) => c.toUpperCase());
 const icons = new Map();
 
-// The scenes' creators and their logos: creators.json, which the WorldSeasons builds read too (creators/creators.mjs)
+// The studios that make scenes (studios.json here): each one's name, link, icon (a square mark), logo (a wide one) and
+// logoDark (its logo for a dark background, where it has one). An episode names its studio (creator), whose logo is on the
+// right of its row, and Edit sets it. A studio with a card (creators.json, which the WorldSeasons builds read too) opens it
+// when its logo is pressed; any other links to its site.
+const studios = fetch(new URL("studios.json", import.meta.url)).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
 const CREATORS_AT = new URL("../worldseasons/creators/", import.meta.url).href;
 const creators = fetch(CREATORS_AT + "creators.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
 
@@ -61,14 +63,30 @@ function showCreator(c, logo, from) {
   card.querySelector(".wsc-big").focus();
 }
 
-/** A creator's logo, small, on the right of its episode: pressed, it opens the creator's card */
+/** A studio's logo, small, on the right of its episode (key: the episode's creator, a key in studios.json), in place of the
+ *  one there: its logo (logoDark first, since the rows are dark), else its icon and name, else its name. Pressed, it opens
+ *  the studio's card where creators.json has one, else its site. */
 async function addCreator(li, key) {
-  const c = key && (await creators)[key];
-  if (!c) return;
-  const logo = CREATORS_AT + c.logo, b = document.createElement("button");
-  b.type = "button"; b.className = "wsc-logo-btn wsc-small"; b.title = `${c.name}: who made this scene`; b.setAttribute("aria-label", b.title);
-  b.innerHTML = `<img src="${esc(logo)}" alt="">`;
-  b.addEventListener("click", () => showCreator(c, logo, b));
+  const [s, cards] = await Promise.all([studios, creators]);
+  li.querySelector(":scope > .wsc-small")?.remove();
+  li.classList.remove("has-creator");
+  const st = key && s[key];
+  if (!st) return;
+  const card = cards[key], logo = st.logoDark || st.logo;
+  const b = document.createElement(card ? "button" : st.link ? "a" : "span");
+  b.className = "wsc-logo-btn wsc-small gen-studio-badge";
+  b.title = `${st.name}: who made this scene`; b.setAttribute("aria-label", b.title);
+  if (logo) {
+    b.innerHTML = `<img src="${esc(logo)}" alt="">`;
+    // A wordmark (much wider than tall) sits inside the badge; a badge-shaped logo, as Senara's, fills it
+    b.firstChild.addEventListener("load", (ev) => { const i = ev.target; if (i.naturalWidth > i.naturalHeight * 3.2) b.classList.add("gen-wordmark"); });
+  } else {
+    b.classList.add("gen-studio-name");
+    if (Array.from(st.name).length <= 6) b.classList.add("gen-short"); // spaced out, as SENARA is (generate.css)
+    b.innerHTML = (st.icon ? `<img src="${esc(st.icon)}" alt="">` : "") + `<span>${esc(st.name)}</span>`;
+  }
+  if (card) { b.type = "button"; b.addEventListener("click", () => showCreator(card, new URL(logo || CREATORS_AT + card.logo, location.href).href, b)); }
+  else if (st.link) { b.href = st.link; b.target = "_blank"; b.rel = "noopener"; }
   li.classList.add("has-creator");
   li.append(b);
 }
@@ -132,7 +150,7 @@ function draw(list, got) {
     const li = document.createElement("li"), a = document.createElement("a");
     fillRow(a, e, i + 1, got.url(e.story));
     li.append(a);
-    addCreator(li, e.creator || list.creators?.[e.story]);
+    addCreator(li, e.creator);
     if (list.edit) addMenu(li, a, e, i + 1, list);
     ol.append(li);
   });
@@ -179,7 +197,9 @@ function toggleEdit(li, a, e, n, list) {
     onSaved(r) {
       // The row shows what was saved; the goals list's rows keep their goal's icon, color and name
       Object.assign(e, list.edit === "goals" ? { label: r.episode.label, line: r.episode.line || undefined } : r.episode);
+      e.creator = r.episode.creator || undefined;
       fillRow(a, e, n, new URL(r.href, location.href).href);
+      addCreator(li, e.creator);
       f.remove(); li.classList.remove("editing");
     },
   });
@@ -221,12 +241,20 @@ function episodeForm({ mode, list = "content", episode: e = {}, link = "", onSav
     + `<div class="cg-row"><button type="submit" class="cg-btn cg-go">${mode === "add" ? "Add" : "Save"}</button><button type="button" class="cg-btn cg-quiet gen-add-cancel">Cancel</button><span class="cg-say"></span>`
     + (goals ? (e.icon ? `<span class="gen-icon-now gen-icon-fixed" title="Its goal's icon" style="--goal-color:${esc(e.color || "#4a6a82")}"><img src="${esc(e.icon)}" alt=""></span>` : "")
       : `<button type="button" class="gen-icon-now" aria-expanded="false" style="--goal-color:${esc(e.color || "#4a6a82")}"></button>`)
+    + `<label class="gen-studio"><select name="creator" aria-label="Studio" title="The studio that made this scene"><option value="">Studio...</option></select></label>`
     + `</div>`;
   f.elements.name.value = mode === "edit" ? e.label || e.title || "" : "";
   f.elements.page.value = link;
   f.elements.line.value = e.line || "";
   if (goals && e.goal != null && !e.intro) f.elements.line.placeholder = `Goal ${e.goal} · ${e.name}`;
   const say = f.querySelector(".cg-say");
+
+  // The Studio dropdown: the studios in studios.json, the episode's own (creator) chosen
+  studios.then((s) => {
+    const pick = f.elements.creator;
+    pick.append(...Object.entries(s).map(([key, st]) => new Option(st.name, key, false, key === e.creator)));
+    if (e.creator && !s[e.creator]) pick.append(new Option(`${e.creator} (not in studios.json)`, e.creator, false, true));
+  });
 
   // The links offered: the scene pages the movie index knows (movie/movies.json, from movies.mjs)
   fetch(new URL("movie/movies.json", import.meta.url), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d) => {

@@ -22,9 +22,25 @@ The pages draw both with lists.js.
 | `page` | Where it opens: a path in the content repo for a scene there, or a full `https://` URL for an **external episode**. |
 | `icon` | Its icon, as a full URL or a `data:` URL (see below). |
 | `color` | The square behind the icon, and the card's hover color. |
-| `creator` | Optional: a key in ../worldseasons/creators/creators.json, which adds that creator's logo. |
+| `creator` | Optional: the studio that made the scene, a key in studios.json here, whose logo shows on the right of its row. |
 
 **External episodes.** An external episode is a scene that is actually another website. Its `page` is a full URL on another site, such as Georgia Tech Buzz at `https://ramblin-ten.vercel.app/`. The list opens it in a new tab and marks it with ↗.
+
+## Studios
+
+`studios.json` lists the studios that make scenes, by key (the key is what an episode's `creator` gives). Each has:
+
+| Field | What it is |
+|---|---|
+| `name` | Its name, as the Studio dropdown shows it. |
+| `link` | Its site. Its logo links there, unless it has a card. |
+| `icon` | A square mark: a path on this site or a full URL. |
+| `logo` | Its logo, often a wide wordmark, for a light background. |
+| `logoDark` | Optional: its logo for a dark background. The rows are dark, so they use this one first. |
+
+A row shows the studio's logo; without one, its icon and name; without either, its name. A badge-shaped logo (Senara's) fills the badge, and a wordmark sits inside it. A studio with a card in ../worldseasons/creators/creators.json (Senara) opens that card when its logo is pressed. To add a studio, add an entry here; leave a field empty ("") until it's known.
+
+The Goals plugin (worlds-plugin) and WorldSeasons Spring show their own logos from their builds' SOURCES, so a studio set on the Generate page shows there only after those builds follow `creator` too.
 
 ## Adding and editing an episode
 
@@ -33,12 +49,13 @@ The My Desktop list on the Generate page has an **Add** button (blue) that opens
 - a scene name;
 - a link, either a path on this site (`/scenes/water/carlsbad-desalination-plant`) or a full URL for an external episode;
 - an optional second line;
-- an icon: Auto, or one of the goals' icons (project/goals/world/img/icons).
+- an icon: Auto, or one of the goals' icons (project/goals/world/img/icons);
+- a studio, from the Studio dropdown at the right of the icon.
 
 Each row in both lists has a 3-dot menu with **Edit**, which opens the same form inside that row; several rows can be open at once. Saving goes through the bridge (`/api/episodes/edit`):
 
 - **My Desktop:** it rewrites the episode in `content/episodes.json`, and can keep its icon or change it.
-- **Goal Episodes:** it rewrites that episode's one-line entry in `project/goals/world/episodes.js`: its `label`, its `line` (removed when empty, so the list shows its goal) and its `page`, written relative to episodes.js. Its icon and color stay its goal's. That list feeds the world pages' Episodes tab, the Goals plugin and WorldSeasons Spring, so check them after an edit.
+- **Goal Episodes:** it rewrites that episode's one-line entry in `project/goals/world/episodes.js`: its `label`, its `line` (removed when empty, so the list shows its goal), its `creator` (removed for Studio..., the dropdown's first choice) and its `page`, written relative to episodes.js. Its icon and color stay its goal's. That list feeds the world pages' Episodes tab, the Goals plugin and WorldSeasons Spring, so check them after an edit.
 
 The Generate bridge (`/api/episodes/add` in bridge.mjs) then:
 

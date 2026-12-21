@@ -1,0 +1,58 @@
+{
+  "dreamstudio": {
+    "name": "DreamStudio",
+    "link": "https://dreamstudio.com",
+    "icon": "/localsite/img/logo/dreamstudio/favicon.png",
+    "logo": "/localsite/img/logo/dreamstudio/text.png"
+  },
+  "modelearth": {
+    "name": "ModelEarth",
+    "link": "https://model.earth",
+    "icon": "/localsite/img/logo/modelearth/model-earth-globe.png",
+    "logo": ""
+  },
+  "cornerstone": {
+    "name": "Cornerstone",
+    "link": "https://cornerstonedata.org",
+    "icon": "",
+    "logo": "https://model.earth/community/img/logo/orgs/cornerstone.avif",
+    "logoDark": "https://model.earth/community/img/logo/orgs/cornerstone-dark.png"
+  },
+  "exiobase": {
+    "name": "Exiobase",
+    "link": "https://exiobase.eu",
+    "icon": "",
+    "logo": "https://model.earth/community/img/logo/orgs/exiobase.png",
+    "logoDark": "https://model.earth/community/img/logo/orgs/exiobase-dark.png"
+  },
+  "senara": {
+    "name": "Senara",
+    "link": "https://senaraworld.com",
+    "icon": "",
+    "logo": "/buzz/worldseasons/creators/senara-logo.png"
+  },
+  "tensparrows": {
+    "name": "Ten Sparrows",
+    "link": "",
+    "icon": "",
+    "logo": ""
+  },
+  "maestro": {
+    "name": "Maestro",
+    "link": "",
+    "icon": "",
+    "logo": ""
+  },
+  "georgiatech": {
+    "name": "Georgia Tech",
+    "link": "https://www.gatech.edu",
+    "icon": "",
+    "logo": ""
+  },
+  "noniv": {
+    "name": "Noniv",
+    "link": "https://github.com/Noniv",
+    "icon": "https://avatars.githubusercontent.com/u/80125277?v=4",
+    "logo": ""
+  }
+}
