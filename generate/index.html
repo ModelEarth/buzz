@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title>Buzz Generate</title>
+<link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link type="text/css" rel="stylesheet" href="/localsite/css/base.css" id="/localsite/css/base.css" />
+<script type="text/javascript" src="/localsite/js/localsite.js?showheader=true&showsearch=true"></script>
+<script>
+loadMarkdown("PLAN.md", "readmeDiv", "_parent");
+</script>
+<link type="text/css" rel="stylesheet" href="generate.css" />
+</head>
+
+<body>
+<div class="content contentpadding large-list">
+  <nav class="gen-nav" aria-label="Generate">
+    <a href="./" aria-current="page">Generate</a>
+    <a href="movie/">Movies</a>
+    <a href="/project/builder/">Scene builder</a>
+    <a class="gen-github" href="https://github.com/ModelEarth/buzz/tree/main/generate" target="_blank" rel="noopener" title="buzz/generate on GitHub"><img src="/localsite/img/icon/github/github.png" alt="GitHub"></a>
+  </nav>
+  <div id="episodeLists" class="gen-lists"></div>
+  <div id="readmeDiv"></div>
+</div>
+
+<script type="module">
+import { drawEpisodeLists } from "./lists.js";
+drawEpisodeLists(document.getElementById("episodeLists"));
+</script>
+</body>
+</html>

@@ -2,7 +2,8 @@
 // worlds-plugin (the Goals plugin). An episode names its creator in its build's SOURCES (creator). The logo (a file in this
 // folder) is on the right of each of its episodes in the Episodes lists, and in WorldSeasons Spring larger in the upper right
 // of its episodes; pressed, it opens a card (src/creators.ts): the logo large, linked to the creator's site (link), then its
-// lines, each where it's given: intro, person and role, email, phone and site (as shown), and motto.
+// lines, each where it's given: intro, person and role, email, phone and site (as shown), and motto. Each creator's details
+// are in creators.json.
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,15 +12,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 /** src/creators.ts, which shows the logos and cards: bundled into the bridge here, and into nav.js in the Goals plugin. */
 export const CREATORS_TS = path.join(here, '../src/creators.ts');
 
-export const CREATORS = {
-  senara: {
-    name: 'Senara', logo: 'senara-logo.png', link: 'https://senaraworld.com',
-    intro: 'Contact Senara at Tech Square for scene crafting.',
-    person: 'Dorian White', role: 'Founder & Chief AI Officer',
-    email: 'dorian@senaraworld.com', phone: '(404) 771-8248', site: 'senaraworld.com',
-    motto: 'Technology for the Human Spirit.',
-  },
-};
+/** The creators, by key: creators.json, which the Generate page (buzz/generate) reads too. */
+export const CREATORS = JSON.parse(readFileSync(path.join(here, 'creators.json'), 'utf8'));
 
 const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 /** What the episodes get (src/creators.ts's Creators): the creators they name, each logo as a data: URL, and which is each

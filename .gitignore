@@ -7,3 +7,13 @@ template/plugin.js
 
 # WorldSeasons ships only buzz-spring.zip; the buzz plugin is not zipped
 worldseasons/buzz.zip
+
+# Movies in initial production: local only, but for the README and index.html. Upload Changes moves a movie to the scenes or content repo.
+movies/*
+!movies/README.md
+!movies/index.html
+
+# Built outputs from buzz/generate: staging only, published by its push step
+generate/output/
+# This computer's index of its movies (generate/movies.mjs)
+generate/movie/movies.json

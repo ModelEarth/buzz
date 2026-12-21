@@ -1,0 +1,85 @@
+/* Styles for Generate's pages (index.html and movie/index.html): the page links, then the episode lists (lists.js) */
+/* The links between Generate's pages, at the top of each, with the GitHub logo on the right (as in project/builder) */
+.gen-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 18px; }
+.gen-nav a { padding: 6px 13px; border: 1px solid #ffffff26; border-radius: 999px; color: #d7e4ee; font-size: 14px; font-weight: 600; text-decoration: none; }
+.gen-nav a:hover, .gen-nav a:focus-visible { border-color: #7fd3f0; color: #fff; text-decoration: none; }
+.gen-nav a[aria-current=page] { border-color: #7fd3f0; background: #7fd3f022; color: #fff; }
+.gen-nav a.gen-github { margin-left: auto; padding: 0; border: 0; line-height: 0; }
+.gen-nav a.gen-github img { display: block; width: 36px; height: 36px; opacity: .9; transition: opacity .15s; }
+.gen-nav a.gen-github:hover img, .gen-nav a.gen-github:focus-visible img { opacity: 1; }
+/* The episode lists, as the Episodes tab draws them (project/goals/world/panels.js drawEpisodes, panels.css .wp-episode) */
+.gen-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; align-items: start; margin: 0 0 28px; }
+.gen-list { padding: 14px 14px 10px; border-radius: 16px; background: #17222d; color: #e8f0f6; box-shadow: 0 14px 36px -22px rgba(0,0,0,.6); }
+.gen-list header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 2px 4px; }
+.gen-list h2 { margin: 0; padding: 0; border: 0; color: #fff; font-size: 17px; font-weight: 600; }
+.gen-list a { color: #7fd3f0; font-size: 12px; font-weight: 600; text-decoration: none; }
+.gen-list a:hover, .gen-list a:focus-visible { text-decoration: underline; }
+.gen-hint { margin: 0 2px; color: #b4c4d1; font-size: 13px; }
+.gen-list .wp-episodes { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.gen-list .wp-episodes li { margin: 0; padding: 0; list-style: none; }
+.gen-list .wp-episodes li::before { content: none; }
+.gen-list .wp-episode { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 10px; border: 1px solid #ffffff1f; border-radius: 12px; background: #ffffff0d; color: inherit; font: inherit; text-align: left; text-decoration: none; transition: border-color .15s, background .15s; }
+.gen-list .wp-episode:hover, .gen-list .wp-episode:focus-visible { border-color: var(--goal-color); background: color-mix(in srgb, var(--goal-color) 22%, transparent); text-decoration: none; }
+.gen-list .wp-ep-num { flex: none; width: 1.4em; color: #a9bccb; font-size: 12px; font-variant-numeric: tabular-nums; text-align: center; }
+.gen-list .wp-ep-icon { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--goal-color); color: #fff; }
+.gen-list .wp-ep-icon svg { width: 28px; height: 28px; }
+.gen-list .wp-ep-icon img { display: block; width: 26px; height: 26px; object-fit: contain; }
+.gen-list .wp-ep-out { flex: none; color: #7fd3f0; font-size: 15px; }
+.gen-list .wp-ep-text { display: grid; flex: 1; min-width: 0; }
+.gen-list .wp-ep-text b { color: #fff; font-size: 14px; font-weight: 600; }
+.gen-list .wp-ep-text span { color: #b4c4d1; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A creator's logo on the right of each of its episodes, over the card (a button can't go inside its link). The logo and its
+   card follow CREATOR_CSS in buzz/worldseasons/src/creators.ts */
+.gen-list .wp-episodes li { position: relative; }
+.gen-list .wp-episodes li.has-creator .wp-episode { padding-right: 122px; }
+.gen-list .wsc-small { position: absolute; top: 50%; right: 10px; transform: translateY(-50%); }
+.gen-list .wsc-small:hover, .gen-list .wsc-small:focus-visible { transform: translateY(-50%) scale(1.04); }
+.wsc-logo-btn { flex: none; display: grid; place-items: center; padding: 0; border: 1px solid #ffffff30; border-radius: 7px; background: #273935; cursor: pointer; overflow: hidden; line-height: 0; transition: border-color .15s, transform .15s; }
+.wsc-logo-btn:hover, .wsc-logo-btn:focus-visible { border-color: #c9a663; outline: none; }
+.wsc-logo-btn img { display: block; width: auto; max-width: none; }
+.wsc-small img { height: 26px; }
+.gen-list .wsc-small img { height: 34px; } /* larger on this page than in a scene's Episodes tab (26px, src/creators.ts) */
+.wsc-pop { position: fixed; inset: 0; z-index: 2147483600; display: grid; place-items: center; padding: 16px; background: #0b120fa8; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: wsc-in .2s ease-out; }
+@keyframes wsc-in { from { opacity: 0; } }
+.wsc-card { position: relative; width: min(440px, 100%); max-height: 100%; overflow: auto; box-sizing: border-box; padding: 30px 34px 28px; border: 1px solid #c9a66355; border-radius: 22px; background: radial-gradient(90% 55% at 50% 118%, #bb975826, transparent 70%), #273935; color: #eef1ec; text-align: center; font: 400 15px/1.5 "Avenir Next", "Segoe UI", system-ui, sans-serif; box-shadow: 0 30px 70px -20px #000e, inset 0 1px 0 #ffffff14; animation: wsc-up .25s ease-out; }
+@keyframes wsc-up { from { transform: translateY(12px) scale(.98); } }
+.wsc-card * { box-sizing: border-box; }
+.wsc-card p { margin-left: 0; margin-right: 0; }
+.wsc-x { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: #ffffff12; color: #eef1ec; font: 20px/1 system-ui, sans-serif; cursor: pointer; }
+.wsc-x:hover, .wsc-x:focus-visible { background: #ffffff26; outline: none; }
+.wsc-card a.wsc-big { display: block; width: min(320px, 100%); margin: 0 auto; border: 0; border-radius: 12px; outline: none; }
+.wsc-card a.wsc-big:focus-visible { outline: 1px solid #c9a66388; outline-offset: 4px; }
+.wsc-big img { display: block; width: 100%; height: auto; }
+.wsc-intro { margin: 14px 0 0; padding-bottom: 18px; border-bottom: 1px solid #c9a66344; font-size: 15px; color: #d9e2dd; }
+.wsc-person { margin: 18px 0 0; font: 400 25px/1.2 Georgia, "Times New Roman", serif; letter-spacing: .02em; color: #fff; }
+.wsc-role { margin: 5px 0 14px; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #a9bbb3; }
+.wsc-lines { width: fit-content; margin: 0 auto; text-align: left; }
+.wsc-line { margin: 4px 0 0; font-size: 15px; color: #eef1ec; }
+.wsc-line b { display: inline-block; width: 1.4em; color: #c9a663; font-weight: 800; }
+.wsc-line i { padding: 0 .45em; font-style: normal; color: #c9a663aa; }
+.wsc-card a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
+.wsc-card a:hover, .wsc-card a:focus-visible { border-bottom-color: #c9a663; outline: none; }
+.wsc-motto { margin: 18px 0 0; font: italic 400 17px/1.3 Georgia, "Times New Roman", serif; letter-spacing: .01em; color: #c9a663; }
+
+/* The steps to fork and clone the content repo (content.js) */
+.cg { display: grid; gap: 8px; margin: 8px 0 10px; color: #b4c4d1; font-size: 13px; }
+.cg.cg-below { margin: 10px 0 2px; }
+.cg-step { display: flex; gap: 10px; padding: 9px 10px; border: 1px solid #ffffff1f; border-radius: 12px; background: #ffffff0a; }
+.cg-done { border-color: #4fb47755; }
+.cg-mark { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border: 2px solid #ffffff40; border-radius: 50%; color: #fff; font-size: 12px; font-weight: 700; }
+.cg-done .cg-mark { border-color: #4fb477; background: #4fb477; }
+.cg-todo .cg-mark { border-color: #e6c27a; }
+.cg-text { display: grid; gap: 3px; flex: 1; min-width: 0; line-height: 1.45; }
+.cg-text b { color: #fff; font-size: 13.5px; font-weight: 600; }
+.cg-text code { font-size: 12px; }
+.gen-list .cg a:not(.cg-btn), .cg a:not(.cg-btn) { color: #7fd3f0; font-size: 13px; font-weight: 400; }
+.cg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 5px; }
+.cg-row label { display: flex; align-items: center; gap: 6px; }
+.cg-row select { padding: 3px 6px; border: 1px solid #ffffff33; border-radius: 7px; background: #0f1820; color: #e8f0f6; font: inherit; font-size: 13px; }
+.cg-btn, .gen-list a.cg-btn { padding: 4px 11px; border: 1px solid #7fd3f0aa; border-radius: 8px; background: transparent; color: #e8f0f6; font: inherit; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.cg-btn:hover, .cg-btn:focus-visible, .gen-list a.cg-btn:hover { border-color: #7fd3f0; background: #7fd3f022; text-decoration: none; }
+.cg-quiet { border-color: #ffffff33; font-weight: 400; }
+.cg-go { border-color: #4fb477; background: #2f8f5b; }
+.cg-go:hover, .cg-go:focus-visible { background: #37a86b; }
+.cg-btn:disabled { opacity: .6; cursor: progress; }
+.cg-say { color: #f0a08a; font-size: 12px; }
