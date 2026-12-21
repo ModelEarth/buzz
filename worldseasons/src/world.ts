@@ -542,6 +542,15 @@ export class WorldScene {
     this.envDirty = true;
   }
 
+  /** The contrast (Settings), 0.5 to 1.5, 1 as the seasons are set: how much of the sky's soft light fills the shadows, from
+   *  twice as much (softer) to none, the deeper shadows of the moment the garden loads, before that light is made. */
+  private contrast = 1;
+  private fill() { return Math.max(0, Math.min(2, 3 - 2 * this.contrast)); }
+  setContrast(c: number) {
+    this.contrast = Math.max(0.5, Math.min(1.5, c));
+    this.scene.environmentIntensity = this.look.env * this.fill();
+  }
+
   /** Moves the light and colors toward the season's, by k (1 = all the way). */
   private applyLook(k: number) {
     const a = this.look, b = this.want;
@@ -570,7 +579,7 @@ export class WorldScene {
     const fog = this.scene.fog as THREE.FogExp2;
     fog.color.setHex(L.fog);
     fog.density = L.fogD;
-    this.scene.environmentIntensity = L.env;
+    this.scene.environmentIntensity = L.env * this.fill();
     this.renderer.toneMappingExposure = L.exposure;
     const gc = groundColors;
     gc.lawn.value.setHex(L.lawn);

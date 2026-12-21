@@ -96,15 +96,20 @@ export const styles = `${SLOT_CSS}
   border: 1px solid var(--ws-line); background: var(--ws-glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); cursor: pointer; }
 .ws-pill:hover { background: var(--ws-glass-strong); }
 .ws-settings-wrap { position: relative; }
-.ws-settings { position: absolute; top: calc(100% + 10px); right: 0; width: min(340px, calc(100vw - 32px)); padding: 16px 18px 18px; display: grid; gap: 16px; animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }
+.ws-settings { position: absolute; top: calc(100% + 10px); right: 0; width: min(400px, calc(100vw - 32px)); padding: 16px 18px 18px; display: grid; gap: 16px; animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }
 .ws-settings { max-height: calc(100vh - 110px); overflow-y: auto; scrollbar-width: thin; }
-.ws-settings[data-wide="true"] { width: min(440px, calc(100vw - 32px)); }
+.ws-settings[data-wide="true"] { width: min(480px, calc(100vw - 32px)); }
 .ws-settings .ws-h { margin: 0; font-size: 1.25em; letter-spacing: .02em; text-transform: none; color: var(--ws-ink); }
 .ws-set-row { display: grid; gap: 6px; }
 .ws-set-row > b { font-size: .8em; text-transform: uppercase; letter-spacing: .06em; color: var(--ws-ink-soft); }
 .ws-set-status { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
 .ws-set-row small { font-size: .82em; line-height: 1.4; }
 .ws-set-choices { display: flex; gap: 8px; flex-wrap: wrap; }
+/* A setting's slider, between its two ends' words, and a Reset chip after. */
+.ws-set-slider { display: flex; align-items: center; gap: 10px; font-size: .84em; color: var(--ws-ink-soft); }
+.ws-set-slider input[type=range] { flex: 1; min-width: 0; accent-color: var(--ws-accent); cursor: pointer; }
+.ws-set-slider .ws-chip { font-size: 1em; }
+.ws-set-slider .ws-chip:disabled { opacity: .45; cursor: default; }
 .ws-pill-icon { width: 44px; padding: 0; justify-content: center; }
 .ws-pill.ws-pill-icon[aria-pressed="true"] { background: var(--ws-glass); color: var(--ws-ink); border-color: var(--ws-line); }
 .ws-pill[aria-pressed="true"] { background: var(--ws-ink); color: var(--ws-on-ink); border-color: transparent; }

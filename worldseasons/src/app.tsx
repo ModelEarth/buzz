@@ -4,7 +4,7 @@ import { CARDS, Card, MicIcon, SHORTCUTS, ShopPhoto } from "./cards";
 import { CREW, GOALS, MODULES, agentById, moduleById, worldKind, type ModuleId, type WorldKind } from "./catalog";
 import type { Deps } from "./deps";
 import { SEASONS, THEMES, greeting, type Season } from "./seasons";
-import { uid, type ChatMsg, type Live, type State } from "./store";
+import { CONTRAST, uid, type ChatMsg, type Live, type State } from "./store";
 import { diag } from "./diag";
 import { canListen, canTranscribe, chime, createSpeaker, listen, talkPath } from "./voice";
 import { WorldScene } from "./world";
@@ -164,6 +164,7 @@ function WorldLayer({ d, s, live, dark, panelPing, onTrip }: { d: Deps; s: State
     sc.setSeason(THEMES[d.store.get().season], true, dark);
     sc.sync(d.store.get().world);
     sc.tour = d.store.get().settings.tour;
+    sc.setContrast(d.store.get().settings.contrast ?? CONTRAST);
     // The episodes' own icons and panel, with the garden's hotspots and floorplan (WorldSeasons Spring).
     const stageEl = host.current!.closest<HTMLElement>("#fullscreen");
     let unmountNav = () => {};
@@ -182,6 +183,7 @@ function WorldLayer({ d, s, live, dark, panelPing, onTrip }: { d: Deps; s: State
   React.useEffect(() => { scene.current?.sync(s.world); }, [s.world]);
   React.useEffect(() => { scene.current?.setPlacing(live.placing); }, [live.placing]);
   React.useEffect(() => { if (scene.current) scene.current.tour = s.settings.tour; }, [s.settings.tour]);
+  React.useEffect(() => { scene.current?.setContrast(s.settings.contrast ?? CONTRAST); }, [s.settings.contrast]);
   const k = sel ? worldKind(sel.kind) : undefined;
   const turn = (step: number) => scene.current?.rotateSelected(step);
   // Delete takes two taps: the first asks "Delete it?" for a few seconds, the second removes the thing from the garden.
@@ -838,6 +840,15 @@ export function createApp(d: Deps) {
                     <b>Replies</b>
                     <span className="ws-set-status"><span className="ws-dot" data-on={live.bridge === "online"} />{live.bridge === "online" ? "Claude" : "On-device"}</span>
                     <small className="ws-muted">{live.bridge === "online" ? "The crew answers through Claude, using the local bridge on this computer." : "The local Claude bridge isn't reachable, so the crew gives simpler built-in replies. It checks again every 45 seconds."}</small>
+                  </div>
+                  <div className="ws-set-row">
+                    <b>Contrast</b>
+                    <div className="ws-set-slider">
+                      <span aria-hidden="true">Softer</span>
+                      <input type="range" min={0.5} max={1.5} step={0.05} value={s.settings.contrast ?? CONTRAST} aria-label="Contrast" aria-valuetext={`${Math.round((s.settings.contrast ?? CONTRAST) * 100)}%`} onChange={(e) => settings({ contrast: Number(e.target.value) })} />
+                      <span aria-hidden="true">Stronger</span>
+                      <button type="button" className="ws-chip" disabled={(s.settings.contrast ?? CONTRAST) === CONTRAST} onClick={() => settings({ contrast: undefined })} title="Back to the usual contrast">Reset</button>
+                    </div>
                   </div>
                   <div className="ws-set-row">
                     <b>Text size</b>

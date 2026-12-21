@@ -29442,7 +29442,6 @@ function EF(e = /* @__PURE__ */ new Date()) {
 	let t = e.getMonth();
 	return t < 2 || t === 11 ? "winter" : t < 5 ? "spring" : t < 8 ? "summer" : "fall";
 }
-// src/store.ts
 var DF = "worldseasons.v1", OF = {
 	v: 1,
 	season: EF(),
@@ -34201,6 +34200,13 @@ var yR = {
 		for (let e of this.lampLights) e.intensity = n ? 7 : 0;
 		this.makeParticles(e), this.envDirty = !0;
 	}
+	contrast = 1;
+	fill() {
+		return Math.max(0, Math.min(2, 3 - 2 * this.contrast));
+	}
+	setContrast(e) {
+		this.contrast = Math.max(.5, Math.min(1.5, e)), this.scene.environmentIntensity = this.look.env * this.fill();
+	}
 	applyLook(e) {
 		let t = this.look, n = this.want;
 		for (let r of Object.keys(n)) {
@@ -34224,7 +34230,7 @@ var yR = {
 		let r = this.look, i = mt.degToRad(r.el), a = mt.degToRad(r.az), o = new D(Math.cos(i) * Math.sin(a), Math.sin(i), Math.cos(i) * Math.cos(a));
 		this.sky.sunPosition.value.copy(o), this.sky.turbidity.value = r.turbidity, this.sky.rayleigh.value = r.rayleigh, this.sky.mieCoefficient.value = r.mie, this.sky.mieDirectionalG.value = .82, this.lightDir.copy(this.night ? new D(-.4, .75, -.5).normalize() : o), this.sun.position.copy(this.sun.target.position).addScaledVector(this.lightDir, 70), this.sun.color.setHex(r.sun), this.sun.intensity = Math.max(0, r.sunI), this.hemi.color.setHex(r.hemiSky), this.hemi.groundColor.setHex(r.hemiGround), this.hemi.intensity = r.hemiI;
 		let s = this.scene.fog;
-		s.color.setHex(r.fog), s.density = r.fogD, this.scene.environmentIntensity = r.env, this.renderer.toneMappingExposure = r.exposure;
+		s.color.setHex(r.fog), s.density = r.fogD, this.scene.environmentIntensity = r.env * this.fill(), this.renderer.toneMappingExposure = r.exposure;
 		let c = TN;
 		c.lawn.value.setHex(r.lawn), c.lawnDry.value.setHex(r.lawnDry), c.meadow.value.setHex(r.meadow), c.gravel.value.setHex(r.gravel), c.soil.value.setHex(r.soil), c.forest.value.setHex(r.forest), c.snow.value = r.snow, QN.color.setHex(r.farLeaf), this.stars.visible = this.night;
 	}
@@ -35344,7 +35350,7 @@ function lz({ d: e, s: t, live: n, dark: r, panelPing: i, onTrip: a }) {
 			focus: (e, n) => t.focus(e, n),
 			room: (e) => BP(t, e)?.name ?? null,
 			...n ? { guide: () => (t.guiding ? t.stopGuide() : t.startGuide(), t.guiding) } : {}
-		}, t.setSeason(wF[e.store.get().season], !0, r), t.sync(e.store.get().world), t.tour = e.store.get().settings.tour;
+		}, t.setSeason(wF[e.store.get().season], !0, r), t.sync(e.store.get().world), t.tour = e.store.get().settings.tour, t.setContrast(e.store.get().settings.contrast ?? 1.15);
 		let i = s.current.closest("#fullscreen"), a = () => {};
 		if (e.spring?.shared && i) try {
 			a = KP(i, t, e.spring, e.tools, (e) => o.current?.(e));
@@ -35362,7 +35368,9 @@ function lz({ d: e, s: t, live: n, dark: r, panelPing: i, onTrip: a }) {
 		c.current?.setPlacing(n.placing);
 	}, [n.placing]), Q.useEffect(() => {
 		c.current && (c.current.tour = t.settings.tour);
-	}, [t.settings.tour]);
+	}, [t.settings.tour]), Q.useEffect(() => {
+		c.current?.setContrast(t.settings.contrast ?? 1.15);
+	}, [t.settings.contrast]);
 	let g = l ? SF(l.kind) : void 0, _ = (e) => c.current?.rotateSelected(e), [v, y] = Q.useState(!1);
 	return Q.useEffect(() => y(!1), [l?.id]), Q.useEffect(() => {
 		if (!v) return;
@@ -36227,7 +36235,22 @@ function mz(e) {
 		}, n, " ", r)))), /* @__PURE__ */ Q.createElement("div", { className: "ws-set-row" }, /* @__PURE__ */ Q.createElement("b", null, "Replies"), /* @__PURE__ */ Q.createElement("span", { className: "ws-set-status" }, /* @__PURE__ */ Q.createElement("span", {
 			className: "ws-dot",
 			"data-on": n.bridge === "online"
-		}), n.bridge === "online" ? "Claude" : "On-device"), /* @__PURE__ */ Q.createElement("small", { className: "ws-muted" }, n.bridge === "online" ? "The crew answers through Claude, using the local bridge on this computer." : "The local Claude bridge isn't reachable, so the crew gives simpler built-in replies. It checks again every 45 seconds.")), /* @__PURE__ */ Q.createElement("div", { className: "ws-set-row" }, /* @__PURE__ */ Q.createElement("b", null, "Text size"), /* @__PURE__ */ Q.createElement("div", {
+		}), n.bridge === "online" ? "Claude" : "On-device"), /* @__PURE__ */ Q.createElement("small", { className: "ws-muted" }, n.bridge === "online" ? "The crew answers through Claude, using the local bridge on this computer." : "The local Claude bridge isn't reachable, so the crew gives simpler built-in replies. It checks again every 45 seconds.")), /* @__PURE__ */ Q.createElement("div", { className: "ws-set-row" }, /* @__PURE__ */ Q.createElement("b", null, "Contrast"), /* @__PURE__ */ Q.createElement("div", { className: "ws-set-slider" }, /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, "Softer"), /* @__PURE__ */ Q.createElement("input", {
+			type: "range",
+			min: .5,
+			max: 1.5,
+			step: .05,
+			value: t.settings.contrast ?? 1.15,
+			"aria-label": "Contrast",
+			"aria-valuetext": `${Math.round((t.settings.contrast ?? 1.15) * 100)}%`,
+			onChange: (e) => O({ contrast: Number(e.target.value) })
+		}), /* @__PURE__ */ Q.createElement("span", { "aria-hidden": "true" }, "Stronger"), /* @__PURE__ */ Q.createElement("button", {
+			type: "button",
+			className: "ws-chip",
+			disabled: (t.settings.contrast ?? 1.15) === 1.15,
+			onClick: () => O({ contrast: void 0 }),
+			title: "Back to the usual contrast"
+		}, "Reset"))), /* @__PURE__ */ Q.createElement("div", { className: "ws-set-row" }, /* @__PURE__ */ Q.createElement("b", null, "Text size"), /* @__PURE__ */ Q.createElement("div", {
 			className: "ws-set-choices",
 			role: "group",
 			"aria-label": "Text size"
@@ -37325,15 +37348,20 @@ html.ws-spring .wsc-badge { top: var(--ws-top-b, 68px); right: calc(var(--ws-slo
   border: 1px solid var(--ws-line); background: var(--ws-glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); cursor: pointer; }
 .ws-pill:hover { background: var(--ws-glass-strong); }
 .ws-settings-wrap { position: relative; }
-.ws-settings { position: absolute; top: calc(100% + 10px); right: 0; width: min(340px, calc(100vw - 32px)); padding: 16px 18px 18px; display: grid; gap: 16px; animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }
+.ws-settings { position: absolute; top: calc(100% + 10px); right: 0; width: min(400px, calc(100vw - 32px)); padding: 16px 18px 18px; display: grid; gap: 16px; animation: ws-in .3s cubic-bezier(.2,.9,.25,1.15) both; }
 .ws-settings { max-height: calc(100vh - 110px); overflow-y: auto; scrollbar-width: thin; }
-.ws-settings[data-wide="true"] { width: min(440px, calc(100vw - 32px)); }
+.ws-settings[data-wide="true"] { width: min(480px, calc(100vw - 32px)); }
 .ws-settings .ws-h { margin: 0; font-size: 1.25em; letter-spacing: .02em; text-transform: none; color: var(--ws-ink); }
 .ws-set-row { display: grid; gap: 6px; }
 .ws-set-row > b { font-size: .8em; text-transform: uppercase; letter-spacing: .06em; color: var(--ws-ink-soft); }
 .ws-set-status { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
 .ws-set-row small { font-size: .82em; line-height: 1.4; }
 .ws-set-choices { display: flex; gap: 8px; flex-wrap: wrap; }
+/* A setting's slider, between its two ends' words, and a Reset chip after. */
+.ws-set-slider { display: flex; align-items: center; gap: 10px; font-size: .84em; color: var(--ws-ink-soft); }
+.ws-set-slider input[type=range] { flex: 1; min-width: 0; accent-color: var(--ws-accent); cursor: pointer; }
+.ws-set-slider .ws-chip { font-size: 1em; }
+.ws-set-slider .ws-chip:disabled { opacity: .45; cursor: default; }
 .ws-pill-icon { width: 44px; padding: 0; justify-content: center; }
 .ws-pill.ws-pill-icon[aria-pressed="true"] { background: var(--ws-glass); color: var(--ws-ink); border-color: var(--ws-line); }
 .ws-pill[aria-pressed="true"] { background: var(--ws-ink); color: var(--ws-on-ink); border-color: transparent; }
