@@ -146,10 +146,12 @@
 
 /* A studio's logo on its row (lists.js addCreator): a badge-shaped logo (Senara's) fills it; a wordmark, or an icon and
    name, sits inside it */
-.gen-studio-badge { text-decoration: none; }
+.gen-studio-badge, .gen-studio-badge:hover, .gen-studio-badge:focus-visible, .gen-studio-badge * { text-decoration: none !important; }
+/* One color for a studio's name, near-white as Senara's lettering is, hovered or not (base.css colors links, and their hover) */
+.gen-list .gen-studio-badge.gen-studio-name, .gen-list .gen-studio-badge.gen-studio-name:hover, .gen-list .gen-studio-badge.gen-studio-name:focus-visible { color: #eef1ec !important; }
 .gen-list .gen-studio-badge.gen-wordmark { height: 36px; padding: 0 9px; }
 .gen-list .gen-studio-badge.gen-wordmark img { height: auto; max-height: 18px; max-width: 104px; }
-.gen-list .gen-studio-badge.gen-studio-name { display: flex; align-items: center; justify-content: flex-start; gap: 7px; height: 36px; padding: 0 10px 0 11px; line-height: 1; color: #eef1ec; font: 600 11.5px/1 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.gen-list .gen-studio-badge.gen-studio-name { display: flex; align-items: center; justify-content: flex-start; gap: 7px; height: 36px; padding: 0 10px 0 11px; line-height: 1; font: 600 11.5px/1 system-ui, sans-serif; letter-spacing: .05em; text-transform: uppercase; }
 .gen-list .gen-studio-badge.gen-studio-name img { height: 20px; width: 20px; object-fit: cover; border-radius: 50%; }
 /* A short name (six characters or fewer) spaced out, as SENARA is in its logo */
 .gen-list .gen-studio-badge.gen-studio-name.gen-short span { letter-spacing: .24em; margin-right: -.24em; }
@@ -168,3 +170,11 @@
 .gen-order-say { min-height: 0; margin: 6px 2px 0; }
 .gen-order-say:empty { display: none; }
 .gen-order-say.gen-err { color: #f0a58f; }
+
+/* My Desktop with no list of its own yet: the default list (ModelEarth/content's), and Add's offer to copy it */
+.gen-default { margin: 4px 0 6px; }
+.gen-default-head { margin: 4px 2px 6px; }
+.gen-copy-offer { display: grid; gap: 6px; margin-bottom: 8px; padding: 10px; border: 1px solid #7fd3f044; border-radius: 12px; background: #7fd3f00d; }
+.gen-copy-offer p { margin: 0; font-size: 13.5px; color: #d6e2ea; }
+.gen-copy-offer .gen-hint { font-size: 12.5px; color: #8299aa; }
+.gen-copy-offer .cg-row { margin-top: 0; }

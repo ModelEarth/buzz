@@ -187,6 +187,23 @@ async function studioKey(creator) {
   if (!Object.hasOwn(studios, key)) throw new Error(`There's no studio called ${key} in studios.json.`);
   return key;
 }
+/** The default episode list, ModelEarth/content's, which My Desktop shows until the user's content repo has its own */
+const DEFAULT_EPISODES = 'https://raw.githubusercontent.com/ModelEarth/content/main/episodes.json';
+/** Copies the default list into the user's content repo as content/episodes.json, uncommitted, when it has none yet */
+async function copyDefaultEpisodes() {
+  const dir = REPOS.content.dir, file = path.join(dir, 'episodes.json');
+  if (!existsSync(path.join(dir, '.git'))) throw new Error('Clone your content repo first.');
+  if (existsSync(file)) throw new Error('content/episodes.json is already there: reload the page to see it.');
+  const r = await fetch(DEFAULT_EPISODES, { signal: AbortSignal.timeout(10000) }).catch(() => null);
+  if (!r?.ok) throw new Error("ModelEarth/content's episodes.json couldn't be fetched from GitHub.");
+  let got;
+  try { got = await r.json(); } catch { throw new Error("ModelEarth/content's episodes.json isn't JSON."); }
+  const episodes = Array.isArray(got) ? got : got?.episodes;
+  if (!Array.isArray(episodes) || !episodes.every((e) => e && typeof e.story === 'string' && typeof e.page === 'string')) throw new Error("ModelEarth/content's episodes.json isn't an episode list.");
+  const data = Array.isArray(got) ? { title: 'My Desktop', episodes } : got;
+  await writeFile(file, JSON.stringify(data, null, 2) + '\n');
+  return { copied: episodes.length, from: DEFAULT_EPISODES };
+}
 async function readContent() {
   const dir = REPOS.content.dir, file = path.join(dir, 'episodes.json');
   if (!existsSync(path.join(dir, '.git'))) throw new Error('Clone your content repo first.');
@@ -356,6 +373,10 @@ http.createServer(async (req, res) => {
       } finally { busy = false; }
     }
     if (req.method === 'GET' && p === '/api/icons') return send(res, 200, { icons: await goalIcons() });
+    if (req.method === 'POST' && p === '/api/episodes/copy-default') {
+      try { return send(res, 200, { ok: true, ...(await copyDefaultEpisodes()) }); }
+      catch (e) { return send(res, 400, { error: String(e.message || e) }); }
+    }
     if (req.method === 'POST' && p === '/api/episodes/order') {
       try { return send(res, 200, { ok: true, ...(await orderEpisodes(await readBody(req))) }); }
       catch (e) { return send(res, 400, { error: String(e.message || e) }); }

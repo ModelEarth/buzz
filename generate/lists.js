@@ -20,6 +20,8 @@ export const LISTS = [
     edit: "content", // its rows' Edit saves to content/episodes.json, through the bridge
     // An episode there names its studio itself (creator), a key in studios.json
     missing: "No episode list in content/ yet: add an episodes.json there to use your own list.",
+    // Shown above that until the user's content repo has its own list, and offered as a start when Add is pressed
+    fallback: { json: "https://raw.githubusercontent.com/ModelEarth/content/main/episodes.json", source: "https://github.com/ModelEarth/content/blob/main/episodes.json", label: "ModelEarth/content" },
   },
 ];
 
@@ -91,6 +93,39 @@ async function addCreator(li, key) {
   li.append(b);
 }
 
+/** The default list (a list's fallback: ModelEarth/content's episodes.json on GitHub), for a list that has none of its own
+ *  yet. Its links are read as the user's own list's would be (from content/), so a path like /scenes/... opens on this site. */
+const fallbacks = new Map();
+function loadFallback(fb) {
+  if (!fallbacks.has(fb.json)) fallbacks.set(fb.json, fetch(fb.json, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((data) => {
+    const list_ = Array.isArray(data) ? data : data?.episodes;
+    if (!Array.isArray(list_)) return null;
+    const at = new URL("/content/episodes.json", location.href);
+    return list_.map((e) => ({ ...e, icon: e.icon && new URL(e.icon, fb.json).href, href: new URL(e.page || ".", at).href }));
+  }).catch(() => null));
+  return fallbacks.get(fb.json);
+}
+/** The default list, read-only (no menus or dragging), under a line naming where it's from */
+function drawFallback(fb) {
+  const div = document.createElement("div");
+  div.className = "gen-default";
+  div.innerHTML = `<p class="gen-hint gen-default-head">Until you have your own, the default list from <a href="${esc(fb.source)}" target="_blank" rel="noopener">${esc(fb.label)} ↗</a></p>`;
+  loadFallback(fb).then((episodes) => {
+    if (!episodes?.length) { div.remove(); return; }
+    const ol = document.createElement("ol");
+    ol.className = "wp-episodes";
+    episodes.forEach((e, i) => {
+      const li = document.createElement("li"), a = document.createElement("a");
+      fillRow(a, e, i + 1, e.href);
+      li.append(a);
+      addCreator(li, e.creator);
+      ol.append(li);
+    });
+    div.append(ol);
+  });
+  return div;
+}
+
 async function load(list) {
   if (list.module) {
     const m = await import(list.module);
@@ -137,9 +172,10 @@ function draw(list, got) {
   col?.append(box);
   box.innerHTML = `<header><h2>${esc(list.title)}</h2><a href="${esc(list.source)}" target="_blank" rel="noopener" title="The list's source"${list.guide != null ? ' data-repo-source="content"' : ""}>${esc(list.sourceLabel)} ↗</a></header>`;
   // The content list can be added to (addForm), once the bridge answers and content/ is a clone
-  const add = list.guide ? addForm() : null;
+  const add = list.guide ? addForm({ hasList: !!got, fallback: list.fallback, json: list.json }) : null;
   if (list.guide) box.append(repoGuide("content", { doneAfter: box, onStatus: (local) => add.ready(!!local?.cloned, !!local) }));
   if (!got) {
+    if (list.fallback) box.append(drawFallback(list.fallback));
     box.insertAdjacentHTML("beforeend", `<p class="gen-hint">${esc(list.missing || "This list couldn't be loaded.")}</p>`);
     if (add) box.append(add.el);
     return col || box;
@@ -394,7 +430,16 @@ function episodeForm({ mode, list = "content", episode: e = {}, link = "", onSav
 
 /** Add an episode to the content repo's list: collapsed to a blue Add button until it's pressed. The bridge writes it to
  *  content/episodes.json (bridge.mjs addEpisode), then the page reloads. */
-function addForm() {
+/** Reloads the page once url is served: a file the bridge just made can take the local server a moment to serve */
+async function reloadWhenServed(url) {
+  for (let i = 0; url && i < 25; i++) {
+    if (await fetch(url, { method: "HEAD", cache: "no-store" }).then((r) => r.ok).catch(() => false)) break;
+    await new Promise((r) => setTimeout(r, 300));
+  }
+  location.reload();
+}
+
+function addForm({ hasList = true, fallback = null, json = null } = {}) {
   const el = document.createElement("div");
   el.className = "gen-add";
   el.innerHTML = `<button type="button" class="gen-add-open" disabled title="Add an episode to My Desktop" aria-expanded="false">Add</button><p class="gen-hint gen-add-why" hidden></p>`;
@@ -403,10 +448,11 @@ function addForm() {
     const f = episodeForm({
       mode: "add",
       onCancel() { f.remove(); open.hidden = false; open.setAttribute("aria-expanded", "false"); open.focus(); },
-      onSaved() { location.reload(); },
+      onSaved() { reloadWhenServed(json); },
     });
     open.hidden = true; open.setAttribute("aria-expanded", "true");
     el.append(f);
+    if (!hasList && fallback) f.before(copyOffer(fallback, f, json));
     f.elements.name.focus();
   });
   return {
@@ -418,6 +464,30 @@ function addForm() {
       why.textContent = answers ? "Adding needs your content repo cloned (above)." : "Adding needs the Generate bridge (above).";
     },
   };
+}
+
+/** With no list of its own yet, Add first offers to copy the default list (bridge.mjs copyDefaultEpisodes) into the user's
+ *  content repo as content/episodes.json, to add to; or the form below starts the list with one episode. */
+function copyOffer(fb, f, json) {
+  const div = document.createElement("div");
+  div.className = "gen-copy-offer";
+  div.innerHTML = `<p>Start from the default list? This copies <a href="${esc(fb.source)}" target="_blank" rel="noopener">${esc(fb.label)}'s episodes.json ↗</a> into your <code>content/</code> folder, to add to and change.</p>`
+    + `<div class="cg-row"><button type="button" class="cg-btn cg-go">Copy the default list</button><span class="cg-say"></span></div>`
+    + `<p class="gen-hint">Or start your own list with the episode below.</p>`;
+  const go = div.querySelector("button"), say = div.querySelector(".cg-say");
+  loadFallback(fb).then((episodes) => {
+    if (!episodes?.length) { div.remove(); return; }
+    go.textContent = `Copy its ${episodes.length} episode${episodes.length === 1 ? "" : "s"}`;
+  });
+  go.addEventListener("click", async () => {
+    go.disabled = true; go.textContent = "Copying…"; say.textContent = "";
+    const r = await bridge("/api/episodes/copy-default", {});
+    if (r?.ok) { go.textContent = "Copied: loading it…"; reloadWhenServed(json); return; }
+    go.disabled = false; go.textContent = "Copy the default list";
+    say.textContent = r ? r.error : "The Generate bridge isn't answering.";
+  });
+  f.querySelector(".gen-add-cancel").addEventListener("click", () => div.remove());
+  return div;
 }
 
 /** The Buzz Studio card (in `host`): the user's fork of DreamStudioCode/buzz-studio, cloned beside buzz, where Push to Buzz
